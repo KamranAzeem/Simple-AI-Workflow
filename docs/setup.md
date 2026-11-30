@@ -62,6 +62,6 @@ The target directory may contain other files and subdirectories. Init refuses wh
    - Linux or Git Bash: `./support-files/sync-agents-md.sh --source ./AGENTS.md --target-path ~/Projects`
    - Windows PowerShell: `.\support-files\sync-agents-md.ps1 -Source '.\AGENTS.md' -TargetPath 'C:\Users\<you>\Projects'`
 4. Reopen the project and run `"load context using AGENTS.md protocol"`.
-5. Run `"repair knowledge files"` once in each project; add `global` for the global store.
+5. Run `"repair knowledge files"` once in each project; add `global` for the global store. The repair can use a lot of tokens: run it outside your focus time and on a lower-cost model.
 
 The sync script updates `AGENTS.md`, checks or creates `ai-customization.md`, adds `## Merge Policy` when it is missing, and migrates the state layout. Sync does not create `AGENTS.md` for a new project; use `--init` for that. The sync script does not copy skills.

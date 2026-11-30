@@ -164,6 +164,7 @@ This page describes the protocol. The protocol modules (`AGENTS.md`, the policie
 
 - Repair state files, repair knowledge files, back up `ai/`, recover manually after compaction, run the validator, and lint. Why: the workspace stays healthy over months.
 - Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"run post-compaction recovery procedure"`.
+- Note: the two repairs can use a lot of tokens. Run them outside your focus time and on a lower-cost model. See the [workflow guide](docs/workflow-guide.md#17-state-file-health-and-repair).
 - The opt-in anomaly report logs a denied tool call, a missing file, or a self-correction in the day's checkpoint. See the [customization guide](docs/ai-customization-guide.md#10-report-anomalies).
 
 ### Team

@@ -443,9 +443,16 @@ The first release covers external ticket creation, plan-entry comments, close or
 
 Every `"load context"` checks the three state files read-only for the canonical header, chronological order, duplicates, the shared budget, and the daily-checkpoint mirror. If something is wrong, say `"repair state files"`. The repair reorders entries, moves entries when the set is over the shared budget or, for progress, older than 14 days, into the daily checkpoint diary, restores a missing or mismatched canonical header, and never drops an unfinished next-step. There is no separate archive file; the daily checkpoints are the archive.
 
+> **Note:** The repair triggers `"repair state files"` and `"repair knowledge files"` can use a lot of tokens, and they can run for a long time. This applies most to a stronger model and to a large knowledge store. Some users have reported that one knowledge repair used up a large share of their subscription quota.
+>
+> Before you run a repair:
+>
+> 1. **Run it outside your focus time.** Do it at the end of the day or in a quiet period, so it does not take your working time or your quota.
+> 2. **Switch to a lower-cost model.** Repair is a cleanup job and does not need your strongest model. Switch back when it finishes.
+
 All AI state lives under the project root `ai/`, whether or not it is a git repository. In a multi-repo project, the project root repo owns the state, and a checkpoint never goes into a secondary repo.
 
-Knowledge files have their own repair. Say `"repair knowledge files"` to audit and fix the project store; add `global` for global knowledge. It keeps files at a 10 KB soft target, reviews anything over 15 KB, splits only by task topic, merges files under 3 KB, and reports the store count against the 50-file review threshold; it asks no questions. See section 23.
+Knowledge files have their own repair. Say `"repair knowledge files"` to audit and fix the project store; add `global` for global knowledge. It keeps files at a 10 KB soft target, reviews anything over 15 KB, splits only by task topic, merges files under 3 KB, and reports the store count against the 50-file review threshold; it asks no questions. It uses many tokens, so read the note above first. See section 23.
 
 ### Keeping Context Healthy
 
@@ -520,6 +527,13 @@ The checkpoint checks the header before it writes. It also flags a missing heade
 Say `"repair knowledge files"` when you want the AI to fix the project store. Add `global` for global knowledge, `both` for both, or `dry run` to see the plan first. The trigger is the approval, so the repair asks no further questions. It backs up the old files and writes a candidate. It checks that every item is accounted for and runs an independent review. It preserves anything ambiguous and reports it, and it restores the backup if something fails. The 10 KB target never beats keeping the content.
 
 Heads up: the repair takes a while on a real knowledge base. Let it finish. It matters. It is how your files get fixed.
+
+> **Note:** The repair triggers `"repair state files"` and `"repair knowledge files"` can use a lot of tokens, and they can run for a long time. This applies most to a stronger model and to a large knowledge store. Some users have reported that one knowledge repair used up a large share of their subscription quota.
+>
+> Before you run a repair:
+>
+> 1. **Run it outside your focus time.** Do it at the end of the day or in a quiet period, so it does not take your working time or your quota.
+> 2. **Switch to a lower-cost model.** Repair is a cleanup job and does not need your strongest model. Switch back when it finishes.
 
 Run it once after you upgrade. Add `global` if you keep global knowledge. The checkpoint flags the problems in the meantime, but it does not edit your files.
 
