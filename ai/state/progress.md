@@ -11,34 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-19] Released v6.9.1 and published its GitHub release: the unconditional ... Diary: 2026-11-26.
-[2026-11-19] Recorded the enforcement lesson: the tool-selection policy states the rule, ... Diary: 2026-11-26.
-[2026-11-19] Filed the built-in-first execution rewrite ticket (P1/XL) from the codebase ... Diary: 2026-11-26.
-[2026-11-19] Wrote the plan `ai/plans/built-in-first-execution-rewrite.md`; ten ... Diary: 2026-11-26.
-[2026-11-19] Applied the round-10 fixes; round 11 is not run; the plan is not APPROVED; ... Diary: 2026-11-26.
-[2026-11-19] Cut the built-in-first scope after round 11; fixed the helper's ... Diary: 2026-11-26.
-[2026-11-19] Built-in-first rewrite delivered: precedence, nine-bullet ladder, ... Keys: v6.10.0. Diary: 2026-11-26.
-[2026-11-19] Closed the built-in-first ticket with the plan attached and removed the plan ... Diary: 2026-11-26.
-[2026-11-19] Released v6.10.0 and published its GitHub release: the built-in-first boot, ... Diary: 2026-11-26.
-[2026-11-19] Ran the full codebase examination over `docs/`, `tests/`, and ... Keys: ai/issues/closed/codebase-examination-docs-tests-support.md. Diary: 2026-11-26.
-[2026-11-19] Planned the user-global skills root: `ai/plans/user-global-skills-root.md`; ... Diary: 2026-11-26.
-[2026-11-19] Set `Default Shell Path: /usr/bin/bash` and made the Kilo bash permissions ... Diary: 2026-11-26.
-[2026-11-19] Fixed GitHub #11: the boot builds its index with the built-in reader, glob, ... Diary: 2026-11-26.
-[2026-11-19] Updated the index contract, common policy, knowledge, validator anchors, ... Keys: v6.10.2. Diary: 2026-11-26.
-[2026-11-19] Verified the fix: suite 25/25, protocol 8/8, authoring and triggers PASSED, ... Diary: 2026-11-26.
-[2026-11-19] Merged GitHub #11 to master as `2f3a081`, tagged `v6.10.2`, published the ... Diary: 2026-11-26.
-[2026-11-19] Post-merge verification: suite 25/25, protocol 8/8, 39 modules, 50 triggers; ... Diary: 2026-11-26.
-[2026-11-19] Documented the report-anomalies rule in `README.md` and ... Keys: docs/ai-customization-guide.md. Diary: 2026-11-26.
-[2026-11-19] Posted the plan to GitHub #12 and updated the comment with the final ... Diary: 2026-11-26.
-[2026-11-19] Merged and closed GitHub #12 after the earlier checkpoint; the ... Diary: 2026-11-26.
-[2026-11-19] Merged GitHub #8, tagged `v6.11.0`, published the release, and closed the ... Diary: 2026-11-26.
-[2026-11-19] Fixed the global-settings fixture to derive the test count from ... Diary: 2026-11-26.
-[2026-11-19] Dropped the user-global skills root: the third root adds a second meaning of ... Diary: 2026-11-26.
-[2026-11-19] Pruned the open issue backlog: 13 closed, 2 merged, 8 kept; the open tracker ... Diary: 2026-11-26.
-[2026-11-19] Fixed sync-agents-md.ps1 -WhatIf; added ... Keys: tests/verify-powershell-scripts.ps1. Diary: 2026-11-26.
-[2026-11-19] Merged the PowerShell scripts fix to trunk and removed the item from the ... Diary: 2026-11-26.
-[2026-11-19] Landed the backlog prune and the skills-root drop as their own change: 15 ... Diary: 2026-11-26.
-[2026-11-19] Repaired two post-merge defects: an MD044 proper-name hit in a progress ... Diary: 2026-11-26.
 [2026-11-20] Implemented the v7.0.0 state-file total budget: 30,720 bytes shared, ... Diary: 2026-11-26.
 [2026-11-20] Added the condense steps to the checkpoint and repair: diary copy, stub, ... Diary: 2026-11-26.
 [2026-11-20] Made the load report bytes, the over-300 count, and five line pointers; ... Keys: tests/test-state-file-budget.sh. Diary: 2026-11-26.
@@ -98,7 +70,7 @@
 [2026-11-24] Closed the ticket with the plan attached; review-94 CHANGES REQUESTED, review-95 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
 [2026-11-24] Released v7.2.1 and published the GitHub Release; the announcement and README banner are live.
 [2026-11-24] Restored the empty ai/pending directory; release-practices stays at prepared because post-merge commits are forbidden. Diary: 2026-11-26.
-[2026-11-24] Delivered notes and slides: one-shot guidance, ticket/issue/support table, no-vibe framing, blackbox state, wave-surfer, skills layer, compaction. Full text in the 2026-11-25 diary.
+[2026-11-24] Delivered notes and slides for one-shot guidance and the core concepts. Full text in the 2026-11-25 diary.
 [2026-11-24] Closed the seven Documentation tickets with the plan attached; review-96 CHANGES REQUESTED, review-97 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
 [2026-11-24] The two Feature tickets, idea intake and the Kanban skill, remain open; no release.
 [2026-11-24] Delivered the read-only Kanban example skill at `ai/skills/kanban-board/`; the guide Section 24 and the deck appendix document it.
@@ -128,10 +100,10 @@
 [2026-11-24] Delivered v7.3.1: squash-merged, deleted the review and token branches, pushed, tagged, and published the GitHub Release; validator 8/8. Full text in the 2026-11-25 diary.
 [2026-11-24] Removed the Report anomalies and Proactive Peer Review rules from the customization at the user's request; 16616ee and 306c3eb; validator 8/8.
 [2026-11-24] Loaded context; the workflow clone is up to date; the state headers, the 28,076-byte budget, and the 54-trigger index are healthy.
-[2026-11-24] Recommended the presentation split; deferred presentation-policy and slide-deck-review-speed; recorded the layout, type control, and build-slides-html.sh. Full text in the 2026-11-25 diary.
-[2026-11-24] Attached the executed config plan to its closed ticket under `## Implementation Plan`, verified the copy, and deleted the loose plan file; `ai/plans/` now holds only `.gitkeep`.
+[2026-11-24] Recommended the presentation split and recorded the visual/build decisions. Diary: 2026-11-25.
+[2026-11-24] Attached the config plan to its closed ticket and deleted the loose plan. Diary: 2026-11-25.
 [2026-11-24] Filed the team-knowledge directory and repository naming ticket (P3/M) with the rename scope, the live file list, and the migration questions.
-[2026-11-24] Grilled the team-named repo: sibling `team-knowledge/` and `skills/`, report-only check, one repo per team, clean rename, deck in scope, minor release. Full text in the 2026-11-25 diary.
+[2026-11-24] Grilled the team-named repository decisions. Full text in the 2026-11-25 diary.
 [2026-11-24] Fixed the external team fixture lesson with the team frontmatter and body; uncommitted there; the skills root was left empty.
 [2026-11-25] Renamed the team store to team-knowledge/ across policy, publish, boot, docs, deck, fixture, validator, and ADR; split the naming check. Full text in the 2026-11-25 diary.
 [2026-11-25] Committed the parked backlog and five follow-up tickets; v7.4.0, v7.3.0, and v7.2.1 marked published; suite 31/31, validator 8/8. Full text in the 2026-11-25 diary.
@@ -141,12 +113,12 @@
 [2026-11-25] Broadened global-to-workflow-policy-terminology.md (owner-prefix scopes, ai/knowledge, no-symlink sync/init); updated the scaffolding and presets tickets. Diary: 2026-11-25.
 [2026-11-25] Closed plan-review-loop-budget.md as Won't fix; opened plan-quality-rules.md with the all-findings gate; no implementation.
 [2026-11-25] Examined the repo and filled plan-quality-rules.md with the uniform review gate (B); added the codebase skeleton map; recorded the handoff proposal; no implementation.
-[2026-11-25] Planned plan-quality-rules: the broad plan ran six review rounds and was cut to the core uniform review gate; review-143 APPROVED; deferred rules in plan-quality-follow-up-rules.md.
+[2026-11-25] Plan-quality-rules review 143 APPROVED; follow-up rules stayed separate. Diary: 2026-11-25.
 [2026-11-25] Recorded the review-sequencing lesson: bind the verdict to the artifact hash, approve only with no open findings, and run one delta verification after fixes.
 [2026-11-25] Committed the planning records and bound the plan approval with review-144; moved plan-quality-rules.md to in-progress.
-[2026-11-25] Implemented and reviewed the core uniform review gate; closed plan-quality-rules.md with the plan attached; review-145 APPROVED; suite 31/31, validator 8/8, index 25/16/54; v7.5.0 pending.
+[2026-11-25] Implemented the uniform review gate; review 145 APPROVED; v7.5.0 pending. Diary: 2026-11-25.
 [2026-11-25] Released v7.5.0 and published the public GitHub Release; the uniform review gate is live.
-[2026-11-25] Planned and implemented the plan-quality follow-up (reviews 146/147); the template, assertion floor, depth, and clean-tree gate are live in v7.6.0. Full text in the 2026-11-25 diary.
+[2026-11-25] Implemented the plan-quality follow-up in v7.6.0. Full text in the 2026-11-25 diary.
 [2026-11-25] Released v7.6.0 and published the public GitHub Release; the plan-quality follow-up rules are live.
 [2026-11-25] Recorded the future same-root multi-assistant read/write scenario and the worktree limitation in the scope-normalization ticket; no parallel assistants or worktrees exist.
 [2026-11-25] Implemented the checkpoint Current position block; review-149 APPROVED; suite 31/31, validator 8/8, index 25/16/54; v7.6.1 pending.
@@ -164,14 +136,14 @@
 [2026-11-26] Merged the plain list; validator 8/8.
 [2026-11-26] Retired the verification runbook and verdict-hash rules; reviews 163/164 APPROVED; v7.7.1 released. Full text in the 2026-11-26 diary.
 [2026-11-26] Created the slide authoring pipeline ticket; added D2, mmdc, and Chrome paths plus the Puppeteer config to the user settings; D2 and mmdc smoke tests pass; no plan yet.
-[2026-11-26] Added the presentation policy and the D2/Mermaid pipeline; refreshed the deck terms and counts to 26/16/59; reviews 165/166 APPROVED; v7.8.0 prepared. Full text in the 2026-11-26 diary.
+[2026-11-26] Added the presentation policy and D2/Mermaid pipeline; v7.8.0 prepared. Diary: 2026-11-26.
 [2026-11-26] Released v7.8.0 (public URL verified, post-merge validator 8/8); dropped the live Google Slides deck update and physical Gate 2 from the queue at the user's request.
 [2026-11-26] Retired the user-space review-verdict-binding lesson; user store 28 to 27; the other 27 unchanged; manifest and backup recorded; reviews 167/168 APPROVED.
 [2026-11-26] Fixed the checkpoint transaction log: removed the stale [NEXT-STEPS] line; the plain Next steps is the only queue; reviews 169/170 APPROVED; v7.8.1 prepared.
-[2026-11-26] Grilled and scoped the customization presets: 8 roles, 3 new traits, soc2/iso pre-fill for five, presets under docs/examples; MINOR release; plan next. Full text in the 2026-11-26 diary.
+[2026-11-26] Scoped eight customization presets and three traits. Full text in the 2026-11-26 diary.
 [2026-11-26] Delivered the customization presets v7.8.2 (eight roles, three traits, five ADRs); validator 8/8, suite 34/34; reviews 175/176. Diary: 2026-11-26.
 [2026-11-26] Released v7.8.2 (public URL 200); post-merge validator 8/8; no post-release code changes.
-[2026-11-26] Sync-init planning handoff completed: plan at ai/plans/sync-script-init-scaffolding.md, review-181 APPROVED; the receiver did not update the coordination board; reconciliation is queued.
+[2026-11-26] Sync-init plan approved at review 181; coordination reconciliation remained. Diary: 2026-11-26.
 [2026-11-26] Implemented sync --init --role (v7.9.0): Bash/PowerShell modes, preset whitelist, Default Shell removal, setup docs, 35-script suite, review-183 APPROVED.
 [2026-11-26] Reconciled the sync-init planning handoff: added the coordination board entry, recorded the completion in state, and deleted the handoff.
 [2026-11-26] Checkpoint after v7.9.0: state current; the handoff is reconciled; validator 8/8; the queue starts with the User AI Directory migration.
@@ -200,4 +172,14 @@
 [2026-11-26] Merged the Azure companion-architect exercise pack to master; the post-merge validator is 8/8 and the tree is clean; no release.
 [2026-11-26] Audited and repaired project knowledge (findings 1-3; review-212 APPROVED); deleted the stray migration backup. Diary: 2026-11-26.
 [2026-11-26] Closed the always-on consolidation ticket as superseded by the 2026-08-31 ADRs and filed `non-negotiables-index-enforcement.md`. Diary: 2026-11-26.
-[2026-11-26] Enforced the Non-Negotiables index: items 2 and 3 point at their owners, the cap is retired by ADR, the caveat is resolved, and a fixture rejects copied or paraphrased text; v7.12.2 prepared. Diary: 2026-11-26.
+[2026-11-26] Prepared v7.12.2 after enforcing the Non-Negotiables index. Diary: 2026-11-26.
+[2026-11-27] Released v7.12.2; post-merge validator 8/8 and suite 36/36. Diary: 2026-11-27.
+[2026-11-27] Evaluated protected spec paths: layout exists, mechanical gates remain. Diary: 2026-11-27.
+[2026-11-30] Added the repair token-cost note (run outside focus time, use a lower-cost model) to the workflow guide, setup, and README; docs-only, no release. Diary: 2026-11-30.
+[2026-12-01] Kept one workflow edition and identified the progress window as the boot-cost lever; no file changes. Diary: 2026-12-01.
+[2026-12-02] Loaded context via AGENTS.md; pulled GitHub #14 (the `sync-agents-md.ps1` parse defect) and judged it workable, with a second hidden defect in `Get-KeyValue`. Diary: 2026-12-02.
+[2026-12-02] Paused the #14 plan after reviews 215-219 left two Majors; no implementation. Diary: 2026-12-02.
+[2026-12-02] Superseded the #14 plan: run real `win11` evidence first, using WinRM because OpenSSH Server is unavailable. Diary: 2026-12-02.
+[2026-12-02] Added the `win11` WinRM verification rule to `ai-customization.md`; validation passed. Diary: 2026-12-02.
+[2026-12-03] Authenticated WinRM and verified the manual Git Bash install. Diary: 2026-12-03.
+[2026-12-03] Ran the #14 VM baseline over WinRM, re-planned it from live evidence, and obtained APPROVED after four review rounds. Diary: 2026-12-03.

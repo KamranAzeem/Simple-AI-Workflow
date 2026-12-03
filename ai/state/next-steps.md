@@ -18,7 +18,15 @@
 - Confirm a reliable post-compaction hook; update the manual-recovery docs if one appears.
 - Sync AGENTS.md and the v7.7.0 layout into downstream projects.
 - Migrate the live User AI Directory with a dry run, then the real sync.
-- Install or locate PowerShell to run the PowerShell fixtures.
 - Plan the young learner policy after folding the locked design into the ticket; Linux first, Windows later. `ai/issues/open/young-learner-programming-teacher-policy.md`
 - Plan a full knowledge repair to merge the 12 under-3KB lessons.
-
+- Decide next step for protected-spec-paths ticket: reconcile design conflicts, re-scope, or grill. `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`
+- Reduce the time and token cost of `repair state files` and `repair knowledge files`; users report an hour-plus run and heavy quota use. File a ticket first.
+- Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
+- Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
+- Post the approved #14 plan to GitHub issue 14 after the outbound scrub, once the plan is APPROVED.
+- Get a `pwsh` 7 run of `tests/verify-powershell-scripts.ps1` on `win11`; it is the #14 close gate.
+- Verify Windows PowerShell 5.1 against the sync script on `win11`; the reporter did not test it.
+- Plan the team-store backup overwrite fix for both sync scripts. `ai/issues/open/sync-scripts-team-store-backups-overwrite-each-other.md`
+- Move or commit `ai/notes/notes.md` before the #14 baseline commit; it is outside the baseline path list.
+- Commit the approved #14 planning baseline with the exact path list, then implement the VM-first plan. `ai/plans/sync-agents-md-ps1-parse-error-under-powershell-7.md`
