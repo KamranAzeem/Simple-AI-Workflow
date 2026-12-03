@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.12.2 (2026-11-26).** The Non-Negotiables index now points at its owners instead of repeating them. Read the announcement: [docs/announcements/v7.12.2.md](docs/announcements/v7.12.2.md). |
+| **v7.12.3 (2026-12-03).** The Windows PowerShell sync script parses again, so list, init, and sync modes work on PowerShell 7 and Windows PowerShell 5.1. Read the announcement: [docs/announcements/v7.12.3.md](docs/announcements/v7.12.3.md). |
 
 # Simple AI Workflow
 

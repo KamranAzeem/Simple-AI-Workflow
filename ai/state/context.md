@@ -15,15 +15,15 @@
 ## Current Status
 
 - **Milestone**: v7.12.2 live; the repair token-cost note is published in the docs (docs-only, no release).
-- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; the clean VM baseline confirms the three parse errors under PowerShell 7 and 5.1.
+- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; the #14 Windows verifier and both PowerShell list modes pass.
 - **Stores**: project 20 files (findings 1-3 repaired; 12 under 3 KB await a full repair), user 28, team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 7 open, 0 in-progress, 163 closed; GitHub #14 is open (defect); the VM-first plan is APPROVED and implementation is pending.
+- **Issues**: 8 open, 0 in-progress, 164 closed; GitHub #14 remains open until merge; the local #14 ticket is closed with its plan attached.
 - **Release**: v7.12.2 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: commit the exact #14 planning baseline, then implement the approved VM-first fix and verify it on `win11`; full knowledge repair remains.
-- **Issue 14 plan**: APPROVED after four rounds; VM evidence confirms three parser errors on PowerShell 7.7.0 and 5.1; `Get-KeyValue` stays conditional on the isolated post-fix run.
+- **Objective**: commit the final #14 records, merge the branch, close GitHub #14, and publish v7.12.3; full knowledge repair remains.
+- **Issue 14**: parser, `Get-KeyValue`, CRLF init, isolation, and regression guard are fixed; VM and Fedora verification pass; release is pending.
 - **Windows test VM**: `win11` is running at `192.168.122.171`; WinRM, PowerShell 7.7.0, PowerShell 5.1, and Git Bash 5.3.15 are verified; no firewall narrowing is planned.
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

@@ -183,3 +183,4 @@
 [2026-12-02] Added the `win11` WinRM verification rule to `ai-customization.md`; validation passed. Diary: 2026-12-02.
 [2026-12-03] Authenticated WinRM and verified the manual Git Bash install. Diary: 2026-12-03.
 [2026-12-03] Ran the #14 VM baseline over WinRM, re-planned it from live evidence, and obtained APPROVED after four review rounds. Diary: 2026-12-03.
+[2026-12-03] Implemented and verified the #14 PowerShell sync fix on `win11`; all VM checks and the Fedora 36-script suite passed. Diary: 2026-12-03.

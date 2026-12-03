@@ -25,8 +25,7 @@
 - Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Post the approved #14 plan to GitHub issue 14 after the outbound scrub, once the plan is APPROVED.
-- Get a `pwsh` 7 run of `tests/verify-powershell-scripts.ps1` on `win11`; it is the #14 close gate.
-- Verify Windows PowerShell 5.1 against the sync script on `win11`; the reporter did not test it.
 - Plan the team-store backup overwrite fix for both sync scripts. `ai/issues/open/sync-scripts-team-store-backups-overwrite-each-other.md`
-- Move or commit `ai/notes/notes.md` before the #14 baseline commit; it is outside the baseline path list.
-- Commit the approved #14 planning baseline with the exact path list, then implement the VM-first plan. `ai/plans/sync-agents-md-ps1-parse-error-under-powershell-7.md`
+- Plan the PowerShell path-probe status fix. `ai/issues/open/powershell-path-probe-returns-wrong-status.md`
+- Plan the Git Bash dangling-symlink fixture fix. `ai/issues/open/git-bash-dangling-symlink-fixture-fails-on-windows.md`
+- Merge the #14 branch, close GitHub #14, tag and publish v7.12.3, and verify the terminal gate. `ai/issues/closed/sync-agents-md-ps1-parse-error-under-powershell-7.md`

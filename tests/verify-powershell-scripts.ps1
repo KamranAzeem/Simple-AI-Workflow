@@ -37,6 +37,31 @@ function Check([string]$Name, [bool]$Condition) {
 function Read-Output($Lines) {
   ($Lines | ForEach-Object { $_.ToString() }) -join "`n"
 }
+function Get-ProfileSnapshot([string]$ProfileRoot) {
+  $snapshots = New-Object System.Collections.Generic.List[string]
+  $backupRoot = Join-Path (Join-Path $ProfileRoot '.ai') 'backups'
+  if (Test-Path -LiteralPath $backupRoot -PathType Container) {
+    $snapshots.Add("R backups $((Get-Item -LiteralPath $backupRoot -Force).LastWriteTimeUtc.Ticks)")
+  } else {
+    $snapshots.Add('backups <absent>')
+  }
+  foreach ($name in @('knowledge', 'settings', 'skills')) {
+    $path = Join-Path (Join-Path $ProfileRoot '.ai') $name
+    if (-not (Test-Path -LiteralPath $path -PathType Container)) {
+      $snapshots.Add("$name <absent>")
+      continue
+    }
+    foreach ($item in Get-ChildItem -LiteralPath $path -Recurse -Force) {
+      $relative = [System.IO.Path]::GetRelativePath((Join-Path $ProfileRoot '.ai'), $item.FullName)
+      if ($item.PSIsContainer) {
+        $snapshots.Add("D $relative $($item.LastWriteTimeUtc.Ticks)")
+      } else {
+        $snapshots.Add("F $relative $($item.LastWriteTimeUtc.Ticks) $((Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash)")
+      }
+    }
+  }
+  return ($snapshots | Sort-Object) -join "`n"
+}
 
 $sync = Join-Path (Join-Path $WorkflowDir 'support-files') 'sync-agents-md.ps1'
 $backup = Join-Path (Join-Path $WorkflowDir 'support-files') 'backup-ai.ps1'
@@ -45,10 +70,23 @@ foreach ($path in @($sync, $backup, $agents)) {
   if (-not (Test-Path -LiteralPath $path)) { throw "Missing required file: $path" }
 }
 
-$pwsh = (Get-Command pwsh -ErrorAction Stop).Source
+$realPwsh = (Get-Command pwsh -ErrorAction Stop).Source
 if (-not $TestRoot) {
   $TestRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("sa-wf-pwsh-" + [guid]::NewGuid().ToString('N'))
 }
+$realProfile = $env:USERPROFILE
+$profileSnapshotBefore = Get-ProfileSnapshot -ProfileRoot $realProfile
+$isolatedProfile = Join-Path $TestRoot 'profile'
+New-Item -ItemType Directory -Force -Path (Join-Path $isolatedProfile '.ai') | Out-Null
+$pwsh = Join-Path $TestRoot 'pwsh-isolated.cmd'
+$wrapper = @"
+@echo off
+set "HOME=$isolatedProfile"
+set "USERPROFILE=$isolatedProfile"
+call "$realPwsh" %*
+exit /b %ERRORLEVEL%
+"@
+[System.IO.File]::WriteAllText($pwsh, $wrapper, [System.Text.Encoding]::ASCII)
 
 $projects = Join-Path $TestRoot 'projects'
 $old = Join-Path $projects 'proj-old'
@@ -56,11 +94,19 @@ $new = Join-Path $projects 'proj-new'
 $backups = Join-Path $TestRoot 'backups'
 $backupsNoSecrets = Join-Path $TestRoot 'backups-nosecrets'
 
-New-Item -ItemType Directory -Force -Path (Join-Path $old 'ai\state'), (Join-Path $old 'ai\shared'), (Join-Path $old 'ai\secrets'), $new, $backups, $backupsNoSecrets | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $old 'ai\state'), (Join-Path $old 'ai\shared\project-knowledge'), (Join-Path $old 'ai\secrets'), $new, $backups, $backupsNoSecrets | Out-Null
 Set-Content -Path (Join-Path $old 'AGENTS.md') -Value '# Old project AGENTS.md'
 Set-Content -Path (Join-Path $new 'AGENTS.md') -Value '# New project AGENTS.md'
+Set-Content -Path (Join-Path $new 'ai-customization.md') -Value @'
+# AI Customization
+
+## AI Workflow Configuration
+
+**Workflow AI Directory**: C:\Workflow
+'@
 Set-Content -Path (Join-Path $old 'ai\state\next-steps.md') -Value '- test'
 Set-Content -Path (Join-Path $old 'ai\shared\coordination.md') -Value '# Board'
+Set-Content -Path (Join-Path $old 'ai\shared\project-knowledge\legacy.md') -Value '# Legacy project lesson'
 Set-Content -Path (Join-Path $old 'ai\secrets\token.txt') -Value 'test-secret'
 $legacy = @'
 # AI Customization
@@ -82,6 +128,8 @@ Write-Host $syncText
 Check 'sync -WhatIf exits 0' ($syncRc -eq 0)
 Check 'sync -WhatIf reports the planned move' ($syncText -match 'Moving .*ai-customization\.md')
 Check 'sync -WhatIf writes nothing' ((Test-Path -LiteralPath (Join-Path $old 'ai\ai-customization.md')) -and -not (Test-Path -LiteralPath (Join-Path $old 'ai-customization.md')))
+Check 'sync -WhatIf keeps the old project store' (Test-Path -LiteralPath (Join-Path $old 'ai\shared\project-knowledge\legacy.md'))
+Check 'sync -WhatIf creates no project store' (-not (Test-Path -LiteralPath (Join-Path $old 'ai\knowledge')))
 
 Write-Host "=== sync real ==="
 $syncOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -Source $agents -TargetPath $projects 2>&1
@@ -93,6 +141,8 @@ Check 'sync real moves the old file' ((-not (Test-Path -LiteralPath (Join-Path $
 Check 'sync real adds Merge Policy' ((Get-Content -Raw -Path (Join-Path $old 'ai-customization.md')) -match '(?m)^## Merge Policy')
 Check 'sync real rewrites the workflow key' ((Get-Content -Raw -Path (Join-Path $old 'ai-customization.md')) -match '\*\*Workflow AI Directory\*\*')
 Check 'sync real creates the new project config' (Test-Path -LiteralPath (Join-Path $new 'ai-customization.md'))
+Check 'sync real migrates the old project store' (((Get-Content -Raw -Path (Join-Path $old 'ai\knowledge\legacy.md')).Trim()) -eq '# Legacy project lesson')
+Check 'sync real removes the old project store' (-not (Test-Path -LiteralPath (Join-Path $old 'ai\shared\project-knowledge')))
 
 Write-Host "=== list presets ==="
 $listOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -ListPresets 2>&1
@@ -256,6 +306,7 @@ Check 'backup -ExcludeSecrets exits 0' ($backRc -eq 0)
 $noSecret = @(Get-ChildItem -Path $backupsNoSecrets -Filter *.tar.gz -ErrorAction Stop | Where-Object { $_.Name -like '*proj-old*' })[0]
 $noSecretList = & tar.exe -tzf $noSecret.FullName 2>&1
 Check 'backup -ExcludeSecrets omits ai/secrets' (-not ((Read-Output $noSecretList) -match 'ai/secrets'))
+Check 'sync leaves the real profile unchanged' ($profileSnapshotBefore -ceq (Get-ProfileSnapshot -ProfileRoot $realProfile))
 
 foreach ($script in @($sync, $backup, $PSCommandPath)) {
   $tokens = $null

@@ -100,7 +100,7 @@ function Get-InitPresetContent {
     Write-Error "Preset contains a forbidden Default Shell key: $PresetPath"
     return $null
   }
-  $placeholders = [regex]::Matches($content, '(?m)^\*\*Workflow AI Directory\*\*: /path/to/Simple-AI-Workflow$')
+  $placeholders = [regex]::Matches($content, '(?m)^\*\*Workflow AI Directory\*\*: /path/to/Simple-AI-Workflow(?=\r?$)')
   if ($placeholders.Count -eq 0) {
     Write-Error "Preset is missing the workflow placeholder: $PresetPath"
     return $null
@@ -115,7 +115,7 @@ function Get-InitPresetContent {
 function Convert-InitPreset {
   param([string]$Content)
   $replacement = ('**Workflow AI Directory**: ' + $workflowDirFull).Replace('$', '$$')
-  return [regex]::Replace($Content, '(?m)^\*\*Workflow AI Directory\*\*: /path/to/Simple-AI-Workflow$', $replacement)
+  return [regex]::Replace($Content, '(?m)^\*\*Workflow AI Directory\*\*: /path/to/Simple-AI-Workflow(?=\r?$)', $replacement)
 }
 
 function Test-InitRootPaths {
@@ -338,6 +338,17 @@ function Get-UniqueDest {
   return $candidate
 }
 
+function Get-RelativePath {
+  param([string]$BasePath, [string]$Path)
+  $baseFull = [System.IO.Path]::GetFullPath($BasePath).TrimEnd([char[]]@('\', '/'))
+  $pathFull = [System.IO.Path]::GetFullPath($Path)
+  $prefix = $baseFull + [System.IO.Path]::DirectorySeparatorChar
+  if (-not $pathFull.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+    throw "Path is outside the base directory: $Path"
+  }
+  return $pathFull.Substring($prefix.Length)
+}
+
 function Backup-Store {
   param([string]$Src, [string]$Dest, [string]$Label)
   if (-not (Test-Path -LiteralPath $Src)) { return }
@@ -345,7 +356,7 @@ function Backup-Store {
   if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
     throw "Refusing symlinked $Label store root: $Src"
   }
-  Write-Action "  Backup $Label: $Src -> $Dest"
+  Write-Action "  Backup ${Label}: $Src -> $Dest"
   if ($WhatIf) {
     Write-Action "  DRY-RUN: would copy the $Label store to $Dest"
     return
@@ -353,7 +364,7 @@ function Backup-Store {
   New-Item -ItemType Directory -Force -Path $Dest -ErrorAction Stop | Out-Null
   Get-ChildItem -LiteralPath $Src -Force | Copy-Item -Destination $Dest -Recurse -Force -ErrorAction Stop
   foreach ($file in (Get-ChildItem -LiteralPath $Src -Recurse -File -Force -ErrorAction Stop)) {
-    $rel = [System.IO.Path]::GetRelativePath($Src, $file.FullName)
+    $rel = Get-RelativePath -BasePath $Src -Path $file.FullName
     $target = Join-Path -Path $Dest -ChildPath $rel
     if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
       throw "Backup verification failed for $Label; store unchanged"
@@ -371,18 +382,18 @@ function Move-TreeMerge {
   if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
     throw "Refusing symlinked $Label store root: $Src"
   }
-  Write-Action "  Migrate $Label: $Src -> $Dest"
+  Write-Action "  Migrate ${Label}: $Src -> $Dest"
   $files = Get-ChildItem -LiteralPath $Src -Recurse -File -Force -ErrorAction Stop
   if ($WhatIf) {
     foreach ($file in $files) {
-      $rel = [System.IO.Path]::GetRelativePath($Src, $file.FullName)
+      $rel = Get-RelativePath -BasePath $Src -Path $file.FullName
       Write-Action "  DRY-RUN: would move $($file.FullName) -> $Dest/$rel"
     }
     return
   }
   New-Item -ItemType Directory -Force -Path $Dest -ErrorAction Stop | Out-Null
   foreach ($file in $files) {
-    $rel = [System.IO.Path]::GetRelativePath($Src, $file.FullName)
+    $rel = Get-RelativePath -BasePath $Src -Path $file.FullName
     $relDir = Split-Path -Parent $rel
     $parent = if ($relDir) { Join-Path -Path $Dest -ChildPath $relDir } else { $Dest }
     if ($parent -and -not (Test-Path -LiteralPath $parent)) {
@@ -412,7 +423,7 @@ function Move-FileUnique {
   param([string]$Src, [string]$DestDir, [string]$Name, [string]$Label)
   if (-not (Test-Path -LiteralPath $Src)) { return }
   $target = Get-UniqueDest -DestDir $DestDir -Name $Name
-  Write-Action "  Migrate $Label: $Src -> $target"
+  Write-Action "  Migrate ${Label}: $Src -> $target"
   if ($WhatIf) {
     Write-Action "  DRY-RUN: would move $Src -> $target"
     return
@@ -506,6 +517,7 @@ function Rewrite-Key {
 
 function Get-KeyValue {
   param([string]$File, [string]$Key)
+  if (-not (Test-Path -LiteralPath $File -PathType Leaf)) { return "" }
   $content = Get-Content -Raw -Path $File -ErrorAction Stop
   $pattern = '(?m)^\*\*' + [regex]::Escape($Key) + '\*\*:\s*(.*)$'
   $match = [regex]::Match($content, $pattern)

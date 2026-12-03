@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2329
+# shellcheck disable=SC2016,SC2329
 # Fixture for sync-agents-md.sh --init: success, refusals, packaging errors,
 # dry run, idempotence, rollback, docs, and static Bash/PowerShell parity.
 set -euo pipefail
@@ -71,6 +71,71 @@ run_clone_list() {
   set -e
   printf '%s\n' "$rc"
 }
+
+scan_powershell_label_syntax() {
+  local hits="$WORK/powershell-label-hits.txt"
+  : > "$hits"
+  while [ "$#" -gt 0 ]; do
+    local dir="$1"
+    shift
+    while IFS= read -r -d '' file; do
+      grep -nH -E '\$Label:' "$file" >> "$hits" || true
+    done < <(find "$dir" -type f -name '*.ps1' -print0)
+  done
+  if [ -s "$hits" ]; then
+    cat "$hits"
+    return 1
+  fi
+}
+
+run_powershell_guard() {
+  local bad_ps="$WORK/powershell-bad"
+  local good_ps="$WORK/powershell-good"
+  mkdir -p "$bad_ps" "$good_ps"
+  printf '%s\n' 'Write-Host "Backup $Label: done"' > "$bad_ps/canary.ps1"
+  cat > "$good_ps/canary.ps1" <<'EOF'
+Write-Host "Backup ${Label}: done"
+Write-Host "$env:USERPROFILE"
+Write-Host "$script:count"
+EOF
+  set +e
+  scan_powershell_label_syntax "$bad_ps" > "$LOG" 2>&1
+  local bad_rc=$?
+  scan_powershell_label_syntax "$good_ps" > "$LOG.good" 2>&1
+  local good_rc=$?
+  scan_powershell_label_syntax "$ROOT/support-files" "$ROOT/tests" > "$LOG.live" 2>&1
+  local live_rc=$?
+  set -e
+  expect "PowerShell label guard rejects the broken canary" test "$bad_rc" -ne 0
+  expect "PowerShell label guard names the broken canary" grep -qF "Backup \$Label:" "$LOG"
+  expect "PowerShell label guard accepts braced and scoped forms" test "$good_rc" -eq 0
+  expect "PowerShell label guard passes the live tree" test "$live_rc" -eq 0
+  expect "PowerShell label guard reports no live defects" test "$(grep -c '\$Label:' "$LOG.live" || true)" -eq 0
+
+  if command -v pwsh >/dev/null 2>&1; then
+    set +e
+    (
+      cd "$ROOT"
+      pwsh -NoProfile -Command '$bad=0; $files=@(Get-ChildItem support-files,tests -Recurse -File -Filter *.ps1); foreach($file in $files){$tokens=$null;$issues=$null;[void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$issues);foreach($issue in @($issues)){Write-Output ("{0}:{1}: {2}" -f $file.FullName,$issue.Extent.StartLineNumber,$issue.ErrorId);$bad++}};Write-Output "PARSED $($files.Count)";exit $bad'
+    ) > "$LOG.parser" 2>&1
+    local parser_rc=$?
+    set -e
+    expect "PowerShell parser passes the live tree" test "$parser_rc" -eq 0
+    expect "PowerShell parser reports the parsed count" grep -qE '^PARSED [0-9]+$' "$LOG.parser"
+  else
+    echo "  PENDING: pwsh unavailable"
+  fi
+}
+
+if [ "${1:-}" = "--powershell-guard-only" ]; then
+  run_powershell_guard
+  if [ "$fail" -ne 0 ]; then
+    echo "PowerShell guard checks failed."
+    exit 1
+  fi
+  echo "PowerShell guard checks passed."
+  exit 0
+fi
 
 # --- Case 0: live list and standalone rules ---
 rc=$(run_args --list-presets)
@@ -404,10 +469,16 @@ expect "bash usage lists --list-presets" grep -qF -- '--list-presets' <<< "$bash
 expect "pwsh help lists -ListPresets" grep -qF -- '-ListPresets' <<< "$ps_help"
 expect "bash usage keeps the web-developer example" grep -qF 'web-developer' <<< "$bash_usage"
 expect "pwsh help keeps the web-developer example" grep -qF 'web-developer' <<< "$ps_help"
+expect "pwsh placeholder match accepts CRLF" grep -qF 'Simple-AI-Workflow(?=\r?$)' "$PS_SCRIPT"
+expect "pwsh missing customization falls back" grep -qF 'Test-Path -LiteralPath $File -PathType Leaf' "$PS_SCRIPT"
+expect "pwsh avoids .NET GetRelativePath" bash -c "! grep -qF '[System.IO.Path]::GetRelativePath' '$PS_SCRIPT'"
 for msg in 'Unknown role' 'Invalid preset file' 'Presets directory not found' 'No presets found' '--list-presets cannot be combined' '--source is not allowed with --init.' '--role is only valid with --init.' 'Default Shell' 'Refusing to initialize:'; do
   expect "bash message $msg" grep -qF -- "$msg" "$SCRIPT"
   expect "pwsh message $msg" grep -qF -- "$msg" "$PS_SCRIPT"
 done
+
+# --- Case 18: PowerShell variable-label parse guard ---
+run_powershell_guard
 
 echo ""
 if [ "$fail" -ne 0 ]; then
