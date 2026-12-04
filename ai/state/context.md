@@ -14,11 +14,11 @@
 
 ## Current Status
 
-- **Milestone**: v7.12.4 prepared; the Git Bash symlink fixture fix and Windows 11 verification are complete.
+- **Milestone**: v7.12.4 live; the Git Bash symlink fixture fix and release are complete.
 - **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; Git Bash 5.3.15 and pwsh parser verified on win11.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 7 open, 0 in-progress, 165 closed; GitHub #14 is closed.
-- **Release**: v7.12.4 is prepared; the announcement and README banner are ready to ship.
+- **Release**: v7.12.4 is live; the announcement and README banner are published.
 
 ## Active Working Context
 

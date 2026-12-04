@@ -25,3 +25,7 @@ Expected:
 - Existing readable directory: exit 0.
 - Missing or unreadable directory: exit 1.
 - A job that exceeds the configured timeout: exit 124.
+
+---
+2026-12-04
+Planned at `ai/plans/powershell-path-probe-returns-wrong-status.md` (depth: Context plus acceptance criteria, S, target release `v7.12.5`). Verified live `win11` baseline at `2df2d6e`: missing directory exits `0` on both `pwsh` 7.7.0 and `powershell` 5.1.26100.7920; `[PowerShell]::Create()` runspace prototype verified `0`/`1`/`124` in both shells. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_17-55_review-224.md`).
