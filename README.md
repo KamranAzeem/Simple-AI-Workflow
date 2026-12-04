@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.12.3 (2026-12-03).** The Windows PowerShell sync script parses again, so list, init, and sync modes work on PowerShell 7 and Windows PowerShell 5.1. Read the announcement: [docs/announcements/v7.12.3.md](docs/announcements/v7.12.3.md). |
+| **v7.12.4 (2026-12-04).** The initialization test suite now handles Git Bash symlink limits cleanly on Windows without weakening Linux symlink coverage. Read the announcement: [docs/announcements/v7.12.4.md](docs/announcements/v7.12.4.md). |
 
 # Simple AI Workflow
 

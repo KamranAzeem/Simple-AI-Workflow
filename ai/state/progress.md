@@ -187,3 +187,4 @@
 [2026-12-03] Released v7.12.3 and registered the `win11`/WinRM/PowerShell/Git Bash capabilities in User Settings and Project Knowledge without persisting credentials. Diary: 2026-12-03.
 [2026-12-04] Cleaned `user-settings.md` and `ai-customization.md`, separated local/cross-project lessons to User Knowledge, ran `repair knowledge files` (`both`), and ran `repair state files`. Diary: 2026-12-04.
 [2026-12-04] Cleared obsolete artifacts from `ai/artifacts/`, confirmed 0 design docs in `ai/knowledge/`, ran `update design docs` (no deltas; protocol docs deferred), and published the docs/store repairs. Diary: 2026-12-04.
+[2026-12-04] Fixed Git Bash symlink fixtures in `tests/test-sync-init.sh` and prepared v7.12.4; verified on Linux and win11; review-222 APPROVED. Diary: 2026-12-04.

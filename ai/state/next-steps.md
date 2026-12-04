@@ -25,4 +25,3 @@
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Plan the team-store backup overwrite fix for both sync scripts. `ai/issues/open/sync-scripts-team-store-backups-overwrite-each-other.md`
 - Plan the PowerShell path-probe status fix. `ai/issues/open/powershell-path-probe-returns-wrong-status.md`
-- Plan the Git Bash dangling-symlink fixture fix. `ai/issues/open/git-bash-dangling-symlink-fixture-fails-on-windows.md`

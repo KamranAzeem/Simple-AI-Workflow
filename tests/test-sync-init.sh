@@ -18,6 +18,32 @@ expect() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then pass "$d"; else fa
 absent() { ! grep -qF -- "$2" "$1"; }
 neither() { [ ! -e "$1" ] && [ ! -e "$2" ]; }
 
+is_windows_shell() {
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+try_symlink() {
+  local target="$1" link="$2" label="$3"
+  local rc=0
+  set +e
+  ln -s "$target" "$link" >/dev/null 2>&1
+  rc=$?
+  set -e
+  if [ "$rc" -eq 0 ] && [ -L "$link" ]; then
+    return 0
+  fi
+  rm -f "$link"
+  if is_windows_shell; then
+    echo "  SKIP: $label (platform cannot create symlinks)"
+    return 1
+  fi
+  failmsg "$label: symlink creation failed"
+  return 1
+}
+
 cleanup() { chmod -R u+w "$WORK" 2>/dev/null || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 
@@ -243,29 +269,35 @@ expect "both existing names AGENTS" grep -qF "Refusing to initialize: $t/AGENTS.
 expect "both existing names customization" grep -qF "Refusing to initialize: $t/ai-customization.md already exists." "$LOG"
 
 # --- Case 6: dangling symlink AGENTS.md ---
-t="$WORK/symlink-agents"; mkdir -p "$t"; ln -s missing "$t/AGENTS.md"
-rc=$(run_init "$t" --role web-developer)
-expect "symlink AGENTS exits 2" test "$rc" -eq 2
-expect "symlink AGENTS named" grep -qF "Refusing to initialize: $t/AGENTS.md is a symlink." "$LOG"
-expect "symlink AGENTS stays a symlink" test -L "$t/AGENTS.md"
-expect "symlink AGENTS leaves customization absent" test ! -e "$t/ai-customization.md"
+t="$WORK/symlink-agents"; mkdir -p "$t"
+if try_symlink missing "$t/AGENTS.md" "symlink AGENTS case"; then
+  rc=$(run_init "$t" --role web-developer)
+  expect "symlink AGENTS exits 2" test "$rc" -eq 2
+  expect "symlink AGENTS named" grep -qF "Refusing to initialize: $t/AGENTS.md is a symlink." "$LOG"
+  expect "symlink AGENTS stays a symlink" test -L "$t/AGENTS.md"
+  expect "symlink AGENTS leaves customization absent" test ! -e "$t/ai-customization.md"
+fi
 
 # --- Case 7: symlink customization ---
-t="$WORK/symlink-custom"; mkdir -p "$t"; printf 'x\n' > "$WORK/real-custom"; ln -s "$WORK/real-custom" "$t/ai-customization.md"
-rc=$(run_init "$t" --role web-developer)
-expect "symlink customization exits 2" test "$rc" -eq 2
-expect "symlink customization named" grep -qF "Refusing to initialize: $t/ai-customization.md is a symlink." "$LOG"
-expect "symlink customization leaves AGENTS absent" test ! -e "$t/AGENTS.md"
-expect "symlink customization stays a symlink" test -L "$t/ai-customization.md"
-expect "symlink customization keeps the link target" test "$(readlink "$t/ai-customization.md")" = "$WORK/real-custom"
-expect "symlink customization keeps the target file" grep -qx 'x' "$WORK/real-custom"
+t="$WORK/symlink-custom"; mkdir -p "$t"; printf 'x\n' > "$WORK/real-custom"
+if try_symlink "$WORK/real-custom" "$t/ai-customization.md" "symlink customization case"; then
+  rc=$(run_init "$t" --role web-developer)
+  expect "symlink customization exits 2" test "$rc" -eq 2
+  expect "symlink customization named" grep -qF "Refusing to initialize: $t/ai-customization.md is a symlink." "$LOG"
+  expect "symlink customization leaves AGENTS absent" test ! -e "$t/AGENTS.md"
+  expect "symlink customization stays a symlink" test -L "$t/ai-customization.md"
+  expect "symlink customization keeps the link target" test "$(readlink "$t/ai-customization.md")" = "$WORK/real-custom"
+  expect "symlink customization keeps the target file" grep -qx 'x' "$WORK/real-custom"
+fi
 
 # --- Case 7b: mixed regular and symlink ---
-t="$WORK/mixed"; mkdir -p "$t"; printf 'a\n' > "$t/AGENTS.md"; printf 'x\n' > "$WORK/real-mixed"; ln -s "$WORK/real-mixed" "$t/ai-customization.md"
-rc=$(run_init "$t" --role web-developer)
-expect "mixed root paths exit 2" test "$rc" -eq 2
-expect "mixed root paths name AGENTS" grep -qF "Refusing to initialize: $t/AGENTS.md already exists." "$LOG"
-expect "mixed root paths name customization" grep -qF "Refusing to initialize: $t/ai-customization.md is a symlink." "$LOG"
+t="$WORK/mixed"; mkdir -p "$t"; printf 'a\n' > "$t/AGENTS.md"; printf 'x\n' > "$WORK/real-mixed"
+if try_symlink "$WORK/real-mixed" "$t/ai-customization.md" "mixed root symlink case"; then
+  rc=$(run_init "$t" --role web-developer)
+  expect "mixed root paths exit 2" test "$rc" -eq 2
+  expect "mixed root paths name AGENTS" grep -qF "Refusing to initialize: $t/AGENTS.md already exists." "$LOG"
+  expect "mixed root paths name customization" grep -qF "Refusing to initialize: $t/ai-customization.md is a symlink." "$LOG"
+fi
 
 # --- Case 8: unknown role ---
 t="$WORK/unknown"; mkdir -p "$t"
@@ -388,16 +420,18 @@ expect "temp preset init exits 0" test "$rc" -eq 0
 expect "temp preset init writes customization" test -f "$t/ai-customization.md"
 
 clone3="$WORK/clone symlink preset"
-make_clone "$clone3"; printf 'x\n' > "$clone3/real-preset"; rm "$clone3/docs/examples/customization-presets/security-engineer.md"; ln -s "$clone3/real-preset" "$clone3/docs/examples/customization-presets/security-engineer.md"
-t="$WORK/copied-symlink-preset"; mkdir -p "$t"
-rc=$(run_clone "$clone3" --target-path "$t" --role security-engineer)
-expect "symlink preset exits 1" test "$rc" -eq 1
-expect "symlink preset named" grep -qF 'Invalid preset file for role security-engineer' "$LOG"
-expect "symlink preset writes nothing" neither "$t/AGENTS.md" "$t/ai-customization.md"
-rc=$(run_clone_list "$clone3")
-expect "symlink preset list exits 0" test "$rc" -eq 0
-expect "symlink preset omitted from list" absent "$LOG" 'security-engineer'
-expect "symlink preset list keeps another role" grep -qxF 'web-developer' "$LOG"
+make_clone "$clone3"; printf 'x\n' > "$clone3/real-preset"; rm "$clone3/docs/examples/customization-presets/security-engineer.md"
+if try_symlink "$clone3/real-preset" "$clone3/docs/examples/customization-presets/security-engineer.md" "symlink preset case"; then
+  t="$WORK/copied-symlink-preset"; mkdir -p "$t"
+  rc=$(run_clone "$clone3" --target-path "$t" --role security-engineer)
+  expect "symlink preset exits 1" test "$rc" -eq 1
+  expect "symlink preset named" grep -qF 'Invalid preset file for role security-engineer' "$LOG"
+  expect "symlink preset writes nothing" neither "$t/AGENTS.md" "$t/ai-customization.md"
+  rc=$(run_clone_list "$clone3")
+  expect "symlink preset list exits 0" test "$rc" -eq 0
+  expect "symlink preset omitted from list" absent "$LOG" 'security-engineer'
+  expect "symlink preset list keeps another role" grep -qxF 'web-developer' "$LOG"
+fi
 
 clone4="$WORK/clone no placeholder"
 make_clone "$clone4"; printf '# no placeholder\n' > "$clone4/docs/examples/customization-presets/web-developer.md"
@@ -479,6 +513,55 @@ done
 
 # --- Case 18: PowerShell variable-label parse guard ---
 run_powershell_guard
+
+# --- Case 19: symlink helper cleanup and platform guard ---
+stub_bin="$WORK/stub-symlink-bin"
+stub_dir="$WORK/stub-symlink-dir"
+mkdir -p "$stub_bin" "$stub_dir"
+printf 'real\n' > "$stub_dir/existing-target"
+cat > "$stub_bin/ln" <<'EOF'
+#!/bin/bash
+if [ "$1" = "-s" ]; then
+  if [ -e "$2" ]; then
+    cp "$2" "$3"
+    exit 0
+  fi
+  exit 1
+fi
+exit 1
+EOF
+cat > "$stub_bin/uname" <<'EOF'
+#!/bin/bash
+printf '%s\n' "${FAKE_UNAME:-Linux}"
+EOF
+chmod +x "$stub_bin/ln" "$stub_bin/uname"
+
+set +e
+PATH="$stub_bin:$PATH" FAKE_UNAME="MINGW64_NT-10.0" bash -c '
+  set -euo pipefail
+  '"$(declare -f pass failmsg is_windows_shell try_symlink)"'
+  fail=0
+  ! try_symlink missing "$1/dangling" "stub dangling"
+  ! try_symlink "$1/existing-target" "$1/copied" "stub copy fallback"
+  exit "$fail"
+' _ "$stub_dir" > "$WORK/stub-win.out" 2>&1
+stub_win_rc=$?
+PATH="$stub_bin:$PATH" FAKE_UNAME="Linux" bash -c '
+  set -euo pipefail
+  '"$(declare -f pass failmsg is_windows_shell try_symlink)"'
+  fail=0
+  ! try_symlink "$1/existing-target" "$1/linux-copied" "stub linux copy"
+  exit "$fail"
+' _ "$stub_dir" > "$WORK/stub-linux.out" 2>&1
+stub_linux_rc=$?
+set -e
+
+expect "symlink helper skips cleanly on Windows copy-fallback" test "$stub_win_rc" -eq 0
+expect "symlink helper prints SKIP on Windows" grep -qF "SKIP: stub copy fallback (platform cannot create symlinks)" "$WORK/stub-win.out"
+expect "symlink helper removes fallback copy on Windows" test ! -e "$stub_dir/copied"
+expect "symlink helper fails closed on Linux when symlink fails" test "$stub_linux_rc" -ne 0
+expect "symlink helper removes fallback copy on Linux" test ! -e "$stub_dir/linux-copied"
+expect "symlink helper emits no SKIP on Linux failure" absent "$WORK/stub-linux.out" "SKIP:"
 
 echo ""
 if [ "$fail" -ne 0 ]; then

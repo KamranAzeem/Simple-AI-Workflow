@@ -1,3 +1,43 @@
+Reported: 2026-12-03
+Reporter: Kamran Azeem
+IssueType: Defect/Bugfix
+Severity: Human-to-decide (AI estimate: P3)
+Size: Human-to-decide (AI estimate: S)
+Label:
+URL:
+Summary: test-sync-init.sh aborts on the dangling-symlink fixture in Git Bash for Windows
+
+Description:
+
+The full `tests/test-sync-init.sh` run reaches the dangling `AGENTS.md` fixture and aborts before the later PowerShell guard.
+
+Verified VM evidence:
+
+- Git Bash 5.3.15 runs the script from the `win11` clone.
+- `ln -s missing <work>/symlink-agents/AGENTS.md` fails with `No such file or directory` even though the destination parent exists.
+- A direct smoke test reproduces the same `ln` behavior.
+- The failure is unrelated to `sync-agents-md.ps1` and the #14 parser fix.
+
+Expected:
+
+- The test handles platforms where a dangling symlink cannot be created.
+- Linux behavior remains covered.
+- A Windows skip or equivalent positive check is visible and does not hide later tests.
+
+---
+2026-12-04
+Plan attached below. Verified live `win11` Git Bash 5.3.15 baseline (`MSYS` unset): Case 6 exits `1` on `ln -s missing` and existing-target `ln -s` creates a regular file copy (`-L` false), so all four symlink cases (6, 7, 7b, and 15 `clone3`) are included. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_17-36_review-221.md`).
+
+Implemented `try_symlink` and `is_windows_shell` in `tests/test-sync-init.sh`, wrapping Cases 6, 7, 7b, and 15 `clone3` and adding Case 19 (stubbed `ln` copy-fallback cleanup and Linux fail-closed assertions). Added `docs/announcements/v7.12.4.md`, updated the `README.md` banner, and updated `tests/test-readme-shape.sh` and `tests/test-docs-audit.sh`.
+
+Verification:
+
+- Linux: `shellcheck` 0 issues, `markdownlint-cli2` 0 issues, `bash support-files/validate-protocol.sh` 8/8, `bash tests/run-all.sh` 36/36.
+- Windows 11 (`win11` VM, Git Bash 5.3.15): exact pushed commit `0113aff` exited `0`, printed `SKIP:` for Cases 6, 7, 7b, and 15 `clone3`, and passed Cases 8 through 19 (including the Case 18 `pwsh` parser check).
+- Implementation peer review APPROVED (`ai/code-review-reports/2026-12-04_17-44_review-222.md`).
+
+## Implementation Plan
+
 # Plan: Handle Git Bash symlink limitations in test-sync-init.sh
 
 Ticket: `ai/issues/open/git-bash-dangling-symlink-fixture-fails-on-windows.md`
@@ -62,6 +102,7 @@ Context plus acceptance criteria (`S`-sized defect fix).
 
 - Round 1 (`ai/code-review-reports/2026-12-04_17-34_review-220.md`): `CHANGES REQUESTED` (3 Major, 2 Minor: ticket move to `in-progress/`, baseline clean-tree wording, unambiguous VM branch-push delivery, AC-2/AC-3 stubbed `ln` verification, portable `$HOME`/`$env:USERPROFILE` path, and Case 15 `clone3` full-block skip).
 - Round 2 (`ai/code-review-reports/2026-12-04_17-36_review-221.md`): `APPROVED`. All Round 1 findings resolved; no open Critical, Major, or Minor findings.
+- Implementation review (`ai/code-review-reports/2026-12-04_17-44_review-222.md`): `APPROVED`. No Critical, Major, or Minor findings.
 
 ## Risks and Rollback
 
