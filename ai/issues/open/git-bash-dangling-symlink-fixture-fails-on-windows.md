@@ -23,3 +23,7 @@ Expected:
 - The test handles platforms where a dangling symlink cannot be created.
 - Linux behavior remains covered.
 - A Windows skip or equivalent positive check is visible and does not hide later tests.
+
+---
+2026-12-04
+Planned at `ai/plans/git-bash-dangling-symlink-fixture.md` (depth: Context plus acceptance criteria, S, target release `v7.12.4`). Verified live `win11` Git Bash 5.3.15 baseline (`MSYS` unset): Case 6 exits `1` on `ln -s missing` and existing-target `ln -s` creates a regular file copy (`-L` false), so all four symlink cases (6, 7, 7b, and 15 `clone3`) are included. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_17-36_review-221.md`).

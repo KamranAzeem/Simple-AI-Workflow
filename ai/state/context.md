@@ -22,13 +22,13 @@
 
 ## Active Working Context
 
-- **Objective**: plan the remaining PowerShell and Git Bash follow-up tickets, then return to young-learner/protected-spec-paths and downstream sync.
+- **Objective**: plan the PowerShell/Git Bash follow-up tickets, decide remaining artifact retention, and resume young-learner, protected-spec-paths, and downstream sync.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.
-- **Open queue**: young learner plan; protected spec paths decision; migration items; PowerShell/Git Bash follow-ups.
+- **Design docs and artifacts**: 0 design docs in `ai/knowledge/`; protocol design docs deferred; `ai/artifacts/` holds only `Simple-AI-Workflow.pptx` and `knowledge-repair-2026-12-04/`.
 - **Azure pack**: merged and live; labs 1-3 are cloud-free; the what-if gate is in lab 4; details in the closed ticket's attached plan.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.

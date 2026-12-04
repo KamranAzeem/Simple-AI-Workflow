@@ -186,3 +186,4 @@
 [2026-12-03] Implemented and verified the #14 PowerShell sync fix on `win11`; all VM checks and the Fedora 36-script suite passed. Diary: 2026-12-03.
 [2026-12-03] Released v7.12.3 and registered the `win11`/WinRM/PowerShell/Git Bash capabilities in User Settings and Project Knowledge without persisting credentials. Diary: 2026-12-03.
 [2026-12-04] Cleaned `user-settings.md` and `ai-customization.md`, separated local/cross-project lessons to User Knowledge, ran `repair knowledge files` (`both`), and ran `repair state files`. Diary: 2026-12-04.
+[2026-12-04] Cleared obsolete artifacts from `ai/artifacts/`, confirmed 0 design docs in `ai/knowledge/`, ran `update design docs` (no deltas; protocol docs deferred), and published the docs/store repairs. Diary: 2026-12-04.
