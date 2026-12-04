@@ -24,3 +24,4 @@
 - Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Plan the team-store backup overwrite fix for both sync scripts. `ai/issues/open/sync-scripts-team-store-backups-overwrite-each-other.md`
+- Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).

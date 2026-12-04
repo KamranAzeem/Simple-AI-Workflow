@@ -190,3 +190,4 @@
 [2026-12-04] Fixed Git Bash symlink fixtures in `tests/test-sync-init.sh` and prepared v7.12.4; verified on Linux and win11; review-222 APPROVED. Diary: 2026-12-04.
 [2026-12-04] Released v7.12.4 and published the GitHub Release; the Git Bash symlink fixture fix is live. Diary: 2026-12-04.
 [2026-12-04] Fixed PowerShell path-probe.ps1 exit status and PS 5.1 timeout and prepared v7.12.5; verified on win11 and Linux; review-225 APPROVED. Diary: 2026-12-04.
+[2026-12-04] Released v7.12.5 and published the GitHub Release; the PowerShell path-probe fix is live. Diary: 2026-12-04.

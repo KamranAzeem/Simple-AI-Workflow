@@ -25,3 +25,6 @@ Open decision:
 ---
 2026-12-02
 Filed from the issue 14 plan review. Not planned. The deferral out of the issue 14 plan was approved on 2026-12-02.
+
+2026-12-04
+Planned at `ai/plans/sync-scripts-team-store-backups-overwrite-each-other.md` (depth: Context plus acceptance criteria, S, target release `v7.12.6`). Verified `migrate_team_store` (`sync-agents-md.sh`) and `Migrate-TeamStore` (`sync-agents-md.ps1`) backup helpers support nested subdirectories (`.../team/team-knowledge` and `.../team/lessons`), leaving `README.md`'s parent `.../team/` path accurate. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_18-30_review-227.md`).
