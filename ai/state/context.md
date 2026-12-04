@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.12.4 live; the Git Bash symlink fixture fix and release are complete.
-- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; Git Bash 5.3.15 and pwsh parser verified on win11.
+- **Milestone**: v7.12.5 live; the PowerShell path-probe fix, Windows verification, and release are complete.
+- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; path-probe verified on pwsh 7.7.0 and PS 5.1.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 7 open, 0 in-progress, 165 closed; GitHub #14 is closed.
-- **Release**: v7.12.4 is live; the announcement and README banner are published.
+- **Issues**: 6 open, 0 in-progress, 166 closed; GitHub #14 is closed.
+- **Release**: v7.12.5 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: plan the PowerShell path-probe and team-backup follow-up tickets, decide remaining artifact retention, and resume young-learner, protected-spec-paths, and downstream sync.
+- **Objective**: plan the team-backup overwrite ticket, decide remaining artifact retention, and resume young-learner, protected-spec-paths, and downstream sync.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

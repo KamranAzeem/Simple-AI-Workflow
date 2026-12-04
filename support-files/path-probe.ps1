@@ -3,6 +3,7 @@
   Bounded reachability check for a configured User AI Directory or Team AI Directory.
 .DESCRIPTION
   Exit 0: reachable; 1: not reachable; 124: timeout; 2: no bounded mechanism.
+  Run as a standalone script (pwsh -File or powershell -File); timeout calls [Environment]::Exit(124).
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Path
@@ -14,25 +15,35 @@ if ($env:PATH_PROBE_TIMEOUT) {
   if ([int]::TryParse($env:PATH_PROBE_TIMEOUT, [ref]$parsed) -and $parsed -gt 0) { $timeout = $parsed }
 }
 
-if (-not (Get-Command Start-Job -ErrorAction SilentlyContinue)) {
+$ps = $null
+try {
+  $ps = [PowerShell]::Create()
+} catch {
   Write-Error "PENDING: bounded check unavailable"
   exit 2
 }
 
+$timedOut = $false
 try {
-  $job = Start-Job -ScriptBlock {
+  [void]$ps.AddScript({
     param($p)
     Get-ChildItem -LiteralPath $p -Force -ErrorAction Stop | Select-Object -First 1 | Out-Null
-  } -ArgumentList $Path
-  $done = Wait-Job -Job $job -Timeout $timeout
-  if ($null -eq $done -or $job.State -eq 'Running') {
-    Stop-Job -Job $job -ErrorAction SilentlyContinue
-    Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
-    exit 124
+  }).AddArgument($Path)
+  $async = $ps.BeginInvoke()
+  if (-not $async.AsyncWaitHandle.WaitOne($timeout * 1000)) {
+    $timedOut = $true
+    [void]$ps.BeginStop($null, $null)
+    [Environment]::Exit(124)
   }
-  Receive-Job -Job $job -ErrorAction SilentlyContinue | Out-Null
-  Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+  [void]$ps.EndInvoke($async)
+  if ($ps.HadErrors) {
+    exit 1
+  }
   exit 0
 } catch {
   exit 1
+} finally {
+  if (-not $timedOut -and $ps) {
+    $ps.Dispose()
+  }
 }

@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.12.4 (2026-12-04).** The initialization test suite now handles Git Bash symlink limits cleanly on Windows without weakening Linux symlink coverage. Read the announcement: [docs/announcements/v7.12.4.md](docs/announcements/v7.12.4.md). |
+| **v7.12.5 (2026-12-04).** The Windows PowerShell path probe now exits `1` on missing or unreadable directories and avoids 3-second startup timeouts on Windows PowerShell 5.1. Read the announcement: [docs/announcements/v7.12.5.md](docs/announcements/v7.12.5.md). |
 
 # Simple AI Workflow
 

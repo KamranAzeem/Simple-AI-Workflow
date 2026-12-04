@@ -52,7 +52,7 @@ if [ -f "$PWSH_PROBE" ]; then
 else
     fail_case "PowerShell path probe exists"
 fi
-if grep -qF "Start-Job" "$PWSH_PROBE" && grep -qF "Wait-Job" "$PWSH_PROBE"; then
+if grep -qF "[PowerShell]::Create" "$PWSH_PROBE" && grep -qF "AsyncWaitHandle.WaitOne" "$PWSH_PROBE"; then
     pass "PowerShell path probe is bounded"
 else
     fail_case "PowerShell path probe is bounded"

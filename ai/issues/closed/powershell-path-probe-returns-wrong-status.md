@@ -1,3 +1,45 @@
+Reported: 2026-12-03
+Reporter: Kamran Azeem
+IssueType: Defect/Bugfix
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: S)
+Label:
+URL:
+Summary: path-probe.ps1 returns incorrect status for missing paths and times out on existing paths
+
+Description:
+
+`support-files/path-probe.ps1` violates its documented exit contract on the Windows VM.
+
+Verified VM evidence:
+
+- `win11` is a clean Windows 11 VM at the current workflow baseline.
+- Under PowerShell 7.7.0, an existing directory exits 0, but a missing directory also exits 0.
+- Under Windows PowerShell 5.1, the same existing directory exits 124 at the default 3-second timeout.
+- With `PATH_PROBE_TIMEOUT=10`, Windows PowerShell 5.1 completes, but the missing directory still exits 0.
+- The job error from `Get-ChildItem` is suppressed by `Receive-Job -ErrorAction SilentlyContinue`, and the script exits 0 without checking the completed job's failure state.
+- This is separate from GitHub #14 and the `sync-agents-md.ps1` parser defect.
+
+Expected:
+
+- Existing readable directory: exit 0.
+- Missing or unreadable directory: exit 1.
+- A job that exceeds the configured timeout: exit 124.
+
+---
+2026-12-04
+Plan attached below. Verified live `win11` baseline at `2df2d6e`: missing directory exited `0` on both `pwsh` 7.7.0 and `powershell` 5.1.26100.7920; `[PowerShell]::Create()` runspace prototype verified `0`/`1`/`124` in both shells. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_17-55_review-224.md`).
+
+Implemented `[PowerShell]::Create()`, `BeginInvoke`, `AsyncWaitHandle.WaitOne`, `EndInvoke` + `$ps.HadErrors`, and `[Environment]::Exit(124)` in `support-files/path-probe.ps1`. Updated `tests/test-path-probe.sh` and added real `path-probe.ps1` behavioral checks across `pwsh` 7 and `powershell` 5.1 plus `$probe` parser coverage in `tests/verify-powershell-scripts.ps1`. Added `docs/announcements/v7.12.5.md`, updated the `README.md` banner, and updated `tests/test-readme-shape.sh` and `tests/test-docs-audit.sh`.
+
+Verification:
+
+- Linux: `shellcheck` 0 issues, `markdownlint-cli2` 0 issues, `bash support-files/validate-protocol.sh` 8/8, `bash tests/run-all.sh` 36/36.
+- Windows 11 (`win11` VM, `pwsh` 7.7.0 and `powershell` 5.1.26100.7920): exact pushed commit `b08df58` passed `tests/verify-powershell-scripts.ps1` (`ALL CHECKS PASSED`, parsing all 4 `.ps1` scripts and passing readable/empty `0` and missing/file-as-parent `1` in both shells) and exited `124` in 2.1s (`pwsh`) and 3.9s (`powershell`) on uncached hung UNC targets.
+- Implementation peer review APPROVED (`ai/code-review-reports/2026-12-04_17-59_review-225.md`).
+
+## Implementation Plan
+
 # Plan: Fix PowerShell path probe exit status and timeout behavior
 
 Ticket: `ai/issues/open/powershell-path-probe-returns-wrong-status.md`
@@ -67,6 +109,7 @@ Context plus acceptance criteria (`S`-sized defect fix).
 
 - Round 1 (`ai/code-review-reports/2026-12-04_17-54_review-223.md`): `CHANGES REQUESTED` (1 Major, 2 Minor: add carried state/checkpoint files to Baseline, include `$probe` in the `verify-powershell-scripts.ps1` parser loop delta, and note `Test-BoundedPath` in `sync-agents-md.ps1` is out of scope).
 - Round 2 (`ai/code-review-reports/2026-12-04_17-55_review-224.md`): `APPROVED`. All Round 1 findings resolved; no open Critical, Major, or Minor findings.
+- Implementation review (`ai/code-review-reports/2026-12-04_17-59_review-225.md`): `APPROVED`. No Critical, Major, or Minor findings.
 
 ## Risks and Rollback
 

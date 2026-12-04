@@ -65,8 +65,9 @@ function Get-ProfileSnapshot([string]$ProfileRoot) {
 
 $sync = Join-Path (Join-Path $WorkflowDir 'support-files') 'sync-agents-md.ps1'
 $backup = Join-Path (Join-Path $WorkflowDir 'support-files') 'backup-ai.ps1'
+$probe = Join-Path (Join-Path $WorkflowDir 'support-files') 'path-probe.ps1'
 $agents = Join-Path $WorkflowDir 'AGENTS.md'
-foreach ($path in @($sync, $backup, $agents)) {
+foreach ($path in @($sync, $backup, $probe, $agents)) {
   if (-not (Test-Path -LiteralPath $path)) { throw "Missing required file: $path" }
 }
 
@@ -308,7 +309,68 @@ $noSecretList = & tar.exe -tzf $noSecret.FullName 2>&1
 Check 'backup -ExcludeSecrets omits ai/secrets' (-not ((Read-Output $noSecretList) -match 'ai/secrets'))
 Check 'sync leaves the real profile unchanged' ($profileSnapshotBefore -ceq (Get-ProfileSnapshot -ProfileRoot $realProfile))
 
-foreach ($script in @($sync, $backup, $PSCommandPath)) {
+Write-Host "=== path-probe ==="
+$probeReadable = Join-Path $TestRoot 'probe-readable'
+$probeEmpty = Join-Path $TestRoot 'probe-empty'
+$probeMissing = Join-Path $TestRoot 'probe-missing'
+$probeDenied = Join-Path $TestRoot 'probe-denied'
+$probeFileChild = Join-Path (Join-Path $probeReadable 'sample.txt') 'child'
+New-Item -ItemType Directory -Force -Path $probeReadable, $probeEmpty, $probeDenied | Out-Null
+Set-Content -Path (Join-Path $probeReadable 'sample.txt') -Value 'ok'
+$probeDeniedBlocked = $false
+$probeDeniedAclApplied = $false
+$denyRule = $null
+try {
+  $acl = Get-Acl -LiteralPath $probeDenied
+  $denyRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+    [System.Security.Principal.WindowsIdentity]::GetCurrent().Name,
+    [System.Security.AccessControl.FileSystemRights]::FullControl,
+    [System.Security.AccessControl.InheritanceFlags]::None,
+    [System.Security.AccessControl.PropagationFlags]::None,
+    [System.Security.AccessControl.AccessControlType]::Deny
+  )
+  $acl.AddAccessRule($denyRule)
+  Set-Acl -LiteralPath $probeDenied -AclObject $acl
+  $probeDeniedAclApplied = $true
+  try {
+    Get-ChildItem -LiteralPath $probeDenied -Force -ErrorAction Stop | Out-Null
+  } catch {
+    $probeDeniedBlocked = $true
+  }
+} catch { }
+
+$probeShells = @(@{ label = 'pwsh'; exe = $realPwsh })
+$winPsCmd = Get-Command powershell.exe -ErrorAction SilentlyContinue
+if ($winPsCmd) { $probeShells += @{ label = 'powershell'; exe = $winPsCmd.Source } }
+
+try {
+  foreach ($sh in $probeShells) {
+    & $sh.exe -NoProfile -ExecutionPolicy Bypass -File $probe -Path $probeReadable | Out-Null
+    Check "path-probe ($($sh.label)) readable exits 0" ($LASTEXITCODE -eq 0)
+    & $sh.exe -NoProfile -ExecutionPolicy Bypass -File $probe -Path $probeEmpty | Out-Null
+    Check "path-probe ($($sh.label)) empty exits 0" ($LASTEXITCODE -eq 0)
+    & $sh.exe -NoProfile -ExecutionPolicy Bypass -File $probe -Path $probeMissing | Out-Null
+    Check "path-probe ($($sh.label)) missing exits 1" ($LASTEXITCODE -eq 1)
+    & $sh.exe -NoProfile -ExecutionPolicy Bypass -File $probe -Path $probeFileChild | Out-Null
+    Check "path-probe ($($sh.label)) file-as-parent exits 1" ($LASTEXITCODE -eq 1)
+    if ($probeDeniedBlocked) {
+      & $sh.exe -NoProfile -ExecutionPolicy Bypass -File $probe -Path $probeDenied | Out-Null
+      Check "path-probe ($($sh.label)) denied exits 1" ($LASTEXITCODE -eq 1)
+    } else {
+      Write-Host "SKIP: path-probe ($($sh.label)) denied check (current token bypasses directory deny ACL)"
+    }
+  }
+} finally {
+  if ($probeDeniedAclApplied -and $denyRule) {
+    try {
+      $acl = Get-Acl -LiteralPath $probeDenied
+      $acl.RemoveAccessRuleAll($denyRule)
+      Set-Acl -LiteralPath $probeDenied -AclObject $acl
+    } catch { }
+  }
+}
+
+foreach ($script in @($sync, $backup, $probe, $PSCommandPath)) {
   $tokens = $null
   $errors = $null
   [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors) | Out-Null
