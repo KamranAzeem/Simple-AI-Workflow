@@ -33,7 +33,7 @@
 [2026-11-22] Filed `slide-deck-refresh.md` (P2, L), `readme-restructure.md` (P2, L), and ... Keys: docs-guide-audit.md. Diary: 2026-11-26.
 [2026-11-22] Implemented the optional team knowledge store on ... Diary: 2026-11-26.
 [2026-11-22] Peer review: review-77 CHANGES REQUESTED (2 Majors, 3 Minors), all fixed; ... Diary: 2026-11-26.
-[2026-11-22] Renamed the publish triggers to `update team knowledge`, `publish team ... Diary: 2026-11-26.
+[2026-11-22] Renamed the publish triggers to `update team knowledge`, `publish team` ... Diary: 2026-11-26.
 [2026-11-22] Validation: suite 28/28, protocol 8/8, authoring PASSED, markdownlint 0, ... Diary: 2026-11-26.
 [2026-11-22] Closed the team knowledge ticket with the plan attached; removed the plan ... Keys: v7.1.0. Diary: 2026-11-26.
 [2026-11-22] Post-release verification: v7.1.0 is live at the GitHub Release; the release ... Diary: 2026-11-26.
@@ -44,7 +44,7 @@
 [2026-11-22] Review-81 APPROVED; suite 28/28, protocol 8/8, authoring PASSED, 53 ... Diary: 2026-11-26.
 [2026-11-22] Closed the team skills ticket with the plan attached; removed the plan file; ... Diary: 2026-11-26.
 [2026-11-22] Created `/tmp/wbitt-team` as a test team repo with the Wayfinder skill at ... Keys: skills/wayfinder/SKILL.md. Diary: 2026-11-26.
-[2026-11-22] Pointed the local `Team AI Knowledge Directory` and `Team AI Knowledge ... Diary: 2026-11-26.
+[2026-11-22] Pointed the local `Team AI Knowledge Directory` and `Team AI Knowledge` ... Diary: 2026-11-26.
 [2026-11-22] Removed the `/tmp/wbitt-team` test pointer from the local customization ... Diary: 2026-11-26.
 [2026-11-22] Released v7.2.0 and published the GitHub Release: the optional team skills ... Diary: 2026-11-26.
 [2026-11-22] Implemented the README restructure: the 163-line landing page, the guide ... Diary: 2026-11-26.
@@ -184,3 +184,5 @@
 [2026-12-03] Authenticated WinRM and verified the manual Git Bash install. Diary: 2026-12-03.
 [2026-12-03] Ran the #14 VM baseline over WinRM, re-planned it from live evidence, and obtained APPROVED after four review rounds. Diary: 2026-12-03.
 [2026-12-03] Implemented and verified the #14 PowerShell sync fix on `win11`; all VM checks and the Fedora 36-script suite passed. Diary: 2026-12-03.
+[2026-12-03] Released v7.12.3 and registered the `win11`/WinRM/PowerShell/Git Bash capabilities in User Settings and Project Knowledge without persisting credentials. Diary: 2026-12-03.
+[2026-12-04] Cleaned `user-settings.md` and `ai-customization.md`, separated local/cross-project lessons to User Knowledge, ran `repair knowledge files` (`both`), and ran `repair state files`. Diary: 2026-12-04.

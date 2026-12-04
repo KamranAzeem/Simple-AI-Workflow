@@ -14,22 +14,21 @@
 
 ## Current Status
 
-- **Milestone**: v7.12.2 live; the repair token-cost note is published in the docs (docs-only, no release).
-- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; the #14 Windows verifier and both PowerShell list modes pass.
-- **Stores**: project 20 files (findings 1-3 repaired; 12 under 3 KB await a full repair), user 28, team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 8 open, 0 in-progress, 164 closed; GitHub #14 remains open until merge; the local #14 ticket is closed with its plan attached.
-- **Release**: v7.12.2 is live; the announcement and README banner are published.
+- **Milestone**: v7.12.3 live; the Windows PowerShell sync fix, GitHub close, and release are complete.
+- **Validation**: validator 8/8; suite 36/36; index 26/16/55; markdownlint 0; shellcheck 0; Windows verification passes on PowerShell 7 and 5.1.
+- **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
+- **Issues**: 8 open, 0 in-progress, 164 closed; GitHub #14 is closed.
+- **Release**: v7.12.3 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: commit the final #14 records, merge the branch, close GitHub #14, and publish v7.12.3; full knowledge repair remains.
-- **Issue 14**: parser, `Get-KeyValue`, CRLF init, isolation, and regression guard are fixed; VM and Fedora verification pass; release is pending.
-- **Windows test VM**: `win11` is running at `192.168.122.171`; WinRM, PowerShell 7.7.0, PowerShell 5.1, and Git Bash 5.3.15 are verified; no firewall narrowing is planned.
+- **Objective**: plan the remaining PowerShell and Git Bash follow-up tickets, then return to young-learner/protected-spec-paths and downstream sync.
+- **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
-- **Live user store**: active store `~/.ai/knowledge/` (28 files); no old-layout fallback present; confirm the migration item is done.
-- **Open queue**: young learner plan; protected spec paths decision; migration items; full knowledge repair.
+- **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.
+- **Open queue**: young learner plan; protected spec paths decision; migration items; PowerShell/Git Bash follow-ups.
 - **Azure pack**: merged and live; labs 1-3 are cloud-free; the what-if gate is in lab 4; details in the closed ticket's attached plan.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.

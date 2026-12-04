@@ -41,14 +41,8 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 
 - Follow `ai-policy-meta.md` (`## Procedure and Policy Authoring`) when writing or editing `AGENTS.md` or any policy file.
 
-### Rule: PowerShell and Windows checks run on the local test VM
+### Rule: PowerShell and Windows checks run in a real Windows environment
 
-- For every PowerShell script, and for every Windows-related check, test, or plan, use the libvirt VM `win11` on this computer.
-- Start the VM when it is shut off with `ssh root@localhost virsh start win11`, and wait until it has a DHCP lease on `virsh net-dhcp-leases default`.
-- Connect to the VM over WinRM (HTTP port 5985, open only to the `192.168.122.0/24` NAT subnet) as `kamran`, and run `pwsh` and `powershell` inside the VM. PowerShell 7 (`pwsh`) and Windows PowerShell 5.1 are both installed in the VM.
-- Run the real script in the VM before reporting any PowerShell result; do not infer a result from reading the code.
-- Do not install tools on this computer to reach the VM.
-- Do not write the VM password, or any other credential, to a file, a note, or a knowledge file.
-- Do not take a snapshot or change a VM setting unless the user asks.
-- Shut the VM down with `ssh root@localhost virsh shutdown win11` when the Windows work ends, and report the start and the stop.
-- Stop and report when the VM cannot be started or reached; do not claim a Windows result.
+- Run real PowerShell checks in an available Windows environment before reporting any PowerShell or Windows result; never infer a result from reading the code.
+- Do not store passwords or other credentials in any file, note, or knowledge file.
+- Stop and report when no Windows environment is reachable; do not claim a Windows result.

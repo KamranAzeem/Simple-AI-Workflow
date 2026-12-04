@@ -16,9 +16,9 @@
 - Treat the remaining movable common material as not worth moving: the pre-work gate, the acceptance-criteria rules, and the linter list total about 4 KB, which saves about 1,000 tokens per session, and recorded decisions and pinning tests protect their place.
 - Re-open the common policy only when a measured token count shows the baseline is the problem.
 - Use these levers, largest first:
-    - Shorten the progress file window. It holds 14 days of entries; about a third of its bytes are older than 7 days. Most entries are stubs that point to the diary, so shortening loses nothing. The original model let a small budget win over the window; the budget is now advisory, so age alone trims.
-    - Keep the active expertise list short, because every listed policy loads in full.
-    - Offer a minimal role preset and a short on-a-budget page in the docs.
+  - Shorten the progress file window. It holds 14 days of entries; about a third of its bytes are older than 7 days. Most entries are stubs that point to the diary, so shortening loses nothing. The original model let a small budget win over the window; the budget is now advisory, so age alone trims.
+  - Keep the active expertise list short, because every listed policy loads in full.
+  - Offer a minimal role preset and a short on-a-budget page in the docs.
 - Advise users to run `repair state files` and `repair knowledge files` outside focus time and on a lower-cost model.
 - Ask a requester what slim means before answering: fewer features, fewer tokens, or faster boot. Each has a different fix, and only the first one removes features.
 

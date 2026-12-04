@@ -87,6 +87,6 @@
 
 ## Caveats
 
-- Line references are a snapshot at 2026-11-26 and drift when files move. The live tree is the source of truth for counts.
+- Line references are a point-in-time snapshot and drift when files move. The live tree is the source of truth for counts.
 - This map is not a rule source. The owning policy or procedure governs a conflict.
 - The v7.7.0 migration moved the project store to `ai/knowledge/`, the user store to `knowledge/`, and the team store to `knowledge/`. The map reflects the new layout.
