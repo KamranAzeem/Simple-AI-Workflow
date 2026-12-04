@@ -145,6 +145,47 @@ Check 'sync real creates the new project config' (Test-Path -LiteralPath (Join-P
 Check 'sync real migrates the old project store' (((Get-Content -Raw -Path (Join-Path $old 'ai\knowledge\legacy.md')).Trim()) -eq '# Legacy project lesson')
 Check 'sync real removes the old project store' (-not (Test-Path -LiteralPath (Join-Path $old 'ai\shared\project-knowledge')))
 
+Write-Host "=== sync team store ==="
+$teamProjects = Join-Path $TestRoot 'team-projects'
+$projTeam = Join-Path $teamProjects 'proj-team'
+$teamRepo = Join-Path $TestRoot 'team-repo'
+$migrationDate = Get-Date -Format 'yyyy-MM-dd'
+New-Item -ItemType Directory -Force -Path $projTeam, (Join-Path $teamRepo 'team-knowledge'), (Join-Path $teamRepo 'lessons') | Out-Null
+Set-Content -Path (Join-Path $projTeam 'AGENTS.md') -Value '# Team project AGENTS.md'
+Set-Content -Path (Join-Path $projTeam 'ai-customization.md') -Value @"
+# AI Customization
+
+## AI Workflow Configuration
+
+**Workflow AI Directory**: $WorkflowDir
+
+**Team AI Directory**: $teamRepo
+"@
+Set-Content -Path (Join-Path $teamRepo 'team-knowledge\shared.md') -Value 'shared from team-knowledge'
+Set-Content -Path (Join-Path $teamRepo 'lessons\shared.md') -Value 'shared from lessons'
+
+$teamDryOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -Source $agents -TargetPath $teamProjects -WhatIf 2>&1
+$teamDryRc = $LASTEXITCODE
+$teamDryText = Read-Output $teamDryOut
+Write-Host $teamDryText
+$teamBackupRoot = Join-Path $isolatedProfile ".ai\backups\scope-migration-$migrationDate\team"
+Check 'sync team -WhatIf exits 0' ($teamDryRc -eq 0)
+Check 'sync team -WhatIf names team-knowledge backup' ($teamDryText -match 'team[/\\]team-knowledge')
+Check 'sync team -WhatIf names lessons backup' ($teamDryText -match 'team[/\\]lessons')
+Check 'sync team -WhatIf writes no backup' (-not (Test-Path -LiteralPath $teamBackupRoot))
+Check 'sync team -WhatIf writes no team knowledge' (-not (Test-Path -LiteralPath (Join-Path $teamRepo 'knowledge')))
+
+$teamRealOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -Source $agents -TargetPath $teamProjects 2>&1
+$teamRealRc = $LASTEXITCODE
+$teamRealText = Read-Output $teamRealOut
+Write-Host $teamRealText
+Check 'sync team real exits 0' ($teamRealRc -eq 0)
+Check 'sync team preserves team-knowledge shared backup' (((Get-Content -Raw -Path (Join-Path $teamBackupRoot 'team-knowledge\shared.md')).Trim()) -eq 'shared from team-knowledge')
+Check 'sync team preserves lessons shared backup' (((Get-Content -Raw -Path (Join-Path $teamBackupRoot 'lessons\shared.md')).Trim()) -eq 'shared from lessons')
+Check 'sync team migrates first shared file' (((Get-Content -Raw -Path (Join-Path $teamRepo 'knowledge\shared.md')).Trim()) -eq 'shared from team-knowledge')
+Check 'sync team migrates second shared file with suffix' (((Get-Content -Raw -Path (Join-Path $teamRepo "knowledge\shared.md.migrated-$migrationDate")).Trim()) -eq 'shared from lessons')
+Check 'sync team removes old team dirs' ((-not (Test-Path -LiteralPath (Join-Path $teamRepo 'team-knowledge'))) -and (-not (Test-Path -LiteralPath (Join-Path $teamRepo 'lessons'))))
+
 Write-Host "=== list presets ==="
 $listOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -ListPresets 2>&1
 $listRc = $LASTEXITCODE

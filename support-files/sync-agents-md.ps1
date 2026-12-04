@@ -683,11 +683,11 @@ function Migrate-TeamStore {
   $oldB = Join-Path -Path $teamDir -ChildPath "lessons"
   # LEGACY-GLOBAL-END
   if (Test-Path -LiteralPath $oldA) {
-    Backup-Store -Src $oldA -Dest $backup -Label "team knowledge"
+    Backup-Store -Src $oldA -Dest (Join-Path -Path $backup -ChildPath "team-knowledge") -Label "team knowledge"
     Move-TreeMerge -Src $oldA -Dest $dest -Label "team knowledge"
   }
   if (Test-Path -LiteralPath $oldB) {
-    Backup-Store -Src $oldB -Dest $backup -Label "team lessons"
+    Backup-Store -Src $oldB -Dest (Join-Path -Path $backup -ChildPath "lessons") -Label "team lessons"
     Move-TreeMerge -Src $oldB -Dest $dest -Label "team lessons"
   }
   Write-Action "  Team store changes are left uncommitted; commit or open a PR in the team repository."

@@ -705,11 +705,11 @@ migrate_team_store() {
   local old_b="$team_dir/lessons"
   # LEGACY-GLOBAL-END
   if [ -e "$old_a" ]; then
-    backup_store "$old_a" "$backup" "team knowledge" || return 1
+    backup_store "$old_a" "$backup/team-knowledge" "team knowledge" || return 1
     move_tree_merge "$old_a" "$dest" "team knowledge" || return 1
   fi
   if [ -e "$old_b" ]; then
-    backup_store "$old_b" "$backup" "team lessons" || return 1
+    backup_store "$old_b" "$backup/lessons" "team lessons" || return 1
     move_tree_merge "$old_b" "$dest" "team lessons" || return 1
   fi
   echo "  Team store changes are left uncommitted; commit or open a PR in the team repository."

@@ -163,14 +163,37 @@ team="$WORK/case8/team"
 mkdir -p "$team/team-knowledge" "$team/lessons"
 printf 'from team-knowledge\n' > "$team/team-knowledge/a.md"
 printf 'from lessons\n' > "$team/lessons/b.md"
+printf 'shared from team-knowledge\n' > "$team/team-knowledge/shared.md"
+printf 'shared from lessons\n' > "$team/lessons/shared.md"
 printf '%s\n' "" "**Team AI Knowledge Directory**: $team" >> "$p8/ai-customization.md"
 rc8=$(run_sync "$WORK/case8" "$WORK/case8.log")
 expect "case 8 exits 0" test "$rc8" -eq 0
 expect "case 8 rewrites the team root key" grep -qF "**Team AI Directory**: $team" "$p8/ai-customization.md"
 expect "case 8 migrates team-knowledge" test -f "$team/knowledge/a.md"
 expect "case 8 migrates lessons" test -f "$team/knowledge/b.md"
+expect "case 8 migrates first shared file" grep -qx 'shared from team-knowledge' "$team/knowledge/shared.md"
+expect "case 8 migrates colliding shared file with suffix" grep -qx 'shared from lessons' "$team/knowledge/shared.md.migrated-$DATE"
 expect "case 8 removes the old team dirs" test ! -e "$team/team-knowledge" -a ! -e "$team/lessons"
-expect "case 8 backs up the team store" test -f "$HOME/.ai/backups/scope-migration-$DATE/team/a.md"
+expect "case 8 backs up team-knowledge a.md" test -f "$HOME/.ai/backups/scope-migration-$DATE/team/team-knowledge/a.md"
+expect "case 8 backs up lessons b.md" test -f "$HOME/.ai/backups/scope-migration-$DATE/team/lessons/b.md"
+expect "case 8 preserves team-knowledge shared.md backup" grep -qx 'shared from team-knowledge' "$HOME/.ai/backups/scope-migration-$DATE/team/team-knowledge/shared.md"
+expect "case 8 preserves lessons shared.md backup" grep -qx 'shared from lessons' "$HOME/.ai/backups/scope-migration-$DATE/team/lessons/shared.md"
+
+# --- Case 8b: team dry-run previews both backup subdirectories ---
+p8b="$WORK/case8b/project"
+make_project "$p8b"
+team8b="$WORK/case8b/team"
+mkdir -p "$team8b/team-knowledge" "$team8b/lessons"
+printf 'dry team-knowledge\n' > "$team8b/team-knowledge/shared.md"
+printf 'dry lessons\n' > "$team8b/lessons/shared.md"
+printf '%s\n' "" "**Team AI Directory**: $team8b" >> "$p8b/ai-customization.md"
+rm -rf "$HOME/.ai/backups/scope-migration-$DATE/team"
+rc8b=$(run_sync "$WORK/case8b" "$WORK/case8b.log" --dry-run)
+expect "case 8b dry-run exits 0" test "$rc8b" -eq 0
+expect "case 8b dry-run names team-knowledge backup" grep -qF "scope-migration-$DATE/team/team-knowledge" "$WORK/case8b.log"
+expect "case 8b dry-run names lessons backup" grep -qF "scope-migration-$DATE/team/lessons" "$WORK/case8b.log"
+expect "case 8b dry-run writes no team backup" test ! -e "$HOME/.ai/backups/scope-migration-$DATE/team"
+expect "case 8b dry-run writes no team knowledge dir" test ! -e "$team8b/knowledge"
 
 # --- Case 9: unreachable user store degrades to PENDING ---
 p9="$WORK/case9/project"

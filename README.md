@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.12.5 (2026-12-04).** The Windows PowerShell path probe now exits `1` on missing or unreadable directories and avoids 3-second startup timeouts on Windows PowerShell 5.1. Read the announcement: [docs/announcements/v7.12.5.md](docs/announcements/v7.12.5.md). |
+| **v7.12.6 (2026-12-04).** Both sync scripts now keep legacy `team-knowledge` and `lessons` backups in separate subdirectories so same-named files never overwrite each other. Read the announcement: [docs/announcements/v7.12.6.md](docs/announcements/v7.12.6.md). |
 
 # Simple AI Workflow
 

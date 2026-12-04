@@ -1,3 +1,44 @@
+Reported: 2026-12-02
+Reporter: Kamran Azeem
+IssueType: Defect/Bugfix
+Severity: Human-to-decide (AI estimate: P3)
+Size: Human-to-decide (AI estimate: S)
+Label:
+URL:
+Summary: The sync scripts back up both legacy team stores into one directory, so same-named files overwrite each other
+
+Description:
+
+`Migrate-TeamStore` in `support-files/sync-agents-md.ps1` (lines 674 and 678) and `migrate_team_store` in `support-files/sync-agents-md.sh` (lines 708 and 712) back up the legacy `team-knowledge` and `lessons` stores into the same `backups/scope-migration-<date>/team` directory. A file with the same relative path in both stores overwrites the first copy in the backup.
+
+Verified facts:
+
+- Both scripts pass one `$backup` path to both calls. `Backup-Store` copies the store contents into it with overwrite.
+- The per-store verification runs before the second copy, so it passes and the overwrite is silent.
+- The migrated originals are kept with unique names, so no live file is lost. The backup is incomplete.
+- Found by peer review of the plan for GitHub issue 14. No fixture covers two legacy team stores with a shared filename.
+
+Open decision:
+
+- Back up each store into its own subdirectory in both scripts, and add a shared-filename fixture to the Bash and PowerShell checks. The backup layout changes, so any doc that names it needs a check.
+
+---
+2026-12-02
+Filed from the issue 14 plan review. Not planned. The deferral out of the issue 14 plan was approved on 2026-12-02.
+
+2026-12-04
+Plan attached below. Verified `migrate_team_store` (`sync-agents-md.sh`) and `Migrate-TeamStore` (`sync-agents-md.ps1`) backup helpers support nested subdirectories (`.../team/team-knowledge` and `.../team/lessons`), leaving `README.md`'s parent `.../team/` path accurate. Plan peer review APPROVED (Round 2, `ai/code-review-reports/2026-12-04_18-30_review-227.md`).
+
+Implemented separate backup subdirectories (`.../team/team-knowledge` and `.../team/lessons`) in `support-files/sync-agents-md.sh` (`migrate_team_store`) and `support-files/sync-agents-md.ps1` (`Migrate-TeamStore`). Updated `tests/test-sync-agents-md.sh` Case 8 / Case 8b and added `=== sync team store ===` (`-WhatIf` and real shared-filename collision checks) in `tests/verify-powershell-scripts.ps1`. Added `docs/announcements/v7.12.6.md`, updated the `README.md` banner, and updated `tests/test-readme-shape.sh` and `tests/test-docs-audit.sh`.
+
+Verification:
+
+- Linux: `shellcheck` 0 issues, `markdownlint-cli2` 0 issues, `bash support-files/validate-protocol.sh` 8/8, `bash tests/run-all.sh` 36/36 (including Case 8 shared-filename backup preservation and Case 8b `--dry-run`).
+- Windows 11 (`win11` VM, commit `2387d9c`): `tests/verify-powershell-scripts.ps1` passed `ALL CHECKS PASSED` under `pwsh` 7.7.0, and an isolated Windows PowerShell 5.1 team-store migration passed (`PS51_RC=0 B1_OK=True B2_OK=True`).
+- Implementation peer review APPROVED (`ai/code-review-reports/2026-12-04_18-36_review-228.md`).
+
+## Implementation Plan
+
 # Plan: Separate team-store backup subdirectories in both sync scripts
 
 Ticket: `ai/issues/open/sync-scripts-team-store-backups-overwrite-each-other.md`
@@ -61,6 +102,7 @@ Both sync scripts merge legacy `team-knowledge/` and `lessons/` into `<Team AI D
 
 - Round 1 (`ai/code-review-reports/2026-12-04_18-29_review-226.md`): `CHANGES REQUESTED` (1 Minor: align `tests/test-sync-agents-md.sh` delta with AC-1's Case 8 `--dry-run` check).
 - Round 2 (`ai/code-review-reports/2026-12-04_18-30_review-227.md`): `APPROVED`. Round 1 finding resolved; no open Critical, Major, or Minor findings.
+- Implementation review (`ai/code-review-reports/2026-12-04_18-36_review-228.md`): `APPROVED`. No Critical, Major, or Minor findings.
 
 ## Risks and Rollback
 

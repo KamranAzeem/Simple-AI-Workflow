@@ -191,3 +191,4 @@
 [2026-12-04] Released v7.12.4 and published the GitHub Release; the Git Bash symlink fixture fix is live. Diary: 2026-12-04.
 [2026-12-04] Fixed PowerShell path-probe.ps1 exit status and PS 5.1 timeout and prepared v7.12.5; verified on win11 and Linux; review-225 APPROVED. Diary: 2026-12-04.
 [2026-12-04] Released v7.12.5 and published the GitHub Release; the PowerShell path-probe fix is live. Diary: 2026-12-04.
+[2026-12-04] Fixed team-store backup overwrites in both sync scripts and prepared v7.12.6; verified on Linux and win11; review-228 APPROVED. Diary: 2026-12-04.

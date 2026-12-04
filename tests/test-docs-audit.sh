@@ -41,6 +41,7 @@ ANNOUNCE7122="$ROOT/docs/announcements/v7.12.2.md"
 ANNOUNCE7123="$ROOT/docs/announcements/v7.12.3.md"
 ANNOUNCE7124="$ROOT/docs/announcements/v7.12.4.md"
 ANNOUNCE7125="$ROOT/docs/announcements/v7.12.5.md"
+ANNOUNCE7126="$ROOT/docs/announcements/v7.12.6.md"
 
 fail=0
 
@@ -206,7 +207,10 @@ present "$ANNOUNCE7124" "https://github.com/KamranAzeem/Simple-AI-Workflow/relea
 absent "$README" "docs/announcements/v7.12.4.md" "README drops the v7.12.4 release banner link"
 exists "docs/announcements/v7.12.5.md"
 present "$ANNOUNCE7125" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.12.5" "v7.12.5 announcement records the release URL"
-present "$README" "docs/announcements/v7.12.5.md" "README points at the v7.12.5 release announcement"
+absent "$README" "docs/announcements/v7.12.5.md" "README drops the v7.12.5 release banner link"
+exists "docs/announcements/v7.12.6.md"
+present "$ANNOUNCE7126" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.12.6" "v7.12.6 announcement records the release URL"
+present "$README" "docs/announcements/v7.12.6.md" "README points at the v7.12.6 release announcement"
 present "$DECISIONS" "## 2026-11-25: Four scopes replace the global wording" "ADR store records the scope decision"
 present "$DECISIONS" "## 2026-11-25: The code-review policy owns the uniform blocking gate" "ADR store records the gate owner"
 present "$DECISIONS" "## 2026-11-25: The core gate ships alone" "ADR store records the scope cut"
