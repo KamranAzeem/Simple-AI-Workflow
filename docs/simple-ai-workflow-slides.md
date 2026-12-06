@@ -70,6 +70,16 @@ What happens when you start with an AI assistant from scratch.
 
 ---
 
+## Backups, new machines, and deletion are guesswork
+
+- When the time comes, what do you back up, from which directory, and how?
+- If you change computers, what do you copy, where do you restore it, and how?
+- How do you make sure your AI knowledge stores are backed up and recover from accidental deletion?
+
+<!-- Speaker notes: Without clear boundaries, users either back up nothing or guess which hidden folders hold their AI history and knowledge. -->
+
+---
+
 ## The hidden cost is days to weeks lost
 
 - You cannot work confidently, securely, effectively, efficiently, and uniformly from day one.
@@ -123,6 +133,16 @@ Enter Simple-AI-Workflow. Ready in five minutes instead of days or weeks.
 - **Result**: align on scope, trade-offs, and blind spots before creating tickets, plans, or code.
 
 <!-- Speaker notes: Two explicit thinking modes prevent premature implementation. Brainstorm explores options freely; grilling converges on sound decisions before planning. -->
+
+---
+
+## Backups, restore, and moving computers stay simple
+
+- **`"backup ai"`**: zips your project's `ai/` folder and `ai-customization.md` into `~/.ai/backups/` with project names and timestamps (or run `backup-ai.sh` / `backup-ai.ps1` across all projects).
+- **`"restore ai"`**: pulls the latest project backup from `~/.ai/backups/` and unpacks it back into the project root after accidental deletion.
+- **Knowledge stores and new PCs**: cross-project knowledge and skills live in `~/.ai/` (`~/.ai/knowledge/`, `~/.ai/skills/`); periodically back up `~/.ai/` to a safe location and copy it plus your projects when moving computers.
+
+<!-- Speaker notes: Project state is archived with "backup ai" and recovered with "restore ai". Keeping cross-project knowledge and skills under ~/.ai/ gives you one personal folder to back up and copy between machines. -->
 
 ---
 
@@ -654,9 +674,10 @@ Day-to-day operations in practice.
 
 - **`"repair state files"`**: restores canonical headers, trims entries older than 14 days, and enforces line and budget limits.
 - **`"repair knowledge files"`**: audits stores with a conservation manifest, backs up files, merges tiny notes, and passes peer review before replacing.
+- **`"backup ai"` / `"restore ai"`**: archives `ai/` and `ai-customization.md` into `~/.ai/backups/`, or unpacks the latest project archive after accidental deletion.
 - Run repairs outside focus time and on a lower-cost model to save tokens.
 
-<!-- Speaker notes: Screenshot slot: repair state files report and knowledge repair manifest summary. -->
+<!-- Speaker notes: Screenshot slot: repair state files report, knowledge repair manifest, and backup/restore command output. -->
 
 ---
 
