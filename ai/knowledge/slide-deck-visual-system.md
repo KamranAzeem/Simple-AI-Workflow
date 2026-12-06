@@ -37,7 +37,7 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 
 ## Verify
 
-- Run `bash tests/test-slides.sh`; the fixture checks the story, the catalog groups, all 26 policies, all 16 procedures, the diagram manifest and the 32 floor, the SVG assets, the HTML deck, and the renderer.
+- Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest and the 32 floor, the SVG and asset references, the derived repository counts, all 26 policies and 16 procedures in the catalog, and banned prose tokens.
 - Run `bash support-files/build-slide-diagrams.sh`; the source-backed diagrams regenerate and the 32 floor holds.
 - Run `bash support-files/audit-slides.sh`; a clean deck reports 59 audited and 0 overflow.
 - Run `bash support-files/render-slides-preview.sh` and inspect the PNGs; `#/32` maps to `slide-33.png`.

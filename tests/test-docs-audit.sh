@@ -18,6 +18,9 @@ LEARNING="$ROOT/docs/example-learning-session-runbook.md"
 COMPARED="$ROOT/docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md"
 GUIDE="$ROOT/docs/workflow-guide.md"
 README="$ROOT/README.md"
+DECK="$ROOT/docs/simple-ai-workflow-slides.md"
+PREVIEW="$ROOT/docs/slides/simple-ai-workflow-slides.html"
+RENDER="$ROOT/support-files/render-slides-preview.sh"
 ANNOUNCE="$ROOT/docs/announcements/v7.5.0.md"
 ANNOUNCE6="$ROOT/docs/announcements/v7.6.0.md"
 ANNOUNCE61="$ROOT/docs/announcements/v7.6.1.md"
@@ -330,9 +333,143 @@ else
     pass "the retired verification runbook is not named"
 fi
 
+# --- Mechanical slide deck checks (moved from retired test-slides.sh) ---
+for policy in \
+    "common policy" "user-settings policy" "Meta policy" "Knowledge policy" \
+    "Design-docs policy" "Issue-management policy" "Coding-baseline policy" \
+    "Code-review policy" "Codebase-examination policy" "Thinking-modes policy" \
+    "Handoff policy" "outbound-content-scrub" "team knowledge policy" "Presentation policy" \
+    "Academic research" "Accounting" "API backend" "Career coaching" "Cloud" \
+    "Data" "DBA" "Linux admin" "Mobile apps" "Observability" "Web frontend" "Windows admin"; do
+    present "$DECK" "$policy" "slide catalog policy: $policy"
+done
+
+for procedure in \
+    "bootstrap-project" "load-context" "manage-issues" "implement-plan" \
+    "write-checkpoint" "run-peer-review" "examine-codebase" "update-design-docs" \
+    "migrate-design-docs" "repair-state-files" "repair-knowledge-files" \
+    "repair-user-settings" "create-backup" "create-handoff" \
+    "post-compaction-recovery" "knowledge-publish"; do
+    present "$DECK" "$procedure" "slide catalog procedure: $procedure"
+done
+
+for stale in \
+    "kamran@wbitt.com" \
+    "ls -R" \
+    "Cline" \
+    "VS Code versus CLI" \
+    "28 tests" \
+    "476 lines" \
+    "128 KB" \
+    "GPT-5.4" \
+    "the automatic reload after a summary" \
+    "Recovery is automatic"; do
+    absent "$DECK" "$stale" "deck drops: $stale"
+done
+
+absent "$DECK" "—" "deck has no em dashes"
+absent "$GUIDE" "—" "guide has no em dashes"
+for word in delve pivotal underscore testament tapestry showcase vibrant boasts meticulous intricate landscape foster garner interplay bolster; do
+    absent "$DECK" "$word" "deck drops the AI-tell word: $word"
+    absent "$GUIDE" "$word" "guide drops the AI-tell word: $word"
+done
+
+policies="$(find "$ROOT/ai/policies" -maxdepth 1 -name '*.md' | wc -l)"
+procedures="$(find "$ROOT/ai/procedures" -maxdepth 1 -name '*.md' | wc -l)"
+tests="$(find "$ROOT/tests" -maxdepth 1 -name 'test-*.sh' | wc -l)"
+docs="$(find "$ROOT/docs" -maxdepth 1 -name '*.md' | wc -l)"
+triggers=0
+for module in "$ROOT"/ai/policies/*.md "$ROOT"/ai/procedures/*.md; do
+    count="$(awk '/^## Triggers/{on=1;next} /^## /{on=0} on && /^- /{c++} END{print c+0}' "$module")"
+    triggers=$((triggers + count))
+done
+
+for check in "$policies policies" "$procedures procedures" "$triggers triggers" "$tests tests" "$docs user-facing docs"; do
+    present "$DECK" "$check" "deck count: $check"
+done
+
+MANIFEST="$ROOT/docs/slides/diagrams/manifest.tsv"
+if [ ! -f "$MANIFEST" ]; then
+    fail_case "diagram manifest is missing"
+else
+    pass "diagram manifest exists"
+fi
+while IFS='|' read -r name status source reason; do
+    case "$name" in
+        ''|'#'*) continue ;;
+    esac
+    out="$ROOT/docs/slides/diagrams/$name.svg"
+    if [ ! -f "$out" ]; then
+        fail_case "diagram output missing: $name"
+    fi
+    if [ "$status" = "source" ]; then
+        src="$ROOT/docs/slides/diagrams/src/$source"
+        if [ ! -f "$src" ]; then
+            fail_case "diagram source missing: $source"
+        fi
+        if grep -oE 'font-size:[ ]*[0-9]+px' "$out" | tr -cd '0-9\n' | awk '{if ($1 + 0 < 32) bad=1} END{exit bad?0:1}'; then
+            fail_case "generated diagram font below 32: $name"
+        else
+            pass "generated diagram keeps the 32 floor: $name"
+        fi
+    elif [ "$status" = "legacy" ]; then
+        if [ -z "$reason" ]; then
+            fail_case "legacy diagram without a reason: $name"
+        fi
+    else
+        fail_case "unknown diagram status: $name"
+    fi
+done < "$MANIFEST"
+
+for ref in $(grep -oE 'slides/diagrams/[a-z0-9-]+\.svg' "$DECK" | sort -u); do
+    name="$(basename "$ref" .svg)"
+    if ! grep -qE "^$name\|" "$MANIFEST"; then
+        fail_case "diagram reference not in the manifest: $name"
+    fi
+done
+
+for asset in $(grep -oE 'slides/(assets|diagrams)/[a-zA-Z0-9._/-]+' "$DECK" | sort -u); do
+    if [ -f "$ROOT/docs/$asset" ]; then
+        pass "slide asset exists: $asset"
+    else
+        fail_case "slide asset missing: $asset"
+    fi
+done
+
+if grep -oE 'font-size: [0-9]+px' "$ROOT/docs/slides/diagrams/moe-routing.svg" | awk '{v=$2; gsub(/[^0-9]/,"",v); if (v+0 < 24) bad=1} END{exit bad?0:1}'; then
+    fail_case "the MoE diagram uses a font size below 24"
+else
+    pass "the MoE diagram keeps every font size at 24 or above"
+fi
+
+present "$ROOT/support-files/build-slides-html.sh" "docs/slides/simple-ai-workflow-slides.html" "the build script targets docs/slides/simple-ai-workflow-slides.html"
+present "$RENDER" "PORT=\"\${PORT:-8765}\"" "the renderer defaults to the confirmed port"
+present "$RENDER" "google-chrome" "renderer uses Google Chrome"
+present "$RENDER" "docs/slides/simple-ai-workflow-slides.html" "renderer uses the HTML deck"
+present "$ROOT/support-files/slides-html.template.html" "2.4rem" "the template keeps the 2.4rem story body"
+present "$ROOT/support-files/slides-html.template.html" "1.9rem" "the template keeps the 1.9rem appendix"
+present "$ROOT/support-files/slides-html.template.html" "1.5rem" "the template keeps the title size"
+present "$ROOT/support-files/slides-html.template.html" "1.65rem" "the template keeps the divider size"
+present "$ROOT/support-files/slides-html.template.html" "1.8rem" "the template keeps the section prompt size"
+present "$ROOT/support-files/slides-html.template.html" "3.3rem" "the template keeps the diagram title size"
+present "$ROOT/support-files/slides-html.template.html" "84vh" "the template keeps the titled diagram height"
+present "$ROOT/support-files/slides-html.template.html" "98vh" "the template keeps the image-only height"
+present "$PREVIEW" "deck-source" "the HTML embeds the Markdown deck"
+present "$PREVIEW" "section-slide" "the HTML styles the section dividers"
+present "$PREVIEW" "diagram-only" "the HTML sizes the full-slide diagrams"
+build_tmp="$(mktemp)"
+if bash "$ROOT/support-files/build-slides-html.sh" "$build_tmp" >/dev/null 2>&1 && cmp -s "$build_tmp" "$PREVIEW"; then
+    pass "the HTML deck matches a fresh build"
+else
+    fail_case "the HTML deck does not match a fresh build"
+fi
+rm -f "$build_tmp"
+present "$README" "docs/simple-ai-workflow-slides.md" "README links the Markdown deck"
+present "$README" "docs/slides/simple-ai-workflow-slides.html" "README links the HTML deck"
+
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: docs audit fixture."
     exit 1
 fi
-echo "PASSED: docs audit fixture (retired docs gone, Kilo Code path, fixed-shape comparison, collaboration merge, docs index)."
+echo "PASSED: docs audit fixture (retired docs gone, Kilo Code path, fixed-shape comparison, collaboration merge, docs index, slide mechanical checks)."
 exit 0
