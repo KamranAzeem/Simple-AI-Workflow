@@ -146,3 +146,5 @@
 [2026-12-06] Retired `tests/test-slides.sh` on a maintenance branch, moved four mechanical slide checks into `tests/test-docs-audit.sh`, updated deck/docs/visual-system, and squash-merged. Diary: 2026-12-06.
 [2026-12-06] Grilled `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md` across five rounds and locked the README, slide-deck, test, and docs-only merge decisions. Diary: 2026-12-06.
 [2026-12-07] Restructured README and slide deck around Pain, Solution, and How-to-Use, moved `v7.7.0` table to child docs, slimmed doc tests, and closed ticket (`review-233` `APPROVED`). Diary: 2026-12-07.
+[2026-12-07] Verified post-merge README and slide-deck restructure on trunk: protocol validator 8/8, 75-slide audit 0 overflow, and 35-script suite passed. Diary: 2026-12-07.
+[2026-12-07] Added backup pain and solution slides (77 slides, 0 overflow), filed `ai/issues/open/restore-ai-backup-procedure.md`, and verified post-merge on trunk (`review-234` `APPROVED`). Diary: 2026-12-07.

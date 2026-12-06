@@ -27,3 +27,4 @@
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
 - Remove remaining ceremonial heading and prose assertions from documentation tests. `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`
+- Plan and implement the restore ai procedure. `ai/issues/open/restore-ai-backup-procedure.md`
