@@ -24,3 +24,6 @@
 - Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
+- Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
+- Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
+- Plan and implement the README and slide-deck restructure. `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md`

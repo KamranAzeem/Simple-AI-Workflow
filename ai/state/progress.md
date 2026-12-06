@@ -11,18 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-20] Implemented the v7.0.0 state-file total budget: 30,720 bytes shared, ... Diary: 2026-11-26.
-[2026-11-20] Added the condense steps to the checkpoint and repair: diary copy, stub, ... Diary: 2026-11-26.
-[2026-11-20] Made the load report bytes, the over-300 count, and five line pointers; ... Keys: tests/test-state-file-budget.sh. Diary: 2026-11-26.
-[2026-11-20] Migrated this repo's headers and condensed two over-300 items into the ... Diary: 2026-11-26.
-[2026-11-20] Squash-merged v7.0.0 to master as `beacc3e`, deleted the feature branch, ... Diary: 2026-11-26.
-[2026-11-20] Post-release verification on master: release URL live, #13 closed, working ... Diary: 2026-11-26.
-[2026-11-20] Filed the backup defect ticket: the Bash script walks 92,657 directories ... Diary: 2026-11-26.
-[2026-11-20] Filed the shared team knowledge store ticket with the full brainstorm: ... Diary: 2026-11-26.
-[2026-11-20] Hardened backup-ai.sh and backup-ai.ps1: streamed discovery, per-project ... Diary: 2026-11-26.
-[2026-11-20] Extended `tests/test-backup-ai.sh` to 22 cases and the Windows verification ... Diary: 2026-11-26.
-[2026-11-20] Squash-merged v7.0.1 to master as `ec0d31c`, deleted the branch, pushed, ... Diary: 2026-11-26.
-[2026-11-20] Post-release verification: release URL live, tree clean, and the backup ... Diary: 2026-11-26.
 [2026-11-22] Loaded context via AGENTS.md: version up to date at `ec0d31c`, state headers ... Diary: 2026-11-26.
 [2026-11-22] Grilled the shared team knowledge store over three rounds: Git plus publish ... Diary: 2026-11-26.
 [2026-11-22] Wrote `ai/plans/team-knowledge-store.md` (XL): Evidence, HLD, LLD with 15 ... Diary: 2026-11-26.
@@ -192,3 +180,8 @@
 [2026-12-04] Fixed PowerShell path-probe.ps1 exit status and PS 5.1 timeout and prepared v7.12.5; verified on win11 and Linux; review-225 APPROVED. Diary: 2026-12-04.
 [2026-12-04] Released v7.12.5 and published the GitHub Release; the PowerShell path-probe fix is live. Diary: 2026-12-04.
 [2026-12-04] Fixed team-store backup overwrites in both sync scripts and prepared v7.12.6; verified on Linux and win11; review-228 APPROVED. Diary: 2026-12-04.
+[2026-12-04] Released v7.12.6 and published the GitHub Release; all three Windows/Git Bash follow-up defects are live. Diary: 2026-12-04.
+[2026-12-04] Evaluated all 5 open issues read-only: validator-modals largely superseded; protocol-TDD partially shipped; 3 remain unstarted/blocked. Diary: 2026-12-04.
+[2026-12-06] Loaded context via AGENTS.md, processed `ai/notes/notes.md`, filed `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md`, and cleared `notes.md`. Diary: 2026-12-06.
+[2026-12-06] Retired `tests/test-slides.sh` on a maintenance branch, moved four mechanical slide checks into `tests/test-docs-audit.sh`, updated deck/docs/visual-system, and squash-merged. Diary: 2026-12-06.
+[2026-12-06] Grilled `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md` across five rounds and locked the README, slide-deck, test, and docs-only merge decisions. Diary: 2026-12-06.
