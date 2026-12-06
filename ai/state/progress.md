@@ -11,46 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-22] Loaded context via AGENTS.md: version up to date at `ec0d31c`, state headers ... Diary: 2026-11-26.
-[2026-11-22] Grilled the shared team knowledge store over three rounds: Git plus publish ... Diary: 2026-11-26.
-[2026-11-22] Wrote `ai/plans/team-knowledge-store.md` (XL): Evidence, HLD, LLD with 15 ... Diary: 2026-11-26.
-[2026-11-22] Peer review: review-75 CHANGES REQUESTED (6 Majors, 5 Minors), all fixed; ... Diary: 2026-11-26.
-[2026-11-22] Filed `ai/issues/open/team-skills-scope.md` (P3, L), blocked by the team ... Diary: 2026-11-26.
-[2026-11-22] Reviewed the slide deck, README, workflow guide, and comparison doc for the ... Diary: 2026-11-26.
-[2026-11-22] Found the deck stale: 495 lines, `ls -R` discovery, the old contact email, ... Diary: 2026-11-26.
-[2026-11-22] Filed `slide-deck-refresh.md` (P2, L), `readme-restructure.md` (P2, L), and ... Keys: docs-guide-audit.md. Diary: 2026-11-26.
-[2026-11-22] Implemented the optional team knowledge store on ... Diary: 2026-11-26.
-[2026-11-22] Peer review: review-77 CHANGES REQUESTED (2 Majors, 3 Minors), all fixed; ... Diary: 2026-11-26.
-[2026-11-22] Renamed the publish triggers to `update team knowledge`, `publish team` ... Diary: 2026-11-26.
-[2026-11-22] Validation: suite 28/28, protocol 8/8, authoring PASSED, markdownlint 0, ... Diary: 2026-11-26.
-[2026-11-22] Closed the team knowledge ticket with the plan attached; removed the plan ... Keys: v7.1.0. Diary: 2026-11-26.
-[2026-11-22] Post-release verification: v7.1.0 is live at the GitHub Release; the release ... Diary: 2026-11-26.
-[2026-11-22] Grilled the team skills scope over two rounds: read-only third root at ... Diary: 2026-11-26.
-[2026-11-22] Team skills decisions: same auto-match, one combined 16 KB bound, removal ... Keys: v7.2.0. Diary: 2026-11-26.
-[2026-11-22] Wrote the team skills plan at `ai/plans/team-skills-scope.md`; review-80 ... Diary: 2026-11-26.
-[2026-11-22] Implemented the team skills plan: common Skills clause, team policy pointer, ... Keys: v7.2.0. Diary: 2026-11-26.
-[2026-11-22] Review-81 APPROVED; suite 28/28, protocol 8/8, authoring PASSED, 53 ... Diary: 2026-11-26.
-[2026-11-22] Closed the team skills ticket with the plan attached; removed the plan file; ... Diary: 2026-11-26.
-[2026-11-22] Created `/tmp/wbitt-team` as a test team repo with the Wayfinder skill at ... Keys: skills/wayfinder/SKILL.md. Diary: 2026-11-26.
-[2026-11-22] Pointed the local `Team AI Knowledge Directory` and `Team AI Knowledge` ... Diary: 2026-11-26.
-[2026-11-22] Removed the `/tmp/wbitt-team` test pointer from the local customization ... Diary: 2026-11-26.
-[2026-11-22] Released v7.2.0 and published the GitHub Release: the optional team skills ... Diary: 2026-11-26.
-[2026-11-22] Implemented the README restructure: the 163-line landing page, the guide ... Diary: 2026-11-26.
-[2026-11-22] Review-83 APPROVED; suite 29/29, protocol 8/8, authoring PASSED, ... Diary: 2026-11-26.
-[2026-11-22] Closed the README ticket with the plan attached; removed the plan file; the ... Diary: 2026-11-26.
-[2026-11-22] Merged the README restructure to master, deleted the branch, and pushed; no ... Diary: 2026-11-26.
-[2026-11-22] Post-merge verification: master matches origin; the README ticket is closed; ... Diary: 2026-11-26.
-[2026-11-22] Review-85 APPROVED; suite 30/30, protocol 8/8, authoring PASSED, ... Diary: 2026-11-26.
-[2026-11-22] Closed the docs audit ticket with the plan attached; removed the plan file; ... Diary: 2026-11-26.
-[2026-11-22] Merged the docs audit and the README origin to master, deleted the branch, ... Diary: 2026-11-26.
-[2026-11-22] Slide deck requirements: Architect narrative, full coverage, team split, ... Diary: 2026-11-26.
-[2026-11-22] Opened the slide deck branch, moved the ticket to in-progress, and wrote the ... Diary: 2026-11-26.
-[2026-11-22] Plan reviews 86-89 APPROVED; fixed the axe crop, small type, "every session" ... Diary: 2026-11-26.
-[2026-11-22] Delivered the 28-slide deck and assets: axe photo, 7 diagrams, reveal.js ... Diary: 2026-11-26.
-[2026-11-22] Expanded the deck to 37 main slides plus a 15-slide catalog; added the AI ... Diary: 2026-11-26.
-[2026-11-22] Peer reviews 90-93: 90 CHANGES REQUESTED, 91-93 APPROVED; fixed the team, ... Diary: 2026-11-26.
-[2026-11-22] Final deck validation: suite 31/31, protocol 8/8, markdownlint 0, shellcheck ... Diary: 2026-11-26.
-[2026-11-22] Wrote the project knowledge lesson on the slide deck visual system; the ... Diary: 2026-11-26.
 [2026-11-23] Closed the slide deck ticket on the Markdown scope: 52 slides, review-93 ... Diary: 2026-11-26.
 [2026-11-23] Delivered the slide deck refresh: the 52-slide Markdown deck, 25 SVGs, ... Diary: 2026-11-26.
 [2026-11-23] Filed three follow-up tickets: presentation policy, sync-script --init ... Diary: 2026-11-26.
@@ -185,3 +145,4 @@
 [2026-12-06] Loaded context via AGENTS.md, processed `ai/notes/notes.md`, filed `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md`, and cleared `notes.md`. Diary: 2026-12-06.
 [2026-12-06] Retired `tests/test-slides.sh` on a maintenance branch, moved four mechanical slide checks into `tests/test-docs-audit.sh`, updated deck/docs/visual-system, and squash-merged. Diary: 2026-12-06.
 [2026-12-06] Grilled `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md` across five rounds and locked the README, slide-deck, test, and docs-only merge decisions. Diary: 2026-12-06.
+[2026-12-07] Restructured README and slide deck around Pain, Solution, and How-to-Use, moved `v7.7.0` table to child docs, slimmed doc tests, and closed ticket (`review-233` `APPROVED`). Diary: 2026-12-07.

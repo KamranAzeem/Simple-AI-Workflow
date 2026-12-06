@@ -10,7 +10,7 @@ The slide deck is the canonical Markdown story, with its SVGs beside it. The HTM
 
 - Use 2.4rem body and 1.9rem appendix type on the deck; the title slide is 1.5rem, the section prompts 1.8rem, the section list 1.65rem, and the diagram-slide title 3.3rem with a 1.9rem subtitle.
 - Render diagram slides at 84vh and pure diagrams at 98vh. Keep every generated diagram label at 32 units or above; a legacy SVG stays at 24 until converted; a dense diagram that cannot fit the floor keeps a recorded exception.
-- Use three acts: Concepts, The Workflow, Proof; keep the optional team act behind a gate. Put a section divider before each act.
+- Use three main parts (`Part 1: The Pain`, `Part 2: The Solution` with light `Solution: Concepts`, `Solution: The Workflow`, and `Solution: Proof` sub-sections, and `Part 3: How to Use This Workflow`) before the Appendix; put a blue `Part N` section divider before each main part.
 - Make the slide title the assertion. Put a caption inside the SVG only when it adds a different idea; do not repeat the slide title in the SVG.
 - When a diagram carries the slide, remove the bullet list and the paragraph. The HTML deck gives the image 98vh only when the slide has an SVG and no text; a title or a list keeps the diagram-slide height.
 - Make the appendix a full catalog: name every policy and procedure with one line of explanation, grouped by job.
@@ -37,9 +37,9 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 
 ## Verify
 
-- Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest and the 32 floor, the SVG and asset references, the derived repository counts, all 26 policies and 16 procedures in the catalog, and banned prose tokens.
+- Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest and the 32 floor, the SVG and asset references, the derived repository counts, and banned prose tokens.
 - Run `bash support-files/build-slide-diagrams.sh`; the source-backed diagrams regenerate and the 32 floor holds.
-- Run `bash support-files/audit-slides.sh`; a clean deck reports 59 audited and 0 overflow.
+- Run `bash support-files/audit-slides.sh`; a clean deck reports 0 overflow.
 - Run `bash support-files/render-slides-preview.sh` and inspect the PNGs; `#/32` maps to `slide-33.png`.
 - Confirm 2.4rem body and 1.9rem appendix type, 84vh/98vh diagram sizes, and every SVG label at 24 units or above or recorded as an exception.
 - Confirm every catalog group is present: Setup, Daily loop, Memory, Quality, Delivery, Maintenance, Team, Compliance, Domain expertise, Traits and skills, Commands.

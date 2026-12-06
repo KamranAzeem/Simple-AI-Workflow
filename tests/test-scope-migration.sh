@@ -109,11 +109,12 @@ else
     fail_case "sync marks legacy detection"
 fi
 
-# --- README and announcement tables ---
-present README.md "## Path migration in v7.7.0" "README migration section"
-present README.md "Global AI Knowledge Directory" "README table lists the old key"
-present README.md "User AI Knowledge Directory" "README table lists the new key"
+# --- README pointer and announcement migration table ---
+present README.md "docs/announcements/v7.7.0.md" "README links the v7.7.0 announcement"
+absent README.md "## Path migration in v7.7.0" "README omits the inline migration table"
 present docs/announcements/v7.7.0.md "## Migration map" "announcement migration table"
+present docs/announcements/v7.7.0.md "Global AI Knowledge Directory" "announcement table lists the old key"
+present docs/announcements/v7.7.0.md "User AI Knowledge Directory" "announcement table lists the new key"
 present docs/announcements/v7.7.0.md "scope-migration-<date>/user/" "announcement backup path"
 
 if [ "$fail" -ne 0 ]; then

@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.12.6 live; `tests/test-slides.sh` retired into `tests/test-docs-audit.sh`.
-- **Validation**: validator 8/8; suite 35/35; audit 59/0; index 26/16/55; markdownlint 0; shellcheck 0; sync team-store verified on pwsh 7.7.0 and PS 5.1.
+- **Milestone**: v7.12.6 live; README and slide deck restructured around Pain, Solution, and How-to-Use (`Part 1`, `Part 2`, `Part 3`).
+- **Validation**: validator 8/8; suite 35/35; audit 75/0; index 26/16/55; markdownlint 0; shellcheck 0; sync team-store verified on pwsh 7.7.0 and PS 5.1.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open, 0 in-progress, 167 closed; GitHub #14 is closed.
+- **Issues**: 6 open, 0 in-progress, 168 closed; GitHub #14 is closed.
 - **Release**: v7.12.6 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: plan and implement `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md` (grilling complete, P2/L), decide artifact retention, evaluate `Test-BoundedPath`, and resume young-learner, protected-spec-paths, and downstream sync.
+- **Objective**: triage `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`, decide artifact retention, evaluate `Test-BoundedPath`, and resume young-learner, protected-spec-paths, and downstream sync.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

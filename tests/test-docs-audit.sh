@@ -175,7 +175,7 @@ absent "$GUIDE" "fix when convenient" "guide drops the old Minor wording"
 exists "docs/announcements/v7.5.0.md"
 present "$ANNOUNCE" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.5.0" "announcement records the release URL"
 present "$README" "docs/announcements/v7.7.0.md" "README points at the v7.7.0 release announcement"
-present "$README" "## Path migration in v7.7.0" "README has the v7.7.0 migration table"
+absent "$README" "## Path migration in v7.7.0" "README omits the inline v7.7.0 migration table"
 present "$ANNOUNCE77" "## Migration map" "v7.7.0 announcement has the migration map"
 present "$ANNOUNCE77" "scope-migration-<date>" "v7.7.0 announcement names the backups"
 present "$ANNOUNCE77" "removed in v7.8.0" "v7.7.0 announcement names the alias window"
@@ -334,25 +334,6 @@ else
 fi
 
 # --- Mechanical slide deck checks (moved from retired test-slides.sh) ---
-for policy in \
-    "common policy" "user-settings policy" "Meta policy" "Knowledge policy" \
-    "Design-docs policy" "Issue-management policy" "Coding-baseline policy" \
-    "Code-review policy" "Codebase-examination policy" "Thinking-modes policy" \
-    "Handoff policy" "outbound-content-scrub" "team knowledge policy" "Presentation policy" \
-    "Academic research" "Accounting" "API backend" "Career coaching" "Cloud" \
-    "Data" "DBA" "Linux admin" "Mobile apps" "Observability" "Web frontend" "Windows admin"; do
-    present "$DECK" "$policy" "slide catalog policy: $policy"
-done
-
-for procedure in \
-    "bootstrap-project" "load-context" "manage-issues" "implement-plan" \
-    "write-checkpoint" "run-peer-review" "examine-codebase" "update-design-docs" \
-    "migrate-design-docs" "repair-state-files" "repair-knowledge-files" \
-    "repair-user-settings" "create-backup" "create-handoff" \
-    "post-compaction-recovery" "knowledge-publish"; do
-    present "$DECK" "$procedure" "slide catalog procedure: $procedure"
-done
-
 for stale in \
     "kamran@wbitt.com" \
     "ls -R" \

@@ -107,7 +107,115 @@ A predictable, inspectable way to work with AI, not another platform.
 
 ---
 
-## Part 1: Concepts
+## Part 1: The Pain
+
+What happens when you start with an AI assistant from scratch.
+
+- No starting map, no guardrails, and no proof.
+- No standard way to use Git, onboard folders, or align a team.
+- Days to weeks lost before real work starts.
+
+<!-- Speaker notes: Before explaining concepts or rules, name the exact pain anyone feels on day one with a blank AI chat. Every point here is real friction, not theory. -->
+
+---
+
+## Starting from zero with AI has no map
+
+- You do not know where to start.
+- You do not know what your first prompt should be.
+- You guess which roles to assign (`Your role is ...`).
+
+<!-- Speaker notes: A blank chat gives you a cursor and no structure. You invent the opening prompt and role from memory every time. -->
+
+---
+
+## Guardrails and long prompts give you no proof
+
+- You guess which restrictions to enforce (`You are not allowed to do X, Y, Z`) and where that list comes from.
+- You write long, detailed setup prompts to convey your intent.
+- You have no way to check if you covered every base, set guardrails properly, or wrote accurate prompts.
+
+<!-- Speaker notes: Long prompts feel thorough, yet you still have no proof that nothing was missed or that the assistant will obey every restriction. -->
+
+---
+
+## Git, projects, and customer folders need rules
+
+- You have to decide how to use any Git repo: commit straight to `main`/`master`, branch, open a PR, or merge to trunk.
+- You have no standard way to onboard a project directory with AI.
+- You have no standard way to onboard a customer folder spanning multiple projects.
+
+<!-- Speaker notes: Without explicit rules, every repo and every multi-repo customer folder becomes a fresh round of guesswork. -->
+
+---
+
+## Session work, files, behavior, and teams drift
+
+- You struggle to manage the work flow and the knowledge generated during a session.
+- You cannot see where AI-managed files live, move them around, or make sense of what is written where.
+- You cannot reliably control assistant behavior, work the same way as teammates, or use and contribute to a team knowledge store.
+
+<!-- Speaker notes: Session knowledge evaporates, tool-specific dot-folders hide state, and teammates end up with incompatible habits. -->
+
+---
+
+## The hidden cost is days to weeks lost
+
+- You cannot work confidently, securely, effectively, efficiently, and uniformly from day one.
+- Starting from scratch so the AI understands you, your flow, and your file shapes takes days to weeks.
+- No company, team, or customer will wait days or weeks for you to align your AI.
+
+<!-- Speaker notes: That delay is the real cost. Clients and teams expect delivery, not weeks of prompt engineering. -->
+
+---
+
+## Part 2: The Solution
+
+Enter Simple-AI-Workflow. Ready in five minutes instead of days or weeks.
+
+- Policies, procedures, guardrails, and file shapes are already defined.
+- One personal store (`~/.ai/`) and one customization file per root.
+- Concepts, the workflow, and proof live under one repeatable shape.
+
+<!-- Speaker notes: Simple-AI-Workflow removes the multi-week setup tax up front. Everything below explains the concepts, the workflow loop, and the proof behind it. -->
+
+---
+
+## Enter Simple-AI-Workflow: ready in five minutes
+
+- Every policy, procedure, guardrail, and file shape is already defined.
+- Put basic facts about you and your local tools in `~/.ai/settings/user-settings.md`.
+- Run `sync --init --role` in a project or customer root, set under five config lines plus expertise roles, and let `load context` check any team knowledge repo automatically.
+
+<!-- Speaker notes: Five minutes gets you onboarded and ready to take your first task because all guardrails and workflows are already wired. -->
+
+---
+
+## Seven steps from clone to your first task
+
+1. Clone the workflow repository to a central folder on your PC.
+2. Create `~/.ai/` with `settings/`, `knowledge/`, `skills/`, and `backups/`.
+3. Create `user-settings.md` with basic facts about you and your tools.
+4. Pick a project or customer directory and run `sync --init --role ...`.
+5. Adjust `ai-customization.md` if needed.
+6. Open VS Code in that directory and run `"bootstrap using AGENTS.md protocol"`.
+7. You are set and ready to work.
+
+<!-- Speaker notes: No package manager, no daemon, and no admin rights. Two small files in the target directory plus ~/.ai/ complete the setup. -->
+
+---
+
+## Brainstorm and grill before you write code
+
+- **Brainstorm (`brainstorm`)**: widen the option space before any design exists, collect alternatives, and cluster a shortlist.
+- **Grill (`grill me`)**: challenge every assumption in rounds, one settled prerequisite at a time, with a recommended answer per question.
+- **Result**: align on scope, trade-offs, and blind spots before creating tickets, plans, or code.
+
+<!-- Speaker notes: Two explicit thinking modes prevent premature implementation. Brainstorm explores options freely; grilling converges on sound decisions before planning. -->
+
+---
+
+## Solution: Concepts
 
 The model is not the workflow. These are the pieces around it.
 
@@ -116,7 +224,7 @@ The model is not the workflow. These are the pieces around it.
 - Where the AI's memory lives.
 - What this workflow is, and is not.
 
-<!-- Speaker notes: I start with the mental model, not the product. You already use an assistant. This act gives you the same vocabulary before the workflow asks you to change any habit. Most of the first section stays under Concepts on purpose. -->
+<!-- Speaker notes: I start with the mental model, not the product. You already use an assistant. This sub-section gives you the same vocabulary before the workflow asks you to change any habit. -->
 
 ---
 
@@ -200,7 +308,7 @@ Most work stops at copy-paste. I work at level two: the project assistant, with 
 
 ---
 
-## Part 2: The Workflow
+## Solution: The Workflow
 
 The protocol, step by step.
 
@@ -255,9 +363,7 @@ A single repository, a single developer, and one AI assistant.
 - `AGENTS.md` holds the always-on rules.
 - `ai-customization.md` shapes this project.
 - `ai/` holds the state, the knowledge, the plans, and the diary.
-- Your code stays yours.
-
-No team store is required.
+- Your code stays yours; no team store is required.
 
 ```text
 my-webapp/
@@ -266,12 +372,8 @@ my-webapp/
 ├── ai/
 ├── design-docs/
 └── src/
-    ├── api/
-    │   ├── routes/
-    │   └── services/
-    └── web/
-        ├── components/
-        └── pages/
+    ├── api/   (routes/, services/)
+    └── web/   (components/, pages/)
 ```
 
 <!-- Speaker notes: I design for this case first. Team features are a later, optional layer. If you work alone in one repo, you should not pay for the team setup. -->
@@ -329,7 +431,7 @@ The issue loop is the default for implementation. The modes are how a session st
 
 ---
 
-## Three roots: the project's memory, your settings, the rulebook
+## Three roots: project memory, user settings, rulebook
 
 The project's memory, the personal store, and the central rulebook.
 
@@ -503,7 +605,7 @@ Branch first. Commit often. Review, squash-merge, and push when the checks pass.
 
 ---
 
-## Part 3: Proof
+## Solution: Proof
 
 The claims are inspectable.
 
@@ -583,6 +685,67 @@ Clone, create, copy, set, bootstrap, load. No install scripts.
 ![The first loop](slides/diagrams/first-loop.svg)
 
 <!-- Speaker notes: The quick start is deliberately small. The clone is the rulebook. The project gets two files. The state is created on boot. Set the two directory keys in ai-customization.md, bootstrap, then load context. Bootstrap also adds ai/**, ai-customization.md, and AGENTS.md to .gitignore. -->
+
+---
+
+## Part 3: How to Use This Workflow
+
+Day-to-day operations in practice.
+
+- Start sessions, take notes, explore ideas, and plan work.
+- Examine repos, update design docs, implement, and review.
+- Checkpoint, update knowledge, switch tracks, and repair stores.
+
+<!-- Speaker notes: This section walks through day-to-day commands and workflows. Screenshots of each live operation will be added to these slides later. -->
+
+---
+
+## Start a session and capture working notes
+
+- **`"load context using AGENTS.md protocol"`**: loads rules, settings, active expertise, state files, and knowledge/skills indexes.
+- **Create notes**: ask the AI to jot rough ideas or scratch thoughts into `ai/notes/` directly; no special trigger or policy is needed.
+
+<!-- Speaker notes: Screenshot slot: load context proof-of-load summary in chat and a scratch note under ai/notes/. -->
+
+---
+
+## Intake issues, explore ideas, and build a plan
+
+- **`"file an issue"` / `"file an idea"`**: captures bugs, features, or ideas under `ai/issues/open/` without jumping into code.
+- **`"brainstorm"` / `"grill me"`**: explores alternatives and challenges assumptions before locking a design.
+- **`"plan the issue <file or #N>"`**: writes `ai/plans/<slug>.md` with evidence, ADRs, acceptance criteria, and automatic peer review.
+
+<!-- Speaker notes: Screenshot slot: open ticket draft, grilling round with recommended answer, and an APPROVED plan. -->
+
+---
+
+## Examine code, update design docs, and review
+
+- **`"examine this codebase"`**: maps large repositories on disk and reads files on demand instead of guessing.
+- **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
+- **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.
+
+<!-- Speaker notes: Screenshot slot: codebase skeleton map, design-docs diff, and peer review report. -->
+
+---
+
+## Checkpoint, update knowledge, switch tracks, or hand off
+
+- **`"checkpoint"`**: atomically updates `progress.md`, `next-steps.md`, `context.md`, and today's diary file.
+- **`"update project knowledge"` / `"update user knowledge"` / `"update team knowledge"`**: captures reusable lessons in the right store.
+- **Put a task on hold or hand off**: pause cleanly via `checkpoint` + `next-steps.md` (normal AI flow, no extra trigger), or run `"create handoff"` for an independent track.
+
+<!-- Speaker notes: Screenshot slot: checkpoint summary report, knowledge file update, and handoff draft. -->
+
+---
+
+## Keep state and knowledge stores healthy
+
+- **`"repair state files"`**: restores canonical headers, trims entries older than 14 days, and enforces line and budget limits.
+- **`"repair knowledge files"`**: audits stores with a conservation manifest, backs up files, merges tiny notes, and passes peer review before replacing.
+- Run repairs outside focus time and on a lower-cost model to save tokens.
+
+<!-- Speaker notes: Screenshot slot: repair state files report and knowledge repair manifest summary. -->
 
 ---
 
