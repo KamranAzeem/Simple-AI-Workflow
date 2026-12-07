@@ -148,3 +148,4 @@
 [2026-12-07] Restructured README and slide deck around Pain, Solution, and How-to-Use, moved `v7.7.0` table to child docs, slimmed doc tests, and closed ticket (`review-233` `APPROVED`). Diary: 2026-12-07.
 [2026-12-07] Verified post-merge README and slide-deck restructure on trunk: protocol validator 8/8, 75-slide audit 0 overflow, and 35-script suite passed. Diary: 2026-12-07.
 [2026-12-07] Added backup pain and solution slides (77 slides, 0 overflow), filed `ai/issues/open/restore-ai-backup-procedure.md`, and verified post-merge on trunk (`review-234` `APPROVED`). Diary: 2026-12-07.
+[2026-12-07] Implemented `PROCEDURE RESTORE-AI`, rewrote `README.md` in user voice, added `tests/test-restore-ai.sh` and ADR, verified on Linux and `win11`, prepared `v7.13.0`, and closed ticket (`review-238` `APPROVED`). Diary: 2026-12-07.

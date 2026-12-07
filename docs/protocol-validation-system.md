@@ -8,7 +8,7 @@ This document describes the permanent testing and maintenance system for the [`A
 
 1. **Bootstrap & Compliance Verification**:
    - Verify the existence and readability of all core and common policy files (`ai/policies/`).
-   - Verify the 16 procedure modules in `ai/procedures/`, the thin `AGENTS.md`, and the boot-payload size targets.
+   - Verify the 17 procedure modules in `ai/procedures/`, the thin `AGENTS.md`, and the boot-payload size targets.
    - Confirm directory structure adherence.
 2. **Context & State Integrity**:
    - Verify readability and format of tracking files (`ai/state/next-steps.md`, `ai/state/progress.md`, `ai/state/context.md`).
@@ -41,6 +41,7 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - Knowledge-rule anchors and a legacy-phrase guard across the knowledge policy, the repair module, the workflow guide, the README, and the slides, plus a rebuilt knowledge-repair fixture at `tests/test-knowledge-repair-fixture.sh`: the topic split, the 3,000-byte merge, the 49/50/51-file reviews, the template and ticket exclusions, evidence deletion, deduplication, the pointer report, and retirement.
 - The reference test at `tests/test-protocol-references.sh` reads `ai/procedures/*.md` for procedure and step definitions and the order-conformance check.
 - A sync-script fixture at `tests/test-sync-agents-md.sh` covers the customization, exclusion, and failure paths.
+- A restore fixture at `tests/test-restore-ai.sh` validates `ai/procedures/restore-ai.md`, checks trigger uniqueness, and exercises newest-archive selection, stale-age checks, traversal rejection, and missing-files-only extraction.
 - An outbound content scrub fixture at `tests/test-outbound-content-scrub.sh` covers the Class A and Class B fixtures, the placeholders, the private-IP exception, the common invariant, the plug-in rules, the trigger and trigger mode, and the three procedure loads.
 - A handoff fixture at `tests/test-create-handoff.sh` covers the policy template, the procedure triggers and steps, the valid draft, the incomplete draft, and the final handoff.
 - A load-path fixture at `tests/test-policy-load-paths.sh` covers the four modes, every named loading error, placement, duplicate sections, absent declarations, `Load in` resolution, policy names inside procedures, and the index mode and scope.

@@ -269,6 +269,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-11-26: Grilling uses a frontier, numbered questions, and a facts-decisions split
 - 2026-11-26: A policy change plan carries the protocol ADR entry
 - 2026-11-26: The Non-Negotiables index has no fixed count
+- 2026-12-07: Restore ai inspects backup age and restores missing files by default
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1915,3 +1916,11 @@ The common policy's Non-Negotiables section is an index, not a rule store. It ha
 Context: the 2026-08-25 entry capped the index at six and listed six. Three always-on rules were added later. The cap and the list fell out of step. Two items also repeated the `AGENTS.md` full-read and no-truncation mandates.
 
 Consequences: Items 2 and 3 point at Full File Reads and No Sliced Evidence. Both live in `AGENTS.md`. The section stays under 3,000 bytes. `tests/test-policy-shape.sh` rejects a restating item. The 2026-08-25 entry stays as history. The release is v7.12.2, PATCH.
+
+## 2026-12-07: Restore ai inspects backup age and restores missing files by default
+
+`PROCEDURE RESTORE-AI` (`ai/procedures/restore-ai.md`) restores a project's `ai/` directory and `ai-customization.md` from `[User AI Backups Directory]` using OS-native commands (`tar` on Linux/Git Bash; `tar.exe` and `ZipFile` / `Expand-Archive` on Windows PowerShell) with triggers `restore ai` and `restore ai state`. It matches raw and sanitized `<parent>_<project>_YYYY-MM-DD_HH-MM.{tar.gz,zip}` archives, warns when the newest archive is older than 24 hours or older than current workspace files, inspects entries read-only against path traversal before extraction, restores only missing files by default, warns about restore implications, and requires human confirmation before extracting or overwriting.
+
+Context: `"backup ai"` and the out-of-band backup scripts create `.tar.gz` and `.zip` archives under `~/.ai/backups/`, yet users had no protocol procedure to recover from accidental deletion without clobbering newer files with a stale archive.
+
+Consequences: the procedure count moves from 16 to 17, the module count moves from 42 to 43, and the trigger count moves from 55 to 57. Existing backup scripts stay unchanged, and `support-files/validate-protocol.sh` anchors `# PROCEDURE RESTORE-AI:`. The release is v7.13.0, MINOR.

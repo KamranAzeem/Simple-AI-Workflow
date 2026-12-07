@@ -173,7 +173,7 @@ The procedure announces itself as the first line of the first reply after you ru
 
 The setup guide, `post-compaction-reload-trigger-setup.md`, lists optional per-assistant reminders. A reminder only prompts you to run the phrase. It does not make the recovery automatic.
 
-## 8. Native AI State Backups
+## 8. Native AI State Backups and Restore
 
 ### On-Demand Archiving
 
@@ -183,9 +183,16 @@ To prevent the loss of project context due to accidental overwrites or "hallucin
 - **User Storage**: Archives are stored in `<User AI Directory>/backups/` (default `~/.ai/backups/`) and are uniquely identified by their project name and timestamp.
 - **Not automatic**: Backups are **not** part of the checkpoint procedure (the `write-checkpoint` module). They are a separate procedure (the `create-backup` module) invoked only by explicit user request.
 
+### On-Demand Restore
+
+To recover deleted files from an earlier archive, say `"restore ai"` or `"restore ai state"`.
+
+- **Age check**: The `restore-ai` procedure inspects the newest matching archive (`<parent>_<project>_YYYY-MM-DD_HH-MM.tar.gz` or `.zip`) and warns you if it is older than 24 hours or older than existing `ai/` files.
+- **Missing files first**: Before extracting, it checks archive entries for unsafe paths, lists missing vs. existing files, warns about implications, and restores **only missing files by default** after your confirmation. Existing or newer files stay untouched unless you explicitly request overwrite mode.
+
 ### Benefits
 
-- **Disaster Recovery**: Easily roll back to a previous state if the `ai/` directory is corrupted.
+- **Disaster Recovery**: Easily recover accidentally deleted files or roll back to a previous state if `ai/` is damaged.
 - **History Preservation**: Maintains a granular history of the AI's "brain" and project context over time.
 
 ## 9. AI-Driven Secure Development Practices
@@ -622,6 +629,7 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Implement an approved plan | `"implement the plan"` |
 | Close or list tickets | `"close issue <ticket file or #N>"`, `"list issues"` |
 | Back up the `ai/` directory | `"backup ai"` |
+| Restore missing AI files from the latest backup | `"restore ai"` |
 | Update project knowledge with recent findings | `"update project knowledge"` |
 | Something applies beyond this project | `"update user knowledge"` |
 | Contribute a lesson to the team knowledge store | `"update team knowledge"` |

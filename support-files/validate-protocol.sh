@@ -25,6 +25,7 @@ require_in "ai/procedures/write-checkpoint.md" '# PROCEDURE WRITE-CHECKPOINT: Wh
 require_in "ai/procedures/run-peer-review.md" '# PROCEDURE RUN-PEER-REVIEW: When the user says "peer review"' "PROCEDURE RUN-PEER-REVIEW anchor missing in ai/procedures/run-peer-review.md."
 require_in "ai/procedures/post-compaction-recovery.md" '# PROCEDURE POST-COMPACTION-RECOVERY:' "PROCEDURE POST-COMPACTION-RECOVERY anchor missing in ai/procedures/post-compaction-recovery.md."
 require_in "ai/procedures/create-backup.md" '# PROCEDURE CREATE-BACKUP: When the user says "backup ai"' "PROCEDURE CREATE-BACKUP anchor missing in ai/procedures/create-backup.md."
+require_in "ai/procedures/restore-ai.md" '# PROCEDURE RESTORE-AI:' "PROCEDURE RESTORE-AI anchor missing in ai/procedures/restore-ai.md."
 require_in "ai/procedures/examine-codebase.md" '# PROCEDURE EXAMINE-CODEBASE: When the user says' "PROCEDURE EXAMINE-CODEBASE anchor missing in ai/procedures/examine-codebase.md."
 require_in "ai/procedures/manage-issues.md" '# PROCEDURE MANAGE-ISSUES:' "PROCEDURE MANAGE-ISSUES anchor missing in ai/procedures/manage-issues.md."
 require_in "ai/procedures/implement-plan.md" '# PROCEDURE IMPLEMENT-PLAN:' "PROCEDURE IMPLEMENT-PLAN anchor missing in ai/procedures/implement-plan.md."

@@ -557,8 +557,8 @@ The claims are inspectable.
 
 ## The repository is the proof
 
-- It has 26 policies, 16 procedures, and 55 triggers.
-- It has 35 tests, 18 user-facing docs, and hundreds of review reports.
+- It has 26 policies, 17 procedures, and 57 triggers.
+- It has 36 tests, 18 user-facing docs, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 
@@ -853,6 +853,7 @@ State, knowledge, and settings.
 Backup, recovery, token, and meta.
 
 - **create-backup**: `"backup ai"` writes a timestamped archive to `~/.ai/backups/`.
+- **restore-ai**: `"restore ai"` inspects archive age and entries, warns if stale, and restores missing files by default after confirmation.
 - **post-compaction-recovery**: the manual reload you run after a summary; no harness hook currently fires it.
 - **validate-protocol**: the 8-step validator for the protocol tree.
 - **Lint**: markdownlint and shellcheck on the changed files.

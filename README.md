@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.12.6 (2026-12-04).** Both sync scripts now keep legacy `team-knowledge` and `lessons` backups in separate subdirectories so same-named files never overwrite each other. Read the announcement: [docs/announcements/v7.12.6.md](docs/announcements/v7.12.6.md). |
+| **v7.13.0 (2026-12-07).** Added `"restore ai"` to inspect backup age and recover missing project AI files safely, and rewrote the README and slide deck around Day-1 pain, the five-minute solution, and daily usage. Read the announcement: [docs/announcements/v7.13.0.md](docs/announcements/v7.13.0.md). |
 
 # Simple AI Workflow
 
@@ -35,12 +35,16 @@ Starting with an AI assistant from scratch creates the same friction every time:
 
 ## The solution
 
-Enter Simple-AI-Workflow. It gets you up and running in five minutes instead of days or weeks because every policy, procedure, guardrail, and file shape is already defined.
+I built Simple AI Workflow so you can start working with an AI assistant in five minutes instead of spending days or weeks writing setup prompts. Every policy, procedure, guardrail, and file shape is already written and ready to load.
 
-- **One personal folder (`~/.ai/`):** Keep one `user-settings.md` with basic facts about you and the tools on your machine.
-- **One project or customer file (`ai-customization.md`):** Run `sync --init --role <slug>` in your project or customer root, adjust under five configuration lines, and pick the roles (expertise) the AI should use there.
-- **Ready from minute one:** All guardrails and workflows are already in place. If you configure a team knowledge repo, `load context` checks it at every session start.
-- **Think before building:** Use `brainstorm` to open options before a design exists, and `grill me` to pressure-test decisions before writing code.
+Here is how the pieces fit together:
+
+- **One personal folder (`~/.ai/`):** Keep a single `user-settings.md` file with basic facts about yourself and the CLI tools installed on your computer.
+- **One project or customer file (`ai-customization.md`):** Run `sync --init --role <slug>` in your project or customer root, adjust under five lines of configuration, and pick the roles (expertise) you want the AI to follow there.
+- **Guardrails from minute one:** Because the workflow policies and procedures already live in your central clone, your project is ready for real work immediately. If your team shares a knowledge repository, `load context` checks it at the start of every session.
+- **Think before you build:** Before writing a single line of code, use `brainstorm` to open up options when no design exists yet, and use `grill me` to challenge assumptions one decision at a time.
+
+Once initialized, every session follows the same repeatable loop:
 
 ```text
 You: "load context using AGENTS.md protocol"
@@ -56,58 +60,64 @@ You: "checkpoint"
 AI:  the three state files, daily diary, and knowledge review.
 ```
 
-The full command list is in the [workflow guide](docs/workflow-guide.md#25-common-instructions).
+You can find the full command list in the [workflow guide](docs/workflow-guide.md#25-common-instructions).
 
 ## Quick start
 
-1. Clone this repository to a central path, for example `~/Projects/Simple-AI-Workflow`.
-2. Create your user folders: `mkdir -p "$HOME/.ai/settings" "$HOME/.ai/knowledge" "$HOME/.ai/skills" "$HOME/.ai/backups"`.
+Follow these seven steps once to wire up a new project or customer directory:
+
+1. Clone this repository to a central location on your machine, for example `~/Projects/Simple-AI-Workflow`.
+2. Create your personal folders: `mkdir -p "$HOME/.ai/settings" "$HOME/.ai/knowledge" "$HOME/.ai/skills" "$HOME/.ai/backups"`.
 3. Create `$HOME/.ai/settings/user-settings.md` with basic info about you and your local tools (see [user settings](docs/user-settings.md)).
-4. Pick a project or customer folder and initialize it from the clone: `./support-files/sync-agents-md.sh --init --target-path <dir> --role <slug>` (run `--list-presets` to see roles, or see [setup](docs/setup.md) for Windows and manual copy steps).
-5. Adjust `ai-customization.md` in that root (usually zero to four lines for compliance, merge mode, or team keys).
+4. Pick a project or customer folder and initialize it from the clone: `./support-files/sync-agents-md.sh --init --target-path <dir> --role <slug>` (run `--list-presets` to see available roles, or see [setup](docs/setup.md) for Windows commands and manual steps).
+5. Adjust `ai-customization.md` in that root if needed (usually zero to four lines for compliance, merge mode, or team keys).
 6. Open the directory in VS Code and run `"bootstrap using AGENTS.md protocol"`.
-7. Start each session with `"load context using AGENTS.md protocol"`.
+7. Start every session after that with `"load context using AGENTS.md protocol"`.
 
-The full phrase matters: a bare `"load context"` reads the assistant's own memory, not `AGENTS.md`. Upgrading from v7.6 or earlier? See the [v7.7.0 migration map](docs/announcements/v7.7.0.md#migration-map) and [setup](docs/setup.md#updating-an-existing-project).
+Note: always type the full load phrase. A bare `"load context"` reads the assistant's own hidden memory instead of `AGENTS.md`.
 
-The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. This page describes the protocol. The protocol modules (`AGENTS.md`, the policies, and the procedures) are authoritative.
+Remember: a typical work cycle is file an issue, plan it, implement the approved plan, and checkpoint. Asking to file a ticket never starts planning on its own. When you later say `"implement the plan"`, that request counts as your approval for the branch, commits, push, and the close steps listed in the plan's `## Close Sequence` (such as merging to trunk, tagging, and releasing).
+
+Upgrading from v7.6 or earlier? Follow the [v7.7.0 migration map](docs/announcements/v7.7.0.md#migration-map) and [setup](docs/setup.md#updating-an-existing-project).
+
+This page explains the workflow in plain language; the protocol files (`AGENTS.md`, the policies, and the procedures) are the authoritative rules.
 
 ## What you get
 
 ### Setup
 
-- Bootstrap, `sync --init --role`, `ai-customization.md`, and git identity so the assistant knows your rules from turn one.
-- See [setup](docs/setup.md) and the [customization guide](docs/ai-customization-guide.md).
+- Bootstrap, `sync --init --role`, `ai-customization.md`, and git identity setup give the assistant your rules and identity from the very first turn.
+- Read [setup](docs/setup.md) and the [customization guide](docs/ai-customization-guide.md) to tailor a project.
 
 ### Daily loop
 
-- Load context, brainstorm or grill, plan the issue, implement the plan, peer review, and checkpoint in the same order every time.
-- See the [workflow guide](docs/workflow-guide.md).
+- Every task follows the same order: load context, brainstorm or grill, plan the issue, implement the plan, run peer review, and checkpoint.
+- Checkpointing often saves your progress, diary, and lessons before the session grows too long. See the [workflow guide](docs/workflow-guide.md).
 
 ### Memory
 
-- Three state files (`ai/state/`), project and user knowledge (`knowledge/`), handoffs, and daily checkpoints so the next session picks up cleanly.
+- Three state files (`ai/state/`), project and user knowledge (`knowledge/`), handoffs, and daily checkpoints carry your context cleanly from one session to the next.
 - Knowledge files follow one flat shape; see [knowledge standards](docs/workflow-guide.md#23-knowledge-file-standards-and-repair).
 
 ### Quality
 
-- Codebase examination, design docs, TDD, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)).
+- Codebase examination, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
 - Commands: `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
 
 ### Delivery
 
-- Local or external tickets, merge policy (`direct` or `pr`), branch gating, and outbound content scrub before anything leaves the project.
+- Track work in local files or your external tracker, choose `direct` or `pr` merge mode, keep main/master branch-gated, and scrub outbound text before anything leaves the project.
 - Commands: `"file an issue: <summary>"`, `"list issues"`, `"close issue <file or #N>"`.
 
 ### Maintenance
 
-- Repair state or knowledge files (run repairs outside focus time on a lower-cost model), back up `ai/`, recover manually after compaction, validate, and lint.
-- Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"run post-compaction recovery procedure"`.
+- Keep your stores healthy over months of work: repair state or knowledge files (run repairs outside focus time on a lower-cost model), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
+- Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"restore ai"`, `"run post-compaction recovery procedure"`.
 
 ### Team
 
-- Optional shared Git repo with `knowledge/` and `skills/` (`Team AI Directory` and `Team AI Knowledge Repository` in `ai-customization.md`).
-- A one-reviewer PR gate is the trust boundary; contribute lessons with `"update team knowledge"`. See [v7.1.0](docs/announcements/v7.1.0.md) and [v7.2.0](docs/announcements/v7.2.0.md).
+- Teams can share an optional Git repository with `knowledge/` and `skills/` by setting `Team AI Directory` and `Team AI Knowledge Repository` in `ai-customization.md`.
+- A one-reviewer PR gate is the trust boundary; contribute a lesson with `"update team knowledge"`. See [v7.1.0](docs/announcements/v7.1.0.md) and [v7.2.0](docs/announcements/v7.2.0.md).
 
 ## What it is not
 
@@ -153,4 +163,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 26 policies and 16 procedures are the fixed background. The 55 triggers in v7.12.2 include no temporary aliases.
+The 26 policies and 17 procedures are the fixed background. The 57 triggers in v7.13.0 include no temporary aliases.

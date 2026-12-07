@@ -65,3 +65,8 @@ The target directory may contain other files and subdirectories. Init refuses wh
 5. Run `"repair knowledge files"` once in each project; add `global` for the global store. The repair can use a lot of tokens: run it outside your focus time and on a lower-cost model.
 
 The sync script updates `AGENTS.md`, checks or creates `ai-customization.md`, adds `## Merge Policy` when it is missing, and migrates the state layout. Sync does not create `AGENTS.md` for a new project; use `--init` for that. The sync script does not copy skills.
+
+## Restoring from a Backup
+
+- To recover accidentally deleted project AI files, run `"restore ai"` in your project directory. It locates the latest matching archive in `<User AI Directory>/backups/`, warns if the backup is older than 24 hours or older than live workspace state, checks entries before unpacking, and restores missing files by default after confirmation.
+- When moving to a new computer, copy your `<User AI Directory>` (`~/.ai/`) and project folders, clone `Simple-AI-Workflow`, and update `Workflow AI Directory` in `ai-customization.md` if the clone path changed.
