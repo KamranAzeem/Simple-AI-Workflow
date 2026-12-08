@@ -24,3 +24,7 @@ Acceptance criteria:
 
 - A policy defines when it activates and the ordered workflow (upgrade, then refactor; test baseline; small steps).
 - Validator stays green; docs updated where they enumerate policies.
+
+---
+2026-12-08
+Plan: `ai/plans/refactoring-and-upgrading-policy.md` (`APPROVED`, `review-34`).
