@@ -29,3 +29,6 @@ Audit and define clear shapes (or document deliberate exemptions) for currently 
 
 - Every workflow-managed item listed in Scope has either an explicit normative template/shape in its owning policy/knowledge standard or a documented freeform exemption.
 - Existing files and validators remain green (`validate-protocol.sh`, `validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh`).
+
+---
+2026-12-08: Grilling Round 1 settled the four remaining items (coordination board template in `ai-policy-handoff.md` with common pointer and bootstrap usage; `tickets/*.md` dedicated status-shadow shape exempt from standard knowledge headers; lightweight flat-bullet `manifest.md` one-run receipt compatible with future scoped repair with zero delta files; `ai/notes/` and `ai/pending/` freeform exemptions plus `release-practices.md` announcement skeleton; `v7.18.2` PATCH release). Security/compliance waivers (`v7.16.0`) and codebase maps plus refactor changelogs (`v7.18.0`, `v7.18.1`) already shipped on `master` and are dropped from scope. Plan drafted at `ai/plans/define-shapes-for-unstructured-workflow-items.md`.
