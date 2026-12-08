@@ -156,3 +156,5 @@
 [2026-12-08] Processed `notes.md` into 6 open issues, delivered dedicated PR/issue triage sections in README, guide, and 80-slide deck, and closed `triage-features-docs-and-slides.md` (`review-07` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Removed wave-surfer lines from Slide 1, added `About me` Slide 2 with `docs/slides/assets/kamran-azeem.jpg` and `.about-slide` CSS, rebuilt HTML (`81` slides, `0` overflow), and approved (`review-08` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified Slide 1 cleanup and `About me` Slide 2 post-merge on trunk (`6c08165`): validator `8/8`, `81` slides `0` overflow, suite `38/38`. Diary: 2026-12-08.
+[2026-12-08] Ran post-compaction recovery, filed `reduce-repair-state-and-knowledge-time-and-token-cost.md`, and drafted/approved plan for `peer-review-pipeline-blast-radius-and-testing-gaps.md` (`review-10` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Updated `ai-policy-code-review.md` and `run-peer-review.md` (pipeline impact, caller blast radius, `Testing`, provider CLIs, waivers), added `tests/test-peer-review-policy.sh` (`39/39`), `v7.16.0` docs/ADR, and closed ticket (`review-12` `APPROVED`). Diary: 2026-12-08.

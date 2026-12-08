@@ -20,14 +20,13 @@
 - Migrate the live User AI Directory with a dry run, then the real sync.
 - Plan the young learner policy after folding the locked design into the ticket; Linux first, Windows later. `ai/issues/open/young-learner-programming-teacher-policy.md`
 - Decide next step for protected-spec-paths ticket: reconcile design conflicts, re-scope, or grill. `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`
-- Reduce the time and token cost of `repair state files` and `repair knowledge files`; users report an hour-plus run and heavy quota use. File a ticket first.
+- Reduce the time and token cost of `repair state files` and `repair knowledge files`; users report an hour-plus run and heavy quota use. `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`
 - Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
 - Remove remaining ceremonial heading and prose assertions from documentation tests. `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`
-- Plan and implement peer-review pipeline, blast-radius, testing, and waiver-tracking updates. `ai/issues/open/peer-review-pipeline-blast-radius-and-testing-gaps.md`
 - Plan and implement issue-management dedup, dependency, and tracker-CLI updates. `ai/issues/open/issue-management-dedup-dependencies-and-tracker-cli.md`
 - Plan and implement codebase-examination map refresh and CI-entrypoint updates. `ai/issues/open/codebase-examination-map-refresh-and-ci-entrypoints.md`
 - Plan and implement thinking-modes contradiction re-ask and interactive-mode guard. `ai/issues/open/thinking-modes-contradiction-reask-and-interactive-mode-guard.md`

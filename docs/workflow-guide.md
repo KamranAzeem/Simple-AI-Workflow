@@ -246,10 +246,10 @@ The AI immediately switches to a **Strict Peer Reviewer** role. It does not writ
 ### How it works
 
 1. The AI reads the code-review policy (`ai-policy-code-review.md`) from the **Workflow AI Policies Directory** for its reviewer role definition.
-2. For a named PR, it first fetches the latest remote refs, resolves the PR's source and target branches, and diffs source against target, not the local working tree.
+2. For a named PR, it first fetches the latest remote refs, resolves the PR's source and target branches, and diffs source against target, not the local working tree. When an authenticated provider CLI (`gh`, `glab`, `az`) is available, it also inspects read-only the PR description against linked ticket acceptance criteria, merge conflicts, live CI check runs, and existing review threads.
 3. It scans the diffed files (PR review) or the files you specify (general review), or the entire repository by default (excluding `ai/`, `tmp/`, and dependency directories).
 4. When the reviewed file is read by an AI (`AGENTS.md`, policy files, handoff templates), it also checks agent readability: hierarchy, completion criteria, leading words, negation, sediment, and sprawl.
-5. It does not stop at the diff: it examines the full file or module the change touches, checks live or runtime state when tooling allows, and states plainly what it did not check.
+5. It does not stop at the diff: it examines the full file or module the change touches, searches untouched files for caller and consumer blast radius when symbols, paths, or configs change, evaluates CI/CD pipeline impact, verifies the `Testing` dimension and `Security` plus `## Required Compliance` rules (never silently waiving POC projects), checks live or runtime state when tooling allows, and states plainly what it did not check.
 6. It saves a structured report to `ai/code-review-reports/YYYY-MM-DD_HH-MM_review-NN.md`.
 7. The report ends with a clear verdict: **APPROVED** or **CHANGES REQUESTED**.
 
@@ -277,11 +277,12 @@ Before running `"PR review"` on a repository with several open pull requests, sa
 
 ### Report structure
 
-- **Critical**: blocks commit (security, data loss, broken functionality)
-- **Major**: fix before commit (policy violations, logic errors)
+- **Critical**: blocks commit (security, data loss, broken functionality, broken core build or release gates)
+- **Major**: fix before commit (policy violations, logic errors, broken callers, broken CI configs or selectors)
 - **Minor**: fix before approval.
 - **Suggestions**: optional improvements
-- **Not Checked**: what was out of scope or not verified (other files, live telemetry, and so on), stated plainly rather than omitted
+- **Accepted Risks / Waivers**: explicit user-approved POC/test exemptions or production security/compliance waivers (project context, waived rule, rationale, date, follow-up/expiry), or `None.`
+- **Not Checked**: what was out of scope or not verified (other files, external consumers, live CI or telemetry, and so on), stated plainly rather than omitted
 - **Verdict**: APPROVED or CHANGES REQUESTED
 
 Every Critical, Major, and Minor finding blocks approval. Suggestion stays optional, and the gate has no cap and no demotion.

@@ -590,7 +590,7 @@ The claims are inspectable.
 ## The repository is the proof
 
 - It has 27 policies, 19 procedures, and 64 triggers.
-- It has 38 tests, 18 user-facing docs, and hundreds of review reports.
+- It has 39 tests, 18 user-facing docs, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 

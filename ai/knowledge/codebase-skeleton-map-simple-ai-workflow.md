@@ -52,11 +52,12 @@
 ### Plan-quality surface
 
 - `ai/policies/ai-policy-issue-management.md`: the `### Plan` rules, the `## Close Sequence` requirement, the uniform Critical, Major, and Minor gate, and the work-item invariants.
-- `ai/policies/ai-policy-code-review.md`: the reviewer role, the Critical/Major/Minor/Suggestion severity scale, and the procedural-completeness dimension.
+- `ai/policies/ai-policy-code-review.md`: the reviewer role, the Critical/Major/Minor/Suggestion severity scale, caller blast radius, CI/CD pipeline impact, the `Testing` and procedural-completeness dimensions, and explicit `Accepted Risks / Waivers` tracking.
 - `ai/policies/ai-policy-design-docs.md`: the proportional-depth rule.
 - `ai/procedures/manage-issues.md`, `implement-plan.md`, `create-handoff.md`: the enforcement points that cite the blocking review gate.
 - `docs/workflow-guide.md`: the user-facing plan, review, and close-sequence descriptions.
 - `tests/test-issue-policy.sh`: the existing issue/plan/close-sequence assertions. Extend it to avoid a new test count.
+- `tests/test-peer-review-policy.sh`: the pipeline impact, caller blast radius, `Testing` dimension, provider CLI metadata, and waiver-tracking assertions.
 - `tests/test-docs-audit.sh`: the docs assertions, including the two-step approval sentence.
 - `design-docs/protocol-decisions.md`: the ADR store for the plan-quality and review-sequencing changes.
 - The code-review policy owns a uniform Critical, Major, and Minor gate; the implementation is live.

@@ -272,6 +272,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-07: Restore ai inspects backup age and restores missing files by default
 - 2026-12-08: PR triage uses a shared trigger policy and read-only provider CLIs
 - 2026-12-08: Issue triage combines local and upstream open tickets read-only
+- 2026-12-08: Peer review checks pipeline impact, caller blast radius, testing, and explicit waivers
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1942,3 +1943,11 @@ Consequences: the policy count moves from 26 to 27, the procedure count moves fr
 Context: backlogs span both local `ai/issues/open/` files and external trackers, so a companion procedure to PR triage is needed without duplicating the shared triage policy or requiring full codebase examination.
 
 Consequences: the procedure count moves from 18 to 19, the module count moves from 45 to 46, and the trigger count moves from 62 to 64. `ai-policy-triage.md` adds `PROCEDURE TRIAGE-ISSUES` to `## References`, `support-files/validate-protocol.sh` anchors `# PROCEDURE TRIAGE-ISSUES:`, and `tests/test-triage-issues.sh` pins the contract. The release is v7.15.0, MINOR.
+
+## 2026-12-08: Peer review checks pipeline impact, caller blast radius, testing, and explicit waivers
+
+`ai-policy-code-review.md` and `ai/procedures/run-peer-review.md` add four substantive review guarantees without changing `AGENTS.md`: searching untouched repository files for caller and consumer blast radius when symbols, paths, or configuration keys change; evaluating CI/CD pipeline impact across workflow/container/runner definitions and modified scripts, paths, permissions, or selectors (classifying broken core gates as Critical and broken CI configs/selectors as Major); adding an eighth `Testing` dimension; querying configured provider CLIs (`gh`, `glab`, `az`) read-only during PR reviews for linked ticket acceptance criteria, merge conflicts, live CI check runs, and existing review threads with a clean fallback to `git` and `## Not Checked`; and requiring explicit user-approved security or `## Required Compliance` waivers (POC/test exemptions or accepted production risks) to be documented in `# Peer Review Report` under `## Accepted Risks / Waivers` (`None.` when empty) and persisted in `ai/knowledge/` or the ticket or plan risks.
+
+Context: peer review previously checked the diff, the touched file, live state, and telemetry, but could miss downstream callers, broken CI/CD pipelines, missing or weakened tests, PR metadata/thread context, and silent POC security waivers.
+
+Consequences: policy, procedure, and trigger counts stay 27, 19, and 64; `tests/test-peer-review-policy.sh` brings the suite to 39 scripts and pins the new checks and mock `gh` PR metadata behavior; `ai-policy-code-review.md` preserves all existing blocking-gate anchors; the release is v7.16.0, MINOR.

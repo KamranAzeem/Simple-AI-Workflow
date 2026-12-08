@@ -14,18 +14,18 @@
 
 ## Current Status
 
-- **Milestone**: v7.15.0 live (`351e14b`); PR triage (`v7.14.0`) and issue triage (`v7.15.0`) published.
-- **Validation**: validator 8/8; suite 38/38; audit 81/0; index 27/19/64; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Milestone**: v7.16.0 prepared (v7.15.0 live); peer-review pipeline, blast-radius, testing, and waiver updates ready on branch.
+- **Validation**: validator 8/8; suite 39/39; audit 81/0; index 27/19/64; markdownlint 0 (changed files); shellcheck 0 (`test-peer-review-policy.sh`); `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 11 open, 0 in-progress, 172 closed; GitHub #14 is closed.
-- **Release**: v7.15.0 is live; the announcement and README banner are published.
+- **Issues**: 11 open, 0 in-progress, 173 closed; GitHub #14 is closed.
+- **Release**: v7.16.0 is prepared; announcement and README banner updated on branch.
 
 ## Active Working Context
 
-- **Objective**: triage and plan open improvement issues (`peer-review`, `issue-management`, `codebase-examination`, `thinking-modes`, `unstructured-shapes`) and existing open backlog.
+- **Objective**: ship `v7.16.0` (peer-review updates), then triage/plan remaining open issues (`issue-management`, `codebase-examination`, `thinking-modes`, `unstructured-shapes`, `reduce-repair-state-and-knowledge-time-and-token-cost`).
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
-- **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
+- **Repair cost**: end users report heavy token use and slow repairs; ticket filed at `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.

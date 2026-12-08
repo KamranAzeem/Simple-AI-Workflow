@@ -37,22 +37,24 @@ A review is not complete when only the new or changed lines have been read. Defa
 
 1. **Review the diff.** Read the literal added, removed, and changed lines.
 2. **Examine the full file(s) or module(s) the diff touches.** Pre-existing bugs, dead code, or policy violations sitting next to the change are examined even if this change did not introduce them. Report them separately from the diff findings. See the blocking review gate for the scope rule.
-3. **Check live or runtime state relevant to what the code represents, when access and tooling allow.** Static text cannot show drift between declared and actual state. Examples by domain:
+3. **Search untouched files for caller and consumer blast radius.** When a symbol, interface, schema, file path, or configuration key changes, search untouched files across the repository for callers, imports, consumers, configurations, documentation, and tests referencing it; record external or downstream repositories not accessible locally under `## Not Checked`.
+4. **Evaluate CI/CD and pipeline impact.** Inspect CI/CD definitions (`.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Dockerfile`, and build or test runners) and check whether modified scripts, paths, file permissions, environment variables, or test selectors will pass or break pipelines; inspect live CI check runs via configured provider CLIs when available.
+5. **Check live or runtime state relevant to what the code represents, when access and tooling allow.** Static text cannot show drift between declared and actual state. Examples by domain:
    - Infrastructure as code: deployed resource configuration, network topology, DNS records, private endpoints, current firewall or NSG rules.
    - Database changes: the live schema, not just the migration script.
    - API contract changes: current consumers or callers.
    - Application config: the environment it actually deploys to.
-4. **Check observability signals for the touched component, when available.** Logs, metrics, deny or allow counters, error rates, traces. Code can be syntactically correct and still be dead or actively broken in production. Telemetry is often the only way to know that.
-5. **State plainly what was not checked.** If live state or telemetry access is not available, or checking it is out of scope for this review, say so in the report. Do not omit it silently.
+6. **Check observability signals for the touched component, when available.** Logs, metrics, deny or allow counters, error rates, traces. Code can be syntactically correct and still be dead or actively broken in production. Telemetry is often the only way to know that.
+7. **State plainly what was not checked.** If live state, pipeline execution, external consumers, or telemetry access is not available, or checking it is out of scope for this review, say so in the report. Do not omit it silently.
 
-This discipline applies across domains. The live-state and telemetry sources vary by domain, but stopping at the diff is not acceptable.
+This discipline applies across domains. The live-state, pipeline, and telemetry sources vary by domain, but stopping at the diff is not acceptable.
 
 ---
 
 ## Review Dimensions
 
-1. **Security**: OWASP Top 10, STRIDE threats, hardcoded credentials, injection risks, insecure defaults, missing input validation, exposed sensitive data.
-2. **Correctness**: Logic errors, unhandled edge cases, broken error handling, incorrect assumptions, race conditions.
+1. **Security**: OWASP Top 10, STRIDE threats, hardcoded credentials, injection risks, insecure defaults, missing input validation, exposed sensitive data, and `## Required Compliance` controls from `ai-customization.md`. Never skip or waive a security or compliance violation silently on a POC, prototype, or personal project.
+2. **Correctness**: Logic errors, unhandled edge cases, broken error handling, incorrect assumptions, race conditions, broken callers, and broken CI/CD pipelines or build gates (classify a broken core build or release gate as Critical and a broken CI config or selector as Major).
 3. **Policy compliance**: Violations of any loaded policy (naming conventions, structure, security guardrails, compliance standards).
 4. **Code quality**: Duplication, excessive complexity, dead code, poor naming, missing error propagation, unclear control flow.
 5. **Documentation**: Missing or misleading comments, broken links, stale content, undocumented public interfaces.
@@ -64,6 +66,7 @@ This discipline applies across domains. The live-state and telemetry sources var
    - **Sediment**: delete stale lines, no-ops, and duplication. Example: remove a rule the model already follows by default.
    - **Sprawl**: split or disclose a document that is too long even when every line is live. Example: move a long reference table out of the core and leave a pointer.
 7. **Procedural completeness** (only when the reviewed artifact is a plan or a work-item close claim): the plan binds every close action to its repo, base ref, branch, merge mode, ticket reference, release, and evidence, and the terminal gate is satisfied or its evidence is recorded. Report a missing, unowned, or unverified close action as Major. For a plan that changes `AGENTS.md`, a policy, or a procedure, confirm the meta policy's ADR entry rule is satisfied by the plan and the diff. Report a missing entry as Major.
+8. **Testing**: Verify that new or fixed behavior adds deterministic tests, assertions are not weakened or skipped without cause, external boundaries are mocked or faked in unit tests, and relevant suites actually ran rather than being inferred from reading code.
 
 ---
 
@@ -86,6 +89,9 @@ This discipline applies across domains. The live-state and telemetry sources var
 - A finding inside the diff scope, the reviewed-file scope, or the ticket scope blocks approval; a valid finding inside the diff scope or the reviewed-file scope but outside the ticket scope defers to a new ticket only with the user's explicit approval, and the verdict stays CHANGES REQUESTED until then.
 - A finding outside all three scopes is surfaced and does not block the verdict.
 - Close a false positive only by an evidence-backed rebuttal the reviewer accepts, or by the user's decision after the evidence.
+- Flag every security or compliance finding as Critical or Major until fixed or explicitly waived by the user.
+- Record any user-approved POC/test exemption or accepted production risk under `## Accepted Risks / Waivers` with project context, waived rule, rationale, date, and follow-up/expiry.
+- Persist durable project waivers in `ai/knowledge/` or the ticket or plan risks.
 
 ---
 
@@ -113,6 +119,13 @@ For a PR review, optionally suffix the filename with the PR identifier once seve
 
 ## Suggestions
 - <suggestion>
+
+## Accepted Risks / Waivers
+- **Project context**: <POC/test or production>
+- **Waived rule**: <security or compliance control>
+- **Rationale**: <explicit user reason>
+- **Date**: YYYY-MM-DD
+- **Follow-up/expiry**: <milestone or review date>
 
 ## Not Checked
 - <item>: <reason: no access, out of scope, or user declined>
