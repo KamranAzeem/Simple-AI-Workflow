@@ -11,9 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-23] Closed the slide deck ticket on the Markdown scope: 52 slides, review-93 ... Diary: 2026-11-26.
-[2026-11-23] Delivered the slide deck refresh: the 52-slide Markdown deck, 25 SVGs, ... Diary: 2026-11-26.
-[2026-11-23] Filed three follow-up tickets: presentation policy, sync-script --init ... Diary: 2026-11-26.
 [2026-11-24] Delivered the post-compaction manual fix across the procedure, always-on rule, guide, slides, setup, comparison, README, and knowledge note. Full text in the 2026-11-25 diary.
 [2026-11-24] Closed the ticket with the plan attached; review-94 CHANGES REQUESTED, review-95 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
 [2026-11-24] Released v7.2.1 and published the GitHub Release; the announcement and README banner are live.
@@ -149,3 +146,6 @@
 [2026-12-07] Verified post-merge README and slide-deck restructure on trunk: protocol validator 8/8, 75-slide audit 0 overflow, and 35-script suite passed. Diary: 2026-12-07.
 [2026-12-07] Added backup pain and solution slides (77 slides, 0 overflow), filed `ai/issues/open/restore-ai-backup-procedure.md`, and verified post-merge on trunk (`review-234` `APPROVED`). Diary: 2026-12-07.
 [2026-12-07] Implemented `PROCEDURE RESTORE-AI`, rewrote `README.md` in user voice, added `tests/test-restore-ai.sh` and ADR, verified on Linux and `win11`, prepared `v7.13.0`, and closed ticket (`review-238` `APPROVED`). Diary: 2026-12-07.
+[2026-12-07] Shipped `v7.13.0` on trunk, published the GitHub Release, and recorded the `win11` keep-running, ARP lookup, and WinRM chunked-upload lesson in User Knowledge. Diary: 2026-12-07.
+[2026-12-08] Processed `ai/notes/notes.md`, filed `pr-triage-procedure-and-policy.md` and `issue-triage-procedure.md`, cleared `notes.md`, and grilled all triage decisions. Diary: 2026-12-08.
+[2026-12-08] Evaluated peer review, issue management, and codebase examination for non-ceremonial gaps (pipeline/blast-radius/testing, dedup/deps/tracker CLI, map refresh/CI entrypoints). Diary: 2026-12-08.

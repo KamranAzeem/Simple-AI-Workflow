@@ -14,15 +14,16 @@
 
 ## Current Status
 
-- **Milestone**: v7.13.0 prepared; `PROCEDURE RESTORE-AI` implemented and `README.md` rewritten in user voice.
+- **Milestone**: v7.13.0 live; `PROCEDURE RESTORE-AI` and `README.md` voice rewrite shipped.
 - **Validation**: validator 8/8; suite 36/36; audit 77/0; index 26/17/57; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open, 0 in-progress, 169 closed; GitHub #14 is closed.
-- **Release**: v7.13.0 prepared; announcement and README banner are ready for tagging and publication.
+- **Issues**: 8 open, 0 in-progress, 169 closed; GitHub #14 is closed.
+- **Release**: v7.13.0 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: triage `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`, decide artifact retention, evaluate `Test-BoundedPath`, and resume young-learner, protected-spec-paths, and downstream sync.
+- **Objective**: plan `pr-triage-procedure-and-policy.md` (`v7.14.0`) and `issue-triage-procedure.md` (`v7.15.0`), decide on the 3 gap issues, and keep existing open backlog queued.
+- **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
