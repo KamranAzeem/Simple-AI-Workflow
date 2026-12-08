@@ -80,6 +80,16 @@ What happens when you start with an AI assistant from scratch.
 
 ---
 
+## Backlogs hide security fixes, dependencies, and stale work
+
+- Open PRs pile up without dependency order, so reviewers waste time on blocked or superseded changes.
+- Security fixes sit buried when labels are missing or priorities are unset.
+- Issues split across local folders and upstream trackers (`gh`, `glab`, `az`) lose track of what is already fixed or stale.
+
+<!-- Speaker notes: In an active repository, picking the next PR or issue by guesswork burns review cycles on stale, blocked, or superseded work while real security fixes wait. -->
+
+---
+
 ## The hidden cost is days to weeks lost
 
 - You cannot work confidently, securely, effectively, efficiently, and uniformly from day one.
@@ -143,6 +153,16 @@ Enter Simple-AI-Workflow. Ready in five minutes instead of days or weeks.
 - **Knowledge stores and new PCs**: cross-project knowledge and skills live in `~/.ai/` (`~/.ai/knowledge/`, `~/.ai/skills/`); periodically back up `~/.ai/` to a safe location and copy it plus your projects when moving computers.
 
 <!-- Speaker notes: Project state is archived with "backup ai" and recovered with "restore ai". Keeping cross-project knowledge and skills under ~/.ai/ gives you one personal folder to back up and copy between machines. -->
+
+---
+
+## Triage PRs and open issues before you review or plan
+
+- **`"triage prs"` / `"triage issues"`**: queries configured host CLIs (`gh`, `glab`, `az`) and local `ai/issues/open/` read-only, capped at 30 items.
+- **Targeted checks and ranking**: checks touched files and trunk history, then orders security fixes and blocking prerequisites ahead of priority and size (`S`/`M`/`L`/`XL`).
+- **Bulleted reports in `ai/artifacts/`**: separates Draft PRs, flags stale (30d PR / 90d issue), superseded, obsolete, or invalid items, and picks the top item to review or plan next.
+
+<!-- Speaker notes: Triage uses targeted checks instead of a full codebase examination, never modifies remote PRs or tickets, and writes a predictable bulleted report to ai/artifacts/. -->
 
 ---
 
@@ -647,6 +667,16 @@ Day-to-day operations in practice.
 - **`"plan the issue <file or #N>"`**: writes `ai/plans/<slug>.md` with evidence, ADRs, acceptance criteria, and automatic peer review.
 
 <!-- Speaker notes: Screenshot slot: open ticket draft, grilling round with recommended answer, and an APPROVED plan. -->
+
+---
+
+## Triage open PRs and issues in one ordered queue
+
+- **`"triage prs"`**: inspects open PRs read-only via `gh`/`glab`/`az` and tells you which unblocked PR to `"PR review"` first.
+- **`"triage issues"`**: ranks local `ai/issues/open/` and upstream issues together (with `in-progress/` as dependency context) and points to `"plan the issue"`.
+- **Output**: writes a timestamped bulleted report to `ai/artifacts/` with dependencies nested below each dependent item.
+
+<!-- Speaker notes: Screenshot slot: PR triage and issue triage bulleted reports in ai/artifacts/ showing security-first and dependency-ordered output. -->
 
 ---
 

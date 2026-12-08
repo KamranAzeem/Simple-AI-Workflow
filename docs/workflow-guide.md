@@ -273,9 +273,7 @@ Say `"done reviewing"`, get an **APPROVED** verdict, make a commit, or, for a PR
 
 ### Triaging multiple open pull requests
 
-Before running `"PR review"` on a repo with several open pull requests, say `"triage prs"` (or `"triage pull requests"`, `"triage mrs"`, `"triage merge requests"`). The `triage-prs` procedure loads `ai-policy-triage.md`, queries your configured upstream provider CLI (`gh`, `glab`, or `az`) read-only (capped at 30 open PRs), checks touched files, recent trunk history, and any existing skeleton map, and writes a bulleted report to `ai/artifacts/YYYY-MM-DD_HH-MM_pr-triage.md`.
-
-The report orders PRs by verified security fixes, blocking dependencies (prerequisites placed ahead of their dependents), priority, and value/size (`S`/`M`/`L`/`XL`), separates Draft PRs, flags stale (30+ days inactive), superseded, obsolete, or invalid PRs, and recommends which PR to review first.
+Before running `"PR review"` on a repository with several open pull requests, say `"triage prs"` (or `"triage pull requests"`, `"triage mrs"`, `"triage merge requests"`). It uses your configured upstream CLI read-only, orders security fixes and blocking prerequisites first, and writes a bulleted report to `ai/artifacts/` telling you which PR to review next. See [Section 26](#26-pr-and-open-issue-triage) for the full ranking, threshold, and report details.
 
 ### Report structure
 
@@ -421,7 +419,7 @@ The implementation request is the approval for the branch, the commits, the push
 
 For `direct`, the AI squash-merges the branch to the trunk, deletes the branch, and pushes. For `pr`, it pushes the branch, opens the pull request or gives you the URL, waits for the team to merge, then pulls the trunk. The release tag follows the merge.
 
-A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local (`ai/issues/open/`) and upstream issues (`gh`, `glab`, or `az`) read-only by security, dependencies (`in-progress/` checked as context), priority, and size into `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md` before planning.
+A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local and upstream issues read-only before planning (see [Section 26](#26-pr-and-open-issue-triage)).
 
 ### Ticket, issue, or support request
 
@@ -654,5 +652,36 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Move design docs beside your code into `design-docs/` | `"migrate design docs"` |
 
 A typical cycle: file the issue, plan it when you are ready, then implement the approved plan. Each request stops when its action is done, so filing a ticket alone does not start planning. The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request.
+
+## 26. PR and Open-Issue Triage
+
+Repositories often accumulate open pull requests and open issues without a clear order for what to handle first. Security fixes sit buried when labels are unset, stacked or dependent PRs fail if merged out of order, and stale or already-resolved items waste review time. Two read-only triage commands solve this before you run `"PR review"` or `"plan the issue"`.
+
+### Triggers and scope
+
+- **PR triage**: say `"triage prs"`, `"triage pull requests"`, `"triage mrs"`, or `"triage merge requests"`. Queries your configured upstream provider CLI (`gh` for GitHub, `glab` for GitLab, `az` for Azure DevOps, or another CLI in user settings) strictly read-only. If no authenticated CLI is available, it stops clearly without guessing.
+- **Open-issue triage**: say `"triage issues"` or `"triage open issues"`. Combines local tickets in `ai/issues/open/` (`[local]`) and upstream tracker issues (`[upstream]`) into one ranked queue, while honoring optional `"local"` or `"upstream"` qualifiers. Tickets in `ai/issues/in-progress/` are checked only as dependency context and never ranked as open backlog. In combined mode, if local tickets exist and no authenticated upstream CLI is present, it triages the local tickets and notes the unavailable upstream tracker under `## Not Checked`.
+
+### Targeted checks and 30-item cap
+
+Triage does not run a full codebase examination on every call. Instead, it uses a two-pass bounded inspection capped at `30` open items (reporting the total open count when larger):
+
+1. **Pass 1 (inventory)**: reads metadata, labels, draft status, CI checks, mergeability, and changed file paths (or ticket fields and `URL` links).
+2. **Pass 2 (targeted verification)**: checks any existing `codebase-skeleton-map-*.md` in `ai/knowledge/`, recent trunk commits, and bounded diffs or referenced files for security candidates, stacked branches, overlapping changes, and already-resolved work.
+
+### Ranking order and classification
+
+Items are ranked across four tiers, with plain-English reasons instead of arbitrary numeric scores:
+
+1. **Verified security fixes**: highest priority even when no security label is set, backed by cited evidence (CVE, advisory, Dependabot or CodeQL alert, or a verified auth, injection, XSS, secret, or privilege fix).
+2. **Blocking prerequisites**: an item that unblocks a higher-ranked item moves ahead of its dependent, even when the dependent is a security fix.
+3. **Priority**: explicit priority (`P1` through `P4` or upstream priority labels).
+4. **Value and size**: higher delivered value and smaller `Size` (`S`: `<= 3` files / `<= 50` lines; `M`: `<= 10` files / `<= 250` lines; `L`: cross-module / `<= 1,000` lines; `XL`: `> 1,000` lines) with clean mergeability and passing checks.
+
+Draft PRs are grouped separately under `## Drafts (Not Ready)` unless one blocks a ready PR or fixes a verified security issue. Items are flagged as `Stale` (`30+` days inactive for PRs; `90+` days inactive for issues), `Superseded` (naming the replacement), `Obsolete` (already fixed or removed on trunk), or `Invalid` (breaking builds, CI, or basic validity).
+
+### Bulleted report output
+
+Each run writes a timestamped bulleted report (never tables) under `ai/artifacts/` (`YYYY-MM-DD_HH-MM_pr-triage.md` or `issue-triage.md`) with a metadata header, `## Recommended Next`, `## Priority Queue` (dependencies nested under each dependent item), `## Drafts (Not Ready)` (PR triage only), `## Flagged Items (Stale, Superseded, Obsolete, Invalid)`, and `## Not Checked`, then suggests `"pr review #<N>"` or `"plan the issue <path or #N>"` for the top unblocked item. Nothing is ever edited, labeled, closed, or merged during triage.
 
 This guide describes the protocol. The protocol modules (`AGENTS.md`, the policies, and the procedures) are authoritative.

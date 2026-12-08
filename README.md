@@ -101,8 +101,13 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 
 ### Quality
 
-- Codebase examination, PR triage, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
-- Commands: `"triage prs"`, `"triage issues"`, `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
+- Codebase examination, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
+- Commands: `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
+
+### Triage
+
+- Rank open pull requests (`"triage prs"`) and mixed local plus upstream issue backlogs (`"triage issues"`) read-only before reviewing or planning, using your configured provider CLIs (`gh`, `glab`, `az`).
+- Checks targeted files and trunk history, puts verified security fixes and blocking dependencies first, flags stale, superseded, obsolete, or invalid items, and writes bulleted reports to `ai/artifacts/`. See [PR and open-issue triage](docs/workflow-guide.md#26-pr-and-open-issue-triage).
 
 ### Delivery
 

@@ -27,5 +27,8 @@
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
 - Remove remaining ceremonial heading and prose assertions from documentation tests. `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`
-- File and triage gap issues for peer review (pipeline/blast-radius/testing), issue management (dedup/deps/tracker CLI), and codebase examination (map refresh/CI entrypoints).
-- Add dedicated feature sections and slides for PR triage and open-issue triage in `README.md`, `docs/workflow-guide.md`, and `docs/simple-ai-workflow-slides.md`.
+- Plan and implement peer-review pipeline, blast-radius, testing, and waiver-tracking updates. `ai/issues/open/peer-review-pipeline-blast-radius-and-testing-gaps.md`
+- Plan and implement issue-management dedup, dependency, and tracker-CLI updates. `ai/issues/open/issue-management-dedup-dependencies-and-tracker-cli.md`
+- Plan and implement codebase-examination map refresh and CI-entrypoint updates. `ai/issues/open/codebase-examination-map-refresh-and-ci-entrypoints.md`
+- Plan and implement thinking-modes contradiction re-ask and interactive-mode guard. `ai/issues/open/thinking-modes-contradiction-reask-and-interactive-mode-guard.md`
+- Plan and implement shapes for unstructured workflow items (exempting notes and pending). `ai/issues/open/define-shapes-for-unstructured-workflow-items.md`

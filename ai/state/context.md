@@ -15,14 +15,14 @@
 ## Current Status
 
 - **Milestone**: v7.15.0 live (`351e14b`); PR triage (`v7.14.0`) and issue triage (`v7.15.0`) published.
-- **Validation**: validator 8/8; suite 38/38; audit 77/0; index 27/19/64; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Validation**: validator 8/8; suite 38/38; audit 80/0; index 27/19/64; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open, 0 in-progress, 171 closed; GitHub #14 is closed.
+- **Issues**: 11 open, 0 in-progress, 172 closed; GitHub #14 is closed.
 - **Release**: v7.15.0 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: expand `README.md`, `docs/workflow-guide.md`, and slides with dedicated feature descriptions for PR and issue triage; decide on the 3 gap issues.
+- **Objective**: triage and plan open improvement issues (`peer-review`, `issue-management`, `codebase-examination`, `thinking-modes`, `unstructured-shapes`) and existing open backlog.
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.
