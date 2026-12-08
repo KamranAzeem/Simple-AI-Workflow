@@ -25,7 +25,7 @@ This document describes the permanent testing and maintenance system for the [`A
 
 The validation script [`support-files/validate-protocol.sh`](../support-files/validate-protocol.sh) implements:
 
-- A directory scan of `ai/policies/ai-policy-*.md` with a floor of 27; every file must carry the guard markers.
+- A directory scan of `ai/policies/ai-policy-*.md` with a floor of 28; every file must carry the guard markers.
 - Integration of `markdownlint` checks for policies.
 - Temporary checkpoint cycle (create/verify/delete).
 - Anchor checks for the shared index step, the dispatch section, the procedure modules, and the protocol index report item.
@@ -61,6 +61,7 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - A career-policy fixture at `tests/test-career-policy.sh` pins the expertise loading, the hybrid role, the key coaching anchors, and the non-normative examples; the rewrite itself is checked by the prose and coverage review.
 - A Windows-policy fixture at `tests/test-windows-policy.sh` pins the expertise loading and the key framework, PowerShell, identity, hardening, and testing anchors; the rewrite itself is checked by the prose and coverage review.
 - An academic-policy fixture at `tests/test-academic-policy.sh` pins the expertise loading, the section map, the framework and integrity anchors, the nine process stages, the three supervision checkpoints, and the removed changelog appendix; the rewrite itself is checked by the prose and coverage review.
+- A refactoring and upgrading fixture at `tests/test-refactoring-and-upgrading-policy.sh` pins the standalone `Mode: trigger` policy, the four natural triggers (`refactor`, `refactoring`, `upgrade`, `upgrading`), goal selection, upgrade-before-refactor ordering, legacy global-state guards, conditional `ai-policy-codebase-examination.md` reads, decoupled `ai-policy-coding-baseline.md`, negative loading failures, and `POLICY_FLOOR=28`.
 - The validator's own `v6.3` label is the script's label, not the workflow release.
 
 ## Verification Criteria

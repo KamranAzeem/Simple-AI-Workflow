@@ -279,6 +279,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Nested multi-repo codebase maps live under ai/knowledge/codebase-maps/ with knowledge exemptions
 - 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
 - 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
+- 2026-12-08: Refactoring and upgrading ships as a standalone trigger policy enforcing baseline-first sequential execution
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -2005,3 +2006,11 @@ Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` trigg
 Context: full-corpus reads, full item manifests, and dual-version peer reviews across healthy files caused `repair knowledge files` to run over an hour and consume heavy quota, while `dry run` repeated ~60% of the expensive reads and manifest work despite backups and peer review already protecting real repairs.
 
 Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-knowledge-repair-fixture.sh` and `tests/test-state-file-budget.sh` pin compliant-skip repair, `dry run` retirement, and `>14`-day batch archiving; the release is v7.19.0, MINOR.
+
+## 2026-12-08: Refactoring and upgrading ships as a standalone trigger policy enforcing baseline-first sequential execution
+
+`ai/policies/ai-policy-refactoring-and-upgrading.md` adds a standalone `Mode: trigger` policy with natural triggers (`refactor`, `refactoring`, `upgrade`, `upgrading`) and zero changes to `AGENTS.md`, `ai-policy-coding-baseline.md`, or `design-docs/specs/policy-loading-contract.md`. It enforces selecting the goal before editing (rejecting unrequested rewrites), establishing a passing test baseline, completing platform, language, or dependency upgrades before structural refactoring, guarding legacy global-state coupling with characterization tests, applying one behavior-preserving change per step with scoped Boy Scout cleanups, and reading `ai-policy-codebase-examination.md` conditionally only when the codebase exceeds the active context window.
+
+Context: upgrading a platform or dependency alongside refactoring internal structure obscures failure causes, while `ai-policy-coding-baseline.md` only loads under `## Active Expertise` and adding an unconditional `Needs:` loader key would eagerly preload `ai-policy-codebase-examination.md` on small changes. Natural single-word action triggers paired with tight `## Scope` exclusions (ignoring protocol-repo updates, OS package updates, and infrastructure SKU changes) keep the plugin independent and zero-cost at boot.
+
+Consequences: the policy count moves from `27` to `28`, module count moves from `46` to `47`, trigger count moves from `66` to `70`, `support-files/validate-protocol.sh` updates `POLICY_FLOOR=28`, and `tests/test-refactoring-and-upgrading-policy.sh` brings the suite to `41` scripts; the release is v7.20.0, MINOR.

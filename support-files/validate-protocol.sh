@@ -377,7 +377,7 @@ fi
 echo "Coordination Board verified."
 
 # 6. Policy Baseline
-POLICY_FLOOR=27
+POLICY_FLOOR=28
 POLICY_COUNT="$(find ai/policies -maxdepth 1 -type f -name 'ai-policy-*.md' | wc -l | tr -d ' ')"
 echo "[6/8] Verifying policy baseline ($POLICY_COUNT modular policies, floor $POLICY_FLOOR)..."
 # NOTE: Do NOT run filesystem link-resolution checks against ai/policies/ or AGENTS.md.
@@ -412,6 +412,9 @@ for anchor in "### Knowledge Lookup" "### Knowledge Retirement" "six or fewer hy
 done
 require_in "ai/procedures/repair-knowledge-files.md" "split only by task topic" "Knowledge repair topic-split rule missing."
 require_in "ai/policies/ai-policy-team-knowledge.md" '^## Team Knowledge Protocol$' "Team knowledge protocol section missing from ai-policy-team-knowledge.md."
+for anchor in "# AI Policy: Refactoring and Upgrading" "## Goal Selection" "## Upgrade Before Refactor"; do
+    require_in "ai/policies/ai-policy-refactoring-and-upgrading.md" "$anchor" "Refactoring policy anchor missing: $anchor"
+done
 if grep -nE 'never split a file|never split it|no split|file count (cannot|can.t|must not) increase' ai/policies/ai-policy-knowledge.md ai/procedures/repair-knowledge-files.md docs/workflow-guide.md README.md docs/simple-ai-workflow-slides.md; then
     echo "Error: legacy no-split wording remains in the current knowledge rules."
     exit 1

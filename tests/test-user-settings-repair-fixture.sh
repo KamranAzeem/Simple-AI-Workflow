@@ -68,7 +68,7 @@ present "$TPL" '**Email**' "template identity email label"
 absent "$TPL" "Style Sources" "template drops Style Sources"
 absent "$TPL" "Universal git conventions live" "template drops the git pointer"
 
-present "$ROOT/support-files/validate-protocol.sh" "POLICY_FLOOR=27" "validator floor is 27"
+present "$ROOT/support-files/validate-protocol.sh" "POLICY_FLOOR=28" "validator floor is 28"
 
 # Simulated consolidation over a bloated fixture.
 WORK="$(mktemp -d)"

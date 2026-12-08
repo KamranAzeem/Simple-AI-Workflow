@@ -221,6 +221,10 @@ A one-shot prompt is not the goal. It skips the reviewable steps that make the r
 
 Vibe coding is not acceptable. It accepts code because the code looks plausible, and it leaves a different result each time. Acceptance criteria say how done is proven, and acceptance testing proves it. The plan carries the criteria, and the design chain records them; see [Section 15](#15-design-documentation-flow).
 
+### Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)
+
+Trigger `"refactor"`, `"refactoring"`, `"upgrade"`, or `"upgrading"` for codebase, dependency, framework, or language-version changes. The policy runs standalone without editing `ai-customization.md`: identify the goal first (rejecting unrequested rewrites), establish a passing test baseline, complete upgrades and pass the baseline before refactoring, guard legacy global-state coupling with characterization tests, apply one behavior-preserving change per step, and load `ai-policy-codebase-examination.md` when the codebase exceeds the active context window.
+
 ## 11. AI Customization & Curated Traits
 
 The `ai-customization.md` file at the project root is the **"Single Dial"** for tailoring the AI to your project. It supports three configuration sections:

@@ -683,8 +683,8 @@ The claims are inspectable.
 
 ## The repository is the proof
 
-- It has 27 policies, 19 procedures, and 66 triggers.
-- It has 40 tests, 18 user-facing docs, and hundreds of review reports.
+- It has 28 policies, 19 procedures, and 70 triggers.
+- It has 41 tests, 18 user-facing docs, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 
@@ -911,7 +911,8 @@ Design, tests, and review.
 - **Acceptance criteria**: every plan says how done is proven, before the code is written.
 - **TDD and testing standards**: test first, deterministic tests, failure modes, and the project's framework.
 - **Code-review policy**: strict reviewer, full file set, severity, "Not Checked", and a verdict.
-- **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: queries configured CLIs and local tickets read-only, orders PRs or issues by security and dependencies, and writes bulleted reports to `ai/artifacts/`.
+- **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: ranks open PRs and issues read-only by security and dependencies into `ai/artifacts/`.
+- **Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)**: standalone `refactor`/`upgrade` triggers enforcing goal selection, test baselines, and upgrade-before-refactor order.
 - **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
 - **Review rounds**: 2 to 4 passes are normal because every pass sees the full file set.

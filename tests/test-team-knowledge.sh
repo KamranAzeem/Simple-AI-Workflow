@@ -124,7 +124,7 @@ index_rc=$?
 summary="$(printf '%s\n' "$index_out" | grep '^summary|' | tail -1)"
 if [ "$index_rc" -eq 0 ] && [ -n "$summary" ]; then
     pass "index oracle accepts the module set"
-    for field in "modules=46" "policies=27" "procedures=19" "triggers=66" "conflicts=0" "errors=0"; do
+    for field in "modules=47" "policies=28" "procedures=19" "triggers=70" "conflicts=0" "errors=0"; do
         if printf '%s\n' "$summary" | grep -qF "$field"; then
             pass "index reports $field"
         else
@@ -174,7 +174,7 @@ fi
 present "$ROOT/docs/slides/diagrams/knowledge-skills.svg" "team/knowledge/" "the diagram labels the team knowledge path"
 present "$ROOT/docs/ai-customization.md" "Team AI Directory" "customization template has the team root key"
 present "$ROOT/docs/ai-customization.md" "Team AI Knowledge Repository" "customization template has the team repository key"
-present "$MAIN_VALIDATOR" "POLICY_FLOOR=27" "validator policy floor is 27"
+present "$MAIN_VALIDATOR" "POLICY_FLOOR=28" "validator policy floor is 28"
 present "$MAIN_VALIDATOR" "Team AI Directory" "validator checks the team root key"
 present "$MAIN_VALIDATOR" "Team AI Knowledge Repository" "validator checks the team repository key"
 present "$MAIN_VALIDATOR" '"knowledge"' "validator checks the user knowledge path"

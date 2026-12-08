@@ -83,7 +83,7 @@ Here is how the concepts from each tool map to Simple AI Workflow.
 | Project-level instructions | `.github/copilot-instructions.md` | `CLAUDE.md` | Custom instructions (global) | `.cursor/rules` | `AGENTS.md` |
 | User preferences (cross-project) | `/memories/` (user scope) | `~/.claude/CLAUDE.md` | Custom instructions (global) | User rules | `<User AI Directory>/settings/user-settings.md` |
 | Per-project customization | No standard equivalent | No standard equivalent | Projects | None | `ai-customization.md` |
-| Domain expertise / rules | `.github/skills/`, `.instructions.md` | `CLAUDE.md` sections | Custom GPTs | `.cursor/rules` sections | `ai/policies/ai-policy-*.md` (27 policies) |
+| Domain expertise / rules | `.github/skills/`, `.instructions.md` | `CLAUDE.md` sections | Custom GPTs | `.cursor/rules` sections | `ai/policies/ai-policy-*.md` (28 policies) |
 | Progress tracking | None | Claude Projects history | Projects | None | `ai/state/progress.md` |
 | Pending tasks | None | None | None | None | `ai/state/next-steps.md` |
 | Current state | None | None | None | None | `ai/state/context.md` |
@@ -187,7 +187,7 @@ That is more deliberate. But deliberate is not the same as bad. Typing `"checkpo
 | Output format | Can change from answer to answer | Stable |
 | Cross-tool continuity | Start over every time | Pick up where you left off |
 | Memory control | Automatic, often opaque | Explicit, structured, inspectable |
-| Domain expertise | Flat instructions text | 27 modular policies with enforced rules |
+| Domain expertise | Flat instructions text | 28 modular policies with enforced rules |
 | Compliance | None | SOC2, ISO-27001, GDPR, and more |
 | Peer review | None | On-demand, with saved reports |
 | Setup on a new machine | Re-configure each tool | The files travel with the project |

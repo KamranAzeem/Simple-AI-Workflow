@@ -173,3 +173,4 @@
 [2026-12-08] Shipped `v7.19.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Planned (`review-31`) and implemented `retire-ceremonial-prose-assertions-in-doc-tests.md`: removed doc heading/prose pins across 8 tests, added `docs/` link check, updated validation doc (`40/40`, `review-32` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified doc-test cleanup on trunk (`40/40`, `8/8`), confirmed zero live-project migrations for today's releases, and ran `repair knowledge files` (`0` repairs) plus `codebase refresh` (`0` drift). Diary: 2026-12-08.
+[2026-12-08] Grilled/planned (`review-34` `APPROVED`) and implemented `refactoring-and-upgrading-policy.md`: added `ai-policy-refactoring-and-upgrading.md` (`Mode: trigger`), `41/41` suite, `v7.20.0` prepared, and closed (`review-35` `APPROVED`). Diary: 2026-12-08.
