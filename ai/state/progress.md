@@ -152,3 +152,4 @@
 [2026-12-08] Implemented `ai-policy-triage.md` and `PROCEDURE TRIAGE-PRS` (`v7.14.0` prepared), updated validator/tests/docs/slides/ADR, and closed `pr-triage-procedure-and-policy.md` (`review-03` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.14.0` on trunk (`adc1cea`), published the GitHub Release, and verified `8/8` validator and `37/37` tests. Diary: 2026-12-08.
 [2026-12-08] Implemented `PROCEDURE TRIAGE-ISSUES` (`v7.15.0` prepared), updated validator/tests/docs/slides/ADR, and closed `issue-triage-procedure.md` (`review-05` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Shipped `v7.15.0` on trunk (`351e14b`), published the GitHub Release, and verified `8/8` validator and `38/38` tests. Diary: 2026-12-08.
