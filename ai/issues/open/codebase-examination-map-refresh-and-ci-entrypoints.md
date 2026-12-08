@@ -24,3 +24,7 @@ Description:
 
 - `ai-policy-codebase-examination.md` and `ai/procedures/examine-codebase.md` support map staleness checks, incremental refresh, Phase 1 CI/build/test entrypoints, decoupled read-only mode, and `ai-policy-knowledge.md`-compliant storage.
 - `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan drafted at `ai/plans/codebase-examination-map-refresh-and-ci-entrypoints.md` (per-repo `ai/knowledge/codebase-skeleton-map-<repo>.md`, `codebase refresh` trigger, CI entrypoints, read-only decoupling).
