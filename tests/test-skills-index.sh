@@ -193,9 +193,6 @@ require_in "ai/policies/ai-policy-team-knowledge.md" "skills/" "the team policy 
 require_in "ai/procedures/post-compaction-recovery.md" "project, team, user, and workflow skill roots" "post-compaction does not name the four roots."
 require_in "ai/procedures/write-checkpoint.md" "project, team, user, and workflow skill roots" "the checkpoint does not name the four roots."
 require_in "ai/procedures/repair-knowledge-files.md" "any skills root" "the repair boundary does not cover every skills root."
-require_in "docs/announcements/v7.7.0.md" "# v7.7.0" "the v7.7.0 announcement is missing."
-require_in "README.md" "v7.7.0" "README banner does not name v7.7.0."
-require_in "README.md" "docs/announcements/v7.7.0.md" "README banner does not link the v7.7.0 announcement."
 
 KANBAN="$ROOT/ai/skills/kanban-board/SKILL.md"
 if [ -f "$KANBAN" ]; then
@@ -212,8 +209,6 @@ require_in "ai/skills/kanban-board/SKILL.md" "Never create, move, rename, edit, 
 require_in "ai/skills/kanban-board/SKILL.md" "Open" "the Kanban skill lacks the Open column."
 require_in "ai/skills/kanban-board/SKILL.md" "In progress" "the Kanban skill lacks the In progress column."
 require_in "ai/skills/kanban-board/SKILL.md" "Closed" "the Kanban skill lacks the Closed column."
-require_in "docs/workflow-guide.md" "kanban-board" "the guide does not document the Kanban skill."
-require_in "docs/simple-ai-workflow-slides.md" "kanban-board" "the deck does not mention the Kanban skill."
 
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: skills index fixture."

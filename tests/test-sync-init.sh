@@ -466,22 +466,9 @@ expect "missing canonical AGENTS named" grep -qF 'Missing canonical AGENTS.md' "
 expect "missing canonical AGENTS writes nothing" neither "$t/AGENTS.md" "$t/ai-customization.md"
 
 # --- Case 16: docs ---
-expect "setup has the init heading" grep -qF '## Initialize a new project' "$ROOT/docs/setup.md"
-expect "setup has the Bash init command" grep -qF -- '--init --target-path' "$ROOT/docs/setup.md"
-expect "setup has the PowerShell init command" grep -qF -- '-Init -TargetPath' "$ROOT/docs/setup.md"
-expect "setup has the dry-run flags" grep -qF -- '--dry-run' "$ROOT/docs/setup.md"
-expect "setup has the bootstrap hint" grep -qF 'bootstrap using AGENTS.md protocol' "$ROOT/docs/setup.md"
-expect "setup states the exit codes" grep -qF 'Init exits 0 on success, 2 for validation errors, and 1 when it refuses' "$ROOT/docs/setup.md"
-expect "setup states the symlink refusal" grep -qF 'when either path is a symlink' "$ROOT/docs/setup.md"
-expect "setup states the non-directory refusal" grep -qF 'when the target is not a directory' "$ROOT/docs/setup.md"
-expect "guide links setup" grep -qF 'setup.md#initialize-a-new-project' "$ROOT/docs/ai-customization-guide.md"
 expect "template has no Default Shell" absent "$ROOT/docs/ai-customization.md" '**Default Shell**:'
 expect "presets have no Default Shell" bash -c "! grep -q '\\*\\*Default Shell\\*\\*:' '$PRESETS'/*.md"
-expect "guide keeps the optional key" grep -qF "**\`Default Shell\`**" "$ROOT/docs/ai-customization-guide.md"
 
-expect "setup lists the live command" grep -qF -- '--list-presets' "$ROOT/docs/setup.md"
-expect "setup says the list is live" grep -qF 'reads the live' "$ROOT/docs/setup.md"
-expect "guide says the live directory is the source" grep -qF 'The live presets directory is the source' "$ROOT/docs/ai-customization-guide.md"
 btick=$(printf '\140')
 guide_roles=$(grep -oE "^\| ${btick}[a-z0-9-]+${btick}" "$ROOT/docs/ai-customization-guide.md" | sed "s/^| ${btick}//; s/${btick}\$//" | LC_ALL=C sort)
 expect "guide table matches the live presets" test "$guide_roles" = "$live_list"

@@ -171,21 +171,9 @@ else
 fi
 
 # --- docs and validator ---
-present "$ROOT/docs/ai-customization-guide.md" "Team AI Directory" "guide documents the team directory key"
-present "$ROOT/docs/ai-customization-guide.md" "Team AI Knowledge Repository" "guide documents the team repository key"
-present "$ROOT/docs/ai-customization-guide.md" "knowledge/<lesson-name>.md" "guide uses the knowledge path"
-present "$ROOT/docs/ai-customization-guide.md" "Class A" "guide states the destination class"
-present "$ROOT/docs/ai-customization-guide.md" "local sensitive-names list" "guide keeps the local names list out"
-present "$ROOT/docs/workflow-guide.md" "knowledge/" "workflow guide uses the knowledge path"
-present "$ROOT/docs/simple-ai-workflow-slides.md" "knowledge/" "slides note uses the knowledge path"
-present "$ROOT/README.md" "knowledge/" "README names the knowledge path"
-present "$ROOT/docs/ai-customization.md" "team-alpha" "customization template shows a team-named root"
 present "$ROOT/docs/slides/diagrams/knowledge-skills.svg" "team/knowledge/" "the diagram labels the team knowledge path"
-present "$ROOT/design-docs/protocol-decisions.md" "Team lessons are Class A" "ADR records the Class A rule"
-present "$ROOT/design-docs/protocol-decisions.md" "Team skills are deferred" "ADR records the deferred team skills"
 present "$ROOT/docs/ai-customization.md" "Team AI Directory" "customization template has the team root key"
 present "$ROOT/docs/ai-customization.md" "Team AI Knowledge Repository" "customization template has the team repository key"
-present "$ROOT/docs/announcements/v7.1.0.md" "# v7.1.0" "release announcement exists"
 present "$MAIN_VALIDATOR" "POLICY_FLOOR=27" "validator policy floor is 27"
 present "$MAIN_VALIDATOR" "Team AI Directory" "validator checks the team root key"
 present "$MAIN_VALIDATOR" "Team AI Knowledge Repository" "validator checks the team repository key"

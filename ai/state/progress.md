@@ -171,3 +171,4 @@
 [2026-12-08] Shipped `v7.18.2` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Grilled/planned (`review-28` `APPROVED`) and implemented `reduce-repair-state-and-knowledge-time-and-token-cost.md`: `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant skip, `dry run` retired, `progress.md` batch archive, `v7.19.0`, and closed (`review-29` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.19.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
+[2026-12-08] Planned (`review-31`) and implemented `retire-ceremonial-prose-assertions-in-doc-tests.md`: removed doc heading/prose pins across 8 tests, added `docs/` link check, updated validation doc (`40/40`, `review-32` `APPROVED`). Diary: 2026-12-08.

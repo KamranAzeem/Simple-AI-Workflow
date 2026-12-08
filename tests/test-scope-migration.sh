@@ -89,7 +89,6 @@ present ai/procedures/repair-user-settings.md "- repair user settings" "new sett
 absent ai/procedures/repair-user-settings.md "- repair global settings" "legacy settings trigger removed"
 present ai/procedures/write-checkpoint.md "- update user knowledge" "new knowledge trigger"
 absent ai/procedures/write-checkpoint.md "- update global knowledge" "legacy knowledge trigger removed"
-present docs/announcements/v7.7.0.md "removed in v7.8.0" "announcement keeps the historical alias removal date"
 absent ai/procedures/repair-user-settings.md "removed in v7.8.0" "procedure drops the stale alias removal note"
 
 # --- index scope token ---
@@ -109,13 +108,9 @@ else
     fail_case "sync marks legacy detection"
 fi
 
-# --- README pointer and announcement migration table ---
+# --- README pointer and announcement link ---
 present README.md "docs/announcements/v7.7.0.md" "README links the v7.7.0 announcement"
 absent README.md "## Path migration in v7.7.0" "README omits the inline migration table"
-present docs/announcements/v7.7.0.md "## Migration map" "announcement migration table"
-present docs/announcements/v7.7.0.md "Global AI Knowledge Directory" "announcement table lists the old key"
-present docs/announcements/v7.7.0.md "User AI Knowledge Directory" "announcement table lists the new key"
-present docs/announcements/v7.7.0.md "scope-migration-<date>/user/" "announcement backup path"
 
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: scope migration fixture."

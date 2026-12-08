@@ -9,11 +9,6 @@ export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PRESETS="$ROOT/docs/examples/customization-presets"
-GUIDE="$ROOT/docs/ai-customization-guide.md"
-WORKFLOW_GUIDE="$ROOT/docs/workflow-guide.md"
-DECK="$ROOT/docs/simple-ai-workflow-slides.md"
-TEMPLATE="$ROOT/docs/ai-customization.md"
-DECISIONS="$ROOT/design-docs/protocol-decisions.md"
 fail=0
 
 pass() { printf 'PASS %s\n' "$1"; }
@@ -163,38 +158,6 @@ done
 present "$PRESETS/platform-engineer.md" "- linux-system-admin" "platform-engineer keeps the plain linux token"
 present "$PRESETS/platform-engineer.md" "markdownlint-disable MD044" "platform-engineer disables MD044"
 
-presets_section="$(awk '/^## 11\. Presets by Role/{f=1;next} f&&/^## /{exit} f{print}' "$GUIDE")"
-for slug in $roles; do
-    role_cell="| \`$slug\` |"
-    if printf '%s\n' "$presets_section" | grep -qF -- "$role_cell"; then
-        pass "guide section 11 names preset: $slug"
-    else
-        fail_case "guide section 11 names preset: $slug"
-    fi
-done
-present "$GUIDE" "## 11. Presets by Role" "guide has the presets section"
-present "$GUIDE" "\`linux-system-admin\`" "guide uses inline-code linux token"
-for trait in "Platform Engineer" "Software Developer" "Data Engineer"; do
-    present "$GUIDE" "**$trait**:" "guide catalog trait: $trait"
-    present "$WORKFLOW_GUIDE" "$trait" "workflow guide trait: $trait"
-done
-for deck_trait in "platform engineer" "software developer" "data engineer"; do
-    present "$DECK" "$deck_trait" "deck names trait: $deck_trait"
-done
-
-present "$TEMPLATE" "coding-baseline" "template lists coding-baseline"
-present "$TEMPLATE" "linux-system-admin" "template lists lowercase linux token"
-present "$TEMPLATE" "markdownlint-disable-next-line MD044" "template scopes the MD044 disable"
-
-for heading in \
-    "## 2026-11-26: Customization presets are full variants under docs/examples/customization-presets/" \
-    "## 2026-11-26: Three traits join the catalog for the presets" \
-    "## 2026-11-26: The preset slugs are the init preset identifiers" \
-    "## 2026-11-26: Preset compliance is a suggestion, not a determination" \
-    "## 2026-11-26: Documentation-only additions ship as a PATCH"; do
-    present "$DECISIONS" "$heading" "ADR heading: $heading"
-done
-
 for slug in $roles; do
     present "$PRESETS/$slug.md" "/path/to/Simple-AI-Workflow" "placeholder path: $slug"
     absent "$PRESETS/$slug.md" "/home/" "no absolute home path: $slug"
@@ -205,5 +168,5 @@ if [ "$fail" -ne 0 ]; then
     echo "FAILED: customization preset fixture."
     exit 1
 fi
-echo "PASSED: customization preset fixture (eight presets, guide section, traits, compliance, ADRs, placeholders)."
+echo "PASSED: customization preset fixture (eight presets, traits, compliance, placeholders)."
 exit 0

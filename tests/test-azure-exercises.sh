@@ -33,26 +33,6 @@ for f in index.md prerequisites.md safety-and-teardown.md lab-01-briefing.md lab
     require_file "$PACK/$f"
 done
 
-for lab in $LABS; do
-    f="$PACK/$lab.md"
-    for heading in '## Scenario' '## Prerequisites' '## The prompt' '## Verification' '## Reflection'; do
-        if grep -qF -- "$heading" "$f"; then
-            pass "$lab has $heading"
-        else
-            fail_case "$lab missing $heading"
-        fi
-    done
-done
-
-for lab in $LABS_BUILD; do
-    f="$PACK/$lab.md"
-    if grep -qF -- '## Teardown' "$f"; then
-        pass "$lab has a teardown section"
-    else
-        fail_case "$lab missing a teardown section"
-    fi
-done
-
 for lab in $LABS_DESIGN; do
     f="$PACK/$lab.md"
     for bad in 'az deployment group create' 'az group create' 'az deployment group what-if'; do
@@ -134,24 +114,6 @@ for lab in $LABS_BUILD; do
             fail_case "$lab missing: $cmd"
         fi
     done
-done
-
-fault="$PACK/lab-05-capstone-sysadmin.md"
-for term in 'nsg rule' 'systemctl stop' '## Restored check'; do
-    if grep -qiF -- "$term" "$fault"; then
-        pass "capstone A contains: $term"
-    else
-        fail_case "capstone A missing: $term"
-    fi
-done
-
-design="$PACK/lab-06-capstone-architect.md"
-for term in 'hub' 'peering' 'ADR'; do
-    if grep -qi -- "$term" "$design"; then
-        pass "capstone B contains: $term"
-    else
-        fail_case "capstone B missing: $term"
-    fi
 done
 
 if grep -qF -- '../../example-learning-session-runbook.md' "$PACK/index.md"; then
@@ -248,5 +210,5 @@ if [ "$fail" -ne 0 ]; then
     echo "FAILED: Azure exercise pack fixture."
     exit 1
 fi
-echo "PASSED: Azure exercise pack fixture (files, sections, no-cloud labs, bans, teardown, fault, hub-spoke, Bicep shape)."
+echo "PASSED: Azure exercise pack fixture (files, no-cloud labs, bans, teardown, links, Bicep shape)."
 exit 0
