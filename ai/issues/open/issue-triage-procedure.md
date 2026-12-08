@@ -30,3 +30,7 @@ Repositories accumulate open issues in `ai/issues/open/` and in upstream git or 
 - Codebase verification uses targeted referenced files, recent trunk history, and any existing skeleton map without running a full codebase examination by default.
 - A fixed-shape bulleted report (no tables) is written to `ai/artifacts/` with dependency-ordered issues, nested dependency bullets, marked stale/obsolete/superseded/invalid entries with reasons, and a top next-issue recommendation.
 - `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh` (including `--triggers`), `markdownlint-cli2`, `shellcheck`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan drafted at `ai/plans/issue-triage-procedure.md` (with grilled design decisions folded in).
