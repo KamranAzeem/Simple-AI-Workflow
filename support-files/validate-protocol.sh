@@ -30,6 +30,7 @@ require_in "ai/procedures/examine-codebase.md" '# PROCEDURE EXAMINE-CODEBASE: Wh
 require_in "ai/procedures/manage-issues.md" '# PROCEDURE MANAGE-ISSUES:' "PROCEDURE MANAGE-ISSUES anchor missing in ai/procedures/manage-issues.md."
 require_in "ai/procedures/implement-plan.md" '# PROCEDURE IMPLEMENT-PLAN:' "PROCEDURE IMPLEMENT-PLAN anchor missing in ai/procedures/implement-plan.md."
 require_in "ai/procedures/create-handoff.md" '# PROCEDURE CREATE-HANDOFF:' "PROCEDURE CREATE-HANDOFF anchor missing in ai/procedures/create-handoff.md."
+require_in "ai/procedures/triage-prs.md" '# PROCEDURE TRIAGE-PRS:' "PROCEDURE TRIAGE-PRS anchor missing in ai/procedures/triage-prs.md."
 require_in "ai/procedures/manage-issues.md" "STEP-SCRUB-OUTBOUND" "STEP-SCRUB-OUTBOUND anchor missing in ai/procedures/manage-issues.md."
 require_in "ai/procedures/implement-plan.md" "STEP-SCRUB-OUTBOUND" "STEP-SCRUB-OUTBOUND reference missing in ai/procedures/implement-plan.md."
 require_in "ai/procedures/repair-state-files.md" '# PROCEDURE REPAIR-STATE-FILES:' "PROCEDURE REPAIR-STATE-FILES anchor missing in ai/procedures/repair-state-files.md."
@@ -375,7 +376,7 @@ fi
 echo "Coordination Board verified."
 
 # 6. Policy Baseline
-POLICY_FLOOR=26
+POLICY_FLOOR=27
 POLICY_COUNT="$(find ai/policies -maxdepth 1 -type f -name 'ai-policy-*.md' | wc -l | tr -d ' ')"
 echo "[6/8] Verifying policy baseline ($POLICY_COUNT modular policies, floor $POLICY_FLOOR)..."
 # NOTE: Do NOT run filesystem link-resolution checks against ai/policies/ or AGENTS.md.

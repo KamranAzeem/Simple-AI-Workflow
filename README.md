@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.13.0 (2026-12-07).** Added `"restore ai"` to inspect backup age and recover missing project AI files safely, and rewrote the README and slide deck around Day-1 pain, the five-minute solution, and daily usage. Read the announcement: [docs/announcements/v7.13.0.md](docs/announcements/v7.13.0.md). |
+| **v7.14.0 (2026-12-08).** Added `"triage prs"` (`"triage pull requests"`, `"triage mrs"`) to inspect open pull requests read-only with configured provider CLIs, rank security fixes and dependencies first, and write a bulleted report to `ai/artifacts/`. Read the announcement: [docs/announcements/v7.14.0.md](docs/announcements/v7.14.0.md). |
 
 # Simple AI Workflow
 
@@ -101,8 +101,8 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 
 ### Quality
 
-- Codebase examination, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
-- Commands: `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
+- Codebase examination, PR triage, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
+- Commands: `"triage prs"`, `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
 
 ### Delivery
 
@@ -163,4 +163,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 26 policies and 17 procedures are the fixed background. The 57 triggers in v7.13.0 include no temporary aliases.
+The 27 policies and 18 procedures are the fixed background. The 62 triggers in v7.14.0 include no temporary aliases.

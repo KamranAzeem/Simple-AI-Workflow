@@ -271,6 +271,12 @@ Using GitHub Copilot's pull request reviewer involves a frustrating cycle: push 
 
 Say `"done reviewing"`, get an **APPROVED** verdict, make a commit, or, for a PR review, see the PR merged or closed. The AI returns to its normal role.
 
+### Triaging multiple open pull requests
+
+Before running `"PR review"` on a repo with several open pull requests, say `"triage prs"` (or `"triage pull requests"`, `"triage mrs"`, `"triage merge requests"`). The `triage-prs` procedure loads `ai-policy-triage.md`, queries your configured upstream provider CLI (`gh`, `glab`, or `az`) read-only (capped at 30 open PRs), checks touched files, recent trunk history, and any existing skeleton map, and writes a bulleted report to `ai/artifacts/YYYY-MM-DD_HH-MM_pr-triage.md`.
+
+The report orders PRs by verified security fixes, blocking dependencies (prerequisites placed ahead of their dependents), priority, and value/size (`S`/`M`/`L`/`XL`), separates Draft PRs, flags stale (30+ days inactive), superseded, obsolete, or invalid PRs, and recommends which PR to review first.
+
 ### Report structure
 
 - **Critical**: blocks commit (security, data loss, broken functionality)
@@ -640,6 +646,7 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Pressure-test a decision or plan | `"grill me"` |
 | Widen the options before deciding | `"brainstorm"` |
 | Review a file, directory, repo, or PR | `"perform a code review on <topic>"` |
+| Triage open pull requests before reviewing | `"triage prs"` |
 | Apply the fixes from a review report | `"apply fixes for problems identified in code review report"` |
 | Bring out-of-order or bloated state files back into shape | `"repair state files"` |
 | Write or update your design documents | `"update design documents"` |

@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.13.0 live; `PROCEDURE RESTORE-AI` and `README.md` voice rewrite shipped.
-- **Validation**: validator 8/8; suite 36/36; audit 77/0; index 26/17/57; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Milestone**: v7.14.0 prepared; `ai-policy-triage.md` and `PROCEDURE TRIAGE-PRS` implemented (`review-03` `APPROVED`).
+- **Validation**: validator 8/8; suite 37/37; audit 77/0; index 27/18/62; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 8 open, 0 in-progress, 169 closed; GitHub #14 is closed.
-- **Release**: v7.13.0 is live; the announcement and README banner are published.
+- **Issues**: 7 open, 0 in-progress, 170 closed; GitHub #14 is closed.
+- **Release**: v7.14.0 prepared; announcement and README banner are ready for tagging and publication.
 
 ## Active Working Context
 
-- **Objective**: plan `pr-triage-procedure-and-policy.md` (`v7.14.0`) and `issue-triage-procedure.md` (`v7.15.0`), decide on the 3 gap issues, and keep existing open backlog queued.
+- **Objective**: ship `v7.14.0`, plan `issue-triage-procedure.md` (`v7.15.0`), decide on the 3 gap issues, and keep existing open backlog queued.
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; the docs advise a lower-cost model outside focus time; the speed fix is deferred.

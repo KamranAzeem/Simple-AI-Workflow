@@ -270,6 +270,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-11-26: A policy change plan carries the protocol ADR entry
 - 2026-11-26: The Non-Negotiables index has no fixed count
 - 2026-12-07: Restore ai inspects backup age and restores missing files by default
+- 2026-12-08: PR triage uses a shared trigger policy and read-only provider CLIs
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1924,3 +1925,11 @@ Consequences: Items 2 and 3 point at Full File Reads and No Sliced Evidence. Bot
 Context: `"backup ai"` and the out-of-band backup scripts create `.tar.gz` and `.zip` archives under `~/.ai/backups/`, yet users had no protocol procedure to recover from accidental deletion without clobbering newer files with a stale archive.
 
 Consequences: the procedure count moves from 16 to 17, the module count moves from 42 to 43, and the trigger count moves from 55 to 57. Existing backup scripts stay unchanged, and `support-files/validate-protocol.sh` anchors `# PROCEDURE RESTORE-AI:`. The release is v7.13.0, MINOR.
+
+## 2026-12-08: PR triage uses a shared trigger policy and read-only provider CLIs
+
+`ai-policy-triage.md` (`Mode: trigger`, trigger `triage standards`) defines the shared triage contract, and `PROCEDURE TRIAGE-PRS` (`ai/procedures/triage-prs.md`, triggers `triage prs`, `triage pull requests`, `triage mrs`, `triage merge requests`) triages open pull requests read-only without modifying `AGENTS.md`. Because `Mode: procedure` only permits one `Load in:` target under the policy-loading contract, the shared policy uses `Mode: trigger` so both `triage-prs.md` and the follow-up open-issue triage procedure can load it explicitly. Triage queries available configured upstream CLIs (`gh`, `glab`, `az`) read-only, bounds evaluation at 30 open items across Pass 1 metadata/paths/CI and Pass 2 targeted verification (existing skeleton map, recent trunk commits, and touched diffs without running a full codebase examination by default), ranks items across four tiers (cited security fix, blocking prerequisite ahead of its dependent, priority, value and `S`/`M`/`L`/`XL` size) with a 30-day PR and 90-day issue staleness threshold, groups Draft PRs separately unless blocking or security-related, and writes timestamped bulleted reports to `ai/artifacts/`.
+
+Context: repositories with many open pull requests need a repeatable read-only ordering step before running peer reviews so reviewers see dependencies, security fixes, and stale or superseded work first without bloating boot scans or `ai/code-review-reports/`.
+
+Consequences: the policy count moves from 26 to 27, the procedure count moves from 17 to 18, the module count moves from 43 to 45, and the trigger count moves from 57 to 62. `support-files/validate-protocol.sh` updates `POLICY_FLOOR` to 27 and anchors `# PROCEDURE TRIAGE-PRS:`, and `tests/test-triage-prs.sh` verifies the shape, triggers, thresholds, report template, and mock CLI behavior. The release is v7.14.0, MINOR.
