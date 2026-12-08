@@ -25,7 +25,7 @@
 
 ### `ai/`
 
-- `ai/policies/`: the policy modules, split into the domain set and the protocol set. The protocol set includes the common, meta, issue, code-review, design-docs, knowledge, handoff, user-settings, team-knowledge, outbound-scrub, thinking-modes, codebase-examination, coding-baseline, and presentation policies.
+- `ai/policies/`: the policy modules, split into the domain set and the protocol set. The protocol set includes the common, meta, issue, code-review, design-docs, knowledge, handoff, user-settings, team-knowledge, outbound-scrub, thinking-modes, codebase-examination, coding-baseline, presentation, and triage policies.
 - `ai/procedures/`: the procedure modules. Each owns a trigger phrase and an ordered step sequence.
 - `ai/state/`: the three canonical state files. Single-writer; read-only at boot and forbidden during post-compaction recovery.
 - `ai/daily-checkpoints/`: the diary and the only archive.
