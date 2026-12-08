@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.19.0 prepared (`v7.18.2` live); `repair knowledge files` compliant-skip pre-scan, `dry run` retirement, and `repair state files` batch archiving ready on branch.
+- **Milestone**: v7.19.0 live; `repair knowledge files` compliant-skip pre-scan, `dry run` retirement, and `repair state files` batch archiving shipped.
 - **Validation**: validator 8/8; suite 40/40; audit 81/0; index 27/19/66; markdownlint 0 (changed files); shellcheck -S warning 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 6 open, 0 in-progress, 179 closed; GitHub #14 is closed.
-- **Release**: v7.19.0 is prepared; the announcement and README banner are updated on branch.
+- **Release**: v7.19.0 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: ship `v7.19.0`, then triage and plan remaining open issues (`retire-ceremonial-prose-assertions-in-doc-tests` and existing open backlog).
+- **Objective**: triage and plan remaining open issues (`retire-ceremonial-prose-assertions-in-doc-tests` and existing open backlog).
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: solved in `v7.19.0` via `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant-skip (zero delta files), `dry run` retirement, and `>14`-day `progress.md` batch archiving.

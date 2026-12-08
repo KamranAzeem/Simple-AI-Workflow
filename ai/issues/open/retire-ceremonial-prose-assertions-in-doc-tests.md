@@ -26,3 +26,7 @@ Several test scripts in `tests/` assert exact headings, wording, and prose phras
 - Documentation tests check only mechanical invariants (file presence, link resolution, syntax/parsing, ADR index sync, HTML/diagram build integrity, derived counts, and secret/identifier bans) with no exact doc-prose or doc-heading pins.
 - Rewording headings or prose in `docs/*.md` or `README.md` without breaking links, builds, or counts keeps `bash tests/run-all.sh` passing.
 - `shellcheck -S warning`, `markdownlint-cli2`, `support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan: `ai/plans/retire-ceremonial-prose-assertions-in-doc-tests.md` (`APPROVED`, `review-31`).
