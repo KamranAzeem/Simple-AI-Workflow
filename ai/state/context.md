@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.16.1 prepared (v7.16.0 live); interactive-mode guard, contradiction re-asking, and structured brainstorming ready on branch.
+- **Milestone**: v7.16.1 live; interactive-mode guard, contradiction re-asking, and structured brainstorming shipped.
 - **Validation**: validator 8/8; suite 39/39; audit 81/0; index 27/19/64; markdownlint 0 (changed files); shellcheck 0 (`test-thinking-modes-policy.sh` & `test-readme-shape.sh`); `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 10 open, 0 in-progress, 174 closed; GitHub #14 is closed.
-- **Release**: v7.16.1 is prepared; announcement and README banner updated on branch.
+- **Release**: v7.16.1 is live; the announcement and README banner are published.
 
 ## Active Working Context
 
-- **Objective**: ship `v7.16.1` (thinking-modes updates), then triage/plan remaining open issues (`issue-management`, `codebase-examination`, `unstructured-shapes`, `reduce-repair-state-and-knowledge-time-and-token-cost`).
+- **Objective**: analyze and plan `ai/issues/open/issue-management-dedup-dependencies-and-tracker-cli.md`, then remaining open issues (`codebase-examination`, `unstructured-shapes`, `reduce-repair-state-and-knowledge-time-and-token-cost`).
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; ticket filed at `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`.

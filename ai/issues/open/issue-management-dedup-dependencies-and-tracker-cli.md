@@ -25,3 +25,7 @@ Description:
 
 - `manage-issues.md` and `ai-policy-issue-management.md` enforce duplicate/trunk-reality checks, dependency checks, configured upstream tracker CLI resolution (`gh`, `glab`, `az`, etc.), and local/external `URL:` sync rules.
 - `tests/test-issue-policy.sh`, `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan drafted at `ai/plans/issue-management-dedup-dependencies-and-tracker-cli.md` (with user decision to keep one-way `Blocked by:` only and drop `Blocks:`).
