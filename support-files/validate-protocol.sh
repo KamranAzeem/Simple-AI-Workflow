@@ -43,7 +43,7 @@ require_in "ai/procedures/write-checkpoint.md" "STEP-ATOMIC-WRITE" "STEP-ATOMIC-
 require_in "ai/procedures/write-checkpoint.md" "STEP-STATE-FILE-TRIMMING" "STEP-STATE-FILE-TRIMMING missing from ai/procedures/write-checkpoint.md."
 require_in "ai/procedures/write-checkpoint.md" "STEP-DAILY-CHECKPOINT-FILE" "STEP-DAILY-CHECKPOINT-FILE missing from ai/procedures/write-checkpoint.md."
 require_in "ai/procedures/write-checkpoint.md" "STEP-KNOWLEDGE-HEADER-PRE-WRITE" "STEP-KNOWLEDGE-HEADER-PRE-WRITE anchor missing in ai/procedures/write-checkpoint.md."
-for anchor in STEP-DRY-RUN-KNOWLEDGE-REPAIR STEP-REPLACE-KNOWLEDGE-REPAIR STEP-REVIEW-KNOWLEDGE-REPAIR STEP-REVIEW-KNOWLEDGE-SIZE STEP-REPORT-KNOWLEDGE-REPAIR; do
+for anchor in STEP-PRESCAN-KNOWLEDGE-CORPUS STEP-REPLACE-KNOWLEDGE-REPAIR STEP-REVIEW-KNOWLEDGE-REPAIR STEP-REVIEW-KNOWLEDGE-SIZE STEP-REPORT-KNOWLEDGE-REPAIR; do
     require_in "ai/procedures/repair-knowledge-files.md" "$anchor" "$anchor anchor missing in ai/procedures/repair-knowledge-files.md."
 done
 

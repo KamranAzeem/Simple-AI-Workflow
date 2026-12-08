@@ -14,18 +14,18 @@
 
 ## Current Status
 
-- **Milestone**: v7.18.2 live; explicit shapes for coordination boards, ticket shadows, repair manifests, freeform directories, and announcements shipped.
+- **Milestone**: v7.19.0 prepared (`v7.18.2` live); `repair knowledge files` compliant-skip pre-scan, `dry run` retirement, and `repair state files` batch archiving ready on branch.
 - **Validation**: validator 8/8; suite 40/40; audit 81/0; index 27/19/66; markdownlint 0 (changed files); shellcheck -S warning 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 7 open, 0 in-progress, 178 closed; GitHub #14 is closed.
-- **Release**: v7.18.2 is live; the announcement and README banner are published.
+- **Issues**: 6 open, 0 in-progress, 179 closed; GitHub #14 is closed.
+- **Release**: v7.19.0 is prepared; the announcement and README banner are updated on branch.
 
 ## Active Working Context
 
-- **Objective**: triage and plan remaining open issues (`reduce-repair-state-and-knowledge-time-and-token-cost`, `retire-ceremonial-prose-assertions-in-doc-tests`, and existing open backlog).
+- **Objective**: ship `v7.19.0`, then triage and plan remaining open issues (`retire-ceremonial-prose-assertions-in-doc-tests` and existing open backlog).
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
-- **Repair cost**: end users report heavy token use and slow repairs; ticket filed at `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`.
+- **Repair cost**: solved in `v7.19.0` via `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant-skip (zero delta files), `dry run` retirement, and `>14`-day `progress.md` batch archiving.
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.

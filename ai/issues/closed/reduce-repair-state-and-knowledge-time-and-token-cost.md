@@ -1,3 +1,41 @@
+Reported: 2026-12-08
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: L)
+Label:
+URL:
+Summary: Reduce the time and token cost of repair state files and repair knowledge files
+
+Description:
+
+## Problem
+
+End users report that running `repair knowledge files` and `repair state files`, especially `repair knowledge files`, burns roughly two days of subscription quota and takes over an hour on stronger models. Current doc notes (`README.md`, `docs/setup.md`, `docs/workflow-guide.md`) only advise running repairs outside focus time on a lower-cost model; the underlying procedure cost has not been addressed.
+
+## Observed Cost Drivers
+
+- **Full-corpus mandatory pass in `repair knowledge files`**: `STEP-INDEX-KNOWLEDGE-CORPUS` reads every file in full across the selected store (`project`, `user`, or `both`), `STEP-AUDIT-KNOWLEDGE` checks every file, `STEP-BUILD-KNOWLEDGE-MANIFEST` builds an atomic item-by-item manifest row in memory for every old item across all files, `STEP-WRITE-KNOWLEDGE-CANDIDATE` rewrites candidates, `STEP-VERIFY-KNOWLEDGE-CANDIDATE` re-verifies every item, and `STEP-REVIEW-KNOWLEDGE-REPAIR` runs an independent peer review over both old and new files.
+- **No cheap pre-filter or incremental scope**: healthy, compliant files (valid canonical header, under 15,000 bytes, above 3,000 bytes, no tables, no bookkeeping/pointers) still go through the full read, manifest, and review loop when a store is repaired.
+- **Per-item condensation and identifier diff in `repair state files`**: when state files exceed 30,720 bytes or 300-character item lines, each line is condensed via diary append, 3-line stub generation, and full identifier diff, plus full header/order/mirror checks.
+
+## Candidate Approaches to Evaluate During Planning
+
+- **Cheap deterministic pre-scan**: skip already-healthy files (valid header, within size bounds, no tables, no forbidden bookkeeping/pointers) unless targeted explicitly or flagged for merge/split.
+- **Targeted / scoped repair options**: allow repairing a single file or only files flagged by checkpoint housekeeping (`header`, `table`, `>15 KB`, `<3 KB`, `>50 files`) instead of forcing a full-store pass every time.
+- **Mechanical script or lighter manifest/review boundary**: offload deterministic checks (headers, byte counts, table lines, segment counts, pointer scans, identifier diffs) to a read-only helper script or compact delta manifest so the LLM only handles semantic merges/trims, and avoid re-reviewing untouched/mechanically identical files.
+
+## Acceptance criteria
+
+- Documented design decision (`design-docs/protocol-decisions.md`) and updated repair policies/procedures (`ai-policy-knowledge.md`, `ai/procedures/repair-knowledge-files.md`, `ai/procedures/repair-state-files.md`) that substantially reduce per-run token and wall-time cost while preserving the conservation contract (no silent data loss, backups, and review gate on semantic rewrites).
+- Supporting helpers/tests (if any) and `tests/run-all.sh`, `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, and `markdownlint-cli2` pass.
+
+---
+2026-12-08: Grilling Rounds 1 and 2 settled all choices: cheap metadata/grep pre-scan inside `repair knowledge files` (no mandatory new runtime script); default scope `all` pre-scans the whole selected store, skips compliant files in place with zero delta files (`Skipped compliant: <N>` in single-run `manifest.md`), supports `<file-or-topic>` and `deep`; retire `dry run` and `STEP-DRY-RUN-KNOWLEDGE-REPAIR`; batch-move `>14`-day completed `progress.md` entries in `repair state files` and `write-checkpoint.md` without per-item stubs; ship as `v7.19.0` (`MINOR`). Plan attached below.
+
+## Implementation Plan
+
+```markdown
 # Plan: Reduce Time and Token Cost of Knowledge and State Repairs
 
 ## Goal
@@ -6,11 +44,11 @@ Substantially reduce wall-time and token usage of `repair knowledge files` and `
 
 ## Evidence
 
-- [ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md): documents user reports of >1h runs and ~2 days of quota burn driven by full-corpus reads, full item-level manifests, dual-version peer review over healthy files, and per-item state-file condensation.
-- [ai/procedures/repair-knowledge-files.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/procedures/repair-knowledge-files.md) and [ai/policies/ai-policy-knowledge.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/policies/ai-policy-knowledge.md): currently force `STEP-INDEX-KNOWLEDGE-CORPUS` to read every file in full, `STEP-BUILD-KNOWLEDGE-MANIFEST` to build one row per old item across the entire store, `STEP-REVIEW-KNOWLEDGE-REPAIR` to peer-review all old/new files, and `STEP-DRY-RUN-KNOWLEDGE-REPAIR` to repeat Steps 1 to 5 before throwing the manifest away.
-- [ai/procedures/repair-state-files.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/procedures/repair-state-files.md) and [ai/procedures/write-checkpoint.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/procedures/write-checkpoint.md): `>14`-day completed `progress.md` entries already archive cleanly to the daily checkpoint, while live `context.md` items need 3-line stubs and identifier diffs.
-- [support-files/validate-protocol.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/support-files/validate-protocol.sh): currently enforces `STEP-DRY-RUN-KNOWLEDGE-REPAIR` (line 45) alongside `STEP-REPLACE-KNOWLEDGE-REPAIR`, `STEP-REVIEW-KNOWLEDGE-REPAIR`, `STEP-REVIEW-KNOWLEDGE-SIZE`, and `STEP-REPORT-KNOWLEDGE-REPAIR`.
-- [tests/test-knowledge-repair-fixture.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/tests/test-knowledge-repair-fixture.sh) and [tests/test-state-file-budget.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/tests/test-state-file-budget.sh): cover `repair knowledge files` conservation/manifest/exemptions (`--dry-run` currently tested) and the `30,720`-byte / `300`-char state-file budget.
+- `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`: documents user reports of >1h runs and ~2 days of quota burn driven by full-corpus reads, full item-level manifests, dual-version peer review over healthy files, and per-item state-file condensation.
+- `ai/procedures/repair-knowledge-files.md` and `ai/policies/ai-policy-knowledge.md`: currently force `STEP-INDEX-KNOWLEDGE-CORPUS` to read every file in full, `STEP-BUILD-KNOWLEDGE-MANIFEST` to build one row per old item across the entire store, `STEP-REVIEW-KNOWLEDGE-REPAIR` to peer-review all old/new files, and `STEP-DRY-RUN-KNOWLEDGE-REPAIR` to repeat Steps 1 to 5 before throwing the manifest away.
+- `ai/procedures/repair-state-files.md` and `ai/procedures/write-checkpoint.md`: `>14`-day completed `progress.md` entries already archive cleanly to the daily checkpoint, while live `context.md` items need 3-line stubs and identifier diffs.
+- `support-files/validate-protocol.sh`: currently enforces `STEP-DRY-RUN-KNOWLEDGE-REPAIR` (line 45) alongside `STEP-REPLACE-KNOWLEDGE-REPAIR`, `STEP-REVIEW-KNOWLEDGE-REPAIR`, `STEP-REVIEW-KNOWLEDGE-SIZE`, and `STEP-REPORT-KNOWLEDGE-REPAIR`.
+- `tests/test-knowledge-repair-fixture.sh` and `tests/test-state-file-budget.sh`: cover `repair knowledge files` conservation/manifest/exemptions (`--dry-run` currently tested) and the `30,720`-byte / `300`-char state-file budget.
 
 ## Depth
 
@@ -41,7 +79,7 @@ Grilling Rounds 1 and 2 (`2026-12-08`) locked these design choices:
 
 - **LLD-1 (`ai-policy-knowledge.md` & `repair-knowledge-files.md`: Cheap Pre-Scan & Compliant Skip)**:
   - Define exact pre-scan pass criteria for a regular knowledge file (skipping exempted artifacts cleanly): line 1 matches the exact `> **Knowledge file.**` header, required headings (`## Context`, `## Rule or Fix`, `## Why`, `## Verify`) are present, byte size is `3,000..15,000` (with `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` exempt from `<3,000` bytes so compliant maps are skipped in place), filename has `<= 6` hyphen-separated segments (with `codebase-maps/` exempt), zero table lines (`^|`), and zero forbidden bookkeeping/pointer patterns (`ai/state/`, `ai/artifacts/`, `ai/daily-checkpoints/`, `## Evidence`, or markdown links `[text](path)`).
-  - Add `STEP-PRESCAN-KNOWLEDGE-CORPUS` before `STEP-INDEX-KNOWLEDGE-CORPUS` (or update `STEP-INDEX-KNOWLEDGE-CORPUS` / `STEP-AUDIT-KNOWLEDGE` in `repair-knowledge-files.md`): read full bodies, build item-level manifest rows, write backups/candidates, verify items, and run `STEP-REVIEW-KNOWLEDGE-REPAIR` **only** for Repair Candidates (non-compliant files, mergeable `<3,000`-byte files, `>15,000`-byte files, Done `tickets/`, or all files when `deep` is passed or store count `>= 50` requires cross-file consolidation).
+  - Add `STEP-PRESCAN-KNOWLEDGE-CORPUS` before `STEP-INDEX-KNOWLEDGE-CORPUS`: read full bodies, build item-level manifest rows, write backups/candidates, verify items, and run `STEP-REVIEW-KNOWLEDGE-REPAIR` **only** for Repair Candidates (non-compliant files, mergeable `<3,000`-byte files, `>15,000`-byte files, Done `tickets/`, or all files when `deep` is passed or store count `>= 50` requires cross-file consolidation).
   - Update `STEP-AUDIT-KNOWLEDGE` / dangling-pointer check so `settings/`, `issues/`, `handoffs/`, and `tickets/` are scanned only for filenames in the renamed/merged/deleted set.
   - Record `Skipped compliant: <N>` in the single-run `manifest.md` (zero delta files).
 - **LLD-2 (`repair-knowledge-files.md`: Scope Qualifiers & `dry run` Retirement)**:
@@ -126,3 +164,4 @@ Grilling Rounds 1 and 2 (`2026-12-08`) locked these design choices:
 - **Ticket**: `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md` (move to `ai/issues/in-progress/` on branch; attach plan under `## Implementation Plan`, replace active plan link with `Plan attached below.`, move to `ai/issues/closed/` and delete `ai/plans/reduce-repair-state-and-knowledge-time-and-token-cost.md` before branch commit).
 - **Release**: `v7.19.0` (`MINOR`), drafting the announcement, banner, and GitHub release body in a temp file and running `STEP-SCRUB-OUTBOUND` first, then tagging (`git tag -a v7.19.0 -m "..."`) and pushing after squash-merge to `master`, and publishing via `gh release create v7.19.0`.
 - **Verification evidence**: `validate-protocol.sh` 8/8, `validate-policy-authoring.sh` 0 errors, `audit-slides.sh` 0 overflow, `tests/run-all.sh` 40/40 passed, `markdownlint-cli2` 0 issues, `shellcheck -S warning` 0 warnings.
+```

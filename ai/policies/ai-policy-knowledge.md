@@ -181,8 +181,14 @@ URL: <external tracker URL or empty>
 - Delete the temporary candidate after replacement or abort.
 - Copy the full old project file to `ai/artifacts/knowledge-repair-<date>/project/` and the full old user file to `<User AI Directory>/knowledge-repair-backups/<date>/user/` before the first change.
 - Treat `<User AI Directory>/knowledge-repair-backups/` as a documented exception to the four-store rule.
-- Write the manifest to `ai/artifacts/knowledge-repair-<date>/manifest.md` only for a non-dry run.
-- Stop a dry run after the manifest report; write and replace nothing.
+- Write the manifest to `ai/artifacts/knowledge-repair-<date>/manifest.md` as a single-run conservation receipt with zero delta files.
+- Pre-scan each file in the selected store with read-only metadata and pattern checks before reading full bodies.
+- Treat a non-exempt file as compliant when line 1 matches the canonical header, required sections (`Context`, `Rule or Fix`, `Why`, `Verify`) exist, size is 3,000 to 15,000 bytes, filename has six or fewer hyphenated segments, table lines are absent, and bookkeeping or pointer markers are absent.
+- Treat exempted `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` maps as compliant under the same checks without requiring the 3,000-byte floor.
+- Skip compliant files in place with no full read, backup copy, candidate rewrite, item manifest row, or peer review, and record `Skipped compliant: <N>` in the single-run manifest.
+- Restrict the full audit, backup, candidate rewrite, and peer review to non-compliant files, merge or split candidates (including `<3,000`-byte files or stores at 50 or more countable files), Done `tickets/` shadows, executed plans, finished artifacts, or explicit `<file-or-topic>` targets.
+- Audit all files in full only when the user passes `deep` after the trigger.
+- Limit dangling-pointer scans across settings, issues, handoffs, and ticket files to filenames renamed, merged, or deleted in the current run.
 - Restore the backup on failure.
 - Never let the 10,000-byte target override completeness.
 - Keep a file over 15,000 bytes after cleanup as one file and report it.
@@ -192,7 +198,7 @@ URL: <external tracker URL or empty>
 - Merge a file under 3,000 bytes into its nearest topic file, excluding `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md`.
 - Keep each store at the 50-file review threshold, excluding `tickets/`, `codebase-maps/`, and `issue-template.md`; the repair reports a remaining overage.
 - Delete incident evidence under the `removed as incident evidence` disposition once the reusable rule is written.
-- Search the settings, issues, handoffs, and ticket files for pointers to a renamed or deleted file; update project-owned pointers and report a user-space settings pointer.
+- Search the settings, issues, handoffs, and ticket files for pointers to filenames renamed, merged, or deleted in the current run; update project-owned pointers and report a user-space settings pointer.
 - Keep a checklist in one file.
 - Remove a raw secret in both stores.
 - Keep an identifying name in a project file; remove it from a user file.

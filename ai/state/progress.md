@@ -169,3 +169,4 @@
 [2026-12-08] Shipped `v7.18.1` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Grilled/planned (`review-25` `APPROVED`) and implemented `define-shapes-for-unstructured-workflow-items.md`: coordination, `tickets/*.md`, `manifest.md`, `ai/notes/`/`ai/pending/`, `v7.18.2`, and closed (`review-26` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.18.2` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `40/40` tests, and clean tree. Diary: 2026-12-08.
+[2026-12-08] Grilled/planned (`review-28` `APPROVED`) and implemented `reduce-repair-state-and-knowledge-time-and-token-cost.md`: `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant skip, `dry run` retired, `progress.md` batch archive, `v7.19.0`, and closed (`review-29` `APPROVED`). Diary: 2026-12-08.

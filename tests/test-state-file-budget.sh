@@ -50,6 +50,8 @@ present "$CHECKPOINT" "not condensable" "the checkpoint not-condensable outcome"
 present "$CHECKPOINT" "30,720" "the checkpoint shared budget"
 present "$REPAIR" "not condensable" "the repair not-condensable outcome"
 present "$REPAIR" "30,720" "the repair shared budget"
+present "$CHECKPOINT" "Archived progress entries (>14 days)" "the checkpoint batch archive heading"
+present "$REPAIR" "Archived progress entries (>14 days)" "the repair batch archive heading"
 
 if [ "$fail" -eq 0 ]; then
     echo "PASSED: the shared state-file budget, the number-free headers, and the condense stops."

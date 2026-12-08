@@ -278,6 +278,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Codebase examination uses fixed-shape per-repo maps, codebase refresh triggers, and CI entrypoints
 - 2026-12-08: Nested multi-repo codebase maps live under ai/knowledge/codebase-maps/ with knowledge exemptions
 - 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
+- 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1996,3 +1997,11 @@ Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` trigg
 Context: security/compliance waivers (`v7.16.0`) and codebase maps (`v7.18.0` and `v7.18.1`) already gained normative shapes, leaving coordination boards, ticket shadows, repair manifests, freeform scratch directories, and release announcements as the remaining unformalized workflow items. Placing the coordination board template in the handoff policy keeps the always-on common policy lean and preserves the one-way policy boundary.
 
 Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-create-handoff.sh`, `tests/test-knowledge-repair-fixture.sh`, `tests/test-common-prose-shape.sh`, `tests/test-docs-audit.sh`, and `tests/test-readme-shape.sh` pin the new templates and exemptions; the release is v7.18.2, PATCH.
+
+## 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
+
+`ai/procedures/repair-knowledge-files.md` (`STEP-PRESCAN-KNOWLEDGE-CORPUS`) and `ai/policies/ai-policy-knowledge.md` add a script-free metadata and pattern pre-scan (`head`, `wc -c`, `grep`) before full-body reads, defaulting to `all` (whole selected store) while skipping already-compliant files in place (no full read, backup copy, candidate rewrite, item manifest row, or peer review; recorded only as `Skipped compliant: <N>` in the single-run `manifest.md` with zero delta files). `<file-or-topic>` targets one file, `deep` runs an explicit full-store semantic duplicate read, and dangling-pointer scans check only changed filenames. `dry run` and `STEP-DRY-RUN-KNOWLEDGE-REPAIR` are retired from `repair knowledge files` (`support-files/validate-protocol.sh` replaces the anchor with `STEP-PRESCAN-KNOWLEDGE-CORPUS`). `ai/procedures/repair-state-files.md` and `ai/procedures/write-checkpoint.md` move completed `progress.md` entries older than 14 days to the daily checkpoint under `### Archived progress entries (>14 days)` in one chronological batch without per-item stubs or per-item identifier diffs, reserving stubs and diffs for live `context.md` condensation.
+
+Context: full-corpus reads, full item manifests, and dual-version peer reviews across healthy files caused `repair knowledge files` to run over an hour and consume heavy quota, while `dry run` repeated ~60% of the expensive reads and manifest work despite backups and peer review already protecting real repairs.
+
+Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-knowledge-repair-fixture.sh` and `tests/test-state-file-budget.sh` pin compliant-skip repair, `dry run` retirement, and `>14`-day batch archiving; the release is v7.19.0, MINOR.

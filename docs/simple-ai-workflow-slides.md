@@ -715,8 +715,8 @@ Day-to-day operations in practice.
 
 ## Keep state and knowledge stores healthy
 
-- **`"repair state files"`**: restores canonical headers, trims entries older than 14 days, and enforces line and budget limits.
-- **`"repair knowledge files"`**: audits stores with a conservation manifest, backs up files, merges tiny notes, and passes peer review before replacing.
+- **`"repair state files"`**: restores canonical headers, batch-archives entries older than 14 days, and condenses live context limits.
+- **`"repair knowledge files"`**: pre-scans stores, skips compliant files in place, and backs up and reviews only repair candidates.
 - **`"backup ai"` / `"restore ai"`**: archives `ai/` and `ai-customization.md` into `~/.ai/backups/`, or unpacks the latest project archive after accidental deletion.
 - Run repairs outside focus time and on a lower-cost model to save tokens.
 

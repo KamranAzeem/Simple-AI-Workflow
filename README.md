@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.18.2 (2026-12-08).** Coordination boards, `tickets/*.md` status shadows, one-run knowledge repair manifests, freeform `ai/notes/` and `ai/pending/` exemptions, and release announcements now follow explicit templates. Read the announcement: [docs/announcements/v7.18.2.md](docs/announcements/v7.18.2.md). |
+| **v7.19.0 (2026-12-08).** `repair knowledge files` now pre-scans stores and skips already-compliant files in place (retiring `dry run` and keeping zero delta files), and `repair state files` batch-archives `>14`-day `progress.md` entries. Read the announcement: [docs/announcements/v7.19.0.md](docs/announcements/v7.19.0.md). |
 
 # Simple AI Workflow
 
@@ -168,4 +168,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 27 policies and 19 procedures are the fixed background. The 66 triggers in v7.18.2 include no temporary aliases.
+The 27 policies and 19 procedures are the fixed background. The 66 triggers in v7.19.0 include no temporary aliases.

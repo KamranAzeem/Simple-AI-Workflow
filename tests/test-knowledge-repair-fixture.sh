@@ -6,7 +6,7 @@ HEADER='> **Knowledge file.** This file stands on its own. Keep the facts, rules
 ART_DATE="2026-11-09"
 
 usage() {
-    echo "usage: $0 --prepare | --simulate ROOT | --verify ROOT | --dry-run ROOT | --all"
+    echo "usage: $0 --prepare | --simulate ROOT | --verify ROOT | --all"
 }
 
 fail() {
@@ -54,6 +54,13 @@ prepare() {
     make_note "$pk/codebase-maps/docs.md" "Codebase Skeleton Map: docs" "Level 0 map under 3 KB."
     make_note "$pk/codebase-maps/infrastructure/docs.md" "Codebase Skeleton Map: infrastructure/docs" "Level 0 map under 3 KB."
     make_note "$pk/codebase-skeleton-map-example.md" "Codebase Skeleton Map: example" "Level 0 single-repo map under 3 KB."
+    {
+        printf '%s\n\n# Compliant Kubernetes Rollout Checks\n\n## Context\n\nRollout verification checklist.\n\n## Rule or Fix\n\n' "$HEADER"
+        for i in $(seq 1 55); do
+            printf -- '- Check rollout condition %02d on deployment readiness and pod health before continuing.\n' "$i"
+        done
+        printf '\n## Why\n\n- Prevents incomplete rollouts from passing checks.\n\n## Verify\n\n- Confirm rollout status exits 0.\n'
+    } > "$pk/compliant-k8s-rollout-checks.md"
     cat > "$pk/tickets/t-1.md" <<'EOF'
 Tracker-State: Done
 URL:
@@ -142,7 +149,7 @@ EOF
 }
 
 simulate() {
-    local root project home pk gk art gback target f before after
+    local root project home pk gk art gback target f before after skipped
     root="$1"
     project="$root/project"
     home="$root/home"
@@ -151,7 +158,20 @@ simulate() {
     art="$project/ai/artifacts/knowledge-repair-$ART_DATE"
     gback="$home/.ai/knowledge-repair-backups/$ART_DATE/user"
     mkdir -p "$art/project" "$gback"
-    cp -a "$pk/." "$art/project/"
+    # Stage only repair candidates in the backup; compliant files are skipped in place.
+    skipped=0
+    while IFS= read -r f; do
+        [ -f "$f" ] || continue
+        case "$f" in
+            */compliant-k8s-rollout-checks.md|*/codebase-maps/*.md|*/codebase-skeleton-map-*.md)
+                skipped=$((skipped + 1))
+                continue
+                ;;
+        esac
+        rel="${f#"$pk"/}"
+        mkdir -p "$art/project/$(dirname "$rel")"
+        cp -a "$f" "$art/project/$rel"
+    done < <(find "$pk" -type f -name '*.md')
     cp -a "$gk/." "$gback/"
     before="$(knowledge_count "$pk")"
 
@@ -185,7 +205,7 @@ simulate() {
         esac
         [ "$(basename "$f")" = "issue-template.md" ] && continue
         case "$(basename "$f")" in
-            codebase-skeleton-map-*.md|codebase-map-*.md) continue ;;
+            codebase-skeleton-map-*.md|codebase-map-*.md|compliant-k8s-rollout-checks.md) continue ;;
         esac
         if [ "$(wc -c < "$f")" -lt 3000 ]; then
             sed -n '/^## Rule or Fix/,/^## Why/p' "$f" | sed '1d' | sed '$d' >> "$target"
@@ -202,7 +222,7 @@ simulate() {
         printf -- '- Store: project\n'
         printf -- '- Counts: %s -> %s files\n' "$before" "$after"
         printf -- '- Backups: %s; %s\n' "$art/project/" "$gback/"
-        printf -- '- Skipped compliant: 0\n\n'
+        printf -- '- Skipped compliant: %s\n\n' "$skipped"
         printf '## Items\n\n'
         printf -- '- `postgresql-operations` | `%s/postgresql-operations.md` -> `%s/postgresql-grs-and-restore.md` | trimmed | split by topic\n' "$pk" "$pk"
         printf -- '- `small-lessons` | `%s/small-*.md` -> `%s/postgresql-operations-small-lessons.md` | merged | merged under 3,000 bytes\n' "$pk" "$pk"
@@ -219,13 +239,6 @@ simulate() {
         "$before" "$after" "$art/manifest.md" "$art/project/" "$gback/" > "$project/ai/state/context.md"
     printf '# Daily Checkpoint %s\n\n## Knowledge repair\n\n- Before: %s files\n- After: %s files\n- Manifest: %s\n' \
         "$ART_DATE" "$before" "$after" "$art/manifest.md" > "$project/ai/daily-checkpoints/$ART_DATE.md"
-}
-
-dry_run() {
-    local root="$1"
-    local art="$root/project/ai/artifacts/knowledge-repair-$ART_DATE"
-    [ ! -e "$art/manifest.md" ] || fail "dry run wrote the manifest"
-    echo "DRY RUN: no files written"
 }
 
 verify() {
@@ -253,6 +266,11 @@ verify() {
     ! grep -R -q 'Only narrative' "$pk" || fail "incident evidence remains"
     ! grep -R -q 'Incident narrative' "$pk" || fail "split evidence remains"
 
+    [ -f "$pk/compliant-k8s-rollout-checks.md" ] || fail "compliant file missing"
+    [ ! -f "$art/project/compliant-k8s-rollout-checks.md" ] || fail "compliant file was unnecessarily backed up"
+    ! grep -q 'compliant-k8s-rollout-checks' "$art/manifest.md" || fail "compliant file listed in manifest items"
+    grep -qE '^- Skipped compliant: [1-9][0-9]*$' "$art/manifest.md" || fail "manifest Skipped compliant count missing"
+
     [ -f "$gk/postgresql-restore-and-pitr.md" ] || fail "user duplicate missing"
     [ ! -f "$pk/postgresql-restore-and-pitr.md" ] || fail "project duplicate remains"
     [ ! -f "$pk/pr-review-123.md" ] || fail "per-PR file remains"
@@ -268,6 +286,11 @@ verify() {
     grep -q 'codebase-maps/' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "knowledge policy missing codebase-maps/ exemption"
     grep -q 'codebase-maps/' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing codebase-maps/ exemption"
     grep -q 'codebase-maps/' "$REPO/ai/procedures/write-checkpoint.md" || fail "checkpoint procedure missing codebase-maps/ exemption"
+    grep -q 'STEP-PRESCAN-KNOWLEDGE-CORPUS' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing STEP-PRESCAN-KNOWLEDGE-CORPUS"
+    grep -q 'deep' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing deep qualifier"
+    if grep -nE 'STEP-DRY-RUN-KNOWLEDGE-REPAIR|dry run' "$REPO/ai/policies/ai-policy-knowledge.md" "$REPO/ai/procedures/repair-knowledge-files.md"; then
+        fail "retired dry run wording remains in knowledge repair policy or procedure"
+    fi
 
     grep -q 'postgresql-operations.md' "$art/pointers.txt" || fail "dangling pointer not reported"
     grep -q 'removed as incident evidence' "$art/manifest.md" || fail "evidence disposition missing"
@@ -311,10 +334,8 @@ case "${1:-}" in
     --prepare) prepare ;;
     --simulate) [ $# -eq 2 ] || { usage; exit 2; }; simulate "$2" ;;
     --verify) [ $# -eq 2 ] || { usage; exit 2; }; verify "$2" ;;
-    --dry-run) [ $# -eq 2 ] || { usage; exit 2; }; dry_run "$2" ;;
     --all)
         root="$(prepare)"
-        dry_run "$root"
         simulate "$root"
         verify "$root"
         echo "fixture_root=$root"

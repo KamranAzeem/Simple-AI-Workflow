@@ -33,7 +33,7 @@
 3. **STEP-STATE-FILE-TRIMMING**: Keep the three state files small enough to load cheaply. There is no separate archive file; the daily checkpoints are the archive.
     - **Shared budget**: The three state files share a 30,720-byte advisory budget. Measure bytes; overage is advisory and never blocks.
     - **Trigger**: Condense when the total exceeds 30,720 bytes, or when any item line exceeds 300 characters. An item line is a non-empty line after the header END marker that is not an ATX heading.
-    - **Progress trim**: If `ai/state/progress.md` holds completed entries older than 14 days, move the oldest completed entries to the diary first. If the shared budget is still exceeded, continue with the condense step.
+    - **Progress trim**: If `ai/state/progress.md` holds completed entries older than 14 days, move the oldest completed entries in one chronological batch to today's daily checkpoint under `### Archived progress entries (>14 days)` with no stub lines or per-item identifier diffs. If the shared budget is still exceeded or live `context.md` item lines exceed 300 characters, continue with the condense step on live `context.md` items.
     - **Next-steps trim**: Never drop an unfinished item. Remove only completed, duplicate, or explicitly-dropped items, and record a dropped item in the diary first. Condensing an item keeps the item and shortens its text.
     - **Context trim**: Remove resolved items from `## Active Working Context` only after their record is in the diary. Keep live items to short one-liners with pointers.
     - **Condense step**: When the trigger fires, condense items longest first, using the pipeline below. Report any remaining overage and the live-item count, then continue.
