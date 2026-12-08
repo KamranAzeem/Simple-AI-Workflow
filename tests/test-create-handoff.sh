@@ -74,6 +74,23 @@ absent "$DIR/invalid-handoff-draft.md" "## Scope" "incomplete draft has no Scope
 absent "$DIR/invalid-handoff-draft.md" "## Report back" "incomplete draft has no Report back"
 present "$POLICY" "Refuse a handoff that lacks any required section" "policy refuses a missing section"
 
+echo "Coordination board template and bootstrap reference."
+present "$POLICY" "## Coordination Board Template" "policy defines Coordination Board Template"
+present "$POLICY" "# Agent Coordination Board" "template includes Agent Coordination Board H1"
+present "$POLICY" "## Ownership Model" "template includes Ownership Model"
+present "$POLICY" "## Active Tasks" "template includes Active Tasks"
+present "$POLICY" "## Protocol" "template includes Protocol"
+present "$POLICY" "[AGENT-NAME] [YYYY-MM-DDTHH:MMZ] -" "template uses hyphenated entry format"
+present "$ROOT/ai/procedures/bootstrap-project.md" "ai-policy-handoff.md" "bootstrap loads ai-policy-handoff.md"
+present "$ROOT/ai/procedures/bootstrap-project.md" "Coordination Board Template" "bootstrap references Coordination Board Template"
+board_block="$(awk '/^## Coordination Board Template$/{f=1;next} f && /^```markdown$/{b=1;next} b && /^```$/{exit} b{print}' "$POLICY")"
+if [ -n "$board_block" ] && ! printf '%s\n' "$board_block" | grep -qF '—' && ! printf '%s\n' "$board_block" | grep -qE '^\|'; then
+    echo "PASS: coordination board template block has no em dashes or tables"
+else
+    echo "FAIL: coordination board template block is missing or contains em dashes or tables"
+    FAIL=1
+fi
+
 echo "Trigger namespace and procedure shape."
 if bash "$VALIDATOR" --triggers "$PROCEDURE" "$POLICY" >"$WORK/triggers.log" 2>&1; then
     echo "PASS: trigger namespace"

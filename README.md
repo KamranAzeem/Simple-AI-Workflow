@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.18.1 (2026-12-08).** Nested multi-repo workspaces now store collision-free per-repo maps under `ai/knowledge/codebase-maps/<relative-repo-path>.md`, exempt from the 50-file lesson count and `<3,000`-byte merge rules. Read the announcement: [docs/announcements/v7.18.1.md](docs/announcements/v7.18.1.md). |
+| **v7.18.2 (2026-12-08).** Coordination boards, `tickets/*.md` status shadows, one-run knowledge repair manifests, freeform `ai/notes/` and `ai/pending/` exemptions, and release announcements now follow explicit templates. Read the announcement: [docs/announcements/v7.18.2.md](docs/announcements/v7.18.2.md). |
 
 # Simple AI Workflow
 
@@ -168,4 +168,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 27 policies and 19 procedures are the fixed background. The 66 triggers in v7.18.1 include no temporary aliases.
+The 27 policies and 19 procedures are the fixed background. The 66 triggers in v7.18.2 include no temporary aliases.

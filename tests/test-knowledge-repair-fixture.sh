@@ -54,8 +54,58 @@ prepare() {
     make_note "$pk/codebase-maps/docs.md" "Codebase Skeleton Map: docs" "Level 0 map under 3 KB."
     make_note "$pk/codebase-maps/infrastructure/docs.md" "Codebase Skeleton Map: infrastructure/docs" "Level 0 map under 3 KB."
     make_note "$pk/codebase-skeleton-map-example.md" "Codebase Skeleton Map: example" "Level 0 single-repo map under 3 KB."
-    printf 'Tracker-State: Done\n\n# Ticket T-1\n\nA closed ticket.\n' > "$pk/tickets/t-1.md"
-    printf 'Tracker-State: Open\n\n# Ticket T-2\n\nAn open ticket.\n' > "$pk/tickets/t-2.md"
+    cat > "$pk/tickets/t-1.md" <<'EOF'
+Tracker-State: Done
+URL:
+
+# Ticket T-1: Closed fixture ticket
+
+## Context
+
+- A closed customer ticket shadow.
+
+## Decisions and Outcomes
+
+- Closed after verification.
+
+## Blockers
+
+- None.
+
+## References
+
+- PR #101
+
+## Closing Conditions
+
+- Tracker-State is Done.
+EOF
+    cat > "$pk/tickets/t-2.md" <<'EOF'
+Tracker-State: Open
+URL:
+
+# Ticket T-2: Open fixture ticket
+
+## Context
+
+- An open customer ticket shadow.
+
+## Decisions and Outcomes
+
+- Pending investigation.
+
+## Blockers
+
+- None.
+
+## References
+
+- None.
+
+## Closing Conditions
+
+- Pending resolution.
+EOF
 
     {
         printf '%s\n\n# PostgreSQL Operations\n\n' "$HEADER"
@@ -148,17 +198,21 @@ simulate() {
     after="$(knowledge_count "$pk")"
 
     {
-        printf '# Knowledge repair manifest\n\n'
-        printf -- '- postgresql-operations.md: split by topic\n'
-        printf -- '- small-*.md and the backup command: merged\n'
-        printf -- '- incident-only.md: removed as incident evidence; rule merged\n'
-        printf -- '- postgresql-restore-and-pitr.md: merged into user\n'
-        printf -- '- pr-review-123.md: folded into a topic file\n'
-        printf -- '- ado-repository-inventory.md: moved to artifacts\n'
-        printf -- '- tickets/t-1.md: retired\n'
-        printf -- '- tickets/t-2.md: kept\n'
-        printf -- '- store count: before %s, after %s\n' "$before" "$after"
-        printf -- '- settings pointer: reported\n'
+        printf '# Knowledge Repair Manifest %s\n\n' "$ART_DATE"
+        printf -- '- Store: project\n'
+        printf -- '- Counts: %s -> %s files\n' "$before" "$after"
+        printf -- '- Backups: %s; %s\n' "$art/project/" "$gback/"
+        printf -- '- Skipped compliant: 0\n\n'
+        printf '## Items\n\n'
+        printf -- '- `postgresql-operations` | `%s/postgresql-operations.md` -> `%s/postgresql-grs-and-restore.md` | trimmed | split by topic\n' "$pk" "$pk"
+        printf -- '- `small-lessons` | `%s/small-*.md` -> `%s/postgresql-operations-small-lessons.md` | merged | merged under 3,000 bytes\n' "$pk" "$pk"
+        printf -- '- `incident-only` | `%s/incident-only.md` -> `%s/postgresql-operations-small-lessons.md` | removed as incident evidence | rule merged\n' "$pk" "$pk"
+        printf -- '- `postgresql-restore-and-pitr` | `%s/postgresql-restore-and-pitr.md` -> `%s/postgresql-restore-and-pitr.md` | merged | kept user store copy\n' "$pk" "$gk"
+        printf -- '- `pr-review-123` | `%s/pr-review-123.md` -> `%s/postgresql-operations-small-lessons.md` | merged | folded into topic file\n' "$pk" "$pk"
+        printf -- '- `ado-repository-inventory` | `%s/ado-repository-inventory.md` -> `%s/ai/artifacts/ado-repository-inventory.md` | trimmed | moved generated inventory to artifacts\n' "$pk" "$project"
+        printf -- '- `ticket-t-1` | `%s/tickets/t-1.md` -> none | removed as defined garbage | retired Done ticket shadow\n' "$pk"
+        printf -- '- `ticket-t-2` | `%s/tickets/t-2.md` -> `%s/tickets/t-2.md` | kept | open ticket shadow preserved\n' "$pk" "$pk"
+        printf -- '- `settings-pointer` | `%s/.ai/settings/user-settings.md` -> none | preserved ambiguous | reported dangling settings pointer\n' "$home"
     } > "$art/manifest.md"
 
     printf '# Project Context\n\n## Current Status\n\n- Knowledge repair: before %s files, after %s files.\n- Manifest: %s\n- Project backup: %s\n- User backup: %s\n' \
@@ -219,6 +273,15 @@ verify() {
     grep -q 'removed as incident evidence' "$art/manifest.md" || fail "evidence disposition missing"
     grep -q 'split by topic' "$art/manifest.md" || fail "split disposition missing"
     grep -q 'retired' "$art/manifest.md" || fail "retirement disposition missing"
+    grep -q '^# Knowledge Repair Manifest ' "$art/manifest.md" || fail "manifest heading missing"
+    grep -q '^- Skipped compliant:' "$art/manifest.md" || fail "manifest Skipped compliant field missing"
+    grep -q '^## Items$' "$art/manifest.md" || fail "manifest Items section missing"
+    ! grep -q '^|' "$art/manifest.md" || fail "manifest must not contain markdown tables"
+    ! grep -q '^> \*\*Knowledge file\.\*\*' "$pk/tickets/t-2.md" || fail "ticket shadow should not require standard knowledge header"
+    grep -q '^Tracker-State: Open' "$pk/tickets/t-2.md" || fail "ticket shadow Tracker-State missing"
+    grep -q '### Ticket Shadow Shape' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Ticket Shadow Shape missing from ai-policy-knowledge.md"
+    grep -q '### Knowledge Repair Manifest Template' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Knowledge Repair Manifest Template missing from ai-policy-knowledge.md"
+    grep -qE 'Exempt.*tickets/.*Knowledge file' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "tickets/ header exemption missing from ai-policy-knowledge.md"
     [ -f "$art/project/postgresql-operations.md" ] || fail "project backup missing"
     [ -f "$gback/postgresql-restore-and-pitr.md" ] || fail "user backup missing"
     ! find "$art" -name '*candidate*' | grep -q . || fail "candidate left behind"

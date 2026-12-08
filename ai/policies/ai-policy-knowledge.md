@@ -60,10 +60,43 @@ They do NOT contain:
 
 All such content belongs in named project knowledge files. When creating or updating a ticket file, apply this boundary strictly. Existing content that violates it must be migrated to the appropriate knowledge file, not left in place.
 
+### Ticket Shadow Shape
+
+- Designate the fenced block below as a normative literal artifact.
+- Use this shape for every file under `tickets/` in the **Project AI Knowledge Directory**.
+
+```markdown
+Tracker-State: Open | In-Progress | Done
+URL: <external tracker URL or empty>
+
+# Ticket <ID>: <Summary>
+
+## Context
+
+- <customer-visible problem or request>
+
+## Decisions and Outcomes
+
+- <decision or outcome communicated through the ticket>
+
+## Blockers
+
+- <blocker raised or resolved, or None.>
+
+## References
+
+- <PR, build, or key identifier visible in ticket comments, or None.>
+
+## Closing Conditions
+
+- <closing condition and final status>
+```
+
 ## Knowledge File Standards
 
 - Apply this section to every knowledge file in the **User AI Knowledge Directory** and the **Project AI Knowledge Directory**.
 - Exempt `issue-template.md` from this section.
+- Exempt files under `tickets/` from the `> **Knowledge file.**` header and the `## Rule or Fix`, `## Why`, and `## Verify` sections; apply `### Ticket Shadow Shape` instead.
 - Exempt a design document under `ai/knowledge/` from this section; the design-docs contract owns it.
 - Exempt `ai/knowledge/codebase-maps/` from the 50-file lesson-store threshold count and the six-segment full-path flattening rule so nested repositories keep concise leaf filenames mirrored by relative path.
 - Exempt `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` from the `3,000`-byte merge rule so compact per-repository maps never merge into neighbors.
@@ -164,6 +197,24 @@ All such content belongs in named project knowledge files. When creating or upda
 - Remove a raw secret in both stores.
 - Keep an identifying name in a project file; remove it from a user file.
 - Record the manifest, project backup, and user backup paths in the checkpoint and diary.
+
+### Knowledge Repair Manifest Template
+
+- Designate the fenced block below as a normative literal artifact.
+- Write `ai/artifacts/knowledge-repair-<date>/manifest.md` as a one-run audit receipt in this flat-bullet shape without markdown tables or separate delta files.
+
+```markdown
+# Knowledge Repair Manifest YYYY-MM-DD
+
+- Store: project | user | both
+- Counts: <before> -> <after> files
+- Backups: <project backup path>; <user backup path or none>
+- Skipped compliant: <count or none>
+
+## Items
+
+- `<old-id>` | `<old-location>` -> `<new-location or none>` | <kept|merged|trimmed|removed as defined garbage|removed as incident evidence|preserved ambiguous|aborted unchanged> | <one-line reason>
+```
 
 ## References
 

@@ -1,3 +1,41 @@
+Reported: 2026-12-08
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P3)
+Size: Human-to-decide (AI estimate: M)
+Label:
+URL:
+Summary: Define explicit shapes and templates for unstructured workflow items and directories
+
+Description:
+
+## Problem
+
+While core protocol items (`AGENTS.md`, `ai-customization.md`, policies, procedures, skills, user settings, state files, daily checkpoints, issues, plans, code review reports, knowledge files, team lessons, handoffs, design docs, triage reports, and slides) already have defined shapes, several supporting workflow files and directories lack a normative template or structure, making AI output less predictable across sessions.
+
+## Scope
+
+Audit and define clear shapes (or document deliberate exemptions) for currently unstructured workflow items:
+
+- **Coordination board (`ai/shared/coordination.md`)**: formalize its entry format and headings in `ai-policy-handoff.md` or `ai-policy-common.md`.
+- **Knowledge ticket shadows (`ai/knowledge/tickets/*.md`)**: define a literal ticket-shadow shape compatible with `### Ticket File Scope` and `## Knowledge File Standards` in `ai-policy-knowledge.md`.
+- **Knowledge repair manifest (`ai/artifacts/knowledge-repair-<date>/manifest.md`)**: add a literal template block in `ai-policy-knowledge.md`.
+- **Exemptions (no fixed shape required)**: `ai/notes/` and `ai/pending/` do not require a fixed shape and stay flexible for freeform notes and parked items.
+- **Release announcements (`docs/announcements/vX.Y.Z.md`)**: formalize the structure already used in `ai/knowledge/release-practices.md`.
+- **Security/compliance waiver decisions**: coordinate with `ai/issues/open/peer-review-pipeline-blast-radius-and-testing-gaps.md` so POC or production waivers have one predictable format.
+- *(Note: `ai/knowledge/codebase-skeleton-map-*.md` and refactor changelogs are tracked in `ai/issues/open/codebase-examination-map-refresh-and-ci-entrypoints.md`.)*
+
+## Acceptance criteria
+
+- Every workflow-managed item listed in Scope has either an explicit normative template/shape in its owning policy/knowledge standard or a documented freeform exemption.
+- Existing files and validators remain green (`validate-protocol.sh`, `validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh`).
+
+---
+2026-12-08: Grilling Round 1 settled the four remaining items (coordination board template in `ai-policy-handoff.md` with common pointer and bootstrap usage; `tickets/*.md` dedicated status-shadow shape exempt from standard knowledge headers; lightweight flat-bullet `manifest.md` one-run receipt compatible with future scoped repair with zero delta files; `ai/notes/` and `ai/pending/` freeform exemptions plus `release-practices.md` announcement skeleton; `v7.18.2` PATCH release). Security/compliance waivers (`v7.16.0`) and codebase maps plus refactor changelogs (`v7.18.0`, `v7.18.1`) already shipped on `master` and are dropped from scope. Plan attached below.
+
+## Implementation Plan
+
+```markdown
 # Plan: Define Explicit Shapes for Remaining Unstructured Workflow Items
 
 ## Goal
@@ -6,12 +44,12 @@ Formalize normative shapes and documented freeform exemptions for the four remai
 
 ## Evidence
 
-- [ai/issues/open/define-shapes-for-unstructured-workflow-items.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/issues/open/define-shapes-for-unstructured-workflow-items.md): defines the original scope; security/compliance waivers (`## Accepted Risks / Waivers` in `ai/policies/ai-policy-code-review.md`, shipped `v7.16.0`) and codebase maps plus refactor changelogs (`v7.18.0`, `v7.18.1`) are already closed on `master`.
-- [ai/policies/ai-policy-handoff.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/policies/ai-policy-handoff.md) and [ai/shared/coordination.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/shared/coordination.md): `coordination.md` defines `# Agent Coordination Board`, `## Ownership Model`, `## Active Tasks`, and `## Protocol` (`Claim`, `Clear`, `Atomic Update`), while `ai/procedures/bootstrap-project.md` (`STEP-CREATE-MISSING-FILES`) creates it without referencing a canonical template.
-- [ai/policies/ai-policy-common.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/policies/ai-policy-common.md), [tests/test-common-prose-shape.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/tests/test-common-prose-shape.sh), and [tests/test-common-boundary.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/tests/test-common-boundary.sh): forbid naming `ai-policy-*.md` in the common policy, require single-sentence rules without banned normative words, and allow pointing to `"the handoff contract"`.
-- [ai/policies/ai-policy-knowledge.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/policies/ai-policy-knowledge.md) and [tests/test-knowledge-repair-fixture.sh](/home/kamran/Projects/Personal/Simple-AI-Workflow/tests/test-knowledge-repair-fixture.sh): `### Ticket File Scope` constrains `tickets/*.md` content and exempts `tickets/` from the 50-file threshold, while the fixture writes `Tracker-State: Done` and `# Ticket T-1` without the `> **Knowledge file.**` header; `### Knowledge Repair Conservation Contract` specifies manifest row fields in prose without a literal template block.
-- [ai/knowledge/release-practices.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/knowledge/release-practices.md) and [docs/announcements/v7.18.1.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/docs/announcements/v7.18.1.md): describe release announcement rules in prose matching the live `# vX.Y.Z` layout without a literal skeleton block.
-- [ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md](/home/kamran/Projects/Personal/Simple-AI-Workflow/ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md): open `P2` ticket evaluating scoped repair (skipping compliant files in place with zero delta files); a lightweight one-run manifest template with an optional `Skipped compliant` summary stays compatible.
+- `ai/issues/open/define-shapes-for-unstructured-workflow-items.md`: defines the original scope; security/compliance waivers (`## Accepted Risks / Waivers` in `ai/policies/ai-policy-code-review.md`, shipped `v7.16.0`) and codebase maps plus refactor changelogs (`v7.18.0`, `v7.18.1`) are already closed on `master`.
+- `ai/policies/ai-policy-handoff.md` and `ai/shared/coordination.md`: `coordination.md` defines `# Agent Coordination Board`, `## Ownership Model`, `## Active Tasks`, and `## Protocol` (`Claim`, `Clear`, `Atomic Update`), while `ai/procedures/bootstrap-project.md` (`STEP-CREATE-MISSING-FILES`) creates it without referencing a canonical template.
+- `ai/policies/ai-policy-common.md`, `tests/test-common-prose-shape.sh`, and `tests/test-common-boundary.sh`: forbid naming `ai-policy-*.md` in the common policy, require single-sentence rules without banned normative words, and allow pointing to `"the handoff contract"`.
+- `ai/policies/ai-policy-knowledge.md` and `tests/test-knowledge-repair-fixture.sh`: `### Ticket File Scope` constrains `tickets/*.md` content and exempts `tickets/` from the 50-file threshold, while the fixture writes `Tracker-State: Done` and `# Ticket T-1` without the `> **Knowledge file.**` header; `### Knowledge Repair Conservation Contract` specifies manifest row fields in prose without a literal template block.
+- `ai/knowledge/release-practices.md` and `docs/announcements/v7.18.1.md`: describe release announcement rules in prose matching the live `# vX.Y.Z` layout without a literal skeleton block.
+- `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`: open `P2` ticket evaluating scoped repair (skipping compliant files in place with zero delta files); a lightweight one-run manifest template with an optional `Skipped compliant` summary stays compatible.
 
 ## Depth
 
@@ -104,3 +142,4 @@ Grilling Round 1 (`2026-12-08`) settled four design choices:
 - **Ticket**: `ai/issues/open/define-shapes-for-unstructured-workflow-items.md` (move to `ai/issues/in-progress/` on branch; attach plan under `## Implementation Plan`, replace active plan link with `Plan attached below.`, move to `ai/issues/closed/` and delete `ai/plans/define-shapes-for-unstructured-workflow-items.md` before branch commit).
 - **Release**: `v7.18.2` (`PATCH`), drafting the announcement, banner, and GitHub release body in a temp file and running `STEP-SCRUB-OUTBOUND` first, then tagging (`git tag -a v7.18.2 -m "..."`) and pushing after squash-merge to `master`, and publishing via `gh release create v7.18.2`.
 - **Verification evidence**: `validate-protocol.sh` 8/8, `validate-policy-authoring.sh` 0 errors, `tests/run-all.sh` 40/40 passed, `test-knowledge-repair-fixture.sh --all` passed, `markdownlint-cli2` 0 issues, `shellcheck -S warning` 0 warnings.
+```

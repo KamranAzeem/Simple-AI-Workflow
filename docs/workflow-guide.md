@@ -76,7 +76,7 @@ For a recommended Git setup (identity, CRLF handling, and a readable `git lg` al
 
 Multiple assistants can work on one project through the shared `ai/` directory.
 
-- Announce the task on the coordination board (`ai/shared/coordination.md`) before starting it.
+- Announce the task on the coordination board (`ai/shared/coordination.md`) before starting it, using the coordination board template in `ai-policy-handoff.md` (which `bootstrap` initializes when missing).
 - Claim a handoff, validate it against the handoff policy, execute it on a feature branch, verify it, then append a `## Completion` note and clear the claim.
 - Treat every tracking-file update as a fresh read followed by an immediate write.
 - If an agent detects an unauthorized change, pause and ask the human.
@@ -536,7 +536,7 @@ A project knowledge file may keep identifying names. A global knowledge file rem
 
 At task start, match the task to the indexed filenames of both stores. Read every matching file in full before you act. Search the global store with the built-in search when it can reach the path. Otherwise use the runner's listing and search forms with absolute paths (ladder bullet 9), skipping hidden, tmp, and archive entries.
 
-The checkpoint checks the header before it writes. It also flags a missing header, a table, and a file over 15 KB. It flags the per-store count, a closed ticket file, an executed plan, and finished artifact evidence. It never edits anything. The repair deletes; the checkpoint reports. `issue-template.md` and design docs in the old fallback location are exempt.
+The checkpoint checks the header before it writes. It also flags a missing header, a table, and a file over 15 KB. It flags the per-store count, a closed ticket file, an executed plan, and finished artifact evidence. It never edits anything. The repair deletes; the checkpoint reports. `issue-template.md` and design docs in the old fallback location are exempt. Customer ticket shadows under `ai/knowledge/tickets/*.md` follow the `Ticket Shadow Shape` (`Tracker-State`, `URL`, `Context`, `Decisions and Outcomes`, `Blockers`, `References`, `Closing Conditions`) and are exempt from standard lesson headers, while `ai/notes/` and `ai/pending/` remain intentionally freeform. Each non-dry repair writes a one-run flat-bullet `Knowledge Repair Manifest` (`ai/artifacts/knowledge-repair-<date>/manifest.md`) with zero delta files.
 
 Say `"repair knowledge files"` when you want the AI to fix the project store. Add `global` for global knowledge, `both` for both, or `dry run` to see the plan first. The trigger is the approval, so the repair asks no further questions. It backs up the old files and writes a candidate. It checks that every item is accounted for and runs an independent review. It preserves anything ambiguous and reports it, and it restores the backup if something fails. The 10 KB target never beats keeping the content.
 

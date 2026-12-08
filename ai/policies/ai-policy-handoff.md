@@ -13,7 +13,7 @@ Define the handoff contract, the creation review, and the autonomous execution r
 
 ## Scope
 
-- Apply this policy to every handoff file in the Project Handoffs Directory and to every session that creates, claims, executes, or reconciles one.
+- Apply this policy to every handoff file in the Project Handoffs Directory, to the coordination board at the Project Coordination File, and to every session that initializes, claims, executes, or reconciles either artifact.
 - Apply the common policy's state-file ownership, outbound content scrub, and branch-gating rules where this policy references them.
 
 ## Valid Handoff
@@ -38,6 +38,34 @@ Write the handoff with these sections in this order.
 9. **Report back**: Require a final message, a `## Completion` note appended to the handoff, and clearing the claim.
 10. **Review**: Record the reviewer, the date, the verdict, and the review report path.
 11. **Verification**: Give executable commands with expected results, and keep read-only checks separate from execution checks.
+
+## Coordination Board Template
+
+- Designate the fenced block below as a normative literal artifact.
+- Copy this template when creating a missing **Project Coordination File**, using hyphenated `-` delimiters without em dashes or markdown tables.
+
+```markdown
+# Agent Coordination Board
+
+This file is the shared awareness board for AI assistants in this repository.
+Read it before claiming a task and clear your entry after completing the task.
+
+## Ownership Model
+
+- **State files are single-writer**: only the project-root orchestrator writes `ai/state/context.md`, `ai/state/progress.md`, and `ai/state/next-steps.md`.
+- **Sub-agents and receivers**: report work here, in your handoff file, and in role-scoped Project Knowledge files.
+- **Reconcile**: the orchestrator reconciles this board at `PROCEDURE WRITE-CHECKPOINT`.
+
+## Active Tasks
+
+- None.
+
+## Protocol
+
+- **Claim**: `[AGENT-NAME] [YYYY-MM-DDTHH:MMZ] - <task description>`
+- **Clear**: `[AGENT-NAME] [YYYY-MM-DDTHH:MMZ] - DONE: <result and output paths>`
+- **Atomic Update**: read this file in full immediately before editing it.
+```
 
 ## Creation and Review
 
@@ -87,7 +115,7 @@ Write the handoff with these sections in this order.
 
 ## Load Behavior
 
-- Load `ai-policy-handoff.md` explicitly in `PROCEDURE CREATE-HANDOFF` and in the receiver start phrases.
+- Load `ai-policy-handoff.md` explicitly in `PROCEDURE CREATE-HANDOFF`, in `PROCEDURE BOOTSTRAP-PROJECT` when creating a missing coordination board, and in the receiver start phrases.
 - Do not add this policy to `## Active Expertise`.
 - Do not auto-load this policy in `PROCEDURE LOAD-CONTEXT`.
 
@@ -95,6 +123,6 @@ Write the handoff with these sections in this order.
 
 - `ai-policy-common.md` (`## State File Ownership Protocol`, `## Outbound Content Scrub`, `## Feature Development and Branch-Gating`).
 - `ai-policy-code-review.md` (`## Review Dimensions`).
-- `PROCEDURE CREATE-HANDOFF` and `PROCEDURE RUN-PEER-REVIEW`.
+- `PROCEDURE CREATE-HANDOFF`, `PROCEDURE BOOTSTRAP-PROJECT`, and `PROCEDURE RUN-PEER-REVIEW`.
 
 <!-- AI-ASSISTANT: READ-ONLY END -->

@@ -6,7 +6,7 @@
 - bootstrap using agents.md protocol
 
 1. **STEP-ENSURE-DIRECTORIES**: Run PROCEDURE LOAD-CONTEXT, STEP-STRUCTURAL-AUDIT. It audits and idempotently creates the mandatory directories and the issue template. Then read the **User AI Directory** from the customization or use the default `[HOME]/.ai/`, and create its `settings/`, `knowledge/`, `skills/`, and `backups/` subdirectories. Leave the two repair backup directories untouched and report them as exceptions.
-2. **STEP-CREATE-MISSING-FILES**: Create the **Project Coordination File** if it is missing.
+2. **STEP-CREATE-MISSING-FILES**: Load `ai-policy-handoff.md` from the **Workflow AI Policies Directory** and create the **Project Coordination File** from its `## Coordination Board Template` if it is missing.
 3. **STEP-INITIALIZE-CUSTOMIZATION**: Create `ai-customization.md` at the project root with a `## AI Workflow Configuration` section containing a `**Workflow AI Directory**` entry pointing to the workflow repository. See `(Workflow AI Directory)/docs/ai-customization.md` for the template.
 4. **STEP-INITIALIZE-STATE-FILES**: Create `ai/state/next-steps.md`, `ai/state/progress.md`, and `ai/state/context.md` in the v2 shape (the canonical block for each file copied verbatim from `ai-policy-common.md` (`### Canonical State-File Headers`); progress and next-steps chronological; context a dashboard plus an `## Active Working Context` section), and an initial daily checkpoint with the canonical daily-checkpoint block and the `# Daily Checkpoint YYYY-MM-DD` heading.
 5. **STEP-GIT-SETUP**: Ensure `ai/**`, `ai-customization.md`, and `AGENTS.md` are in `.gitignore`.

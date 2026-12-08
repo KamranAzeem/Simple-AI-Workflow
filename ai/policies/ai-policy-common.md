@@ -80,7 +80,7 @@ This file contains the universal operating rules for all AI assistants in this r
 1. **Atomic Update Protocol**: use a fresh `read` followed by an immediate `write` for all AI tracking files.
 2. **Operational Synthesis & Proof-of-Load**: complete bootstrap only after you synthesize the requirements and provide a Proof-of-Load summary as defined in the load-context procedure module.
     - List the active traits, indexed User Knowledge and Project Knowledge files, and pending tasks in the summary.
-3. **Task Claiming**: record ownership in the **Project Coordination File** before you start a task.
+3. **Task Claiming**: record ownership in the **Project Coordination File** using the coordination board template in the handoff contract before you start a task.
 4. **Valid Handoff Definition & Refusal Mandate**: follow the handoff contract for a Valid Handoff.
     - Refuse a handoff until the contract is loaded and the definition is met.
 
@@ -157,6 +157,7 @@ This file contains the universal operating rules for all AI assistants in this r
 - Follow their language, framework, and ecosystem conventions (for example `Button.tsx`, `user.rb`, `models.py`, `index.js`, `[id].tsx`, `UserService.java`).
 - Never use the verbose knowledge-file style for source code.
 - Exempt protocol and tooling fixed names (for example `AGENTS.md`, `progress.md`, `next-steps.md`, `context.md`, dated checkpoints and reports, and `README.md`).
+- Exempt `ai/notes/` and `ai/pending/` from fixed content shapes for freeform notes and parked items.
 - **Acknowledge-before-execute**: restate constraints in 3-5 bullets before side-effecting actions.
 - **Execution Modes**: use `strict` (the default) or `fast-state` (only for AI tracking files).
 - **API Rate-Limit Awareness**: batch independent tool calls into one turn whenever possible.

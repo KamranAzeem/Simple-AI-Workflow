@@ -277,6 +277,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Issue management adds duplicate checks, one-way Blocked by gating, and tracker CLI parity
 - 2026-12-08: Codebase examination uses fixed-shape per-repo maps, codebase refresh triggers, and CI entrypoints
 - 2026-12-08: Nested multi-repo codebase maps live under ai/knowledge/codebase-maps/ with knowledge exemptions
+- 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1987,3 +1988,11 @@ Multi-repo and architect workspaces with nested `.git` repositories store one wo
 Context: a multi-level customer workspace with dozens of nested repositories exposed leaf-name collisions (such as `docs/` and `infrastructure/docs/`), six-segment filename overflow on flattened deep paths, false 50-file repair triggers, and `<3,000`-byte merge risk on compact service maps. Because `load-context.md` already indexes `ai/knowledge/` subdirectories recursively, `ai/knowledge/codebase-maps/` solves all three without modifying `AGENTS.md`.
 
 Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-codebase-examination.sh` verifies nested collision-free paths and triage/issue lookup coverage; `tests/test-knowledge-repair-fixture.sh` pins the 50-file and `<3,000`-byte exemptions; the release is v7.18.1, PATCH.
+
+## 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
+
+`ai/policies/ai-policy-handoff.md` adds `## Coordination Board Template` as a normative literal artifact (hyphenated claim/clear entries without em dashes or tables), `ai/policies/ai-policy-common.md` points `## Agent-to-Agent (A2A) Coordination` to the handoff contract without naming `ai-policy-*.md` files, and `ai/procedures/bootstrap-project.md` initializes a missing board from that template. `ai/policies/ai-policy-knowledge.md` defines `### Ticket Shadow Shape` (`Tracker-State`, `URL`, `Context`, `Decisions and Outcomes`, `Blockers`, `References`, `Closing Conditions`) and exempts `tickets/` from the standard knowledge header and lesson sections, and defines `### Knowledge Repair Manifest Template` as a flat-bullet one-run audit receipt (`Store`, `Counts`, `Backups`, optional `Skipped compliant`, and `## Items`) with zero delta files. `ai/policies/ai-policy-common.md` and `ai/knowledge/scope-vocabulary-and-storage-roots.md` exempt `ai/notes/` and `ai/pending/` from fixed content shapes, and `ai/knowledge/release-practices.md` adds `### Announcement template` matching `docs/announcements/`.
+
+Context: security/compliance waivers (`v7.16.0`) and codebase maps (`v7.18.0` and `v7.18.1`) already gained normative shapes, leaving coordination boards, ticket shadows, repair manifests, freeform scratch directories, and release announcements as the remaining unformalized workflow items. Placing the coordination board template in the handoff policy keeps the always-on common policy lean and preserves the one-way policy boundary.
+
+Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-create-handoff.sh`, `tests/test-knowledge-repair-fixture.sh`, `tests/test-common-prose-shape.sh`, `tests/test-docs-audit.sh`, and `tests/test-readme-shape.sh` pin the new templates and exemptions; the release is v7.18.2, PATCH.

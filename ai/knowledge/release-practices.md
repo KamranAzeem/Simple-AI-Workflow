@@ -25,6 +25,21 @@ The workflow uses semantic versioning. GitHub Releases is the authoritative chan
 - Point the README banner at the announcement.
 - Do not keep a version history in the README, a `RELEASE_NOTES.md` file, or a knowledge file.
 
+### Announcement template
+
+```markdown
+# vX.Y.Z
+
+<First-person summary of what changed and why.>
+
+Why this matters: <concise reason before the details.>
+
+- **<Change heading>:** <short plain-language summary.>
+- **Protocol counts:** The workflow keeps <N> policies, <N> procedures, <N> triggers, and <N> automated test scripts.
+- Release: [vX.Y.Z](https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/vX.Y.Z)
+- Upgrade: <clear one-line upgrade instruction.>
+```
+
 ### Release checklist
 
 1. Confirm the release is recorded in the GitHub Release and the announcement; do not add a release history section to this file.
