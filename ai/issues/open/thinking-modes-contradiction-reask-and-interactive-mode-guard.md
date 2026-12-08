@@ -23,5 +23,9 @@ Description:
 ## Acceptance criteria
 
 - `ai-policy-thinking-modes.md` explicitly requires flagging contradictions against prior answers and re-asking until resolved in both `## Brainstorming` and `## Grilling`.
-- `ai-policy-thinking-modes.md` and `ai-policy-common.md` require checking for Autopilot / Allow-All autonomous execution before Q&A and asking the user to switch to Interactive mode instead of assuming answers.
+- `ai/policies/ai-policy-thinking-modes.md` and `ai/policies/ai-policy-common.md` require checking for Autopilot / Allow-All autonomous execution before Q&A and asking the user to switch to Interactive mode instead of assuming answers.
 - `tests/test-thinking-modes-policy.sh`, `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan drafted at `ai/plans/thinking-modes-contradiction-reask-and-interactive-mode-guard.md`.

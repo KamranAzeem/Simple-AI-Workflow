@@ -158,3 +158,4 @@
 [2026-12-08] Verified Slide 1 cleanup and `About me` Slide 2 post-merge on trunk (`6c08165`): validator `8/8`, `81` slides `0` overflow, suite `38/38`. Diary: 2026-12-08.
 [2026-12-08] Ran post-compaction recovery, filed `reduce-repair-state-and-knowledge-time-and-token-cost.md`, and drafted/approved plan for `peer-review-pipeline-blast-radius-and-testing-gaps.md` (`review-10` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Updated `ai-policy-code-review.md` and `run-peer-review.md` (pipeline impact, caller blast radius, `Testing`, provider CLIs, waivers), added `tests/test-peer-review-policy.sh` (`39/39`), `v7.16.0` docs/ADR, and closed ticket (`review-12` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Shipped `v7.16.0` on trunk, published the GitHub Release, verified `8/8` validator, `81/0` slides, and `39/39` tests, and reviewed the `v7.16.0` grilling choices with the user. Diary: 2026-12-08.
