@@ -25,3 +25,7 @@ Description:
 
 - `ai-policy-code-review.md` and `ai/procedures/run-peer-review.md` require CI/pipeline impact evaluation, cross-file caller/consumer blast-radius search, a Testing dimension, PR metadata/conflict inspection, and security/compliance checks with explicit user-decision documentation for POC or production waivers.
 - `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan drafted at `ai/plans/peer-review-pipeline-blast-radius-and-testing-gaps.md`.
