@@ -15,7 +15,7 @@
 ## Current Status
 
 - **Milestone**: v7.15.0 live (`351e14b`); PR triage (`v7.14.0`) and issue triage (`v7.15.0`) published.
-- **Validation**: validator 8/8; suite 38/38; audit 80/0; index 27/19/64; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Validation**: validator 8/8; suite 38/38; audit 81/0; index 27/19/64; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 11 open, 0 in-progress, 172 closed; GitHub #14 is closed.
 - **Release**: v7.15.0 is live; the announcement and README banner are published.

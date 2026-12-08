@@ -154,3 +154,4 @@
 [2026-12-08] Implemented `PROCEDURE TRIAGE-ISSUES` (`v7.15.0` prepared), updated validator/tests/docs/slides/ADR, and closed `issue-triage-procedure.md` (`review-05` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.15.0` on trunk (`351e14b`), published the GitHub Release, and verified `8/8` validator and `38/38` tests. Diary: 2026-12-08.
 [2026-12-08] Processed `notes.md` into 6 open issues, delivered dedicated PR/issue triage sections in README, guide, and 80-slide deck, and closed `triage-features-docs-and-slides.md` (`review-07` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Removed wave-surfer lines from Slide 1, added `About me` Slide 2 with `docs/slides/assets/kamran-azeem.jpg` and `.about-slide` CSS, rebuilt HTML (`81` slides, `0` overflow), and approved (`review-08` `APPROVED`). Diary: 2026-12-08.

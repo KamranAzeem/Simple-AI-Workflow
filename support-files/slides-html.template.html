@@ -64,6 +64,11 @@
   .reveal .axe-slide p, .reveal .axe-slide ul, .reveal .axe-slide blockquote { max-width: 52%; }
   .reveal .axe-slide blockquote { margin-left: 0; }
   .reveal .axe-slide blockquote p { max-width: none; }
+  .reveal .about-slide { position: relative; }
+  .reveal .about-slide img { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 280px; max-height: 55vh; max-width: 24%; margin: 0; border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
+  .reveal .about-slide h2 { max-width: 72%; margin-bottom: 0.35em; }
+  .reveal .about-slide ul { max-width: 72%; }
+  .reveal .about-slide li { font-size: 2.1rem; line-height: 1.3; margin-bottom: 0.22em; }
 
   .reveal .section-slide {
     background: linear-gradient(135deg, #007AA3 0%, #0090C1 100%);
@@ -106,6 +111,7 @@
     if (/^##\s+The trail is the same/m.test(part)) section.classList.add('close-slide');
     if (/^##\s+Multiple assistants/m.test(part)) section.classList.add('road-trip-slide');
     if (/^##\s+Sharpening the axe/m.test(part)) section.classList.add('axe-slide');
+    if (/^##\s+About me/m.test(part)) section.classList.add('about-slide');
     if (/^##\s+The same protocol scales to a solution root/m.test(part)) section.classList.add('solution-slide');
     if (/^##\s+When you implement an issue/m.test(part)) section.classList.add('daily-loop-slide');
     if (/^##\s+When the context is compacted/m.test(part)) section.classList.add('compaction-slide');

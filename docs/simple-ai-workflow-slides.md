@@ -6,15 +6,27 @@
 
 This session is about the design of the workflow, why to use it, and how to use it.
 
-Think like a wave surfer: read the wave, join it, and ride it. The sooner you catch it, the sooner you move with it.
-
-A predictable, inspectable way to work with AI, not another platform.
-
 ![The axe](slides/assets/axe.jpg)
 
 [GitHub: KamranAzeem/Simple-AI-Workflow](https://github.com/KamranAzeem/Simple-AI-Workflow) | [azeemconsulting.com](https://azeemconsulting.com) | CC BY 4.0
 
-<!-- Speaker notes: I want to open with the axe. This is a training session. I will explain the design of the workflow, why it exists, and how you use it. My goal is to help you join the wave, not fight it. Read the wave. Join it. Ride it. The promise is a fixed shape: one person, one reliable peer, and a trail that outlives the session. -->
+<!-- Speaker notes: I want to open with the axe. This is a training session. I will explain the design of the workflow, why it exists, and how you use it. My goal is to help you join the wave, not fight it. The promise is a fixed shape: one person, one reliable peer, and a trail that outlives the session. -->
+
+---
+
+## About me
+
+- 30+ years of experience in IT; 25+ years teaching experience.
+- Certifications: OCP-DBA, CCNA, RHCE, CEH, CISSP, CKA, AZ-104.
+- Author of "Linux Pocket Reference for System Administrators" (2005); technical reviewer for "CentOS High Performance" (2016).
+- Author of howtos and white-papers on Linux, virtualization, security, etc: [wbitt.com](https://wbitt.com)
+- Author of training videos since 2006: [youtube.com/wbitt](https://youtube.com/wbitt)
+- Running a small consulting company for SMBs: [azeemconsulting.com](https://azeemconsulting.com)
+- Principal consultant at Innofactor Oslo office: [innofactor.com](https://innofactor.com)
+
+![Kamran Azeem](slides/assets/kamran-azeem.jpg)
+
+<!-- Speaker notes: Brief introduction so the audience knows the background behind this workflow: systems, security, consulting, and teaching. -->
 
 ---
 
