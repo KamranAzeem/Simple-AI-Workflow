@@ -1,10 +1,53 @@
-# Plan: Open-issue triage procedure
+Reported: 2026-12-08
+Reporter: Kamran Azeem
+IssueType: Feature
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: M)
+Label:
+URL:
+Summary: Add a read-only open-issue triage procedure for local and upstream tracker issues
 
-## Goal
+Description:
+
+## Problem
+
+Repositories accumulate open issues in `ai/issues/open/` and in upstream git or issue providers (`gh`, `glab`, `az`, etc.) without a read-only triage workflow to detect dependencies, prioritize security and high-value work, flag stale, obsolete, superseded, or invalid issues, and suggest which issue to plan next.
+
+## Scope
+
+- Add `ai/procedures/triage-issues.md` (`PROCEDURE TRIAGE-ISSUES`) with clear triggers (`triage issues`, `triage open issues`) discovered via dynamic `STEP-PROTOCOL-INDEX` plugin loading without editing `AGENTS.md`.
+- Reuse `ai-policy-triage.md` (introduced by `ai/issues/open/pr-triage-procedure-and-policy.md`) for shared ranking rules (security-first override with concrete evidence, dependency ordering, priority, value, and size), classification labels (`Ready`, `Blocked`, `Stale`, `Superseded`, `Obsolete`, `Invalid`), and fixed bulleted report shape.
+- Support both local issues (`ai/issues/open/`) and upstream provider issues queried read-only via available configured CLI tools (`gh`, `glab`, `az`, etc.), with clear scope handling when both exist.
+- Perform targeted codebase verification (existing `codebase-skeleton-map-*.md` if present, recent trunk history, and files or components referenced by open issues) to spot already-resolved or invalid issues without running a full `PROCEDURE EXAMINE-CODEBASE` on every run.
+- Write a fixed-shape bulleted report (no tables) to `ai/artifacts/` (for example `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md`) and suggest the top unblocked issue to work on next (for example via `plan the issue`).
+- Keep local files and external trackers strictly read-only during triage.
+- Update `support-files/validate-protocol.sh`, `tests/`, `design-docs/protocol-decisions.md` (ADR and `ADR-INDEX`), and user-facing docs during implementation.
+
+## Acceptance criteria
+
+- Triggering `triage issues` or `triage open issues` loads `ai-policy-triage.md` and executes `PROCEDURE TRIAGE-ISSUES` without editing `AGENTS.md`.
+- Local `ai/issues/open/` tickets and upstream provider issues (via configured CLIs such as `gh`, `glab`, `az`, etc.) are supported read-only.
+- Codebase verification uses targeted referenced files, recent trunk history, and any existing skeleton map without running a full codebase examination by default.
+- A fixed-shape bulleted report (no tables) is written to `ai/artifacts/` with dependency-ordered issues, nested dependency bullets, marked stale/obsolete/superseded/invalid entries with reasons, and a top next-issue recommendation.
+- `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh` (including `--triggers`), `markdownlint-cli2`, `shellcheck`, and `tests/run-all.sh` pass.
+
+---
+2026-12-08
+Plan attached below.
+
+---
+2026-12-08
+Implemented `PROCEDURE TRIAGE-ISSUES` (`ai/procedures/triage-issues.md`, triggers `triage issues` and `triage open issues`), updated `ai-policy-triage.md` `## References`, added `# PROCEDURE TRIAGE-ISSUES:` anchor in `support-files/validate-protocol.sh`, added `tests/test-triage-issues.sh` (`100755`), updated `tests/test-team-knowledge.sh` (`modules=46`, `policies=27`, `procedures=19`, `triggers=64`), `tests/test-docs-audit.sh`, `tests/test-readme-shape.sh`, `design-docs/protocol-decisions.md` (ADR + `ADR-INDEX`), `docs/workflow-guide.md`, `docs/protocol-validation-system.md`, `docs/simple-ai-workflow-slides.md` + rebuilt HTML (`77` slides, `0` overflow), `docs/announcements/v7.15.0.md`, and `README.md` (`AGENTS.md` untouched). Verified with `validate-protocol.sh` (`8/8`), `validate-policy-authoring.sh` (`0` conflicts/errors), `tests/run-all.sh` (`38/38`), `audit-slides.sh` (`0` overflow), `shellcheck` (`0`), and `markdownlint-cli2` (`0`). Implementation peer review (`2026-12-08_11-39_review-05.md`) is `APPROVED`.
+
+## Implementation Plan
+
+### Plan: Open-issue triage procedure
+
+#### Goal
 
 Add `ai/procedures/triage-issues.md` (`PROCEDURE TRIAGE-ISSUES`) with triggers `triage issues` and `triage open issues`, reusing `ai-policy-triage.md` to triage both local `ai/issues/open/` tickets and upstream provider issues (`gh`, `glab`, `az`) read-only, verify against targeted codebase context, order by security, dependencies, priority, value, and size, and write a bulleted report to `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md` without modifying `AGENTS.md`.
 
-## Evidence
+#### Evidence
 
 - Ticket: `ai/issues/open/issue-triage-procedure.md` (33 lines; `Feature`, `Human-to-decide (AI estimate: P2)`, `Human-to-decide (AI estimate: M)`).
 - Existing shared triage policy shipped in `v7.14.0`: `ai/policies/ai-policy-triage.md` (109 lines; `Mode: trigger`, trigger `triage standards`, defines `S`/`M`/`L`/`XL`, `90`-day issue staleness, `30`-item cap, 4-tier ranking, cited security evidence, read-only provider CLI use, and fixed bulleted report template omitting `## Drafts (Not Ready)` for issue triage).
@@ -16,11 +59,11 @@ Add `ai/procedures/triage-issues.md` (`PROCEDURE TRIAGE-ISSUES`) with triggers `
   - `tests/test-docs-audit.sh` and `tests/test-readme-shape.sh`: pin `v7.14.0` release banner in `README.md`, `ADR-INDEX` sync in `design-docs/protocol-decisions.md`, derived counts in `docs/simple-ai-workflow-slides.md` and `README.md`, and HTML slide deck rebuild sync.
 - Clean working tree verified on `master` (`git status --short` empty before planning).
 
-## Depth
+#### Depth
 
 Size `M` (`ai-policy-issue-management.md` `### Plan`): Context, Decisions (ADR), Deltas, Acceptance Criteria with behavioral assertions, Verification, Risks and Rollback, and Close Sequence.
 
-## Context
+#### Context
 
 - **Plugin discovery without touching `AGENTS.md`**: Adding `ai/procedures/triage-issues.md` registers `triage issues` and `triage open issues` via `STEP-PROTOCOL-INDEX` with zero edits to `AGENTS.md`.
 - **Unified local plus upstream issue scope**:
@@ -35,13 +78,13 @@ Size `M` (`ai-policy-issue-management.md` `### Plan`): Context, Decisions (ADR),
   5. `STEP-RANK-AND-WRITE-ISSUE-REPORT`: Order issues using the 4-tier rubric in `ai-policy-triage.md` (blocking prerequisites ahead of dependents) and write `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md` using the fixed bulleted template without `## Drafts (Not Ready)` and without markdown tables.
   6. `STEP-PRESENT-ISSUE-RECOMMENDATION`: Present the ordered summary and artifact path in chat, and recommend running `plan the issue <path or #N>` on the top unblocked issue.
 
-## Decisions (ADR)
+#### Decisions (ADR)
 
 - **ADR-L1 (Combined `[local]` and `[upstream]` default with graceful fallback)**: Combine `ai/issues/open/` and upstream issues by default, reading `ai/issues/in-progress/` solely as dependency context; fail hard when `upstream` is explicitly requested without an authenticated CLI, and record `## Not Checked` when running combined mode without an authenticated remote CLI while local tickets exist.
 - **ADR-L2 (Omit `## Drafts (Not Ready)` in issue triage reports)**: Per `ai-policy-triage.md` (`## Report Format`), issue triage reports omit `## Drafts (Not Ready)` and use the remaining four fixed bulleted sections plus metadata header.
 - **ADR-L3 (Protocol ADR and MINOR release `v7.15.0`)**: Per `ai-policy-meta.md`, append `## 2026-12-08: Issue triage combines local and upstream open tickets read-only` and its `ADR-INDEX` bullet to `design-docs/protocol-decisions.md`, and ship as MINOR `v7.15.0` (`18 -> 19` procedures, `62 -> 64` triggers).
 
-## Deltas
+#### Deltas
 
 - Create `ai/procedures/triage-issues.md` (`PROCEDURE TRIAGE-ISSUES`, triggers `triage issues` and `triage open issues`, 6 unique `STEP-*` steps).
 - Update `ai/policies/ai-policy-triage.md` (`## References`: `- PROCEDURE TRIAGE-PRS and PROCEDURE TRIAGE-ISSUES.`).
@@ -57,7 +100,7 @@ Size `M` (`ai-policy-issue-management.md` `### Plan`): Context, Decisions (ADR),
 - Create `docs/announcements/v7.15.0.md` and update `README.md` (banner pointing to `docs/announcements/v7.15.0.md`, `"triage issues"`, and counts `27 policies`, `19 procedures`, `64 triggers` in `v7.15.0`).
 - Keep `AGENTS.md` untouched.
 
-## Acceptance Criteria
+#### Acceptance Criteria
 
 - **AC-1 (Procedure shape, trigger uniqueness, and zero `AGENTS.md` edits)**:
   - Behavioral assertion: `bash support-files/validate-policy-authoring.sh ai/policies/ai-policy-triage.md ai/procedures/triage-issues.md` exits 0; `--triggers` exits 0 with 0 conflicts; `--index` reports `summary|modules=46|policies=27|procedures=19|triggers=64|conflicts=0|errors=0`; `git diff -- AGENTS.md` is empty.
@@ -68,7 +111,7 @@ Size `M` (`ai-policy-issue-management.md` `### Plan`): Context, Decisions (ADR),
 - **AC-4 (Validator, full suite, slides, and linters pass)**:
   - Behavioral assertion: `bash support-files/validate-protocol.sh`, `bash tests/run-all.sh` (38/38), `bash support-files/audit-slides.sh` (0 overflow), `shellcheck -S warning`, and `markdownlint-cli2` all exit 0.
 
-## Verification
+#### Verification
 
 - `git update-index --chmod=+x tests/test-triage-issues.sh`
 - `bash support-files/validate-policy-authoring.sh ai/policies/ai-policy-triage.md ai/procedures/triage-issues.md`
@@ -81,17 +124,17 @@ Size `M` (`ai-policy-issue-management.md` `### Plan`): Context, Decisions (ADR),
 - `~/.nvm/versions/node/v24.19.0/bin/markdownlint-cli2 ai/policies/ai-policy-triage.md ai/procedures/triage-issues.md design-docs/protocol-decisions.md docs/workflow-guide.md docs/protocol-validation-system.md docs/simple-ai-workflow-slides.md docs/announcements/v7.15.0.md README.md`
 - `gh release view v7.15.0` (after release publish)
 
-## Peer Review Log
+#### Peer Review Log
 
 - Round 1 (`ai/code-review-reports/2026-12-08_11-34_review-04.md`): `APPROVED` (0 Critical/Major/Minor findings).
 
-## Risks and Rollback
+#### Risks and Rollback
 
 - **Risk**: Upstream providers use varying CLI shapes (`gh issue list`, `glab issue list`, `az boards query`). **Mitigation**: `triage-issues.md` checks configured host CLIs from `PATH` / **User AI Settings Directory**, runs read-only queries only, and degrades cleanly to `## Not Checked` or an actionable error if unauthenticated.
 - **Risk**: Local and upstream trackers can hold duplicate copies of the same issue. **Mitigation**: `STEP-VERIFY-ISSUE-CODEBASE-AND-DEPS` checks `URL:` fields and summaries across both sources to avoid double-ranking or mark duplicates `Superseded`.
 - **Rollback**: Work runs on `feature/issue-triage-procedure` before squash-merging to `master`; discard or revert on the branch before merge, or revert the single squash commit on `master` after human approval.
 
-## Close Sequence
+#### Close Sequence
 
 - **Repository**: `KamranAzeem/Simple-AI-Workflow` (`/home/kamran/Projects/Personal/Simple-AI-Workflow`)
 - **Base ref**: `master`

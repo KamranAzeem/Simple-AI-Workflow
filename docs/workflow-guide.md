@@ -421,7 +421,7 @@ The implementation request is the approval for the branch, the commits, the push
 
 For `direct`, the AI squash-merges the branch to the trunk, deletes the branch, and pushes. For `pr`, it pushes the branch, opens the pull request or gives you the URL, waits for the team to merge, then pulls the trunk. The release tag follows the merge.
 
-A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`.
+A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local (`ai/issues/open/`) and upstream issues (`gh`, `glab`, or `az`) read-only by security, dependencies (`in-progress/` checked as context), priority, and size into `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md` before planning.
 
 ### Ticket, issue, or support request
 
@@ -647,6 +647,7 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Widen the options before deciding | `"brainstorm"` |
 | Review a file, directory, repo, or PR | `"perform a code review on <topic>"` |
 | Triage open pull requests before reviewing | `"triage prs"` |
+| Triage open local and upstream issues before planning | `"triage issues"` |
 | Apply the fixes from a review report | `"apply fixes for problems identified in code review report"` |
 | Bring out-of-order or bloated state files back into shape | `"repair state files"` |
 | Write or update your design documents | `"update design documents"` |

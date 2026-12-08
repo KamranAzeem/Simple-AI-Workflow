@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.14.0 (2026-12-08).** Added `"triage prs"` (`"triage pull requests"`, `"triage mrs"`) to inspect open pull requests read-only with configured provider CLIs, rank security fixes and dependencies first, and write a bulleted report to `ai/artifacts/`. Read the announcement: [docs/announcements/v7.14.0.md](docs/announcements/v7.14.0.md). |
+| **v7.15.0 (2026-12-08).** Added `"triage issues"` (`"triage open issues"`) to rank local `ai/issues/open/` and upstream tracker issues read-only by security, dependencies, priority, and size into `ai/artifacts/`. Read the announcement: [docs/announcements/v7.15.0.md](docs/announcements/v7.15.0.md). |
 
 # Simple AI Workflow
 
@@ -102,7 +102,7 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 ### Quality
 
 - Codebase examination, PR triage, design docs, test-first development, strict peer review, and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
-- Commands: `"triage prs"`, `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
+- Commands: `"triage prs"`, `"triage issues"`, `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
 
 ### Delivery
 
@@ -163,4 +163,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 27 policies and 18 procedures are the fixed background. The 62 triggers in v7.14.0 include no temporary aliases.
+The 27 policies and 19 procedures are the fixed background. The 64 triggers in v7.15.0 include no temporary aliases.

@@ -271,6 +271,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-11-26: The Non-Negotiables index has no fixed count
 - 2026-12-07: Restore ai inspects backup age and restores missing files by default
 - 2026-12-08: PR triage uses a shared trigger policy and read-only provider CLIs
+- 2026-12-08: Issue triage combines local and upstream open tickets read-only
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1933,3 +1934,11 @@ Consequences: the procedure count moves from 16 to 17, the module count moves fr
 Context: repositories with many open pull requests need a repeatable read-only ordering step before running peer reviews so reviewers see dependencies, security fixes, and stale or superseded work first without bloating boot scans or `ai/code-review-reports/`.
 
 Consequences: the policy count moves from 26 to 27, the procedure count moves from 17 to 18, the module count moves from 43 to 45, and the trigger count moves from 57 to 62. `support-files/validate-protocol.sh` updates `POLICY_FLOOR` to 27 and anchors `# PROCEDURE TRIAGE-PRS:`, and `tests/test-triage-prs.sh` verifies the shape, triggers, thresholds, report template, and mock CLI behavior. The release is v7.14.0, MINOR.
+
+## 2026-12-08: Issue triage combines local and upstream open tickets read-only
+
+`PROCEDURE TRIAGE-ISSUES` (`ai/procedures/triage-issues.md`, triggers `triage issues` and `triage open issues`) reuses `ai-policy-triage.md` to triage local `ai/issues/open/` tickets (`[local]`) and upstream tracker issues (`[upstream]`, via configured host CLIs `gh`, `glab`, or `az`) read-only without modifying `AGENTS.md`. Optional `local` or `upstream` qualifiers narrow the scope; `ai/issues/in-progress/` is read strictly as dependency context. When explicit `upstream` is requested without an authenticated CLI, the procedure stops cleanly; in default combined mode with local tickets present, unavailable remote trackers are recorded under `## Not Checked`. Reports omit `## Drafts (Not Ready)` and write to `ai/artifacts/YYYY-MM-DD_HH-MM_issue-triage.md` with a 90-day staleness rule and `30`-item cap, recommending `plan the issue` on the top unblocked issue.
+
+Context: backlogs span both local `ai/issues/open/` files and external trackers, so a companion procedure to PR triage is needed without duplicating the shared triage policy or requiring full codebase examination.
+
+Consequences: the procedure count moves from 18 to 19, the module count moves from 45 to 46, and the trigger count moves from 62 to 64. `ai-policy-triage.md` adds `PROCEDURE TRIAGE-ISSUES` to `## References`, `support-files/validate-protocol.sh` anchors `# PROCEDURE TRIAGE-ISSUES:`, and `tests/test-triage-issues.sh` pins the contract. The release is v7.15.0, MINOR.
