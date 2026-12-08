@@ -31,6 +31,7 @@ require_in "ai/procedures/manage-issues.md" '# PROCEDURE MANAGE-ISSUES:' "PROCED
 require_in "ai/procedures/implement-plan.md" '# PROCEDURE IMPLEMENT-PLAN:' "PROCEDURE IMPLEMENT-PLAN anchor missing in ai/procedures/implement-plan.md."
 require_in "ai/procedures/create-handoff.md" '# PROCEDURE CREATE-HANDOFF:' "PROCEDURE CREATE-HANDOFF anchor missing in ai/procedures/create-handoff.md."
 require_in "ai/procedures/triage-prs.md" '# PROCEDURE TRIAGE-PRS:' "PROCEDURE TRIAGE-PRS anchor missing in ai/procedures/triage-prs.md."
+require_in "ai/procedures/triage-issues.md" '# PROCEDURE TRIAGE-ISSUES:' "PROCEDURE TRIAGE-ISSUES anchor missing in ai/procedures/triage-issues.md."
 require_in "ai/procedures/manage-issues.md" "STEP-SCRUB-OUTBOUND" "STEP-SCRUB-OUTBOUND anchor missing in ai/procedures/manage-issues.md."
 require_in "ai/procedures/implement-plan.md" "STEP-SCRUB-OUTBOUND" "STEP-SCRUB-OUTBOUND reference missing in ai/procedures/implement-plan.md."
 require_in "ai/procedures/repair-state-files.md" '# PROCEDURE REPAIR-STATE-FILES:' "PROCEDURE REPAIR-STATE-FILES anchor missing in ai/procedures/repair-state-files.md."

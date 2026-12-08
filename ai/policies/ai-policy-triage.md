@@ -104,6 +104,6 @@ Govern read-only pull request and open-issue triage, dependency ordering, rankin
 
 - `ai-policy-common.md` (`## Investigation Contract`, `## Tool Selection`, `## Universal Operational Guardrails`).
 - `ai-policy-code-review.md` and `ai-policy-issue-management.md`.
-- `PROCEDURE TRIAGE-PRS`.
+- `PROCEDURE TRIAGE-PRS` and `PROCEDURE TRIAGE-ISSUES`.
 
 <!-- AI-ASSISTANT: READ-ONLY END -->

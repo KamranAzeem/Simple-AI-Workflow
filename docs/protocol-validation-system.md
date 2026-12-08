@@ -8,7 +8,7 @@ This document describes the permanent testing and maintenance system for the [`A
 
 1. **Bootstrap & Compliance Verification**:
    - Verify the existence and readability of all core and common policy files (`ai/policies/`).
-   - Verify the 18 procedure modules in `ai/procedures/`, the thin `AGENTS.md`, and the boot-payload size targets.
+   - Verify the 19 procedure modules in `ai/procedures/`, the thin `AGENTS.md`, and the boot-payload size targets.
    - Confirm directory structure adherence.
 2. **Context & State Integrity**:
    - Verify readability and format of tracking files (`ai/state/next-steps.md`, `ai/state/progress.md`, `ai/state/context.md`).
@@ -43,6 +43,7 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - A sync-script fixture at `tests/test-sync-agents-md.sh` covers the customization, exclusion, and failure paths.
 - A restore fixture at `tests/test-restore-ai.sh` validates `ai/procedures/restore-ai.md`, checks trigger uniqueness, and exercises newest-archive selection, stale-age checks, traversal rejection, and missing-files-only extraction.
 - A PR triage fixture at `tests/test-triage-prs.sh` validates `ai/policies/ai-policy-triage.md` and `ai/procedures/triage-prs.md`, checks trigger uniqueness, asserts the ranking/staleness/size thresholds and bulleted `ai/artifacts/` report shape, and exercises a PATH-isolated mock `gh` dependency/security fixture and missing-CLI error path.
+- An issue triage fixture at `tests/test-triage-issues.sh` validates `ai/procedures/triage-issues.md`, checks trigger uniqueness, exercises combined local (`ai/issues/open/` + `in-progress/` context) and mock `gh` upstream issues, checks fallback vs explicit upstream failure, and asserts the bulleted `ai/artifacts/` report shape without `## Drafts (Not Ready)`.
 - An outbound content scrub fixture at `tests/test-outbound-content-scrub.sh` covers the Class A and Class B fixtures, the placeholders, the private-IP exception, the common invariant, the plug-in rules, the trigger and trigger mode, and the three procedure loads.
 - A handoff fixture at `tests/test-create-handoff.sh` covers the policy template, the procedure triggers and steps, the valid draft, the incomplete draft, and the final handoff.
 - A load-path fixture at `tests/test-policy-load-paths.sh` covers the four modes, every named loading error, placement, duplicate sections, absent declarations, `Load in` resolution, policy names inside procedures, and the index mode and scope.

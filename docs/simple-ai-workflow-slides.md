@@ -557,8 +557,8 @@ The claims are inspectable.
 
 ## The repository is the proof
 
-- It has 27 policies, 18 procedures, and 62 triggers.
-- It has 37 tests, 18 user-facing docs, and hundreds of review reports.
+- It has 27 policies, 19 procedures, and 64 triggers.
+- It has 38 tests, 18 user-facing docs, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 
@@ -654,7 +654,7 @@ Day-to-day operations in practice.
 
 - **`"examine this codebase"`**: maps large repositories on disk and reads files on demand instead of guessing.
 - **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
-- **`"triage prs"`**: ranks open PRs by security, dependencies, priority, value, and size into `ai/artifacts/` before you run `"PR review"`.
+- **`"triage prs"` / `"triage issues"`**: ranks open PRs or local/upstream issues by security, dependencies, priority, and size into `ai/artifacts/` before you review or plan.
 - **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.
 
 <!-- Speaker notes: Screenshot slot: codebase skeleton map, design-docs diff, and peer review report. -->
@@ -775,7 +775,7 @@ Design, tests, and review.
 - **Acceptance criteria**: every plan says how done is proven, before the code is written.
 - **TDD and testing standards**: test first, deterministic tests, failure modes, and the project's framework.
 - **Code-review policy**: strict reviewer, full file set, severity, "Not Checked", and a verdict.
-- **Triage policy (`ai-policy-triage.md`) and `triage-prs`**: queries configured CLIs read-only, orders PRs by security and dependencies, and writes bulleted reports to `ai/artifacts/`.
+- **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: queries configured CLIs and local tickets read-only, orders PRs or issues by security and dependencies, and writes bulleted reports to `ai/artifacts/`.
 - **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
 - **Review rounds**: 2 to 4 passes are normal because every pass sees the full file set.
