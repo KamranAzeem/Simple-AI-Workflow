@@ -485,6 +485,7 @@ This file contains the universal operating rules for all AI assistants in this r
 
 - Reach shared understanding with the user before writing implementation.
 - Use the thinking-modes contract for convergent grilling and divergent brainstorming.
+- Stop and ask the user to switch to an interactive mode when autonomous execution blocks Q&A, and never fabricate user decisions.
 
 ## Universal Testing Standards
 

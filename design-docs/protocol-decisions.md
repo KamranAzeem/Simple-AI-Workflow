@@ -273,6 +273,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: PR triage uses a shared trigger policy and read-only provider CLIs
 - 2026-12-08: Issue triage combines local and upstream open tickets read-only
 - 2026-12-08: Peer review checks pipeline impact, caller blast radius, testing, and explicit waivers
+- 2026-12-08: Thinking modes guard interactive Q&A, re-ask contradictions, and structure brainstorming
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1951,3 +1952,11 @@ Consequences: the procedure count moves from 18 to 19, the module count moves fr
 Context: peer review previously checked the diff, the touched file, live state, and telemetry, but could miss downstream callers, broken CI/CD pipelines, missing or weakened tests, PR metadata/thread context, and silent POC security waivers.
 
 Consequences: policy, procedure, and trigger counts stay 27, 19, and 64; `tests/test-peer-review-policy.sh` brings the suite to 39 scripts and pins the new checks and mock `gh` PR metadata behavior; `ai-policy-code-review.md` preserves all existing blocking-gate anchors; the release is v7.16.0, MINOR.
+
+## 2026-12-08: Thinking modes guard interactive Q&A, re-ask contradictions, and structure brainstorming
+
+`ai-policy-common.md` (`## Thinking Modes`) adds an always-on interactive-mode stop guard, and `ai-policy-thinking-modes.md` adds `## Interactive Mode Guard`, `## Contradiction Resolution`, and Grilling-inspired structured rounds for `## Brainstorming` without modifying `AGENTS.md` or triggers. When Autopilot, Allow-All, or an auto-declining Q&A prompt blocks user input during grilling, brainstorming, or interactive issue or idea refinement, the AI stops, alerts the user, asks to switch to interactive mode or reply directly in chat, and never invents answers. Both modes compare new answers against prior answers and settled decisions, pause on conflicts, display both statements side by side, and re-ask until zero conflicts remain. Brainstorming runs through problem framing, option dimensions, a between-round assumption check (without rejecting raw ideas), clustering, and shortlist confirmation before handoff.
+
+Context: an autonomous mode can auto-decline interactive Q&A tools and cause the AI to invent decisions instead of letting the user decide, while unstructured brainstorming lacked contradiction re-asking and round structure.
+
+Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 39; `ai-policy-common.md` keeps `tests/test-common-prose-shape.sh` compliant; `ai-policy-thinking-modes.md` conforms to `ai-policy-meta.md`; `tests/test-thinking-modes-policy.sh` pins the guard, contradiction loop, and brainstorming stages; the release is v7.16.1, PATCH.

@@ -29,5 +29,4 @@
 - Remove remaining ceremonial heading and prose assertions from documentation tests. `ai/issues/open/retire-ceremonial-prose-assertions-in-doc-tests.md`
 - Plan and implement issue-management dedup, dependency, and tracker-CLI updates. `ai/issues/open/issue-management-dedup-dependencies-and-tracker-cli.md`
 - Plan and implement codebase-examination map refresh and CI-entrypoint updates. `ai/issues/open/codebase-examination-map-refresh-and-ci-entrypoints.md`
-- Plan and implement thinking-modes contradiction re-ask and interactive-mode guard. `ai/issues/open/thinking-modes-contradiction-reask-and-interactive-mode-guard.md`
 - Plan and implement shapes for unstructured workflow items (exempting notes and pending). `ai/issues/open/define-shapes-for-unstructured-workflow-items.md`

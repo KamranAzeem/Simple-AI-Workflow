@@ -11,6 +11,8 @@ COMMON="$ROOT/ai/policies/ai-policy-common.md"
 MODES="$ROOT/ai/policies/ai-policy-thinking-modes.md"
 MANAGE="$ROOT/ai/procedures/manage-issues.md"
 IMPLEMENT="$ROOT/ai/procedures/implement-plan.md"
+VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
+COMMON_SHAPE="$ROOT/tests/test-common-prose-shape.sh"
 fail=0
 
 present() {
@@ -45,6 +47,48 @@ present "$MODES" "## Grilling" "plug-in holds the grilling mode"
 present "$MODES" "## Brainstorming" "plug-in holds the brainstorming mode"
 present "$MANAGE" "ai-policy-thinking-modes.md" "manage-issues loads the plug-in"
 present "$IMPLEMENT" "ai-policy-thinking-modes.md" "implement-plan loads the plug-in"
+
+present "$COMMON" "interactive mode" "common thinking-modes guard names interactive mode"
+present "$COMMON" "autonomous execution" "common thinking-modes guard names autonomous execution"
+present "$COMMON" "never fabricate user decisions" "common thinking-modes guard bans fabricating decisions"
+
+for anchor in \
+    '## Interactive Mode Guard' \
+    'Autopilot' \
+    'Allow-All' \
+    'never mark a decision settled on the user'\''s behalf' \
+    '## Contradiction Resolution' \
+    'side by side' \
+    'Re-ask' \
+    'zero conflicts' \
+    'problem framing' \
+    'option dimensions' \
+    'assumption check' \
+    'clustering' \
+    'shortlist'; do
+    present "$MODES" "$anchor" "thinking-modes policy contains: $anchor"
+done
+
+if grep -qE '^\|' "$MODES"; then
+    printf 'FAIL markdown table found in ai-policy-thinking-modes.md\n'
+    fail=1
+else
+    printf 'PASS no markdown table in ai-policy-thinking-modes.md\n'
+fi
+
+if bash "$VALIDATOR" "$MODES" >/dev/null 2>&1; then
+    printf 'PASS thinking-modes policy passes authoring validation\n'
+else
+    printf 'FAIL thinking-modes policy failed authoring validation\n'
+    fail=1
+fi
+
+if bash "$COMMON_SHAPE" "$COMMON" >/dev/null 2>&1; then
+    printf 'PASS common policy preserves prose shape\n'
+else
+    printf 'FAIL common policy failed prose shape\n'
+    fail=1
+fi
 
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: thinking-modes plug-in fixture."
