@@ -694,7 +694,7 @@ Day-to-day operations in practice.
 
 ## Examine code, update design docs, and review
 
-- **`"examine this codebase"` / `"codebase refresh"`**: builds or refreshes a fixed-shape `ai/knowledge/codebase-skeleton-map-<repo>.md` (with CI/build entrypoints) read-only on disk.
+- **`"examine this codebase"` / `"codebase refresh"`**: builds or refreshes fixed-shape `codebase-skeleton-map-<repo>.md` or nested `codebase-maps/<path>.md` maps (with CI/build entrypoints) read-only on disk.
 - **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
 - **`"triage prs"` / `"triage issues"`**: ranks open PRs or local/upstream issues by security, dependencies, priority, and size into `ai/artifacts/` before you review or plan.
 - **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.

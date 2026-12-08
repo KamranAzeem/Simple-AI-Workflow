@@ -276,6 +276,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Thinking modes guard interactive Q&A, re-ask contradictions, and structure brainstorming
 - 2026-12-08: Issue management adds duplicate checks, one-way Blocked by gating, and tracker CLI parity
 - 2026-12-08: Codebase examination uses fixed-shape per-repo maps, codebase refresh triggers, and CI entrypoints
+- 2026-12-08: Nested multi-repo codebase maps live under ai/knowledge/codebase-maps/ with knowledge exemptions
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1978,3 +1979,11 @@ Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 3
 Context: `ai-policy-codebase-examination.md` lacked CI/build entrypoints and map staleness refresh, coupled read-only examination to refactoring, and placed large dumps and changelogs in `ai/knowledge/` without the knowledge header or 15 KB ceiling.
 
 Consequences: policy and procedure counts stay `27` and `19`, trigger count becomes `66`, and `tests/test-codebase-examination.sh` brings the suite to `40` scripts; `ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md` adopts the fixed shape; `docs/codebase-examination-guide.md`, `docs/workflow-guide.md`, `docs/ai-customization-guide.md`, slides, and `README.md` update; the release is v7.18.0, MINOR.
+
+## 2026-12-08: Nested multi-repo codebase maps live under ai/knowledge/codebase-maps/ with knowledge exemptions
+
+Multi-repo and architect workspaces with nested `.git` repositories store one workspace overview at `ai/knowledge/codebase-skeleton-map-<workspace>.md` and place each nested repository's fixed-shape map at `ai/knowledge/codebase-maps/<relative-repo-path>.md` (for example `codebase-maps/docs.md`, `codebase-maps/infrastructure/docs.md`, and `codebase-maps/infrastructure/container-images/postgres.md`), while single-repo roots keep `ai/knowledge/codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md`). `ai-policy-knowledge.md`, `ai/procedures/repair-knowledge-files.md`, and `ai/procedures/write-checkpoint.md` exclude `codebase-maps/` from the 50-file lesson-store threshold count and six-segment path flattening, and exempt `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` from the `<3,000`-byte merge rule. Triage and issue-management modules read both `codebase-skeleton-map-*.md` and `codebase-maps/`.
+
+Context: a multi-level customer workspace with dozens of nested repositories exposed leaf-name collisions (such as `docs/` and `infrastructure/docs/`), six-segment filename overflow on flattened deep paths, false 50-file repair triggers, and `<3,000`-byte merge risk on compact service maps. Because `load-context.md` already indexes `ai/knowledge/` subdirectories recursively, `ai/knowledge/codebase-maps/` solves all three without modifying `AGENTS.md`.
+
+Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` triggers, `40` tests) stay unchanged; `tests/test-codebase-examination.sh` verifies nested collision-free paths and triage/issue lookup coverage; `tests/test-knowledge-repair-fixture.sh` pins the 50-file and `<3,000`-byte exemptions; the release is v7.18.1, PATCH.

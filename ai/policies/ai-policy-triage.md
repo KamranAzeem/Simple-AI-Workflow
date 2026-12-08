@@ -58,7 +58,7 @@ Govern read-only pull request and open-issue triage, dependency ordering, rankin
 - Report the total open count alongside the inspected count whenever the open backlog exceeds 30 items.
 - Run Pass 1 over metadata, labels, draft status, CI checks, mergeability, and changed file paths before reading any diff.
 - Run Pass 2 bounded diff and targeted codebase checks only on security candidates, stacked or overlapping items, and top priority candidates.
-- Check any existing `codebase-skeleton-map-*.md` in **Project AI Knowledge Directory**, recent trunk commits, and touched or referenced files instead of running `PROCEDURE EXAMINE-CODEBASE` by default.
+- Check any existing `codebase-skeleton-map-*.md` or `codebase-maps/` entry in **Project AI Knowledge Directory**, recent trunk commits, and touched or referenced files instead of running `PROCEDURE EXAMINE-CODEBASE` by default.
 - Query upstream git and issue providers strictly read-only using available configured host CLIs (`gh`, `glab`, `az`, and any configured provider CLI in **User AI Settings Directory**).
 - Stop with an actionable error when no authenticated provider CLI is available for an upstream triage request.
 - Never close, label, comment on, merge, or edit any pull request or issue during triage.

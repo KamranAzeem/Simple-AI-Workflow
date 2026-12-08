@@ -494,7 +494,7 @@ The Investigation Contract in `ai/policies/ai-policy-common.md` governs how the 
 
 ## 19. Codebase Examination
 
-Say `"codebase examination"` or `"examine this codebase"` for a fresh read-only examination (or to check an existing map for drift), or say `"codebase refresh"` or `"refresh codebase map"` to update an existing `ai/knowledge/codebase-skeleton-map-<repo>.md` file in place from recent changes without storing delta files. Each map uses a fixed shape within 15 KB (`> **Knowledge file.**` header, `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), and read-only mapping stops after Phase 1 unless you explicitly direct refactoring (putting refactor changelogs in `ai/artifacts/`). See the [codebase examination guide](codebase-examination-guide.md).
+Say `"codebase examination"` or `"examine this codebase"` for a fresh read-only examination (or to check an existing map for drift), or say `"codebase refresh"` (`"codebase refresh <repo-or-path>"` in multi-repo workspaces) to update existing maps in place from recent changes without storing delta files. Single-repo projects use `ai/knowledge/codebase-skeleton-map-<repo>.md`; nested multi-repo or architect workspaces keep one workspace overview plus per-repo maps at `ai/knowledge/codebase-maps/<relative-repo-path>.md` (exempt from the 50-file lesson count and `<3,000`-byte merge rule). Each map uses a fixed shape within 15 KB (`> **Knowledge file.**` header, `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), and read-only mapping stops after Phase 1 unless you explicitly direct refactoring (putting refactor changelogs in `ai/artifacts/`). See the [codebase examination guide](codebase-examination-guide.md).
 
 ## 20. Author Identity and Git Config
 
@@ -670,7 +670,7 @@ Repositories often accumulate open pull requests and open issues without a clear
 Triage does not run a full codebase examination on every call. Instead, it uses a two-pass bounded inspection capped at `30` open items (reporting the total open count when larger):
 
 1. **Pass 1 (inventory)**: reads metadata, labels, draft status, CI checks, mergeability, and changed file paths (or ticket fields and `URL` links).
-2. **Pass 2 (targeted verification)**: checks any existing `codebase-skeleton-map-*.md` in `ai/knowledge/`, recent trunk commits, and bounded diffs or referenced files for security candidates, stacked branches, overlapping changes, and already-resolved work.
+2. **Pass 2 (targeted verification)**: checks any existing `codebase-skeleton-map-*.md` or `codebase-maps/` map in `ai/knowledge/`, recent trunk commits, and bounded diffs or referenced files for security candidates, stacked branches, overlapping changes, and already-resolved work.
 
 ### Ranking order and classification
 

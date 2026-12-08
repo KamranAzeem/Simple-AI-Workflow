@@ -61,7 +61,7 @@ Apply these rules to every work item.
 - Allow a long `## Implementation Plan` appendix in a closed ticket.
 - File a ticket under `ai/issues/open/` by default, or in the user's external tracker when the user supplies an issue or asks for one.
 - Scan `ai/issues/open/`, `ai/issues/in-progress/`, and authenticated upstream trackers for duplicate or overlapping issues before filing or planning.
-- Run a targeted check over recent trunk history, any existing codebase skeleton map, and referenced files before filing or planning to spot already-resolved work.
+- Run a targeted check over recent trunk history, any existing codebase skeleton map (`codebase-skeleton-map-*.md` or `codebase-maps/`), and referenced files before filing or planning to spot already-resolved work.
 - Surface any matching ticket, pull request, or trunk commit and ask whether to update the existing item, skip or close as duplicate or obsolete, or proceed with a scoped ticket.
 - Resolve external tracker queries and mutations through configured host CLIs (`gh`, `glab`, `az`, or another CLI in **User AI Settings Directory**) gated by outbound scrub and explicit approval.
 - File a ticket immediately when the AI finds work worth tracking.

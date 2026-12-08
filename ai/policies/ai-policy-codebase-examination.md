@@ -38,8 +38,9 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 
 ### Phase 1: Map (build or refresh durable understanding on disk)
 
-- Name each repository's single map `ai/knowledge/codebase-skeleton-map-<repo>.md`, or `ai/knowledge/codebase-map-<repo>.md` when a multi-word slug exceeds the six-segment filename limit in `ai-policy-knowledge.md`.
-- Keep one fixed-shape file per examined repository across both single-repo roots and multi-repo architect workspaces, and store zero separate delta files.
+- Name each single-repo project's map `ai/knowledge/codebase-skeleton-map-<repo>.md`, or `ai/knowledge/codebase-map-<repo>.md` when a multi-word slug exceeds the six-segment filename limit in `ai-policy-knowledge.md`.
+- For multi-repo or architect workspaces with nested `.git` repositories, keep one workspace overview at `ai/knowledge/codebase-skeleton-map-<workspace>.md` and store each nested repository's map at `ai/knowledge/codebase-maps/<relative-repo-path>.md`.
+- Keep one fixed-shape file per examined repository with zero separate delta files, so sibling repositories with matching leaf folder names never collide.
 - Open the map with the canonical `> **Knowledge file.**` header from `ai-policy-knowledge.md`, record `Last examined: YYYY-MM-DD`, and never include commit hashes, branch names, or session bookkeeping.
 - Use the fixed section layout designated below as a normative literal artifact:
 
@@ -70,7 +71,7 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 - Populate `### Build, Test, and CI Entrypoints` with package manifests, build, lint, and test commands, and CI/CD definitions (`.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Makefile`, `Dockerfile`), or write `None.` when absent.
 - Populate `### Dependencies` with concise module or service relationships (`module-a -> module-b`).
 - Check staleness before rebuilding by comparing `Last examined: YYYY-MM-DD` against recent `git log`, live top-level directories, and CI/build files; never treat calendar age alone as staleness.
-- On `codebase refresh` or `refresh codebase map`, update that single map in place from recent changes without re-reading untouched modules, or run a fresh Phase 1 build if no map exists.
+- On `codebase refresh` or `refresh codebase map`, update that single map (or the named nested map under `ai/knowledge/codebase-maps/<relative-repo-path>.md`) in place from recent changes without re-reading untouched modules, or run a fresh Phase 1 build if no map exists.
 - Use only built-in search, glob, and read tools plus read-only `git` queries, and never install vector databases, embeddings, or external indexing tools.
 - Read-only examination and refresh work stops after Phase 1 and reporting findings to the user.
 
@@ -89,7 +90,7 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 ### Phase 4: Reconcile (close the loop)
 
 - Run a reduce pass using `ai/artifacts/refactor-changelog-<repo>.md` and `### Dependencies` to resolve dangling imports, callers, and unupdated dependents.
-- Refresh `ai/knowledge/codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md`) in place so `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, and `### Dependencies` match the updated codebase.
+- Refresh `ai/knowledge/codebase-skeleton-map-<repo>.md`, `ai/knowledge/codebase-map-<repo>.md`, or `ai/knowledge/codebase-maps/<relative-repo-path>.md` in place so `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, and `### Dependencies` match the updated codebase.
 
 ## Safety Net (reuse existing guardrails, do not reinvent)
 

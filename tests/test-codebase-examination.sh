@@ -8,7 +8,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 POLICY="$ROOT/ai/policies/ai-policy-codebase-examination.md"
 PROC="$ROOT/ai/procedures/examine-codebase.md"
 MAP="$ROOT/ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md"
+TRIAGE_POLICY="$ROOT/ai/policies/ai-policy-triage.md"
+TRIAGE_PRS="$ROOT/ai/procedures/triage-prs.md"
+TRIAGE_ISSUES="$ROOT/ai/procedures/triage-issues.md"
+ISSUE_POLICY="$ROOT/ai/policies/ai-policy-issue-management.md"
 VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 
 fail=0
 pass() { printf 'PASS %s\n' "$1"; }
@@ -53,6 +59,8 @@ done
 
 for anchor in \
     'codebase-skeleton-map-<repo>.md' \
+    'codebase-skeleton-map-<workspace>.md' \
+    'codebase-maps/<relative-repo-path>.md' \
     'codebase-map-<repo>.md' \
     '> **Knowledge file.**' \
     'Last examined' \
@@ -117,6 +125,35 @@ if [ -f "$MAP" ]; then
     fi
 else
     fail_case "live map missing: $MAP"
+fi
+
+if grep -qF -- 'codebase-maps/<relative-repo-path>.md' "$PROC"; then
+    pass "procedure contains anchor: codebase-maps/<relative-repo-path>.md"
+else
+    fail_case "procedure missing anchor: codebase-maps/<relative-repo-path>.md"
+fi
+
+for f in "$TRIAGE_POLICY" "$TRIAGE_PRS" "$TRIAGE_ISSUES" "$ISSUE_POLICY"; do
+    if grep -qF -- 'codebase-maps/' "$f"; then
+        pass "$(basename "$f") checks codebase-maps/"
+    else
+        fail_case "$(basename "$f") missing codebase-maps/ lookup"
+    fi
+done
+
+# Nested multi-repo collision-free path simulation (docs vs infrastructure/docs vs deep path).
+mkdir -p "$WORK/ws/docs/.git" "$WORK/ws/infrastructure/docs/.git" "$WORK/ws/infrastructure/container-images/postgres/.git"
+mkdir -p "$WORK/ws/ai/knowledge/codebase-maps/infrastructure/container-images"
+for rel in docs infrastructure/docs infrastructure/container-images/postgres; do
+    printf '%s\n' "# Codebase Skeleton Map: $rel" > "$WORK/ws/ai/knowledge/codebase-maps/$rel.md"
+done
+if [ -f "$WORK/ws/ai/knowledge/codebase-maps/docs.md" ] \
+    && [ -f "$WORK/ws/ai/knowledge/codebase-maps/infrastructure/docs.md" ] \
+    && [ -f "$WORK/ws/ai/knowledge/codebase-maps/infrastructure/container-images/postgres.md" ] \
+    && ! cmp -s "$WORK/ws/ai/knowledge/codebase-maps/docs.md" "$WORK/ws/ai/knowledge/codebase-maps/infrastructure/docs.md"; then
+    pass "nested multi-repo codebase-maps paths remain distinct and collision-free"
+else
+    fail_case "nested multi-repo codebase-maps simulation failed"
 fi
 
 if [ "$fail" -ne 0 ]; then

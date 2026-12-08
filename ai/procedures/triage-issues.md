@@ -12,7 +12,7 @@
     - When upstream scope is active and authenticated, query open upstream issues read-only (`gh issue list`, `glab issue list`, `az boards query`, or equivalent read-only field query, tagged `[upstream]`).
     - Capture ticket ID or slug, title, issue type, severity or priority labels, size estimate, `URL` field (to spot local-upstream duplicates), updated or reported date, and dependency notes.
 4. **STEP-VERIFY-ISSUE-CODEBASE-AND-DEPS**: Execute Pass 2 targeted verification without running full `PROCEDURE EXAMINE-CODEBASE`:
-    - Check any existing `codebase-skeleton-map-*.md` in **Project AI Knowledge Directory**, recent trunk commits, and referenced files or modules to detect issues already resolved on trunk (`Obsolete`), overlapping or duplicate tickets (`Superseded`), or unworkable tickets lacking testable criteria (`Invalid`).
+    - Check any existing `codebase-skeleton-map-*.md` or `codebase-maps/` entry in **Project AI Knowledge Directory**, recent trunk commits, and referenced files or modules to detect issues already resolved on trunk (`Obsolete`), overlapping or duplicate tickets (`Superseded`), or unworkable tickets lacking testable criteria (`Invalid`).
     - Map dependency edges (`Depends on`, `Blocked by`, shared target files/components, and `in-progress/` prerequisites) across `[local]` and `[upstream]` items.
     - Verify concrete security evidence (CVE, advisory, security alert, or verified auth/injection/secret/privilege risk in referenced components) before applying the security priority tier.
     - Flag open issues inactive for `90` or more calendar days as `Stale` with their last activity or reported date.

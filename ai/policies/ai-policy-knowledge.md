@@ -65,6 +65,8 @@ All such content belongs in named project knowledge files. When creating or upda
 - Apply this section to every knowledge file in the **User AI Knowledge Directory** and the **Project AI Knowledge Directory**.
 - Exempt `issue-template.md` from this section.
 - Exempt a design document under `ai/knowledge/` from this section; the design-docs contract owns it.
+- Exempt `ai/knowledge/codebase-maps/` from the 50-file lesson-store threshold count and the six-segment full-path flattening rule so nested repositories keep concise leaf filenames mirrored by relative path.
+- Exempt `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` from the `3,000`-byte merge rule so compact per-repository maps never merge into neighbors.
 - Use one descriptive H1 per knowledge file.
 - Include `## Context`, `## Rule or Fix`, `## Why`, and `## Verify`.
 - Include `## Caveats` only when a limitation exists.
@@ -154,8 +156,8 @@ All such content belongs in named project knowledge files. When creating or upda
 - Remove a specific commit hash, branch name, checkpoint date or title, diary date or title, or state-file path as session bookkeeping.
 - Keep the substantive evidence in the file; do not point at an artifact.
 - Split a file by task topic only; never by ticket, incident, date, phase, or environment.
-- Merge a file under 3,000 bytes into its nearest topic file.
-- Keep each store at the 50-file review threshold; the repair reports a remaining overage.
+- Merge a file under 3,000 bytes into its nearest topic file, excluding `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md`.
+- Keep each store at the 50-file review threshold, excluding `tickets/`, `codebase-maps/`, and `issue-template.md`; the repair reports a remaining overage.
 - Delete incident evidence under the `removed as incident evidence` disposition once the reusable rule is written.
 - Search the settings, issues, handoffs, and ticket files for pointers to a renamed or deleted file; update project-owned pointers and report a user-space settings pointer.
 - Keep a checklist in one file.

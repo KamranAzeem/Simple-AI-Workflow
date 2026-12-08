@@ -57,7 +57,7 @@
     - A `tickets/` file whose live tracker state is Done. Report `not verified` when the tracker cannot be reached.
     - An executed plan left in the **Project Plans Directory**.
     - Finished investigation evidence in the project artifacts area.
-    - The per-store knowledge count; at 50 or more, recommend a repair.
+    - The per-store knowledge count (excluding `tickets/`, `codebase-maps/`, and `issue-template.md`); at 50 or more, recommend a repair.
     - A knowledge file with a missing canonical header, a table line, or more than 15,000 bytes; use cheap header, byte-size, and table-line checks and do not read file bodies for content judgments.
     - Knowledge files flagged by the staleness heuristic (older than 90 days whose domain matches an active expertise): list them, do not edit them.
     - The per-root skills count and each new package name against the list read at STEP-FRESH-READ-BEFORE-WRITE before it was replaced; report only.

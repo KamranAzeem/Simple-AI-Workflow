@@ -16,7 +16,7 @@ fail() {
 
 knowledge_count() {
     local store="$1"
-    find "$store" -type f -name '*.md' ! -path '*/tickets/*' ! -name 'issue-template.md' | wc -l
+    find "$store" -type f -name '*.md' ! -path '*/tickets/*' ! -path '*/codebase-maps/*' ! -name 'issue-template.md' | wc -l
 }
 
 knowledge_recommendation() {
@@ -50,6 +50,10 @@ prepare() {
     done
 
     printf '# Issue Ticket Template\n\nTemplate body.\n' > "$pk/issue-template.md"
+    mkdir -p "$pk/codebase-maps/infrastructure"
+    make_note "$pk/codebase-maps/docs.md" "Codebase Skeleton Map: docs" "Level 0 map under 3 KB."
+    make_note "$pk/codebase-maps/infrastructure/docs.md" "Codebase Skeleton Map: infrastructure/docs" "Level 0 map under 3 KB."
+    make_note "$pk/codebase-skeleton-map-example.md" "Codebase Skeleton Map: example" "Level 0 single-repo map under 3 KB."
     printf 'Tracker-State: Done\n\n# Ticket T-1\n\nA closed ticket.\n' > "$pk/tickets/t-1.md"
     printf 'Tracker-State: Open\n\n# Ticket T-2\n\nAn open ticket.\n' > "$pk/tickets/t-2.md"
 
@@ -127,9 +131,12 @@ simulate() {
         [ -f "$f" ] || continue
         [ "$f" = "$target" ] && continue
         case "$f" in
-            */tickets/*) continue ;;
+            */tickets/*|*/codebase-maps/*) continue ;;
         esac
         [ "$(basename "$f")" = "issue-template.md" ] && continue
+        case "$(basename "$f")" in
+            codebase-skeleton-map-*.md|codebase-map-*.md) continue ;;
+        esac
         if [ "$(wc -c < "$f")" -lt 3000 ]; then
             sed -n '/^## Rule or Fix/,/^## Why/p' "$f" | sed '1d' | sed '$d' >> "$target"
             rm "$f"
@@ -200,6 +207,13 @@ verify() {
     [ ! -f "$pk/tickets/t-1.md" ] || fail "Done ticket not retired"
     [ -f "$pk/tickets/t-2.md" ] || fail "Open ticket retired"
     [ -f "$pk/issue-template.md" ] || fail "template missing"
+    [ -f "$pk/codebase-maps/docs.md" ] || fail "small nested codebase map docs.md merged or removed"
+    [ -f "$pk/codebase-maps/infrastructure/docs.md" ] || fail "small nested codebase map infrastructure/docs.md merged or removed"
+    [ -f "$pk/codebase-skeleton-map-example.md" ] || fail "small codebase-skeleton-map-example.md merged or removed"
+
+    grep -q 'codebase-maps/' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "knowledge policy missing codebase-maps/ exemption"
+    grep -q 'codebase-maps/' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing codebase-maps/ exemption"
+    grep -q 'codebase-maps/' "$REPO/ai/procedures/write-checkpoint.md" || fail "checkpoint procedure missing codebase-maps/ exemption"
 
     grep -q 'postgresql-operations.md' "$art/pointers.txt" || fail "dangling pointer not reported"
     grep -q 'removed as incident evidence' "$art/manifest.md" || fail "evidence disposition missing"
