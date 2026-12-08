@@ -29,3 +29,6 @@ End users report that running `repair knowledge files` and `repair state files`,
 
 - Documented design decision (`design-docs/protocol-decisions.md`) and updated repair policies/procedures (`ai-policy-knowledge.md`, `ai/procedures/repair-knowledge-files.md`, `ai/procedures/repair-state-files.md`) that substantially reduce per-run token and wall-time cost while preserving the conservation contract (no silent data loss, backups, and review gate on semantic rewrites).
 - Supporting helpers/tests (if any) and `tests/run-all.sh`, `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, and `markdownlint-cli2` pass.
+
+---
+2026-12-08: Grilling Rounds 1 and 2 settled all choices: cheap metadata/grep pre-scan inside `repair knowledge files` (no mandatory new runtime script); default scope `all` pre-scans the whole selected store, skips compliant files in place with zero delta files (`Skipped compliant: <N>` in single-run `manifest.md`), supports `<file-or-topic>` and `deep`; retire `dry run` and `STEP-DRY-RUN-KNOWLEDGE-REPAIR`; batch-move `>14`-day completed `progress.md` entries in `repair state files` and `write-checkpoint.md` without per-item stubs; ship as `v7.19.0` (`MINOR`). Plan drafted at `ai/plans/reduce-repair-state-and-knowledge-time-and-token-cost.md`.
