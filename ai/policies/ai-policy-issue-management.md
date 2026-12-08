@@ -40,13 +40,16 @@ Apply these rules to every work item.
 
 ### Ticket Fields
 
-- Include `Reported`, `Reporter`, `IssueType`, `Severity`, `Size`, `URL`, `Summary`, `Label`, and `Description`.
+- Include `Reported`, `Reporter`, `IssueType`, `Severity`, `Size`, `Label`, `URL`, `Blocked by`, `Summary`, and `Description`.
+- Set `Reporter` to the human user identity per `ai-policy-common.md` (`## Author Identity and Attribution`).
 - Set `IssueType` to `Feature`, `Defect/Bugfix`, `Improvement/Refactor`, `Documentation`, `Task`, or `Idea`.
 - Set `Severity` to `P1`, `P2`, `P3`, or `P4`.
 - Set `Size` to `S`, `M`, `L`, or `XL`.
 - Set `Label` to empty, `Insufficient Information`, or `Unworkable`.
 - Record the external ticket URL in `URL`.
 - Keep `URL` empty until the ticket moves to an external tracker.
+- Record one-way comma-separated prerequisite ticket paths, slugs, or `#N` references in `Blocked by`, and leave it empty when none exist.
+- Treat an absent `Blocked by` key on a pre-existing ticket as empty, and omit `Blocks` to avoid dual-source-of-truth drift.
 - Set `Severity` and `Size` to `Human-to-decide (AI estimate: ...)` when the user has not chosen them.
 
 ### Ticket Content
@@ -57,6 +60,10 @@ Apply these rules to every work item.
 - Put runbooks and command detail in Project Knowledge.
 - Allow a long `## Implementation Plan` appendix in a closed ticket.
 - File a ticket under `ai/issues/open/` by default, or in the user's external tracker when the user supplies an issue or asks for one.
+- Scan `ai/issues/open/`, `ai/issues/in-progress/`, and authenticated upstream trackers for duplicate or overlapping issues before filing or planning.
+- Run a targeted check over recent trunk history, any existing codebase skeleton map, and referenced files before filing or planning to spot already-resolved work.
+- Surface any matching ticket, pull request, or trunk commit and ask whether to update the existing item, skip or close as duplicate or obsolete, or proceed with a scoped ticket.
+- Resolve external tracker queries and mutations through configured host CLIs (`gh`, `glab`, `az`, or another CLI in **User AI Settings Directory**) gated by outbound scrub and explicit approval.
 - File a ticket immediately when the AI finds work worth tracking.
 - Analyze the ticket for gaps before starting work.
 - Fill every gap through brainstorming or grilling.
@@ -68,6 +75,9 @@ Apply these rules to every work item.
 ### Plan
 
 - Create the plan under `ai/plans/` while the ticket stays in `open/`.
+- Verify every `Blocked by` entry against `ai/issues/open/`, `ai/issues/in-progress/`, and authenticated upstream trackers before drafting a plan.
+- Stop and refuse planning by default when any `Blocked by` item is unresolved, list the open blockers, and recommend planning an unblocked prerequisite first.
+- Proceed with planning on an open blocker only when the user explicitly overrides the block, and record the blocker risk under `## Risks and Rollback`.
 - Do not open a feature branch for planning.
 - Name the branch to be created at implementation in the close sequence.
 - Append or post the plan file name to the ticket as a dated entry.
@@ -137,6 +147,7 @@ Each acceptance criterion has at least one behavioral assertion. More are allowe
 - Attach the plan to the ticket before deleting the plan file.
 - Write the checkpoint on the branch before the commit.
 - Close the ticket with the merged change: move a local ticket to `closed/` in the branch commit, and close an external ticket when the merge lands.
+- When closing or reopening a local ticket with a populated `URL`, synchronize the external issue through the configured host CLI after outbound scrub and explicit approval, or print the manual URL and comment when no authenticated CLI exists.
 - Do not make post-merge commits or post-merge repository changes.
 - Do not commit a plan-only, start-work, or placeholder change to trunk.
 - Commit the current planning records, including the plan and ticket, as a baseline chore commit before opening the implementation branch; the plan's Close Sequence names the baseline.

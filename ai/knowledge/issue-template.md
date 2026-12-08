@@ -12,12 +12,13 @@ Dates are always `YYYY-MM-DD`.
 
 ```text
 Reported: 2026-09-09
-Reporter: <name / AI assistant name>
+Reporter: <human user name>
 IssueType: Feature
 Severity: P2
 Size: L
 Label:
 URL:
+Blocked by:
 Summary: <one readable line>
 
 Description:
@@ -32,7 +33,7 @@ Description:
 ## Field rules
 
 - `Reported`: always filled, `YYYY-MM-DD`.
-- `Reporter`: the user or AI assistant name that filed it.
+- `Reporter`: the human user identity per `ai-policy-common.md` (`Author Identity and Attribution`), never an AI or tool name.
 - `IssueType`: one of `Feature`, `Defect/Bugfix`, `Improvement/Refactor`,
   `Documentation`, `Task`, `Idea`.
 - `Severity`: `P1` (must have), `P2` (should have), `P3` (could have),
@@ -41,6 +42,7 @@ Description:
   breakdown), or `Human-to-decide (AI estimate: <size>)`.
 - `URL`: left empty until the ticket is migrated to an external tracker such as
   GitHub, GitLab, or Jira.
+- `Blocked by`: one-way comma-separated prerequisite ticket paths, slugs, or `#N` references (empty when none; omit `Blocks` to avoid dual-source-of-truth drift; absent on pre-existing tickets treated as empty).
 - `Label`: empty for a workable ticket, or `Insufficient Information` /
   `Unworkable` when pre-work analysis finds it unworkable. Never use it as a status.
 - `Summary`: one readable line, placed directly above the `Description:` section.

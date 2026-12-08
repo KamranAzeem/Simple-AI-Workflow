@@ -21,6 +21,9 @@ DESIGN="$ROOT/ai/policies/ai-policy-design-docs.md"
 KNOWLEDGE="$ROOT/ai/policies/ai-policy-knowledge.md"
 GLOBALSET="$ROOT/ai/policies/ai-policy-user-settings.md"
 CHECKPOINT="$ROOT/ai/procedures/write-checkpoint.md"
+VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 fail=0
 
 present() {
@@ -217,6 +220,88 @@ if [ "$(printf '%s\n' "$report" | grep -c '^\[NEXT-STEPS\]')" -eq 0 ]; then
 else
     printf 'FAIL %s\n' "checkpoint contract has no next-steps marker"
     fail=1
+fi
+
+# --- v7.17.0 dedup, one-way Blocked by, tracker CLI parity, URL sync, Reporter alignment ---
+present "$ISSUE" "Blocked by" "issue policy defines Blocked by field"
+present "$ISSUE" "Author Identity and Attribution" "issue policy aligns Reporter with Author Identity"
+present "$ISSUE" "pre-existing ticket" "issue policy keeps legacy tickets compatible"
+present "$ISSUE" "duplicate" "issue policy requires duplicate scanning"
+present "$ISSUE" "trunk" "issue policy requires trunk-reality checks"
+present "$ISSUE" "gh" "issue policy names gh CLI"
+present "$ISSUE" "glab" "issue policy names glab CLI"
+present "$ISSUE" "az" "issue policy names az CLI"
+present "$ISSUE" "User AI Settings Directory" "issue policy checks user settings CLIs"
+present "$ISSUE" "## Risks and Rollback" "issue policy records overridden blocker risks"
+present "$ISSUE" "populated \`URL\`" "issue policy defines URL local-shadow sync"
+
+present "$MANAGE" "duplicate" "manage-issues checks for duplicates"
+present "$MANAGE" "Blocked by" "manage-issues verifies Blocked by items"
+present "$MANAGE" "gh" "manage-issues names gh CLI"
+present "$MANAGE" "glab" "manage-issues names glab CLI"
+present "$MANAGE" "az" "manage-issues names az CLI"
+present "$MANAGE" "## Risks and Rollback" "manage-issues records overridden blocker risks"
+present "$MANAGE" "URL" "manage-issues handles local-shadow URL sync"
+
+present "$TEMPLATE" "Blocked by:" "issue template includes Blocked by field"
+absent "$TEMPLATE" "Blocks:" "issue template omits Blocks field"
+present "$TEMPLATE" "Reporter: <human user name>" "issue template uses human Reporter placeholder"
+absent "$TEMPLATE" "AI assistant name" "issue template drops AI assistant name placeholder"
+
+if bash "$VALIDATOR" "$ISSUE" "$MANAGE" >/dev/null 2>&1; then
+    printf 'PASS %s\n' "issue policy and manage-issues pass authoring validation"
+else
+    printf 'FAIL %s\n' "issue policy and manage-issues failed authoring validation"
+    fail=1
+fi
+
+for f in "$ISSUE" "$MANAGE"; do
+    if grep -qE '^\|' "$f"; then
+        printf 'FAIL markdown table in %s\n' "$(basename "$f")"
+        fail=1
+    else
+        printf 'PASS no markdown table in %s\n' "$(basename "$f")"
+    fi
+done
+
+mkdir -p "$WORK/bin" "$WORK/empty" "$WORK/home"
+cat > "$WORK/bin/gh" <<'EOF'
+#!/usr/bin/env bash
+case "${1:-} ${2:-}" in
+  "auth status")
+    echo "Logged in to github.com as test-user"
+    exit 0
+    ;;
+  "issue list")
+    printf '21\tDuplicate candidate issue\tOPEN\n'
+    exit 0
+    ;;
+  "issue view")
+    printf '20\tPrerequisite blocker\tOPEN\thttps://github.com/example/repo/issues/20\n'
+    exit 0
+    ;;
+  *)
+    echo "unexpected write or unknown command: $*" >&2
+    exit 2
+    ;;
+esac
+EOF
+chmod +x "$WORK/bin/gh"
+
+if HOME="$WORK/home" PATH="$WORK/bin:/usr/bin:/bin" gh auth status >/dev/null 2>&1 \
+    && HOME="$WORK/home" PATH="$WORK/bin:/usr/bin:/bin" gh issue list | grep -qF 'Duplicate candidate issue' \
+    && HOME="$WORK/home" PATH="$WORK/bin:/usr/bin:/bin" gh issue view 20 | grep -qF 'OPEN'; then
+    printf 'PASS %s\n' "mock gh issue list and view checks pass read-only"
+else
+    printf 'FAIL %s\n' "mock gh issue list and view checks failed"
+    fail=1
+fi
+
+if HOME="$WORK/home" PATH="$WORK/empty" command -v gh >/dev/null 2>&1; then
+    printf 'FAIL %s\n' "unexpected gh in empty PATH"
+    fail=1
+else
+    printf 'PASS %s\n' "missing tracker CLI detected cleanly for manual fallback"
 fi
 
 if [ "$fail" -ne 0 ]; then

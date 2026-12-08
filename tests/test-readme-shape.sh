@@ -49,7 +49,7 @@ fi
 absent "$README" "## Path migration in v7.7.0" "README omits the inline v7.7.0 migration table"
 present "$README" "docs/announcements/v7.7.0.md" "README links the v7.7.0 migration announcement"
 present "$README" "docs/setup.md" "README links docs/setup.md"
-present "$README" "docs/announcements/v7.16.1.md" "README links the current announcement"
+present "$README" "docs/announcements/v7.17.0.md" "README links the current announcement"
 absent "$README" "—" "README has no em dashes"
 for word in delve pivotal underscore testament tapestry showcase vibrant boasts meticulous intricate landscape foster garner interplay bolster; do
     absent "$README" "$word" "README drops the AI-tell word: $word"

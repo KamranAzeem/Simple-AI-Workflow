@@ -274,6 +274,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Issue triage combines local and upstream open tickets read-only
 - 2026-12-08: Peer review checks pipeline impact, caller blast radius, testing, and explicit waivers
 - 2026-12-08: Thinking modes guard interactive Q&A, re-ask contradictions, and structure brainstorming
+- 2026-12-08: Issue management adds duplicate checks, one-way Blocked by gating, and tracker CLI parity
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1960,3 +1961,11 @@ Consequences: policy, procedure, and trigger counts stay 27, 19, and 64; `tests/
 Context: an autonomous mode can auto-decline interactive Q&A tools and cause the AI to invent decisions instead of letting the user decide, while unstructured brainstorming lacked contradiction re-asking and round structure.
 
 Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 39; `ai-policy-common.md` keeps `tests/test-common-prose-shape.sh` compliant; `ai-policy-thinking-modes.md` conforms to `ai-policy-meta.md`; `tests/test-thinking-modes-policy.sh` pins the guard, contradiction loop, and brainstorming stages; the release is v7.16.1, PATCH.
+
+## 2026-12-08: Issue management adds duplicate checks, one-way Blocked by gating, and tracker CLI parity
+
+`ai-policy-issue-management.md`, `ai/procedures/manage-issues.md`, and `ai/knowledge/issue-template.md` add four guarantees without changing `AGENTS.md` or triggers: duplicate and targeted trunk/codebase scanning in `STEP-TICKET` and `STEP-PLAN` (surfacing matches and asking before proceeding); a one-way `Blocked by` header field (required on new tickets, empty when none, absent on legacy tickets treated as empty, with `Blocks` intentionally omitted to prevent dual-source-of-truth drift); blocking `STEP-PLAN` by default when any `Blocked by` item is unresolved unless the user explicitly overrides and records the risk under `## Risks and Rollback`; and configured host CLI (`gh`, `glab`, `az`, or **User AI Settings Directory** CLI) resolution plus local-shadow (`URL:`) close/reopen sync gated by `STEP-SCRUB-OUTBOUND` and explicit approval (with manual URL fallback when unauthenticated), alongside human-only `Reporter:` alignment in `issue-template.md`.
+
+Context: filing or planning tickets previously skipped duplicate and trunk-reality checks, lacked a structured prerequisite field and blocked-planning stop rule, left multi-provider CLI parity and `URL:` sync implicit, and still allowed `<AI assistant name>` in `issue-template.md`.
+
+Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 39; `tests/test-issue-policy.sh` pins the new fields, duplicate/blocker rules, `Reporter:` alignment, and mock `gh` lookup; existing open and closed tickets stay valid without backfill; the release is v7.17.0, MINOR.

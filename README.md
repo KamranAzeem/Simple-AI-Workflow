@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.16.1 (2026-12-08).** Thinking modes (`"grill me"`, `"brainstorm"`) now stop and ask for interactive mode when Autopilot blocks Q&A, re-ask conflicting answers side by side, and structure brainstorming into rounds. Read the announcement: [docs/announcements/v7.16.1.md](docs/announcements/v7.16.1.md). |
+| **v7.17.0 (2026-12-08).** Issue management now checks for duplicate and already-resolved work, blocks planning by default on one-way `Blocked by` prerequisites, and syncs `URL:` tickets via `gh`, `glab`, and `az`. Read the announcement: [docs/announcements/v7.17.0.md](docs/announcements/v7.17.0.md). |
 
 # Simple AI Workflow
 
@@ -168,4 +168,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 27 policies and 19 procedures are the fixed background. The 64 triggers in v7.16.1 include no temporary aliases.
+The 27 policies and 19 procedures are the fixed background. The 64 triggers in v7.17.0 include no temporary aliases.
