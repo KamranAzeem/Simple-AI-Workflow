@@ -494,7 +494,7 @@ The Investigation Contract in `ai/policies/ai-policy-common.md` governs how the 
 
 ## 19. Codebase Examination
 
-Say `"codebase examination"` or `"examine this codebase"` to examine or refactor a codebase larger than the context window. It uses disk-backed repo maps and tiered, just-in-time loading, with no vector databases or external indexing tools. See the [codebase examination guide](codebase-examination-guide.md).
+Say `"codebase examination"` or `"examine this codebase"` for a fresh read-only examination (or to check an existing map for drift), or say `"codebase refresh"` or `"refresh codebase map"` to update an existing `ai/knowledge/codebase-skeleton-map-<repo>.md` file in place from recent changes without storing delta files. Each map uses a fixed shape within 15 KB (`> **Knowledge file.**` header, `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), and read-only mapping stops after Phase 1 unless you explicitly direct refactoring (putting refactor changelogs in `ai/artifacts/`). See the [codebase examination guide](codebase-examination-guide.md).
 
 ## 20. Author Identity and Git Config
 

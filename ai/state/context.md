@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.17.0 live; issue-management duplicate checks, one-way `Blocked by` gating, and tracker CLI parity shipped.
-- **Validation**: validator 8/8; suite 39/39; audit 81/0; index 27/19/64; markdownlint 0 (changed files); shellcheck -S warning 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Milestone**: v7.18.0 prepared (v7.17.0 live); `codebase refresh` triggers, fixed-shape per-repo skeleton map, CI entrypoints, and read-only decoupling ready on branch.
+- **Validation**: validator 8/8; suite 40/40; audit 81/0; index 27/19/66; markdownlint 0 (changed files); shellcheck -S warning 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 31 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 9 open, 0 in-progress, 175 closed; GitHub #14 is closed.
-- **Release**: v7.17.0 is live; the announcement and README banner are published.
+- **Issues**: 8 open, 0 in-progress, 176 closed; GitHub #14 is closed.
+- **Release**: v7.18.0 is prepared; announcement and README banner updated on branch.
 
 ## Active Working Context
 
-- **Objective**: analyze and plan remaining open issues (`codebase-examination`, `unstructured-shapes`, `reduce-repair-state-and-knowledge-time-and-token-cost`).
+- **Objective**: ship `v7.18.0` (codebase-examination updates), then triage/plan remaining open issues (`unstructured-shapes`, `reduce-repair-state-and-knowledge-time-and-token-cost`, and existing open backlog).
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: end users report heavy token use and slow repairs; ticket filed at `ai/issues/open/reduce-repair-state-and-knowledge-time-and-token-cost.md`.

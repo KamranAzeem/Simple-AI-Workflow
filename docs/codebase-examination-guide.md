@@ -52,28 +52,30 @@ A smaller window only means **smaller batches and more passes**, never a hard wa
 
 ## 3. The Four-Phase Workflow
 
-### Phase 1: Map (build durable understanding on disk)
+### Phase 1: Map (build or refresh durable understanding on disk)
 
-1. Generate the Level 0 repo map and persist it with a verbose name, e.g. `codebase-skeleton-map-<project-or-area>.md`.
-2. Generate Level 1 signature maps per module as needed; persist them (or as clearly delimited sections in the skeleton-map file). Signatures only, no bodies.
-3. Record a lightweight **dependency note** in plain text (`module-a -> module-b`): this is what later lets an edit in one file surface its dependents.
-4. Build these maps with the assistant's built-in search and read tools.
+1. Generate one fixed-shape Level 0 map per repository under `ai/knowledge/` named `codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md` when a multi-word repo slug exceeds six hyphen-separated segments). This handles both single-repo roots and multi-repo architect workspaces without overwriting sibling repositories or storing separate delta files.
+2. Start the file with the canonical `> **Knowledge file.**` header, record `- **Last examined**: YYYY-MM-DD` under `## Context`, and keep the total size within `15,000` bytes under `## Rule or Fix` (`### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), `## Why`, `## Verify`, and `## Caveats` (no commit hashes or changelogs).
+3. Include package manifests, build/lint/test commands, and CI/CD definitions (`.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Makefile`, `Dockerfile`, or `None.`) under `### Build, Test, and CI Entrypoints`.
+4. Check staleness by comparing `Last examined` against recent `git log`, live top-level directories, and CI/build files (not calendar age alone). On `"codebase refresh"` or `"refresh codebase map"`, update that single map in place from recent changes without re-reading untouched modules. On `"examine this codebase"` or `"codebase examination"`, offer incremental refresh if a map exists or run a fresh read-only examination that overwrites that same file.
+5. Keep read-only mapping and refresh decoupled from refactoring: stop cleanly after Phase 1 and report findings unless you explicitly ask for code changes. If an oversized Level 1 signature dump exceeds `15,000` bytes, store it under `ai/artifacts/` instead of `ai/knowledge/`.
+6. Build these maps with the assistant's built-in search, glob, and read tools plus read-only `git` queries.
 
 ### Phase 2: Plan (decide before touching)
 
-1. Analyse first: read the maps, identify the exact files an examination or refactor would touch, and present that list. Wait for your go-ahead before editing anything.
-2. If refactoring is the goal, write findings and the change plan to disk before any code change, so they survive context compaction.
+1. Run Phases 2 to 4 only when you direct a refactor or code change. Analyse first: read the map, identify the exact files a refactor would touch, and present that list. Wait for your go-ahead before editing anything.
+2. Write findings and the change plan to `ai/plans/` or `ai/artifacts/` before any code change, so they survive context compaction.
 
 ### Phase 3: Perform (bounded batches)
 
-1. Process work in small batches (a handful of files per pass) sized to the active window, not the whole codebase at once.
-2. After each batch, append a short entry to a durable changelog, e.g. `refactor-changelog-<project-or-area>.md` (what changed, in which files, any new or broken references).
+1. Process work in bounded batches (a handful of files per pass) sized to the active window, not the whole codebase at once.
+2. After each batch, append a short entry to `ai/artifacts/refactor-changelog-<repo>.md` (changed files and any new or broken references) rather than `ai/knowledge/`.
 3. Drop Level 2 file contents from context once a batch is committed; reload only what the next batch needs.
 
 ### Phase 4: Reconcile (close the loop)
 
-1. Do a reduce pass: using the changelog and the dependency note, find dangling references, broken imports, and unupdated dependents, and fix them.
-2. Update the skeleton map and dependency note to reflect the new reality before declaring the work complete.
+1. Do a reduce pass: using `ai/artifacts/refactor-changelog-<repo>.md` and `### Dependencies`, find dangling references, broken imports, and unupdated dependents, and fix them.
+2. Refresh `ai/knowledge/codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md`) in place so `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, and `### Dependencies` reflect the new reality before declaring the work complete.
 
 ---
 
@@ -104,16 +106,16 @@ Large refactors are risky, so this module leans on guardrails the workflow alrea
 
 ## 6. How to Activate
 
-Say `"codebase examination"` or `"examine this codebase"` in your AI chat. The policy is loaded on demand (see the examine-codebase procedure module in the clone's `ai/procedures/` store): it is not loaded in full at boot time; the shared index records its metadata only.
+Say `"codebase examination"` or `"examine this codebase"` for a fresh examination (or to check an existing map for drift), or say `"codebase refresh"` or `"refresh codebase map"` to update an existing `ai/knowledge/codebase-skeleton-map-<repo>.md` file in place from recent changes. The policy is loaded on demand (see the `examine-codebase` procedure module in the clone's `ai/procedures/` store): it is not loaded in full at boot time; the shared index records its metadata only.
 
 ---
 
 ## 7. Worked Example (PHP: mysqli → PDO)
 
-1. **Map**: Build the repo map; persist `codebase-skeleton-map-legacy-shop.md`. Generate Level 1 signatures for the data-access modules only.
-2. **Plan**: From the map, identify the 18 files that issue `mysqli_*` calls. Write the migration plan to disk. Pause for approval.
-3. **Perform**: Migrate in batches of ~5 files. After each batch, append to `refactor-changelog-legacy-shop.md`. Commit per batch on the feature branch.
-4. **Reconcile**: Use the changelog + dependency note to catch callers that passed a `mysqli` connection handle into a shared helper; update them. Update the skeleton map.
+1. **Map**: Build the fixed-shape repo map at `ai/knowledge/codebase-skeleton-map-legacy-shop.md` (with `Last examined` and `### Build, Test, and CI Entrypoints`). Store oversized Level 1 signatures for the data-access modules in `ai/artifacts/`.
+2. **Plan**: From the map, identify the 18 files that issue `mysqli_*` calls. Write the migration plan to `ai/plans/`. Pause for approval.
+3. **Perform**: Migrate in batches of ~5 files. After each batch, append to `ai/artifacts/refactor-changelog-legacy-shop.md`. Commit per batch on the feature branch.
+4. **Reconcile**: Use the changelog + `### Dependencies` to catch callers that passed a `mysqli` connection handle into a shared helper; update them. Refresh `ai/knowledge/codebase-skeleton-map-legacy-shop.md` in place.
 5. **Review**: Run peer review; merge after APPROVED.
 
 At no point is the whole application in context: only the repo map plus the current batch.

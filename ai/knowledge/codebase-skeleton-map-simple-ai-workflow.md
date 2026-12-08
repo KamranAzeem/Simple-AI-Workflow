@@ -4,74 +4,49 @@
 
 ## Context
 
-- The repository is the workflow clone and the protocol product: `AGENTS.md`, the policy tree, the procedure tree, the distribution scripts, the tests, and the user docs.
-- The same tree is also a project. Its own `ai/` holds state, tickets, plans, knowledge, reviews, notes, and artifacts. The protocol rules and the project's working record share one root.
-- This is a Level 0 map: directories and one-line purposes. It is not a signature map and not a replacement for `AGENTS.md`. Load only the area a task needs.
+- **Last examined**: 2026-12-08
+- The repository is both the workflow clone and the protocol product (`AGENTS.md`, policy tree, procedure tree, distribution scripts, tests, and user docs).
+- Its own `ai/` holds state, tickets, plans, knowledge, reviews, notes, and artifacts on the same root.
+- This is a Level 0 map (`<= 15,000` bytes): directories, build/test/CI entrypoints, and key dependencies, not a signature dump.
 
 ## Rule or Fix
 
-### Top level
+### Directory Map
 
-- `AGENTS.md`: the thin boot protocol, the anchors, dispatch, precedence, and the procedure tier. Read it in full at boot and recovery.
+- `AGENTS.md`: the thin boot protocol, configuration anchors, dispatch, precedence, and procedure tier.
 - `ai-customization.md`: the project's workflow path, user path, active expertise, traits, compliance, design-docs location, and merge mode.
-- `ai/`: the project's state, tickets, plans, knowledge, skills, and local artifacts.
-- `design-docs/`: the protocol's ADR store and acceptance-spec templates.
-- `docs/`: the user-facing guides, examples, personas, announcements, the slide deck, and the Azure exercise pack.
-- `support-files/`: the sync scripts, validators, index helper, backup helpers, and slide tools.
-- `tests/`: the fixture suite. `tests/run-all.sh` runs every `test-*.sh`; the knowledge fixture runs fully only with `--all`.
-- `README.md`, `LICENSE.md`, `.gitignore`, `.markdownlint-cli2.jsonc`: project metadata and lint settings.
-- `.aiignore.example`, `.gitattributes`, `gitignore-example.txt`: distribution examples and Git attribute settings.
-- `.kilo/`: the Kilo runtime directory. It is not protocol state. Do not edit it as part of a protocol change.
+- `ai/policies/`: 27 modular policy files covering common guardrails, meta authoring, review, issue management, knowledge, triage, examination, presentation, and domain rules.
+- `ai/procedures/`: 19 triggered procedure modules (`load-context`, `manage-issues`, `implement-plan`, `run-peer-review`, `examine-codebase`, `triage-prs`, `triage-issues`, `write-checkpoint`, etc.).
+- `ai/state/`, `ai/daily-checkpoints/`, `ai/issues/`, `ai/plans/`, `ai/knowledge/`, `ai/shared/`, `ai/skills/`: operational state, diary archive, ticket directories (`open/`, `in-progress/`, `closed/`), transient plans, JIT knowledge, coordination board/handoffs, and `kanban-board` skill.
+- `ai/code-review-reports/`, `ai/artifacts/`, `ai/notes/`, `ai/pending/`, `ai/secrets/`: local working areas excluded from boot scans.
+- `design-docs/`: `protocol-decisions.md` ADR store and `specs/` templates.
+- `docs/`: user-facing guides, presets, exercises, announcements, and slide deck (`docs/simple-ai-workflow-slides.md` and `docs/slides/`).
+- `support-files/`: sync scripts (`sync-agents-md.sh`, `sync-agents-md.ps1`), `validate-protocol.sh`, `validate-policy-authoring.sh`, backup helpers, and slide build/audit/render tools.
+- `tests/`: automated fixture suite (`tests/run-all.sh`); includes `test-issue-policy.sh`, `test-peer-review-policy.sh`, `test-codebase-examination.sh`, `test-docs-audit.sh`, `test-readme-shape.sh`.
+- `README.md`, `LICENSE.md`, `.gitignore`, `.markdownlint-cli2.jsonc`, `.aiignore.example`, `.gitattributes`, `gitignore-example.txt`: repo metadata and distribution examples.
+- `.kilo/`: Kilo runtime directory; not protocol state.
 
-### `ai/`
+### Build, Test, and CI Entrypoints
 
-- `ai/policies/`: the policy modules, split into the domain set and the protocol set. The protocol set includes the common, meta, issue, code-review, design-docs, knowledge, handoff, user-settings, team-knowledge, outbound-scrub, thinking-modes, codebase-examination, coding-baseline, presentation, and triage policies.
-- `ai/procedures/`: the procedure modules. Each owns a trigger phrase and an ordered step sequence.
-- `ai/state/`: the three canonical state files. Single-writer; read-only at boot and forbidden during post-compaction recovery.
-- `ai/daily-checkpoints/`: the diary and the only archive.
-- `ai/issues/`: tickets by status. `open/`, `in-progress/`, and `closed/`.
-- `ai/plans/`: active plan files. Only `.gitkeep` when no plan is active.
-- `ai/knowledge/`: the durable project lessons, the issue template, and this map. `ai/shared/` keeps the coordination board and handoffs only.
-- `ai/shared/coordination.md`: the multi-agent awareness board. Handoffs are in `ai/shared/handoffs/`.
-- `ai/skills/`: one skill package, `kanban-board`, plus `.gitkeep`.
-- `ai/code-review-reports/`, `ai/artifacts/`, `ai/notes/`, `ai/pending/`, `ai/secrets/`: local-only working areas. Boot excludes them except the report and artifact procedures that own them.
+- **CI/CD workflows**: None. (All validation runs via local scripts and test runners below.)
+- **Protocol and authoring validation**: `bash support-files/validate-protocol.sh` (`8/8` checks), `bash support-files/validate-policy-authoring.sh --triggers AGENTS.md $(find ai/policies ai/procedures -name '*.md' -print)`, and `bash support-files/validate-policy-authoring.sh --index ai/policies/ai-policy-*.md ai/procedures/*.md`.
+- **Full test suite**: `bash tests/run-all.sh` (runs all `tests/test-*.sh` scripts; `test-knowledge-repair-fixture.sh --all` runs extended repair cases).
+- **Docs, lint, and slides**: `markdownlint-cli2` (`.markdownlint-cli2.jsonc`), `shellcheck`, `bash support-files/build-slides-html.sh`, and `bash support-files/audit-slides.sh`.
+- **Sync and backup helpers**: `bash support-files/sync-agents-md.sh` / `support-files/sync-agents-md.ps1` and `bash support-files/backup-ai.sh` / `support-files/backup-ai.ps1`.
 
-### Dependency note
+### Dependencies
 
 - `AGENTS.md` -> policy anchors and procedure triggers.
-- `ai/procedures/*` -> the policies each procedure loads and the support scripts it runs.
-- `ai/policies/*` -> `support-files/validate-policy-authoring.sh` and the policy tests.
-- `support-files/validate-protocol.sh` -> `AGENTS.md`, the mandatory `ai/` directories, and `ai/shared/coordination.md`.
-- `support-files/sync-agents-md.sh` and `.ps1` -> `AGENTS.md` and the policy/procedure tree.
-- `tests/*` -> policies, procedures, docs, and support scripts.
-- `docs/*` -> the policies and procedures they describe. The protocol modules are authoritative.
-- `docs/exercises/azure-companion-architect/*` -> the README docs index and `tests/test-azure-exercises.sh`; the pack depends on no policy or procedure.
-- `design-docs/protocol-decisions.md` -> the decisions that bind policy and procedure changes.
-- `ai/state/*` -> the current work. `ai/daily-checkpoints/*` -> the archive. `ai/knowledge/*` -> durable lessons. `ai/shared/coordination.md` -> multi-agent awareness.
-
-### Plan-quality surface
-
-- `ai/policies/ai-policy-issue-management.md`: the `### Plan` rules, the `## Close Sequence` requirement, the uniform Critical, Major, and Minor gate, and the work-item invariants.
-- `ai/policies/ai-policy-code-review.md`: the reviewer role, the Critical/Major/Minor/Suggestion severity scale, caller blast radius, CI/CD pipeline impact, the `Testing` and procedural-completeness dimensions, and explicit `Accepted Risks / Waivers` tracking.
-- `ai/policies/ai-policy-design-docs.md`: the proportional-depth rule.
-- `ai/procedures/manage-issues.md`, `implement-plan.md`, `create-handoff.md`: the enforcement points that cite the blocking review gate.
-- `docs/workflow-guide.md`: the user-facing plan, review, and close-sequence descriptions.
-- `tests/test-issue-policy.sh`: the existing issue/plan/close-sequence assertions. Extend it to avoid a new test count.
-- `tests/test-peer-review-policy.sh`: the pipeline impact, caller blast radius, `Testing` dimension, provider CLI metadata, and waiver-tracking assertions.
-- `tests/test-docs-audit.sh`: the docs assertions, including the two-step approval sentence.
-- `design-docs/protocol-decisions.md`: the ADR store for the plan-quality and review-sequencing changes.
-- The code-review policy owns a uniform Critical, Major, and Minor gate; the implementation is live.
-- The plan template, assertion floor, depth, and clean-tree gate are live. The follow-up ticket is closed.
-
-### Handoff surface
-
-- `AGENTS.md`: `Project Coordination File`, `Project Handoffs Directory`, `Project Shared Directory`, and `Project AI Knowledge Directory`.
-- `ai/policies/ai-policy-handoff.md` and `ai/procedures/create-handoff.md`: the handoff contract and the final path.
-- `ai/procedures/load-context.md`, `post-compaction-recovery.md`, `write-checkpoint.md`: the board and handoff reads.
-- `support-files/validate-protocol.sh`: the mandatory `knowledge`, `shared`, and `shared/handoffs` paths, the user knowledge and skills stores, and the coordination file.
-- `support-files/backup-ai.sh` and `.ps1`: `ai/state` plus `ai/shared` as the project marker.
-- `tests/test-load-context-boot.sh`, `test-backup-ai.sh`, `test-protocol-references.sh`, `test-create-handoff.sh`, `test-knowledge-repair-fixture.sh`.
-- `docs/workflow-guide.md`, `docs/multi-agent-runbook.md`, `docs/ai-customization-guide.md`, `docs/examples/handoffs/`, and the slide diagrams.
+- `ai/procedures/*` -> loaded policies and support scripts.
+- `ai/policies/*` -> `support-files/validate-policy-authoring.sh` and policy fixtures.
+- `support-files/validate-protocol.sh` -> `AGENTS.md`, mandatory `ai/` directories, and `ai/shared/coordination.md`.
+- `support-files/sync-agents-md.sh` and `.ps1` -> `AGENTS.md`, `ai/policies/`, `ai/procedures/`, and `docs/examples/customization-presets/`.
+- `tests/*` -> policies, procedures, docs, slides, and support scripts (`tests/test-issue-policy.sh`, `tests/test-peer-review-policy.sh`, `tests/test-codebase-examination.sh`, `tests/test-docs-audit.sh`).
+- `docs/*` -> authoritative protocol modules under `AGENTS.md`, `ai/policies/`, and `ai/procedures/`.
+- `docs/exercises/azure-companion-architect/*` -> README docs index and `tests/test-azure-exercises.sh`.
+- `design-docs/protocol-decisions.md` -> decisions binding policy and procedure changes.
+- Plan-quality and review surface: `ai/policies/ai-policy-issue-management.md`, `ai/policies/ai-policy-code-review.md` (the uniform Critical, Major, and Minor gate; pipeline impact; caller blast radius; `Testing`; `Accepted Risks / Waivers`), `ai/policies/ai-policy-design-docs.md`, and `The plan template, assertion floor, depth, and clean-tree gate are live.`
+- Handoff surface: `ai/policies/ai-policy-handoff.md`, `ai/procedures/create-handoff.md`, `ai/shared/coordination.md`, `ai/shared/handoffs/`, `tests/test-create-handoff.sh`, and `docs/multi-agent-runbook.md`.
 
 ## Why
 

@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.17.0 (2026-12-08).** Issue management now checks for duplicate and already-resolved work, blocks planning by default on one-way `Blocked by` prerequisites, and syncs `URL:` tickets via `gh`, `glab`, and `az`. Read the announcement: [docs/announcements/v7.17.0.md](docs/announcements/v7.17.0.md). |
+| **v7.18.0 (2026-12-08).** Codebase examination adds `"codebase refresh"`, a fixed-shape per-repo `codebase-skeleton-map-<repo>.md` (with CI/build entrypoints and `Last examined`), read-only Phase 1 stop, and `ai/artifacts/` refactor logs. Read the announcement: [docs/announcements/v7.18.0.md](docs/announcements/v7.18.0.md). |
 
 # Simple AI Workflow
 
@@ -101,8 +101,8 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 
 ### Quality
 
-- Codebase examination, design docs, test-first development, strict peer review (checking caller blast radius, CI/CD pipelines, testing, PR checks, and explicit waivers), and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
-- Commands: `"peer review"`, `"codebase examination"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
+- Codebase examination and map refresh (fixed-shape `codebase-skeleton-map-<repo>.md` with CI/build entrypoints), design docs, test-first development, strict peer review (checking caller blast radius, CI/CD pipelines, testing, PR checks, and explicit waivers), and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
+- Commands: `"peer review"`, `"codebase examination"`, `"codebase refresh"`, `"update design documents"`, `"grill me"`, `"brainstorm"`.
 
 ### Triage
 
@@ -168,4 +168,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 27 policies and 19 procedures are the fixed background. The 64 triggers in v7.17.0 include no temporary aliases.
+The 27 policies and 19 procedures are the fixed background. The 66 triggers in v7.18.0 include no temporary aliases.

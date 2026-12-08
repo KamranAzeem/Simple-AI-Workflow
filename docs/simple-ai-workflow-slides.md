@@ -589,8 +589,8 @@ The claims are inspectable.
 
 ## The repository is the proof
 
-- It has 27 policies, 19 procedures, and 64 triggers.
-- It has 39 tests, 18 user-facing docs, and hundreds of review reports.
+- It has 27 policies, 19 procedures, and 66 triggers.
+- It has 40 tests, 18 user-facing docs, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 
@@ -694,7 +694,7 @@ Day-to-day operations in practice.
 
 ## Examine code, update design docs, and review
 
-- **`"examine this codebase"`**: maps large repositories on disk and reads files on demand instead of guessing.
+- **`"examine this codebase"` / `"codebase refresh"`**: builds or refreshes a fixed-shape `ai/knowledge/codebase-skeleton-map-<repo>.md` (with CI/build entrypoints) read-only on disk.
 - **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
 - **`"triage prs"` / `"triage issues"`**: ranks open PRs or local/upstream issues by security, dependencies, priority, and size into `ai/artifacts/` before you review or plan.
 - **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.

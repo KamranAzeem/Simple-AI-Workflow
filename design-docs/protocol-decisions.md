@@ -275,6 +275,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Peer review checks pipeline impact, caller blast radius, testing, and explicit waivers
 - 2026-12-08: Thinking modes guard interactive Q&A, re-ask contradictions, and structure brainstorming
 - 2026-12-08: Issue management adds duplicate checks, one-way Blocked by gating, and tracker CLI parity
+- 2026-12-08: Codebase examination uses fixed-shape per-repo maps, codebase refresh triggers, and CI entrypoints
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -1969,3 +1970,11 @@ Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 3
 Context: filing or planning tickets previously skipped duplicate and trunk-reality checks, lacked a structured prerequisite field and blocked-planning stop rule, left multi-provider CLI parity and `URL:` sync implicit, and still allowed `<AI assistant name>` in `issue-template.md`.
 
 Consequences: policy, procedure, trigger, and test counts stay 27, 19, 64, and 39; `tests/test-issue-policy.sh` pins the new fields, duplicate/blocker rules, `Reporter:` alignment, and mock `gh` lookup; existing open and closed tickets stay valid without backfill; the release is v7.17.0, MINOR.
+
+## 2026-12-08: Codebase examination uses fixed-shape per-repo maps, codebase refresh triggers, and CI entrypoints
+
+`ai/procedures/examine-codebase.md` adds `codebase refresh` and `refresh codebase map` triggers (raising total triggers from `64` to `66` with zero conflicts), while `ai/policies/ai-policy-codebase-examination.md` keeps `Mode: procedure` (`Load in: examine-codebase`) without modifying `AGENTS.md`. Each examined repository stores one fixed-shape, fixed-name file per repo (`ai/knowledge/codebase-skeleton-map-<repo>.md`, or `codebase-map-<repo>.md` when needed for the six-segment filename cap in `ai-policy-knowledge.md`) opening with the canonical `> **Knowledge file.**` header, `Last examined: YYYY-MM-DD`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`, `## Why`, `## Verify`, and `## Caveats` within `15,000` bytes and free of commit hashes or separate delta files. Staleness checks compare `Last examined` against `git log`, live top-level directories, and CI/build files rather than calendar age alone: `"codebase refresh"` updates that single file in place from recent changes, while `"examine this codebase"` / `"codebase examination"` runs a fresh examination (or offers refresh if a map exists) and overwrites it. Read-only mapping and refresh stop cleanly after Phase 1; Phases 2 to 4 refactoring run only when directed, and oversized Level 1 signature dumps or transient `refactor-changelog-<repo>.md` logs live in `ai/artifacts/`.
+
+Context: `ai-policy-codebase-examination.md` lacked CI/build entrypoints and map staleness refresh, coupled read-only examination to refactoring, and placed large dumps and changelogs in `ai/knowledge/` without the knowledge header or 15 KB ceiling.
+
+Consequences: policy and procedure counts stay `27` and `19`, trigger count becomes `66`, and `tests/test-codebase-examination.sh` brings the suite to `40` scripts; `ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md` adopts the fixed shape; `docs/codebase-examination-guide.md`, `docs/workflow-guide.md`, `docs/ai-customization-guide.md`, slides, and `README.md` update; the release is v7.18.0, MINOR.
