@@ -11,31 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-25] Renamed the team store to team-knowledge/ across policy, publish, boot, docs, deck, fixture, validator, and ADR; split the naming check. Full text in the 2026-11-25 diary.
-[2026-11-25] Committed the parked backlog and five follow-up tickets; v7.4.0, v7.3.0, and v7.2.1 marked published; suite 31/31, validator 8/8. Full text in the 2026-11-25 diary.
-[2026-11-25] Delivered the backlog and release-status correction; the post-merge validator is 8/8; 13 open, 0 in-progress; no release.
-[2026-11-25] Repaired release-practices (15,650 to 2,948) and both stores: project 15, global 29 to 27; review-134/135 APPROVED; suite 31/31. Full text in the 2026-11-25 diary.
-[2026-11-25] Dropped team-repository-naming-convention.md as Won't fix; a team chooses the repository name and host; the in-repo team-knowledge/ and skills/ layout stays; open issues 13 to 12.
-[2026-11-25] Broadened global-to-workflow-policy-terminology.md (owner-prefix scopes, ai/knowledge, no-symlink sync/init); updated the scaffolding and presets tickets. Diary: 2026-11-25.
-[2026-11-25] Closed plan-review-loop-budget.md as Won't fix; opened plan-quality-rules.md with the all-findings gate; no implementation.
-[2026-11-25] Examined the repo and filled plan-quality-rules.md with the uniform review gate (B); added the codebase skeleton map; recorded the handoff proposal; no implementation.
-[2026-11-25] Plan-quality-rules review 143 APPROVED; follow-up rules stayed separate. Diary: 2026-11-25.
-[2026-11-25] Recorded the review-sequencing lesson: bind the verdict to the artifact hash, approve only with no open findings, and run one delta verification after fixes.
-[2026-11-25] Committed the planning records and bound the plan approval with review-144; moved plan-quality-rules.md to in-progress.
-[2026-11-25] Implemented the uniform review gate; review 145 APPROVED; v7.5.0 pending. Diary: 2026-11-25.
-[2026-11-25] Released v7.5.0 and published the public GitHub Release; the uniform review gate is live.
-[2026-11-25] Implemented the plan-quality follow-up in v7.6.0. Full text in the 2026-11-25 diary.
-[2026-11-25] Released v7.6.0 and published the public GitHub Release; the plan-quality follow-up rules are live.
-[2026-11-25] Recorded the future same-root multi-assistant read/write scenario and the worktree limitation in the scope-normalization ticket; no parallel assistants or worktrees exist.
-[2026-11-25] Implemented the checkpoint Current position block; review-149 APPROVED; suite 31/31, validator 8/8, index 25/16/54; v7.6.1 pending.
-[2026-11-25] Released v7.6.1 and published the public GitHub Release; the checkpoint Current position block is live.
-[2026-11-25] Moved the review-sequencing rules into the code-review policy and the ADR store; review-151 APPROVED; suite 31/31; v7.6.2 pending.
-[2026-11-25] Released v7.6.2 and published the public GitHub Release; the review-sequencing policy/ADR home is live.
-[2026-11-25] Created the retire-protocol-verification-toolchain issue and recorded the later knowledge-store audit request.
-[2026-11-25] Created the checkpoint-next-steps issue; confirmed the rename decisions: v7.7.0, no alias, keep ai/shared/, user-owned backup, role switch in presets; the rename ticket is plan-ready.
-[2026-11-25] Planned the scope normalization; reviews 152-156 APPROVED; plan ready at ai/plans/scope-normalization-and-knowledge-layout.md; v7.7.0; no branch or commit.
-[2026-11-25] Implemented v7.7.0 scope normalization; review-157 APPROVED; suite 33/33, validator 8/8, markdownlint 0, shellcheck 0. Full text in the 2026-11-26 diary.
-[2026-11-25] Released v7.7.0; review-157 delta verified; validator 8/8, suite 33/33, markdownlint 0, shellcheck 0; PowerShell unrun. Full text in the 2026-11-26 diary.
 [2026-11-26] Implemented the checkpoint report split; review-159/160 APPROVED. Full text in the 2026-11-26 diary.
 [2026-11-26] Merged the checkpoint report fix; post-merge validator 8/8 and fixtures pass; no release.
 [2026-11-26] Replaced the bracketed queue with a plain full Next steps list; reviews 161/162 APPROVED; no release.
@@ -144,3 +119,5 @@
 [2026-12-09] Squash-merged the slide-deck change to trunk (`6d9abb1`, docs-only, no release), pushed, and reran the check script on master: 36/36, audit 80/0, clean tree. Diary: 2026-12-09.
 [2026-12-09] Planned the readability foundation (`readable-slide-deck-foundation-type-scale-and-gate.md`), split the 27 diagram redraws into 6 batch tickets under the epic; plan review-15 APPROVED. Diary: 2026-12-09.
 [2026-12-09] Implemented the readability foundation (`v7.21.0` prepared): 2.4rem scale, 91-slide deck, rendered-size gate in `audit-slides.sh`, presentation policy, ADR, 35 test cases, 39/39 checks, review-20 APPROVED; closed foundation ticket. Diary: 2026-12-09.
+[2026-12-09] Shipped v7.21.0 on trunk, published the GitHub Release, and verified 39/39 checks, 8/8 validator, and 91/0 slides. Diary: 2026-12-09.
+[2026-12-10] Reconciled the issue triage report, grilled Batch 1 (no speaker notes; split `context-window` and `out-of-band`), and wrote/approved `ai/plans/readable-slide-diagrams-batch-1-assistant-and-memory.md` (`review-01` APPROVED). Diary: 2026-12-10.

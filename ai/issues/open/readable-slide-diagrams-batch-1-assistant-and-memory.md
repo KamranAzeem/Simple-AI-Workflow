@@ -30,3 +30,6 @@ Description:
 - Every diagram in this ticket has manifest status source.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Grilled scope decisions (no speaker notes used on any slide; split `context-window` into two D2 diagrams and split `out-of-band` into tree diagram + concise bullet slide) and planned at `ai/plans/readable-slide-diagrams-batch-1-assistant-and-memory.md`. Plan review `ai/code-review-reports/2026-12-10_00-34_review-01.md` **APPROVED**.
