@@ -141,3 +141,4 @@
 [2026-12-09] Planned `slide-deck-ordering-and-flow-improvements.md` with a fail-fast check script; reviews 01 to 04 CHANGES REQUESTED, review-05 APPROVED; no implementation. Diary: 2026-12-09.
 [2026-12-09] Implemented the slide-deck ticket on `docs/slide-deck-ordering-and-compaction-diagram`: `Every pain has an answer` overview, four moves and merges, first D2 compaction diagram (40-unit labels, straight arrows), README image; check script 36/36, audit 80/0. Diary: 2026-12-09.
 [2026-12-09] Implementation reviews 06 to 08 requested changes (borders, legend, check strength); review-09 APPROVED; closed the ticket with the plan attached and updated the follow-up readability ticket. Diary: 2026-12-09.
+[2026-12-09] Squash-merged the slide-deck change to trunk (`6d9abb1`, docs-only, no release), pushed, and reran the check script on master: 36/36, audit 80/0, clean tree. Diary: 2026-12-09.

@@ -5,7 +5,7 @@ Severity: Human-to-decide (AI estimate: P2)
 Size: Human-to-decide (AI estimate: XL)
 Label:
 URL:
-Blocked by: slide-deck-ordering-and-flow-improvements.md
+Blocked by: readable-slide-deck-foundation-type-scale-and-gate.md
 Summary: Make the slide deck readable on a projector: larger type, diagram labels as large as body text, straight arrows, and a cheaper presentation workflow
 
 Description:
@@ -35,3 +35,7 @@ Description:
 - No diagram uses curved or squiggly connectors.
 - `docs/simple-ai-workflow-slides.md` contains no HTML tags, and the presentation policy states the plain-Markdown and changed-slide-only rules.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, `bash support-files/validate-policy-authoring.sh`, and `bash tests/run-all.sh` pass.
+
+## Epic note
+
+- 2026-12-09: this ticket is the epic. It stays open until its work lands through `readable-slide-deck-foundation-type-scale-and-gate.md` (type scale, gate, template, policy) and six child tickets that redraw the legacy diagrams in D2. Its original acceptance criteria stay in force and close with the last child. The foundation plan fixes the label floor at 95% of body text (`36.48` canvas px) instead of the 40-unit estimate above.
