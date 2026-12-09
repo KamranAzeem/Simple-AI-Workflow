@@ -30,3 +30,6 @@ Description:
 - Every diagram in this ticket has manifest status source.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 2 scope in Q&A (5 single-slide redraws, fix stale `shared/knowledge/` to `ai/knowledge/`, include `Plans the issue with human - using grilling/brainstorming` in `architect-peer`) and planned at `ai/plans/readable-slide-diagrams-batch-2-brain-ladder-and-roles.md`. Plan review `ai/code-review-reports/2026-12-10_00-59_review-03.md` **APPROVED**.
