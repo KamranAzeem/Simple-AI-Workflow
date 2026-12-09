@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.20.0 (2026-12-08).** Added `ai-policy-refactoring-and-upgrading.md` as a standalone trigger policy (`refactor`, `refactoring`, `upgrade`, `upgrading`) enforcing goal selection, test baselines, upgrade-before-refactor ordering, and legacy global-state guards. Read the announcement: [docs/announcements/v7.20.0.md](docs/announcements/v7.20.0.md). |
+| **v7.21.0 (2026-12-09).** Raised all HTML slide text to at least 2.4rem, switched images to canvas pixels, added a failing slide-readability check (legacy diagram labels stay exempt until redrawn), and opened six tickets for the diagram redraws. Read the announcement: [docs/announcements/v7.21.0.md](docs/announcements/v7.21.0.md). |
 
 # Simple AI Workflow
 
@@ -172,4 +172,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 28 policies and 19 procedures are the fixed background. The 70 triggers in v7.20.0 include no temporary aliases.
+The 28 policies and 19 procedures are the fixed background. The 70 triggers in v7.21.0 include no temporary aliases.

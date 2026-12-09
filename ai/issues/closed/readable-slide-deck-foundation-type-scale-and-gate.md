@@ -1,10 +1,47 @@
-# Plan: Slide deck readability foundation: type scale, rendered-size gate, and the diagram batches
+Reported: 2026-12-09
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: L)
+Label:
+URL:
+Blocked by:
+Summary: Foundation for a readable slide deck: one type scale, a rendered-size gate that fails on small text and labels, canvas-based image sizing, and the child tickets for the diagram redraws
 
-## Goal
+Description:
+
+## Problem
+
+- Slide text and diagram labels are hard to read on a projector. Body text is 2.4rem (38.4 canvas px), but the appendix, diagram subtitles, section slides, and the title slide use 1.5rem to 2.1rem, and legacy diagram labels display at about 20 px, half the body size.
+- Nothing fails when text or a label is too small: `support-files/audit-slides.sh` exits `0` on overflow and measures no font size; `tests/test-docs-audit.sh` guards labels only for source-backed diagrams and one legacy file.
+- Images size in `vh` units, so the displayed size changes with the browser window, and the template matches slide titles for six special cases.
+
+## Scope
+
+- One type scale: no slide text smaller than the 2.4rem body (appendix re-paginated, diagram subtitles moved to speaker notes, the project-tree slide split).
+- A rendered-size gate in `support-files/audit-slides.sh`: overflow, clipping, text below body, diagram labels below 95% of body (`36.48` canvas px), labels out of frame or overlapping, and text overlapping an image; legacy diagrams are measured and exempt until their batch converts them.
+- Canvas-pixel image sizes and content-shape styling in `support-files/slides-html.template.html`.
+- The presentation-policy update, the protocol ADR entry, and release `v7.21.0`.
+- Six child tickets, one per batch of legacy diagrams to redraw in D2. They close the epic `readable-slide-deck-type-scale-and-diagrams.md`.
+
+## Acceptance criteria
+
+- The acceptance criteria and check script in the plan `ai/plans/readable-slide-deck-foundation-type-scale-and-gate.md` pass, including `bash support-files/audit-slides.sh` reporting zero defects on the real deck at 1920x1080.
+- `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, `bash support-files/validate-policy-authoring.sh`, and `bash tests/run-all.sh` pass.
+
+## Plan
+
+- 2026-12-09: Plan attached below.
+
+## Implementation Plan
+
+### Plan: Slide deck readability foundation: type scale, rendered-size gate, and the diagram batches
+
+#### Goal
 
 Make every piece of slide text readable at projector distance and keep it that way with a gate that fails the run. This plan delivers the foundation ticket `ai/issues/open/readable-slide-deck-foundation-type-scale-and-gate.md`: one type scale (no text smaller than the 2.4rem body), a rendered-size gate in `support-files/audit-slides.sh`, canvas-pixel image sizing, removal of the title-matched template special cases, the appendix re-paginated at body size, diagram subtitles moved into speaker notes, the presentation-policy update, and six child tickets that carry the redraw of the 27 legacy diagrams in D2. The epic `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md` stays open with its original acceptance criteria and closes with the last child.
 
-## Evidence
+#### Evidence
 
 - Tickets read in full: the foundation ticket and the epic. The epic's old blocker `slide-deck-ordering-and-flow-improvements.md` is in `ai/issues/closed/`. Duplicate scan: 5 open local tickets before this plan, 0 open upstream issues (`gh issue list`), trunk head `6d9abb1`; no overlapping ticket or commit.
 - Review-10 (plan round 1, `CHANGES REQUESTED`, 2 Critical, 17 Major, 3 Minor) changed this plan: the manifest URL, a coordinate-correct measurement, completion and error handling, a deterministic judge, clipping and image-overlap checks, the policy edits, the child-ticket checks, the epic scope, and the release approval step.
@@ -26,13 +63,13 @@ Make every piece of slide text readable at projector distance and keep it that w
 - Check script runs (script extracted from this plan, `shellcheck -S warning` 0): red-first on the unchanged tree with `SKIP_SUITE=1` exits `1`; the PASS lines are regression guards for facts already true. Controls on the deck, policy, ticket, and ADR checks are recorded in the Peer Review Log.
 - Open questions: none after the user's answers (label floor 95% of body, dense diagrams cut and split, appendix at body size, subtitles to notes, 1920x1080 screen). The redraw quality of dense diagrams is judged in the child tickets. The supersession of the no-redraw rule (ADR-R12) follows the epic's own scope; the user may veto it at plan review.
 
-## Depth
+#### Depth
 
 Size `L` foundation of an `XL` epic: an HLD and an LLD with acceptance criteria, and the epic split into six child batches.
 
-## Context
+#### Context
 
-### HLD
+##### HLD
 
 - **HLD-001 (One unit of work)**: the foundation ticket is the unit of this plan. It changes the measuring tool, the type scale, the template, the policy, and the deck structure. It redraws no legacy diagram. The six child tickets (HLD-005) do that, one branch each.
 - **HLD-002 (The gate is the standard)**: readability is a number measured on the rendered slide. `audit-slides.sh` fails the run on overflow, clipping, text below the body size, text overlapping an image, and, for `source` diagrams, labels below the floor, outside their frame, or overlapping. Legacy diagrams are measured and reported, and exempt from failing, until their batch converts them; the last batch removes the exemption.
@@ -41,7 +78,7 @@ Size `L` foundation of an `XL` epic: an HLD and an LLD with acceptance criteria,
 - **HLD-005 (Child batches)**: six child tickets partition the 27 legacy diagrams in deck order. Each redraws its diagrams in D2 to a `1472x756` viewBox (scale `1.0`, so label units equal canvas px), with straight or right-angle connectors, labels at or above the floor, and a text budget. The last child removes the `legacy` manifest status and the gate exemption.
 - **HLD-006 (Style by content shape)**: the template styles a photo slide, a diagram slide, a section divider, the appendix, and the first slide; it matches no other title.
 
-### LLD
+##### LLD
 
 - **LLD-001 (Size contract)**: `:root` defines `--body-size: 2.4rem` (`38.4` canvas px). The page resolves it to pixels with a hidden probe element whose `font-size` is `var(--body-size)` and reports that computed value as `body` (a number); the judge fails the run when `body` is not a positive number. Text floor = body; label floor = `0.95 x body`, computed by the judge from the reported body (`36.48` at the default). Comparisons allow `0.01` px for floating-point error and nothing else.
 - **LLD-002 (Page collector, `?audit=1` block of the template)**: after `Reveal` is ready, `document.fonts.ready` resolves, and every `img` in the deck, including those on hidden slides, has settled (`img.decode()`, 10 s timeout), visit each slide and record. Screen-space measurements are divided by `Reveal.getScale()` to give canvas units: `getBoundingClientRect()` rectangles of HTML elements and images, and the margins and thresholds compared with them. Local layout values are not divided: `scrollHeight`, `clientHeight`, computed font sizes, and every rectangle measured inside an SVG `<object>` (the object is sized in canvas px outside the Reveal layer):
@@ -75,7 +112,7 @@ Size `L` foundation of an `XL` epic: an HLD and an LLD with acceptance criteria,
   - Batch 6, `readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md`: `road-trip`, `first-loop`, plus the strict-gate change.
 - **LLD-011 (Offline browser cases)**: the browser cases build a fixture root in a temporary directory: the real template through `build-slides-html.sh` with `DECK_FILE`; all four jsDelivr URLs (`reveal.css`, `theme/simple.css`, `reveal.js`, `marked.min.js`) rewritten to pinned local copies in `tests/fixtures/slides-vendor/` (with the two MIT license texts); the Google Fonts `@import` line removed (text falls back to the system font, and the cases assert sizes, not glyph shapes); a fixture manifest; and fixture SVGs. They run through `audit-slides.sh` with `AUDIT_ROOT`, `AUDIT_PAGE`, `AUDIT_METRICS_OUT`, and `AUDIT_CHROME_ARGS='--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'`, so any external request fails the case and no network is needed. They print `SKIPPED` only when Chrome is missing.
 
-#### Policy clauses
+###### Policy clauses
 
 Each is one bullet in `ai/policies/ai-policy-presentation.md`, verbatim (the two palette bullets split the existing combined bullet so that the touched section keeps one action per sentence):
 
@@ -95,7 +132,7 @@ Each is one bullet in `ai/policies/ai-policy-presentation.md`, verbatim (the two
 - `## Review`: `Run the render.`
 - `## Review`: `Run the full gate once before the commit.`
 
-## Decisions (ADR)
+#### Decisions (ADR)
 
 - **ADR-R1 (Floor, user choice)**: the label floor is 95% of the body text size, `36.48` canvas px, measured on the rendered slide. Text elements use the body size itself.
 - **ADR-R2 (Dense diagrams, user choice)**: cut text, move detail to the speaker notes or the guide, and split into two slides when a diagram carries two ideas. No exception list at a lower floor and no diagram dropped.
@@ -112,7 +149,7 @@ Each is one bullet in `ai/policies/ai-policy-presentation.md`, verbatim (the two
 - **ADR-R13 (Epic and foundation)**: the epic stays open with its original acceptance criteria; the foundation ticket and six children close it. The original `40`-unit label estimate becomes `36.48` canvas px.
 - **ADR-R14 (Pinned local copies for tests)**: `tests/fixtures/slides-vendor/` holds `reveal.js@4.6.1` (`reveal.js`, `reveal.css`, `theme/simple.css`) and `marked@12.0.0` (about 181 KB, MIT, license texts alongside), and the fixture page drops the Google Fonts import, so the browser cases run offline and deterministically with all external requests blocked. The shipped deck keeps loading from the CDN. This adds third-party files to the repository; the user may veto it at plan review, and the fallback is skip-on-no-network with the risk recorded.
 
-## Deltas
+#### Deltas
 
 - `support-files/slides-html.template.html`: LLD-001, LLD-002, LLD-007.
 - `support-files/audit-slides.sh`: LLD-003 to LLD-005.
@@ -132,7 +169,7 @@ Each is one bullet in `ai/policies/ai-policy-presentation.md`, verbatim (the two
   - Static: `static fixture: source label below the floor is rejected`, `static fixture: curved connector in a source diagram is rejected`, `static fixture: classless curved path in a source diagram is rejected`.
   - Browser (offline, ADR-R11): `gate browser: clean fixture deck exits 0`, `gate browser: defective fixture deck exits 1`, `gate browser: nested viewBox, nonuniform scale, and shear sizes are measured`, `gate browser: label clipped by a nested svg is flagged`, `gate browser: clipped code block is flagged`, `gate browser: text overlapping an image is flagged`, `gate browser: transformed body text is flagged`, `gate browser: colliding labels are flagged and stacked lines are not`, `gate browser: diagram image is capped at 756 canvas px`, `gate browser: result is the same at two window sizes`, `gate browser: delayed and failed images are handled`, `gate browser: embedded svg font failure is flagged`, `gate browser: photo slide places the image beside the text`. The clean fixture deck includes a photo slide, and the photo case asserts the text rectangle ends left of the image rectangle; the two-window case also compares overflow results at both scales; the nested-svg case uses a `100` px viewport with text that extends past it, plus a second nested svg with `transform="translate(100 0)"` whose visible text must not be flagged; the image case puts the failed image on a non-current slide; the collision case uses `gggggg` over `HHHHHH` at `40` px with baselines `30` px apart.
 
-## Acceptance Criteria
+#### Acceptance Criteria
 
 Every assertion is a line in the check script under `## Verification`. The script prints `PASS` or `FAIL` per check and exits non-zero on any failure. It must fail against the unchanged repository (red first).
 
@@ -148,7 +185,7 @@ Every assertion is a line in the check script under `## Verification`. The scrip
 - **AC-10 (Release and ADR)**: the ADR heading and its `ADR-INDEX` line exist and the entry names the superseded 2026-11-26 decision; `docs/announcements/v7.21.0.md` exists; `README.md` names `v7.21.0`; both banner-pin tests point at `v7.21.0`; `docs/protocol-validation-system.md` no longer states the 32-unit floor; the counts stay `28` policies, `19` procedures, `70` triggers, `41` tests. Assertions: `AC-10-adr`, `AC-10-adr-index`, `AC-10-adr-supersedes`, `AC-10-announcement`, `AC-10-readme`, `AC-10-banner-pins`, `AC-10-docs-sweep`, `AC-10-counts`.
 - **AC-11 (Whole suite)**: markdownlint on every new or changed Markdown deliverable, `shellcheck -S warning` on every changed shell script, `validate-protocol.sh`, `validate-policy-authoring.sh` on the changed policy, and `tests/run-all.sh` pass. Assertions: `AC-11-lint`, `AC-11-shellcheck`, `AC-11-validator`, `AC-11-authoring`, `AC-11-suite` (`SKIP_SUITE=1` skips these for the red-first run).
 
-## Verification
+#### Verification
 
 1. Before implementation, run the check script with `SKIP_SUITE=1` on the unchanged tree and confirm a non-zero exit.
 2. After implementation, run it without `SKIP_SUITE` and confirm every line is `PASS`; set `BASE_REF` to the baseline commit for the base-deck comparisons.
@@ -496,7 +533,7 @@ if [ "$fails" -ne 0 ]; then printf 'FAILED: %s check(s).\n' "$fails"; exit 1; fi
 printf 'PASSED: all checks.\n'
 ```
 
-## Peer Review Log
+#### Peer Review Log
 
 - Round 1 (review-10, 2026-12-09 18:10): `CHANGES REQUESTED`: 2 Critical, 17 Major, 3 Minor. Resolutions in this revision:
   - Critical, manifest URL: LLD-002 resolves it with `new URL('diagrams/manifest.tsv', location.href)` and treats a failed fetch or missing row as `unknown`, a defect.
@@ -539,7 +576,7 @@ printf 'PASSED: all checks.\n'
 - Round 5 (review-14, 2026-12-09): `CHANGES REQUESTED`: 0 Critical, 2 Major. Resolutions: the nested viewport maps through the nested svg's own `transform` as well as its parent's CTM, with a translated-viewport fixture; every `img` in the deck is decoded, including hidden slides, with a failed image on a non-current slide in the image case (LLD-002, Deltas).
 - Round 6 (review-15, 2026-12-09): `APPROVED`: 0 Critical, 0 Major, 0 Minor. Both round-5 findings resolved.
 
-## Risks and Rollback
+#### Risks and Rollback
 
 - **Dense diagrams lose words**: the floor forces roughly half the text out of most diagrams. Text moves to speaker notes or the guide; a diagram that carries two ideas becomes two slides. Mitigation: the text budget in each child ticket and the batch size of five.
 - **Slide count grows**: the appendix at body size takes about nine more slides, the tree slide one more, and some diagrams may split. The appendix is a reference catalog; story slides keep one idea each.
@@ -550,7 +587,7 @@ printf 'PASSED: all checks.\n'
 - **Superseding the no-redraw rule** changes the guide's `blackbox-state` and `skills-layers` pictures and the ladder; their content stays. The user can veto ADR-R12 at plan review.
 - **Rollback**: the branch is one squash commit; revert it on `master`. The child tickets are plain files and can be deleted without effect on the deck.
 
-## Close Sequence
+#### Close Sequence
 
 - Repo: `Simple-AI-Workflow` (`/home/kamran/Projects/Personal/Simple-AI-Workflow`); base ref `master`; merge mode `direct` (from `ai-customization.md`); remote `origin`.
 - Ticket: `ai/issues/open/readable-slide-deck-foundation-type-scale-and-gate.md`, moved to `ai/issues/closed/` in the branch with this plan attached under `## Implementation Plan`. The epic `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md` stays open; the branch updates its `Blocked by` line.

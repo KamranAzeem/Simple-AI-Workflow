@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build docs/slides/simple-ai-workflow-slides.html from the canonical Markdown deck.
-# Usage: bash support-files/build-slides-html.sh [output]
+# Usage: [DECK_FILE=/path/to/deck.md] bash support-files/build-slides-html.sh [output]
 # The default output is docs/slides/simple-ai-workflow-slides.html.
 
 set -eu
@@ -8,7 +8,7 @@ export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TEMPLATE="$ROOT/support-files/slides-html.template.html"
-DECK="$ROOT/docs/simple-ai-workflow-slides.md"
+DECK="${DECK_FILE:-$ROOT/docs/simple-ai-workflow-slides.md}"
 OUT="${1:-$ROOT/docs/slides/simple-ai-workflow-slides.html}"
 
 if [ ! -f "$TEMPLATE" ]; then

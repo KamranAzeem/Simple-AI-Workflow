@@ -16,13 +16,13 @@ This session is about the design of the workflow, why to use it, and how to use 
 
 ## About me
 
-- 30+ years of experience in IT; 25+ years teaching experience.
+- 30+ years in IT; 25+ years teaching.
 - Certifications: OCP-DBA, CCNA, RHCE, CEH, CISSP, CKA, AZ-104.
-- Author of "Linux Pocket Reference for System Administrators" (2005); technical reviewer for "CentOS High Performance" (2016).
-- Author of howtos and white-papers on Linux, virtualization, security, etc: [wbitt.com](https://wbitt.com)
-- Author of training videos since 2006: [youtube.com/wbitt](https://youtube.com/wbitt)
-- Running a small consulting company for SMBs: [azeemconsulting.com](https://azeemconsulting.com)
-- Principal consultant at Innofactor Oslo office: [innofactor.com](https://innofactor.com)
+- Author: "Linux Pocket Reference for System Administrators" (2005); reviewer: "CentOS High Performance" (2016).
+- Howtos on Linux, virtualization, security: [wbitt.com](https://wbitt.com)
+- Training videos since 2006: [youtube.com/wbitt](https://youtube.com/wbitt)
+- Consulting for SMBs: [azeemconsulting.com](https://azeemconsulting.com)
+- Principal consultant, Oslo: [innofactor.com](https://innofactor.com)
 
 ![Kamran Azeem](slides/assets/kamran-azeem.jpg)
 
@@ -154,81 +154,65 @@ The model is not the workflow. These are the pieces around it.
 
 ## An AI assistant is a brain, a memory, and your tools
 
-Every assistant is the same three parts. The model is rented. The memory and the tools are yours.
-
 ![Three parts of an assistant](slides/diagrams/ai-nutshell.svg)
 
-<!-- Speaker notes: The brain is the LLM. It reasons over what you give it, and you can swap it. The memory is the context window plus whatever you save on disk. The tools are files, search, shell, git, and the network. The model is rented. The memory and the tools are yours. So the workflow invests in memory and tools, not in a model. "AI in a nutshell" is still the right mental model. -->
+<!-- Speaker notes: Every assistant is the same three parts. The model is rented. The memory and the tools are yours. The brain is the LLM. It reasons over what you give it, and you can swap it. The memory is the context window plus whatever you save on disk. The tools are files, search, shell, git, and the network. The model is rented. The memory and the tools are yours. So the workflow invests in memory and tools, not in a model. "AI in a nutshell" is still the right mental model. -->
 
 ---
 
 ## The assistant only knows what is in its context
 
-The context window is the assistant's whole world. A web chat knows only what you paste.
-
 ![The context window](slides/diagrams/context-window.svg)
 
-<!-- Speaker notes: The context window is bounded. Everything competes for it: rules, state, the ticket, the plan, the code, and the tests. A web chat knows only what you paste, and it forgets when the tab closes. A local assistant can read the project, but you still must tell it what matters. Context is not free. It costs tokens, latency, and attention. Load the right context, not all of it. Talk to the assistant as a peer, in plain language, not as a command line. -->
+<!-- Speaker notes: The context window is the assistant's whole world. A web chat knows only what you paste. The context window is bounded. Everything competes for it: rules, state, the ticket, the plan, the code, and the tests. A web chat knows only what you paste, and it forgets when the tab closes. A local assistant can read the project, but you still must tell it what matters. Context is not free. It costs tokens, latency, and attention. Load the right context, not all of it. Talk to the assistant as a peer, in plain language, not as a command line. -->
 
 ---
 
 ## A plain chat has no fixed shape
 
-Ad-hoc chat improvises what to load and what to save.
-
 ![The memory gap](slides/diagrams/memory-gap.svg)
 
-<!-- Speaker notes: I think the model is fine. The shape around it is missing. The prompt tax is the briefing you repeat every time. Context loss is the next step that lived only in the chat. Scattered state is two assistants with two versions of the truth. So the same prompt tomorrow can produce a different process. This is the problem the workflow solves. -->
+<!-- Speaker notes: Ad-hoc chat improvises what to load and what to save. I think the model is fine. The shape around it is missing. The prompt tax is the briefing you repeat every time. Context loss is the next step that lived only in the chat. Scattered state is two assistants with two versions of the truth. So the same prompt tomorrow can produce a different process. This is the problem the workflow solves. -->
 
 ---
 
 ## The state is not a black box
 
-Without a protocol, each assistant keeps its state in its own hidden place.
-
 ![The black box and the fixed layout](slides/diagrams/blackbox-state.svg)
 
-<!-- Speaker notes: This is the state problem behind the memory gap. Each assistant keeps its own hidden directory and its own format. You cannot audit the state, and a second assistant starts from scratch. My answer is the fixed ai/ layout: one visible place beside the code, with the same shape in every project. -->
+<!-- Speaker notes: Without a protocol, each assistant keeps its state in its own hidden place. This is the state problem behind the memory gap. Each assistant keeps its own hidden directory and its own format. You cannot audit the state, and a second assistant starts from scratch. My answer is the fixed ai/ layout: one visible place beside the code, with the same shape in every project. -->
 
 ---
 
 ## The ai/ directory is out-of-band memory, outside git
 
-`ai/` is out of band, local, git-ignored when the root is a repository, and not application code.
-
 ![Out-of-band memory](slides/diagrams/out-of-band.svg)
 
-<!-- Speaker notes: Bootstrap adds ai/**, ai-customization.md, and AGENTS.md to .gitignore when the project root is a Git repository. But the root is not always a repository. In the Architect layout, the customer root has no .git. web-api, infrastructure, and static-website each have their own. ai/ sits above them, out of band. It is local and personal. The product tree stays clean, and the product history keeps no AI noise. It is not a vault. Back it up with "backup ai". I corrected the out-of-band idea for the Architect case. -->
+<!-- Speaker notes: `ai/` is out of band, local, git-ignored when the root is a repository, and not application code. Bootstrap adds ai/**, ai-customization.md, and AGENTS.md to .gitignore when the project root is a Git repository. But the root is not always a repository. In the Architect layout, the customer root has no .git. web-api, infrastructure, and static-website each have their own. ai/ sits above them, out of band. It is local and personal. The product tree stays clean, and the product history keeps no AI noise. It is not a vault. Back it up with "backup ai". I corrected the out-of-band idea for the Architect case. -->
 
 ---
 
 ## The ai/ directory is the project's brain
 
-State, diary, knowledge, work, and inbox. All plain text, all local, all inspectable.
-
 ![What lives in ai/](slides/diagrams/project-brain.svg)
 
-<!-- Speaker notes: State is where you are now: context, next steps, and progress. The diary is the daily checkpoint. Knowledge is the reusable project lesson. Work is the tickets, the plans, and the review reports. The inbox is notes, artifacts, parked work, and local secrets. Load context reads the index and opens a file only when a task needs it. Every file is plain text you can inspect, diff, and delete. -->
+<!-- Speaker notes: State, diary, knowledge, work, and inbox. All plain text, all local, all inspectable. State is where you are now: context, next steps, and progress. The diary is the daily checkpoint. Knowledge is the reusable project lesson. Work is the tickets, the plans, and the review reports. The inbox is notes, artifacts, parked work, and local secrets. Load context reads the index and opens a file only when a task needs it. Every file is plain text you can inspect, diff, and delete. -->
 
 ---
 
 ## What this is, and what it is not
 
-It is a protocol, not a platform. It is not a model, an agent swarm, or a replacement for your CI and review tools.
-
 ![The boundary](slides/diagrams/is-isnot.svg)
 
-<!-- Speaker notes: Set expectations before the workflow. It is a protocol of plain files. It is one peer, local, and portable across assistants. It is not a model, a provider, or a local AI server. It is not an agent swarm or an autonomous robot. You stay in the loop. It is not a team coordination platform. The optional team store is a small shared layer. It does not replace CI/CD, tests, or code review, and it is not a secrets vault. This boundary still matches the current protocol. -->
+<!-- Speaker notes: It is a protocol, not a platform. It is not a model, an agent swarm, or a replacement for your CI and review tools. Set expectations before the workflow. It is a protocol of plain files. It is one peer, local, and portable across assistants. It is not a model, a provider, or a local AI server. It is not an agent swarm or an autonomous robot. You stay in the loop. It is not a team coordination platform. The optional team store is a small shared layer. It does not replace CI/CD, tests, or code review, and it is not a secrets vault. This boundary still matches the current protocol. -->
 
 ---
 
 ## The AI ladder has six levels
 
-Most work stops at copy-paste. I work at level two: the project assistant, with context, memory, and tools.
-
 ![The AI ladder](slides/diagrams/ai-ladder.svg)
 
-<!-- Speaker notes: This is the proficiency model from the original deck. Level 0 is no AI. Level 1 is a browser chat: copy, paste, and start over. Level 2 is the editor chat, where I work: the project assistant gets the AI context, the memory, and the OS tools, and it gets 100% of the work done. Level 3 is several assistants on one project. Level 4 adds MCPs and skills. Level 5 is agentic or swarm mode, where agents run tasks for you. Levels 3 to 5 are normal, unlabelled steps. The workflow is not a model upgrade. It is the shape that makes level 2 the daily default. -->
+<!-- Speaker notes: Most work stops at copy-paste. I work at level two: the project assistant, with context, memory, and tools. This is the proficiency model from the original deck. Level 0 is no AI. Level 1 is a browser chat: copy, paste, and start over. Level 2 is the editor chat, where I work: the project assistant gets the AI context, the memory, and the OS tools, and it gets 100% of the work done. Level 3 is several assistants on one project. Level 4 adds MCPs and skills. Level 5 is agentic or swarm mode, where agents run tasks for you. Levels 3 to 5 are normal, unlabelled steps. The workflow is not a model upgrade. It is the shape that makes level 2 the daily default. -->
 
 ---
 
@@ -246,11 +230,9 @@ The protocol, step by step.
 
 ## Two small files start the whole thing
 
-`AGENTS.md` points. `ai-customization.md` is the project dial.
-
 ![Two small files](slides/diagrams/root-files.svg)
 
-<!-- Speaker notes: This is the anatomy of AGENTS.md, brought current. The root file is thin and read-only, and it points at the workflow directory. It never stores project context. The customization file is the project dial: expertise, traits, compliance, design docs, merge policy, and optional team keys. Bootstrap keeps both out of Git. The clone holds the rulebook, so syncing a new AGENTS.md is cheap. -->
+<!-- Speaker notes: `AGENTS.md` points. `ai-customization.md` is the project dial. This is the anatomy of AGENTS.md, brought current. The root file is thin and read-only, and it points at the workflow directory. It never stores project context. The customization file is the project dial: expertise, traits, compliance, design docs, merge policy, and optional team keys. Bootstrap keeps both out of Git. The clone holds the rulebook, so syncing a new AGENTS.md is cheap. -->
 
 ---
 
@@ -272,11 +254,9 @@ The result is predictable, reproducible, and auditable.
 
 ## One architect, one peer
 
-You set the vision and the definition of done. The AI executes, remembers, and reviews.
-
 ![The architect and the peer](slides/diagrams/architect-peer.svg)
 
-<!-- Speaker notes: You are the architect. The AI is your peer. You bring the vision, the definition of done, the design, the trade-offs, and the merge. The AI brings the context, the plan, the implementation, the review, and the checkpoint. Think pair programming, not an agent swarm. You keep judgment. The AI keeps the thread. -->
+<!-- Speaker notes: You set the vision and the definition of done. The AI executes, remembers, and reviews. You are the architect. The AI is your peer. You bring the vision, the definition of done, the design, the trade-offs, and the merge. The AI brings the context, the plan, the implementation, the review, and the checkpoint. Think pair programming, not an agent swarm. You keep judgment. The AI keeps the thread. -->
 
 ---
 
@@ -289,6 +269,12 @@ A single repository, a single developer, and one AI assistant.
 - `ai/` holds the state, the knowledge, the plans, and the diary.
 - Your code stays yours; no team store is required.
 
+<!-- Speaker notes: I design for this case first. Team features are a later, optional layer. If you work alone in one repo, you should not pay for the team setup. -->
+
+---
+
+## One project folder keeps code and AI memory separate
+
 ```text
 my-webapp/
 ├── AGENTS.md
@@ -300,27 +286,23 @@ my-webapp/
     └── web/   (components/, pages/)
 ```
 
-<!-- Speaker notes: I design for this case first. Team features are a later, optional layer. If you work alone in one repo, you should not pay for the team setup. -->
+<!-- Speaker notes: Two root files and the ai/ folder sit next to your code without mixing AI tracking into src/. -->
 
 ---
 
 ## The same protocol scales to a customer root
 
-For work that spans repositories, put `AGENTS.md` and `ai/` at `customer-joe/`.
-
 ![The customer root](slides/diagrams/architect-solution.svg)
 
-<!-- Speaker notes: This is the multi-repo layout. I keep it as a second case, not the opening. One AGENTS.md and one ai/ sit above web-api, infrastructure, and static-website under customer-joe/. The assistant sees every project under the customer root, the memory spans the engagement, and each project keeps its own Git history. It is still scoped: the assistant works from the directory you open. Start with one project. Add the customer root when the work really spans repositories. -->
+<!-- Speaker notes: For work that spans repositories, put `AGENTS.md` and `ai/` at `customer-joe/`. This is the multi-repo layout. I keep it as a second case, not the opening. One AGENTS.md and one ai/ sit above web-api, infrastructure, and static-website under customer-joe/. The assistant sees every project under the customer root, the memory spans the engagement, and each project keeps its own Git history. It is still scoped: the assistant works from the directory you open. Start with one project. Add the customer root when the work really spans repositories. -->
 
 ---
 
 ## When you implement an issue, the loop is the same
 
-The loop is a fixed few steps, in the same order.
-
 ![The daily loop](slides/diagrams/daily-loop.svg)
 
-<!-- Speaker notes: Load context: read the rules, the state, and the index. Plan the issue: file the ticket, grill it, write the plan, review it. Implement the plan: branch, test first, build, review. Review: an objective peer review of the full file set. Checkpoint: the state, the diary, and the knowledge. The loop is the product. Each step has a clear exit. -->
+<!-- Speaker notes: The loop is a fixed few steps, in the same order. Load context: read the rules, the state, and the index. Plan the issue: file the ticket, grill it, write the plan, review it. Implement the plan: branch, test first, build, review. Review: an objective peer review of the full file set. Checkpoint: the state, the diary, and the knowledge. The loop is the product. Each step has a clear exit. -->
 
 ---
 
@@ -357,11 +339,9 @@ The issue loop is the default for implementation. The modes are how a session st
 
 ## Three roots: project memory, user settings, rulebook
 
-The project's memory, the personal store, and the central rulebook.
-
 ![The three roots](slides/diagrams/three-roots.svg)
 
-<!-- Speaker notes: I keep the workflow, user, project, and optional team scopes. The project ai/ holds state, diary, issues, plans, knowledge, handoffs, policies, skills, notes, artifacts, reviews, secrets, and pending. The user root ~/.ai/ holds settings, knowledge, skills, and backups. The team root holds team knowledge and skills when configured. The clone holds policies, procedures, workflow skills, and docs. Load context reads the roots. The project tree is the memory. The clone is the rulebook. The user store is you. This clear layout is a core strength. State is visible, portable, and auditable. -->
+<!-- Speaker notes: The project's memory, the personal store, and the central rulebook. I keep the workflow, user, project, and optional team scopes. The project ai/ holds state, diary, issues, plans, knowledge, handoffs, policies, skills, notes, artifacts, reviews, secrets, and pending. The user root ~/.ai/ holds settings, knowledge, skills, and backups. The team root holds team knowledge and skills when configured. The clone holds policies, procedures, workflow skills, and docs. Load context reads the roots. The project tree is the memory. The clone is the rulebook. The user store is you. This clear layout is a core strength. State is visible, portable, and auditable. -->
 
 ---
 
@@ -375,11 +355,9 @@ The project's memory, the personal store, and the central rulebook.
 
 ## Compliance is a dial, not a badge
 
-List a standard in `ai-customization.md`. The AI applies the controls and the evidence shows up in the work.
-
 ![Compliance](slides/diagrams/compliance.svg)
 
-<!-- Speaker notes: This is the compliance registry, made current. You list the standards under Required Compliance. There are no compliance files to download and no compliance directory to scan. The AI applies the controls from its own knowledge: data handling, authentication, logging, encryption, and access control. The evidence shows up in the plans, the reviews, and the design documents. It is not a certification. Your auditor still audits. The workflow just leaves the evidence ready. An unrecognized name such as dora is rejected, not treated as a standard. -->
+<!-- Speaker notes: List a standard in `ai-customization.md`. The AI applies the controls and the evidence shows up in the work. This is the compliance registry, made current. You list the standards under Required Compliance. There are no compliance files to download and no compliance directory to scan. The AI applies the controls from its own knowledge: data handling, authentication, logging, encryption, and access control. The evidence shows up in the plans, the reviews, and the design documents. It is not a certification. Your auditor still audits. The workflow just leaves the evidence ready. An unrecognized name such as dora is rejected, not treated as a standard. -->
 
 ---
 
@@ -393,21 +371,17 @@ List a standard in `ai-customization.md`. The AI applies the controls and the ev
 
 ## Skills are a layer, not the workflow
 
-Policies and procedures are the rule layer. Knowledge is the memory. Skills are narrow task packages.
-
 ![The three layers](slides/diagrams/skills-layers.svg)
 
-<!-- Speaker notes: A skill is a task layer. It sits beside the rule layer and the memory, not above them. If you rely on skills alone, you have no fixed shape, no durable state, and no review gate. Use skills inside the workflow. -->
+<!-- Speaker notes: Policies and procedures are the rule layer. Knowledge is the memory. Skills are narrow task packages. A skill is a task layer. It sits beside the rule layer and the memory, not above them. If you rely on skills alone, you have no fixed shape, no durable state, and no review gate. Use skills inside the workflow. -->
 
 ---
 
 ## Quality is a loop, not a hope
 
-Acceptance criteria, a test written first, a peer review, and a design chain. Every step leaves an artifact.
-
 ![The quality loop](slides/diagrams/quality-loop.svg)
 
-<!-- Speaker notes: This is the TDD slide, plus the review and design chain. Acceptance criteria say how done is proven. Where the project uses TDD, you write the test first and make the behavior executable. Otherwise the project's own test framework is the standard. Peer review checks the full file set, not just the diff. The design chain records the intent. The test proves the behavior. The review proves the change. The design docs prove the intent. -->
+<!-- Speaker notes: Acceptance criteria, a test written first, a peer review, and a design chain. Every step leaves an artifact. This is the TDD slide, plus the review and design chain. Acceptance criteria say how done is proven. Where the project uses TDD, you write the test first and make the behavior executable. Otherwise the project's own test framework is the standard. Peer review checks the full file set, not just the diff. The design chain records the intent. The test proves the behavior. The review proves the change. The design docs prove the intent. -->
 
 ---
 
@@ -450,21 +424,17 @@ Checkpoint, knowledge capture, repair, and backup are the sharpening.
 
 ## Six jobs, one protocol
 
-The lifecycle of a change, in six jobs. The appendix lists every policy and procedure under them.
-
 ![Six jobs](slides/diagrams/six-jobs.svg)
 
-<!-- Speaker notes: Six jobs cover the full lifecycle. The concepts act explained the pieces. These jobs are where the pieces become work. The main deck shows the shape. The appendix names every policy and procedure under each job. Team features are a separate, optional act. -->
+<!-- Speaker notes: The lifecycle of a change, in six jobs. The appendix lists every policy and procedure under them. Six jobs cover the full lifecycle. The concepts act explained the pieces. These jobs are where the pieces become work. The main deck shows the shape. The appendix names every policy and procedure under each job. Team features are a separate, optional act. -->
 
 ---
 
 ## This is not about going faster
 
-It is about fewer wrong turns.
-
 ![A straight line](slides/diagrams/straight-vs-zigzag.svg)
 
-<!-- Speaker notes: My own words: efficient, confident, precise, predictable. Not quick or fast. The protocol removes rework. It does not remove thinking. The zigzag is the re-brief, the re-decide, and the rework. The straight line is the same loop every time. -->
+<!-- Speaker notes: It is about fewer wrong turns. My own words: efficient, confident, precise, predictable. Not quick or fast. The protocol removes rework. It does not remove thinking. The zigzag is the re-brief, the re-decide, and the rework. The straight line is the same loop every time. -->
 
 ---
 
@@ -527,11 +497,9 @@ The boot reads the thin `AGENTS.md`, the customization, the common policy, and t
 
 ## Git is your safety net
 
-Branch first. Commit often. Review, squash-merge, and push when the checks pass. The AI drives; you approve.
-
 ![Git safety](slides/diagrams/git-safety.svg)
 
-<!-- Speaker notes: These are the Git steps, condensed. Open the branch before the first commit. Use conventional commits and no placeholder commit. Review the full change. Squash-merge to keep one feature as one commit, delete the branch, and push. The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request. In a team repository, the merge mode is pr and one reviewer merges. -->
+<!-- Speaker notes: Branch first. Commit often. Review, squash-merge, and push when the checks pass. The AI drives; you approve. These are the Git steps, condensed. Open the branch before the first commit. Use conventional commits and no placeholder commit. Review the full change. Squash-merge to keep one feature as one commit, delete the branch, and push. The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request. In a team repository, the merge mode is pr and one reviewer merges. -->
 
 ---
 
@@ -585,17 +553,13 @@ The proof is not a benchmark. It is the repository.
 
 ## Publish a lesson, copy a skill, one reviewer merges
 
-The team store is a Git repository, not a service.
-
 ![Publishing to the team](slides/diagrams/team-publish.svg)
 
-<!-- Speaker notes: Contribution is deliberately manual at the gate. Say "update team knowledge", and the AI writes the lesson on a branch and opens a PR. A skill is a package under skills/. Copy it and open a PR. The AI never merges. One reviewer keeps the trust boundary. -->
+<!-- Speaker notes: The team store is a Git repository, not a service. Contribution is deliberately manual at the gate. Say "update team knowledge", and the AI writes the lesson on a branch and opens a PR. A skill is a package under skills/. Copy it and open a PR. The AI never merges. One reviewer keeps the trust boundary. -->
 
 ---
 
 ## Multiple assistants, turn by turn
-
-The protocol supports multiple assistants, turn by turn.
 
 - **Turn by turn**: one assistant drives, checkpoints, and the next continues.
 - **Handoffs**: run one track on a handoff while you work on the main task.
@@ -604,17 +568,15 @@ The protocol supports multiple assistants, turn by turn.
 
 ![The road trip](slides/diagrams/road-trip.svg)
 
-<!-- Speaker notes: The handoff policy spells out the independence. The state is the handoff. -->
+<!-- Speaker notes: The protocol supports multiple assistants, turn by turn. The handoff policy spells out the independence. The state is the handoff. -->
 
 ---
 
 ## Five minutes to the first loop
 
-Clone, create, copy, set, bootstrap, load. No install scripts.
-
 ![The first loop](slides/diagrams/first-loop.svg)
 
-<!-- Speaker notes: The quick start is deliberately small. The clone is the rulebook. The project gets two files. The state is created on boot. Set the two directory keys in ai-customization.md, bootstrap, then load context. Bootstrap also adds ai/**, ai-customization.md, and AGENTS.md to .gitignore. -->
+<!-- Speaker notes: Clone, create, copy, set, bootstrap, load. No install scripts. The quick start is deliberately small. The clone is the rulebook. The project gets two files. The state is created on boot. Set the two directory keys in ai-customization.md, bootstrap, then load context. Bootstrap also adds ai/**, ai-customization.md, and AGENTS.md to .gitignore. -->
 
 ---
 
@@ -733,7 +695,7 @@ Stop improvising. Start leaving a trail you can inspect.
 
 ---
 
-## Appendix: Setup
+## Appendix: Setup, 1 of 2
 
 Bootstrap once, then keep every project on the same rulebook.
 
@@ -742,16 +704,23 @@ Bootstrap once, then keep every project on the same rulebook.
 - **bootstrap-project**: creates the project layer, the `.gitignore` entries, the state skeleton, and the first load.
 - **sync script**: propagates the clone's `AGENTS.md` update to every project.
 - **common policy**: the always-on guardrails: precedence, investigation, communication, git, compliance, and state.
-- **user-settings policy**: identity, tools, shell, and cross-project preferences.
-- **repair-user-settings**: heals the user settings files when they drift.
-- **Custom policy**: clone a domain policy, tailor it, and keep it in the central policy directory.
-- **Active expertise**: load a domain policy: cloud, API, web, data, DBA, observability, Linux, Windows, or mobile.
 
 <!-- Speaker notes: Each item here is a real policy, procedure, or root file. The setup layer is small: two root files, a bootstrap, a sync script, the common guardrails, and the user settings. The domain policies are the shelf behind Active Expertise. -->
 
 ---
 
-## Appendix: Daily loop
+## Appendix: Setup, 2 of 2
+
+- **user-settings policy**: identity, tools, shell, and cross-project preferences.
+- **repair-user-settings**: heals the user settings files when they drift.
+- **Custom policy**: clone a domain policy, tailor it, and keep it in the central policy directory.
+- **Active expertise**: load a domain policy: cloud, API, web, data, DBA, observability, Linux, Windows, or mobile.
+
+<!-- Speaker notes: User settings and expertise policies complete the setup catalog. -->
+
+---
+
+## Appendix: Daily loop, 1 of 2
 
 The fixed shape, one step at a time.
 
@@ -759,15 +728,22 @@ The fixed shape, one step at a time.
 - **manage-issues**: files, lists, closes, reopens tickets, and writes and reviews plans.
 - **implement-plan**: branch, test-first, build, peer review, and checkpoint.
 - **write-checkpoint**: writes the state, the diary, and the knowledge pass in one atomic transaction.
-- **Thinking-modes policy**: grill, brainstorm, examine, plan, and change direction as explicit modes.
-- **issue-management policy**: the ticket shape, status folders, external trackers, and the plan gate.
-- **The full load phrase**: `"load context using AGENTS.md protocol"`, not a bare `"load context"`.
 
 <!-- Speaker notes: This is the daily loop. Each procedure ends at its own step. A ticket request does not cascade into a plan, and a plan request does not open a branch. The full load phrase matters. A bare load context reads the assistant's own memory, not the protocol. -->
 
 ---
 
-## Appendix: Memory, 1 of 2
+## Appendix: Daily loop, 2 of 2
+
+- **Thinking-modes policy**: grill, brainstorm, examine, plan, and change direction as explicit modes.
+- **issue-management policy**: the ticket shape, status folders, external trackers, and the plan gate.
+- **The full load phrase**: `"load context using AGENTS.md protocol"`, not a bare `"load context"`.
+
+<!-- Speaker notes: Modes, ticket rules, and the full load phrase complete the daily loop catalog. -->
+
+---
+
+## Appendix: Memory, 1 of 3
 
 The project brain, written in plain text.
 
@@ -776,30 +752,37 @@ The project brain, written in plain text.
 - **Daily checkpoints**: the diary and the only archive; one file per day, one section per checkpoint.
 - **Knowledge policy**: the header, the Context/Rule/Why/Verify shape, 10/15 KB targets, and the 50-file threshold.
 - **Project knowledge**: durable lessons, indexed at boot and read only when a task needs them.
-- **User knowledge**: cross-project lessons with identifying names removed.
-- **Knowledge-publish**: writes one lesson to the team store on a branch and opens a PR.
 
 <!-- Speaker notes: The memory layer is all plain text. The state files are summaries, not runbooks. The diary is the only archive. Knowledge is indexed at boot and read when a task needs it. The knowledge policy owns the header, the shape, the size targets, and the 50-file threshold. -->
 
 ---
 
-## Appendix: Memory, 2 of 2
+## Appendix: Memory, 2 of 3
 
 Design, recovery, and repair.
 
+- **User knowledge**: cross-project lessons with identifying names removed.
+- **Knowledge-publish**: writes one lesson to the team store on a branch and opens a PR.
 - **Design-docs policy**: notes → vision → PRD → HLD → LLD → ADRs → delivery ledger.
 - **update-design-docs**: writes or updates a document, shows a diff, challenges the design, and updates the ledger.
 - **migrate-design-docs**: moves old design docs from knowledge into `design-docs/`.
+
+<!-- Speaker notes: The design chain is the intent layer. User knowledge and team publishing sit alongside project knowledge. -->
+
+---
+
+## Appendix: Memory, 3 of 3
+
 - **post-compaction-recovery**: reloads the rules when you run it after a summary; no harness hook currently fires it.
 - **repair-knowledge-files**: audits and repairs the stores with a conservation manifest.
 - **repair-state-files**: reorders, trims, restores headers, and never drops an unfinished next step.
 - **Knowledge standards**: one lesson in one place; a project, user, or team store; no pointers.
 
-<!-- Speaker notes: The design chain is the intent layer. The repair procedures are the maintenance layer. Run post-compaction recovery after a summary. It reloads the rules without the stale state. Knowledge standards keep one lesson in one place. -->
+<!-- Speaker notes: The repair procedures are the maintenance layer. Run post-compaction recovery after a summary. It reloads the rules without the stale state. Knowledge standards keep one lesson in one place. -->
 
 ---
 
-## Appendix: Quality, 1 of 2
+## Appendix: Quality, 1 of 4
 
 Design, tests, and review.
 
@@ -807,17 +790,24 @@ Design, tests, and review.
 - **Acceptance criteria**: every plan says how done is proven, before the code is written.
 - **TDD and testing standards**: test first, deterministic tests, failure modes, and the project's framework.
 - **Code-review policy**: strict reviewer, full file set, severity, "Not Checked", and a verdict.
+
+<!-- Speaker notes: The design chain and the acceptance criteria come before you write code. TDD makes the behavior executable. Peer review is a role, not a comment. -->
+
+---
+
+## Appendix: Quality, 2 of 4
+
 - **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: ranks open PRs and issues read-only by security and dependencies into `ai/artifacts/`.
 - **Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)**: standalone `refactor`/`upgrade` triggers enforcing goal selection, test baselines, and upgrade-before-refactor order.
 - **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
 - **Review rounds**: 2 to 4 passes are normal because every pass sees the full file set.
 
-<!-- Speaker notes: The design chain and the acceptance criteria come before you write code. TDD makes the behavior executable. Peer review is a role, not a comment. The coding baseline is the base layer. Multiple rounds are normal. Each pass sees the full file set. -->
+<!-- Speaker notes: The coding baseline is the base layer. Multiple rounds are normal. Each pass sees the full file set. -->
 
 ---
 
-## Appendix: Quality, 2 of 2
+## Appendix: Quality, 3 of 4
 
 Examination, investigation, and compliance.
 
@@ -825,15 +815,22 @@ Examination, investigation, and compliance.
 - **examine-codebase**: builds the map, tiers the reads, and answers from evidence, not guesses.
 - **Investigation contract**: investigate, verify, then assert; local-first; "not verified" when you cannot.
 - **Compliance intelligence**: the standards in `ai-customization.md` applied from AI knowledge, not files.
+
+<!-- Speaker notes: The codebase examiner never assumes the whole repo fits in context. The investigation contract is the evidence rule. -->
+
+---
+
+## Appendix: Quality, 4 of 4
+
 - **Validation guard**: reject an unrecognized name such as `dora` and offer an annotation.
 - **Evidence**: plans, reviews, and design docs show the controls.
 - **Not a certification**: the workflow helps you apply the standard; your auditor still audits.
 
-<!-- Speaker notes: The codebase examiner never assumes the whole repo fits in context. The investigation contract is the evidence rule. Compliance comes from AI knowledge, and the evidence lives in the work. -->
+<!-- Speaker notes: Compliance comes from AI knowledge, and the evidence lives in the work. -->
 
 ---
 
-## Appendix: Delivery, 1 of 2
+## Appendix: Delivery, 1 of 3
 
 Tickets, plans, and merge.
 
@@ -843,31 +840,38 @@ Tickets, plans, and merge.
 - **Merge policy**: direct, PR, or auto; the implementation request approves the plan's close sequence.
 - **Branch gating**: explicit approval before state-changing Git operations on main.
 - **Git safety**: conventional commits, no placeholder commits, squash merge, and the PR path.
-- **Author identity**: your Git identity; never an AI signature or a generated email.
-- **Release notes**: the changelog and tag follow the merge.
 
 <!-- Speaker notes: A ticket request stops at the ticket. A plan request stops at the plan. The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request. The guide and README describe the protocol; the protocol modules are authoritative. -->
 
 ---
 
-## Appendix: Delivery, 2 of 2
+## Appendix: Delivery, 2 of 3
 
 Scrub, handoffs, and multiple assistants.
 
+- **Author identity**: your Git identity; never an AI signature or a generated email.
+- **Release notes**: the changelog and tag follow the merge.
 - **`outbound-content-scrub` policy**: Class A/B, secrets always removed, approval and category report.
 - **Handoff policy**: objective, authorization, scope, starting facts, steps, binding rules, report back, review, verification.
 - **create-handoff**: drafts and reviews a handoff, then writes the final file.
+
+<!-- Speaker notes: The outbound scrub is the privacy gate for anything that leaves the project. The handoff policy is the authorization and verification contract. -->
+
+---
+
+## Appendix: Delivery, 3 of 3
+
 - **Coordination board**: announce, claim, complete, and clear.
 - **Multiple assistants**: turn by turn, with the state as the handoff.
 - **Parallel handoffs**: only when the handoff is solid and completely independent.
 - **Team merge mode**: a pull request and one reviewer; the AI never merges.
 - **Presentation policy**: the slide standard for narrative, layout, type, diagram sources, and review.
 
-<!-- Speaker notes: The outbound scrub is the privacy gate for anything that leaves the project. The handoff policy is the authorization and verification contract. Multiple assistants work turn by turn. Parallel handoffs need real independence. -->
+<!-- Speaker notes: Multiple assistants work turn by turn. Parallel handoffs need real independence. -->
 
 ---
 
-## Appendix: Maintenance, 1 of 2
+## Appendix: Maintenance, 1 of 3
 
 State, knowledge, and settings.
 
@@ -876,27 +880,34 @@ State, knowledge, and settings.
 - **repair-user-settings**: heals the user settings files.
 - **State-file health**: the shared budget, the line cap, and the daily archive.
 - **Knowledge standards**: 10 KB soft target, 15 KB cleanup, and the 50-file review threshold.
-- **Atomic writes**: progress, next steps, and context, in that order.
-- **Checkpoint report**: one line per upkeep step, plus the stale-item flags.
 
 <!-- Speaker notes: The maintenance layer is the sharpening. The repairs are safe and conservative. The checkpoint reports. The repair deletes only after the archive has the detail. -->
 
 ---
 
-## Appendix: Maintenance, 2 of 2
+## Appendix: Maintenance, 2 of 3
 
 Backup, recovery, token, and meta.
 
+- **Atomic writes**: progress, next steps, and context, in that order.
+- **Checkpoint report**: one line per upkeep step, plus the stale-item flags.
 - **create-backup**: `"backup ai"` writes a timestamped archive to `~/.ai/backups/`.
 - **restore-ai**: `"restore ai"` inspects archive age and entries, warns if stale, and restores missing files by default after confirmation.
 - **post-compaction-recovery**: the manual reload you run after a summary; no harness hook currently fires it.
+
+<!-- Speaker notes: Backup is on demand, not part of checkpoint. Recovery is manual. You run the phrase after a summary, because no harness provides a working post-compaction hook. -->
+
+---
+
+## Appendix: Maintenance, 3 of 3
+
 - **validate-protocol**: the 8-step validator for the protocol tree.
 - **Lint**: markdownlint and shellcheck on the changed files.
 - **Token discipline**: index at boot, load on demand, compact, and use scoped reads.
 - **Meta policy**: protocol developer mode, validation, and release discipline.
 - **Sync**: the clone is the rulebook; the project is the copy.
 
-<!-- Speaker notes: Backup is on demand, not part of checkpoint. Recovery is manual. You run the phrase after a summary, because no harness provides a working post-compaction hook. The validator and lint are the release checks. Token discipline is the budget. The meta policy is the maintainer mode. -->
+<!-- Speaker notes: The validator and lint are the release checks. Token discipline is the budget. The meta policy is the maintainer mode. -->
 
 ---
 
@@ -933,7 +944,7 @@ Standards without files.
 
 ---
 
-## Appendix: Domain expertise
+## Appendix: Domain expertise, 1 of 2
 
 The full policy shelf.
 
@@ -943,6 +954,13 @@ The full policy shelf.
 - **Career coaching**: CV, interviews, and negotiation.
 - **Cloud**: IaC, pipelines, Kubernetes, and cloud security.
 - **Data**: schemas, contracts, quality, access, and pipelines.
+
+<!-- Speaker notes: Each domain policy has its own role, scope, standards, and triggers. Active Expertise loads the ones this project needs. -->
+
+---
+
+## Appendix: Domain expertise, 2 of 2
+
 - **DBA**: schema changes, tuning, backup, and recovery.
 - **Linux admin**: servers, services, security, and reliability.
 - **Mobile apps**: iOS, Android, cross-platform, and app stores.
@@ -950,11 +968,11 @@ The full policy shelf.
 - **Web frontend**: components, state, accessibility, and performance.
 - **Windows admin**: Windows Server, AD, M365, and Azure hybrid.
 
-<!-- Speaker notes: Each domain policy has its own role, scope, standards, and triggers. Active Expertise loads the ones this project needs. A trigger phrase loads one for a session. The common policy stays the baseline. The domain policy adds the specifics. -->
+<!-- Speaker notes: A trigger phrase loads one for a session. The common policy stays the baseline. The domain policy adds the specifics. -->
 
 ---
 
-## Appendix: Traits and skills
+## Appendix: Traits and skills, 1 of 2
 
 The behavioral layer and the task layer.
 
@@ -964,16 +982,23 @@ The behavioral layer and the task layer.
 - **Skills**: narrow, on-demand task packages; project, user, team, and workflow roots.
 - **Example skill**: `kanban-board` renders the three issue directories as a read-only table.
 - **Precedence**: project, then team, then user, then workflow.
+
+<!-- Speaker notes: Traits shape how the assistant behaves. Skills hand it a narrow task package. -->
+
+---
+
+## Appendix: Traits and skills, 2 of 2
+
 - **Activation**: `"use skill <name>"` or a single best description match.
 - **Trigger index**: rebuilt at boot; a triggered policy does not survive compaction.
 - **Custom policy**: clone and tailor; keep it in the central policy directory.
 - **Policy anatomy**: a role, a scope, the standards, and a loading path.
 
-<!-- Speaker notes: Traits shape how the assistant behaves. Skills hand it a narrow task package. Policies are always-on or domain rules. Knowledge is durable findings. The trigger index is ephemeral. -->
+<!-- Speaker notes: Policies are always-on or domain rules. Knowledge is durable findings. The trigger index is ephemeral. -->
 
 ---
 
-## Appendix: Commands
+## Appendix: Commands, 1 of 2
 
 The commands you type.
 
@@ -982,10 +1007,17 @@ The commands you type.
 - `"plan the issue <file or #N>"`
 - `"implement the plan"`
 - `"peer review"`, `"code review"`, `"PR review"`
+
+<!-- Speaker notes: This is the first half of the command sheet. The workflow guide is the reference. -->
+
+---
+
+## Appendix: Commands, 2 of 2
+
 - `"checkpoint"`
 - `"repair state files"`, `"repair knowledge files"`
 - `"backup ai"`
 - `"run post-compaction recovery procedure"`
 - `"update team knowledge"`, `"publish to team knowledge"`
 
-<!-- Speaker notes: This is the full command sheet. The workflow guide is the reference. The commands are the interface. The policies and procedures are the engine. -->
+<!-- Speaker notes: The commands are the interface. The policies and procedures are the engine. -->

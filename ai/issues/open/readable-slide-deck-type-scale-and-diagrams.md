@@ -5,7 +5,7 @@ Severity: Human-to-decide (AI estimate: P2)
 Size: Human-to-decide (AI estimate: XL)
 Label:
 URL:
-Blocked by: readable-slide-deck-foundation-type-scale-and-gate.md
+Blocked by: readable-slide-deck-foundation-type-scale-and-gate.md, readable-slide-diagrams-batch-1-assistant-and-memory.md, readable-slide-diagrams-batch-2-brain-ladder-and-roles.md, readable-slide-diagrams-batch-3-loop-roots-and-scopes.md, readable-slide-diagrams-batch-4-skills-quality-and-jobs.md, readable-slide-diagrams-batch-5-routing-safety-and-team.md, readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md
 Summary: Make the slide deck readable on a projector: larger type, diagram labels as large as body text, straight arrows, and a cheaper presentation workflow
 
 Description:

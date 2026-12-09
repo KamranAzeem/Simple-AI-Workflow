@@ -10,6 +10,7 @@
   @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
 
   :root {
+    --body-size: 2.4rem;
     --teal: #0090C1;
     --teal-dark: #007AA3;
     --teal-light: #E6F5FA;
@@ -25,24 +26,20 @@
   .reveal h1, .reveal h2, .reveal h3 { color: var(--ink); font-weight: 700; text-transform: none; letter-spacing: -0.01em; }
   .reveal h1 { font-size: 4.2rem; line-height: 1.05; margin-bottom: 0.35em; }
   .reveal h2 { font-size: 3.9rem; line-height: 1.12; margin-bottom: 0.45em; }
-  .reveal h3 { font-size: 2.2rem; }
-  .reveal p, .reveal li { color: var(--slate); font-size: 2.4rem; line-height: 1.35; }
+  .reveal h3 { font-size: var(--body-size); }
+  .reveal p, .reveal li { color: var(--slate); font-size: var(--body-size); line-height: 1.35; }
   .reveal strong { color: var(--ink); }
   .reveal a { color: var(--teal-dark); }
   .reveal ul, .reveal ol { margin-left: 1.1em; }
   .reveal li { margin-bottom: 0.24em; }
-  .reveal img { display: block; max-width: 100%; max-height: 50vh; margin: 0.6em auto 0; object-fit: contain; }
-  .reveal .diagram-slide img { max-height: 84vh; margin-top: 0.15em; }
-  .reveal .diagram-slide h2 { font-size: 3.3rem; }
-  .reveal .diagram-slide p { font-size: 1.9rem; }
-  .reveal .daily-loop-slide img { max-height: 80vh; }
-  .reveal .diagram-only img { max-height: 98vh; }
-  .reveal .road-trip-slide img { max-height: 38vh; }
-  .reveal .axe-slide img { max-height: 35vh; }
+  .reveal img { display: block; max-width: 100%; max-height: 450px; margin: 0.6em auto 0; object-fit: contain; }
+  .reveal .diagram-slide img { max-height: 756px; margin-top: 0.15em; }
+  .reveal .diagram-slide h2 { font-size: 3.3rem; margin-bottom: 0.3em; }
+  .reveal .diagram-slide p { font-size: var(--body-size); margin: 0; }
   .reveal blockquote { border-left: 6px solid var(--teal); background: var(--teal-light); color: var(--ink); padding: 0.6em 1em; width: auto; box-shadow: none; font-style: normal; }
-  .reveal p code, .reveal li code { font-size: 0.85em; }
-  .reveal pre { box-shadow: none; background: #F2F6F7; border: 1px solid var(--line); width: fit-content; max-width: 100%; max-height: 72vh; overflow: auto; font-size: 0.48em; line-height: 1.25; }
-  .reveal pre code { color: var(--slate); padding: 0.8em 1em; max-height: none; }
+  .reveal p code, .reveal li code { font-size: var(--body-size); }
+  .reveal pre { box-shadow: none; background: #F2F6F7; border: 1px solid var(--line); width: fit-content; max-width: 100%; max-height: none; overflow: visible; font-size: var(--body-size); line-height: 1.25; }
+  .reveal pre code { color: var(--slate); padding: 0.8em 1em; max-height: none; overflow: visible; }
   .reveal .slide-number { color: var(--muted); }
   .reveal aside.notes { display: none; }
 
@@ -52,36 +49,31 @@
   }
   .reveal .title-slide h1, .reveal .title-slide h2, .reveal .title-slide p, .reveal .title-slide a, .reveal .title-slide strong { color: #FFFFFF; }
   .reveal .title-slide h1 { font-size: 3.4rem; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
-  .reveal .title-slide h2 { font-size: 1.9rem; font-weight: 400; color: #D9F1FA; }
-  .reveal .title-slide p { font-size: 1.5rem; max-width: 43em; }
+  .reveal .title-slide h2 { font-size: var(--body-size); font-weight: 400; color: #D9F1FA; }
+  .reveal .title-slide p { font-size: var(--body-size); max-width: 22em; }
   .reveal .title-slide img { display: none; }
-  .reveal .close-slide img { max-height: 26vh; }
-  .reveal .solution-slide img { max-height: 74vh; }
-  .reveal .axe-slide { position: relative; }
-  .reveal .axe-slide img { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); max-height: 35vh; max-width: 42%; margin: 0; }
-  .reveal .axe-slide h2 { max-width: 52%; }
-  .reveal .axe-slide p, .reveal .axe-slide ul, .reveal .axe-slide blockquote { max-width: 52%; }
-  .reveal .axe-slide blockquote { margin-left: 0; }
-  .reveal .axe-slide blockquote p { max-width: none; }
-  .reveal .about-slide { position: relative; }
-  .reveal .about-slide img { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 280px; max-height: 55vh; max-width: 24%; margin: 0; border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
-  .reveal .about-slide h2 { max-width: 72%; margin-bottom: 0.35em; }
-  .reveal .about-slide ul { max-width: 72%; }
-  .reveal .about-slide li { font-size: 2.1rem; line-height: 1.3; margin-bottom: 0.22em; }
+
+  .reveal.center .slides section.photo-slide { position: relative; min-height: 480px !important; }
+  .reveal .photo-slide img { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); max-height: 450px; max-width: 30%; margin: 0; border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
+  .reveal .photo-slide h2, .reveal .photo-slide p, .reveal .photo-slide ul, .reveal .photo-slide ol, .reveal .photo-slide blockquote { max-width: 62%; box-sizing: border-box; }
+  .reveal .photo-slide ul, .reveal .photo-slide ol { margin-left: 0; padding-left: 1.1em; }
+  .reveal .photo-slide blockquote { margin-left: 0; }
+  .reveal .photo-slide blockquote p { max-width: none; }
+  .reveal .photo-slide li { font-size: var(--body-size); line-height: 1.3; margin-bottom: 0.22em; }
 
   .reveal .section-slide {
     background: linear-gradient(135deg, #007AA3 0%, #0090C1 100%);
   }
   .reveal .section-slide h2 { color: #FFFFFF; font-size: 3.6rem; margin-bottom: 0.35em; }
-  .reveal .section-slide p { color: #D9F1FA; font-size: 1.8rem; max-width: 34em; }
-  .reveal .section-slide li { color: #E6F5FA; font-size: 1.65rem; }
+  .reveal .section-slide p { color: #D9F1FA; font-size: var(--body-size); max-width: 34em; }
+  .reveal .section-slide li { color: #E6F5FA; font-size: var(--body-size); }
   .reveal .section-slide strong { color: #FFFFFF; }
   .reveal .section-slide .slide-number { color: #D9F1FA; }
   .reveal .section-slide .controls { color: #D9F1FA; }
 
   .reveal .appendix h2 { font-size: 3.2rem; }
-  .reveal .appendix p { font-size: 1.9rem; line-height: 1.35; }
-  .reveal .appendix li { font-size: 1.9rem; line-height: 1.4; margin-bottom: 0.45em; }
+  .reveal .appendix p { font-size: var(--body-size); line-height: 1.35; }
+  .reveal .appendix li { font-size: var(--body-size); line-height: 1.4; margin-bottom: 0.45em; }
   .reveal .appendix ul { width: 100%; margin-left: 0; padding-left: 1.1em; box-sizing: border-box; }
 </style>
 </head>
@@ -107,16 +99,10 @@
     if (index === 0) section.classList.add('title-slide');
     if (/^##\s+Appendix/m.test(part)) section.classList.add('appendix');
     if (/^##\s+Part \d/m.test(part)) section.classList.add('section-slide');
-    if (/^##\s+The trail is the same/m.test(part)) section.classList.add('close-slide');
-    if (/^##\s+Multiple assistants/m.test(part)) section.classList.add('road-trip-slide');
-    if (/^##\s+Sharpening the axe/m.test(part)) section.classList.add('axe-slide');
-    if (/^##\s+About me/m.test(part)) section.classList.add('about-slide');
-    if (/^##\s+The same protocol scales to a solution root/m.test(part)) section.classList.add('solution-slide');
-    if (/^##\s+When you implement an issue/m.test(part)) section.classList.add('daily-loop-slide');
     if (section.querySelector('img[src$=".svg"]') && !section.querySelector('ul, ol')) {
       section.classList.add('diagram-slide');
-      const hasText = Array.from(section.querySelectorAll('h1, h2, h3, p, ul, ol')).some((el) => el.textContent.trim().length > 0);
-      if (!hasText) section.classList.add('diagram-only');
+    } else if (index > 0 && section.querySelector('img:not([src$=".svg"])') && Array.from(section.querySelectorAll('h1, h2, h3, p, ul, ol, blockquote')).some((el) => el.textContent.trim().length > 0)) {
+      section.classList.add('photo-slide');
     }
     section.querySelectorAll('img').forEach((img) => {
       const src = img.getAttribute('src') || '';
@@ -124,6 +110,190 @@
     });
     slides.appendChild(section);
   });
+
+  function withTimeout(promise, ms, label) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label)), ms); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
+  function isPureTranslation(tr) {
+    if (!tr || tr === 'none') return true;
+    let m = tr.match(/^matrix\(([^)]+)\)$/);
+    if (m) {
+      const v = m[1].split(',').map(Number);
+      return Math.abs(v[0] - 1) < 1e-4 && Math.abs(v[1]) < 1e-4 && Math.abs(v[2]) < 1e-4 && Math.abs(v[3] - 1) < 1e-4;
+    }
+    m = tr.match(/^matrix3d\(([^)]+)\)$/);
+    if (m) {
+      const v = m[1].split(',').map(Number);
+      const id = [1,0,0,0, 0,1,0,0, 0,0,1,0];
+      return id.every((x, i) => Math.abs(v[i] - x) < 1e-4) && Math.abs(v[15] - 1) < 1e-4;
+    }
+    return false;
+  }
+
+  function isIdentityScale(s) {
+    if (!s || s === 'none') return true;
+    return s.trim().split(/\s+/).every((v) => Math.abs(parseFloat(v) - 1) < 1e-4);
+  }
+
+  function isZeroRotate(r) {
+    if (!r || r === 'none') return true;
+    const tok = r.trim().split(/\s+/).pop();
+    return Math.abs(parseFloat(tok)) < 1e-4;
+  }
+
+  function parseManifest(text) {
+    const map = {};
+    let invalid = false;
+    text.split(/\r?\n/).forEach((line) => {
+      if (!line.trim() || line.startsWith('#')) return;
+      const cols = line.split('|');
+      if (cols.length !== 4 || !cols[0].trim()) {
+        if (cols[0] && cols[0].trim()) map[cols[0].trim()] = 'unknown';
+        invalid = true;
+        return;
+      }
+      const name = cols[0].trim(), status = cols[1].trim(), src = cols[2].trim(), reason = cols[3].trim();
+      if (name in map) { map[name] = 'unknown'; invalid = true; return; }
+      if (status === 'source' && src) { map[name] = 'source'; }
+      else if (status === 'legacy' && reason) { map[name] = 'legacy'; }
+      else { map[name] = 'unknown'; invalid = true; }
+    });
+    return { map, invalid };
+  }
+
+  function mapNestedViewport(cur) {
+    const x = cur.x.baseVal.value, y = cur.y.baseVal.value;
+    const w = cur.width.baseVal.value, h = cur.height.baseVal.value;
+    const c = cur.transform && cur.transform.baseVal.consolidate();
+    const own = c ? c.matrix : new DOMMatrix();
+    const pCtm = cur.parentNode && cur.parentNode.getScreenCTM ? cur.parentNode.getScreenCTM() : new DOMMatrix();
+    const mat = new DOMMatrix([pCtm.a, pCtm.b, pCtm.c, pCtm.d, pCtm.e, pCtm.f]).multiply(new DOMMatrix([own.a, own.b, own.c, own.d, own.e, own.f]));
+    const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => mat.transformPoint(new DOMPoint(px, py)));
+    return {
+      left: Math.min(...pts.map((p) => p.x)),
+      top: Math.min(...pts.map((p) => p.y)),
+      right: Math.max(...pts.map((p) => p.x)),
+      bottom: Math.max(...pts.map((p) => p.y))
+    };
+  }
+
+  async function decodeAllImages(sections, measureErrors) {
+    const imgs = [];
+    sections.forEach((sec, idx) => {
+      sec.querySelectorAll('img').forEach((img) => imgs.push({ slide: idx + 1, img }));
+    });
+    await Promise.all(imgs.map(async ({ slide, img }) => {
+      const rawSrc = img.getAttribute('src') || '';
+      const isSvg = /\.svg(?:$|\?)/i.test(rawSrc);
+      try {
+        await withTimeout((async () => {
+          await new Promise((resolve, reject) => {
+            if (img.complete) {
+              if (img.naturalWidth === 0) reject(new Error('naturalWidth 0'));
+              else resolve();
+              return;
+            }
+            img.addEventListener('load', () => img.naturalWidth === 0 ? reject(new Error('naturalWidth 0')) : resolve(), { once: true });
+            img.addEventListener('error', () => reject(new Error('img error')), { once: true });
+          });
+          if (img.naturalWidth === 0) throw new Error('naturalWidth 0');
+          if (!isSvg) {
+            const bmp = await createImageBitmap(img);
+            bmp.close();
+          } else {
+            const cv = document.createElement('canvas');
+            cv.width = 1;
+            cv.height = 1;
+            cv.getContext('2d').drawImage(img, 0, 0, 1, 1);
+            const bmp = await createImageBitmap(cv);
+            bmp.close();
+          }
+        })(), 10000, 'img-timeout');
+      } catch (e) {
+        const kind = e && e.message === 'img-timeout' ? 'timeout' : 'image-load';
+        measureErrors.push({ slide, kind, detail: rawSrc });
+      }
+    }));
+  }
+
+  async function measureSvgObject(srcUrl, boxW, boxH, status) {
+    const objW = Math.max(1, boxW);
+    const objH = Math.max(1, boxH);
+    const obj = document.createElement('object');
+    obj.type = 'image/svg+xml';
+    obj.style.cssText = `position:fixed;left:-10000px;top:0;width:${objW}px;height:${objH}px;pointer-events:none;`;
+    const loadPromise = new Promise((resolve, reject) => {
+      obj.addEventListener('load', resolve, { once: true });
+      obj.addEventListener('error', () => reject(new Error('object error')), { once: true });
+    });
+    obj.data = srcUrl;
+    document.body.appendChild(obj);
+    try {
+      await withTimeout(loadPromise, 10000, 'svg-timeout');
+      const doc = obj.contentDocument;
+      if (!doc || !doc.documentElement || doc.documentElement.nodeName.toLowerCase() !== 'svg') {
+        return { status: 'error', w: boxW, h: boxH, runs: [], fontErrors: [] };
+      }
+      await withTimeout(doc.fonts.ready, 10000, 'svg-font-timeout');
+      const fontErrors = [];
+      doc.fonts.forEach((f) => {
+        if (f.status === 'error') fontErrors.push(f.family || 'svg-font');
+      });
+      const win = doc.defaultView;
+      const runs = [];
+      doc.querySelectorAll('text').forEach((textRoot) => {
+        const walker = doc.createTreeWalker(textRoot, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.textContent || !node.textContent.trim().length) continue;
+          const el = node.parentElement;
+          if (!el) continue;
+          const fs = parseFloat(win.getComputedStyle(el).fontSize);
+          let ctmEl = el;
+          while (ctmEl && typeof ctmEl.getScreenCTM !== 'function') ctmEl = ctmEl.parentElement;
+          const m = ctmEl ? ctmEl.getScreenCTM() : null;
+          let sigmaMin = 0;
+          if (m) {
+            const p = m.a * m.a + m.b * m.b + m.c * m.c + m.d * m.d;
+            const q = Math.abs(m.a * m.d - m.b * m.c);
+            const disc = Math.sqrt(Math.max(0, p * p - 4 * q * q));
+            const sigmaMax = Math.sqrt((p + disc) / 2);
+            sigmaMin = sigmaMax > 0 ? q / sigmaMax : 0;
+          }
+          const clips = [];
+          let cur = el.parentElement;
+          while (cur && cur !== doc.documentElement) {
+            if (cur.tagName && cur.tagName.toLowerCase() === 'svg' && win.getComputedStyle(cur).overflow !== 'visible') {
+              clips.push(mapNestedViewport(cur));
+            }
+            cur = cur.parentElement;
+          }
+          const rg = doc.createRange();
+          rg.selectNodeContents(node);
+          const rb = rg.getBoundingClientRect();
+          if (rb.width <= 0 && rb.height <= 0) continue;
+          runs.push({
+            text: node.textContent.trim().slice(0, 40),
+            size: fs * sigmaMin,
+            rect: { left: rb.left, top: rb.top, right: rb.right, bottom: rb.bottom },
+            clips
+          });
+        }
+      });
+      return { status, w: boxW, h: boxH, runs, fontErrors };
+    } catch (e) {
+      return { status: 'error', w: boxW, h: boxH, runs: [], fontErrors: [] };
+    } finally {
+      obj.remove();
+    }
+  }
+
+  const isAudit = new URLSearchParams(location.search).get('audit') === '1';
 
   Reveal.initialize({
     width: 1600,
@@ -133,29 +303,199 @@
     slideNumber: true,
     controls: true,
     progress: true,
-    transition: 'fade',
+    transition: isAudit ? 'none' : 'fade',
     backgroundTransition: 'none',
     center: true
-  }).then(() => {
-    if (new URLSearchParams(location.search).get('audit') !== '1') return;
+  }).then(async () => {
+    if (!isAudit) return;
+
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;font-size:var(--body-size);';
+    probe.textContent = 'M';
+    slides.appendChild(probe);
+    const body = parseFloat(getComputedStyle(probe).fontSize);
+    probe.remove();
+
+    const measureErrors = [];
+    try {
+      await withTimeout(document.fonts.ready, 10000, 'font-timeout');
+      document.fonts.forEach((f) => {
+        if (f.status === 'error') measureErrors.push({ slide: 0, kind: 'font-load', detail: f.family || 'font' });
+      });
+    } catch (e) {
+      measureErrors.push({ slide: 0, kind: 'timeout', detail: 'document.fonts' });
+    }
+
+    const allSections = Reveal.getSlides();
+    await decodeAllImages(allSections, measureErrors);
+
+    let manifest = { map: {}, invalid: true };
+    try {
+      const mUrl = new URL('diagrams/manifest.tsv', location.href).href;
+      const resp = await withTimeout(fetch(mUrl), 10000, 'manifest-timeout');
+      if (resp.ok) manifest = parseManifest(await resp.text());
+    } catch (e) {
+      manifest = { map: {}, invalid: true };
+    }
+
     const rows = [];
-    Reveal.getSlides().forEach((sec, i) => {
+    const expectedSvg = Array.from(slides.querySelectorAll('section img')).filter((img) => /\.svg(?:$|\?)/i.test(img.getAttribute('src') || '')).length;
+
+    for (let i = 0; i < allSections.length; i++) {
+      const sec = allSections[i];
       Reveal.slide(i, 0);
       void sec.offsetHeight;
-      const rect = sec.getBoundingClientRect();
+      const scale = Reveal.getScale();
+      const sRect = sec.getBoundingClientRect();
+      const sBox = {
+        left: sRect.left / scale,
+        top: sRect.top / scale,
+        right: sRect.right / scale,
+        bottom: sRect.bottom / scale
+      };
+
       const over = [];
+      const clipped = [];
+      const textBoxes = [];
+      const transformed = [];
+      let minText = null;
+      let minTextTarget = '';
+
       sec.querySelectorAll('*').forEach((el) => {
+        if (el.closest('aside.notes, .slide-number, .controls, .progress')) return;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
         const b = el.getBoundingClientRect();
-        if (!b.width || !b.height) return;
-        if (b.right > rect.right - 8 || b.bottom > rect.bottom - 8 || b.left < rect.left + 8 || b.top < rect.top + 8) {
-          over.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}:${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}`);
+        if (b.width > 0 && b.height > 0) {
+          const eb = { left: b.left / scale, top: b.top / scale, right: b.right / scale, bottom: b.bottom / scale };
+          if (eb.right > sBox.right - 8 || eb.bottom > sBox.bottom - 8 || eb.left < sBox.left + 8 || eb.top < sBox.top + 8) {
+            over.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}:${Math.round(eb.left)},${Math.round(eb.top)},${Math.round(eb.right)},${Math.round(eb.bottom)}`);
+          }
+        }
+        if ((cs.overflowX !== 'visible' || cs.overflowY !== 'visible') && el.clientWidth > 0 && el.clientHeight > 0) {
+          if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) {
+            clipped.push(`${el.tagName.toLowerCase()}:${el.scrollWidth}x${el.scrollHeight}>${el.clientWidth}x${el.clientHeight}`);
+          }
+        }
+        const ownText = Array.from(el.childNodes).filter((c) => c.nodeType === 3 && c.textContent.trim().length > 0);
+        if (ownText.length) {
+          const fs = parseFloat(cs.fontSize);
+          if (minText === null || fs < minText) {
+            minText = fs;
+            minTextTarget = `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`;
+          }
+          let cur = el;
+          while (cur && cur.nodeType === 1) {
+            const ccs = getComputedStyle(cur);
+            const zoom = parseFloat(ccs.zoom || '1');
+            if (!isPureTranslation(ccs.transform) || !isIdentityScale(ccs.scale) || !isZeroRotate(ccs.rotate) || Math.abs(zoom - 1) > 1e-4) {
+              transformed.push(`${el.tagName.toLowerCase()}@${cur.tagName.toLowerCase()}`);
+              break;
+            }
+            if (cur === sec) break;
+            cur = cur.parentElement;
+          }
+          ownText.forEach((node) => {
+            const rg = document.createRange();
+            rg.selectNodeContents(node);
+            const rb = rg.getBoundingClientRect();
+            if (rb.width > 0 && rb.height > 0) {
+              textBoxes.push({
+                left: rb.left / scale,
+                top: rb.top / scale,
+                right: rb.right / scale,
+                bottom: rb.bottom / scale
+              });
+            }
+          });
         }
       });
-      rows.push({slide: i + 1, sh: sec.scrollHeight, ch: sec.clientHeight, limit: 876, over: over.slice(0, 8)});
-    });
+
+      const images = [];
+      const textOverlap = [];
+      const svgs = [];
+
+      const imgEls = Array.from(sec.querySelectorAll('img'));
+      for (const img of imgEls) {
+        const rawSrc = img.getAttribute('src') || '';
+        const isSvg = /\.svg(?:$|\?)/i.test(rawSrc);
+        const ics = getComputedStyle(img);
+        const ir = img.getBoundingClientRect();
+        let zeroOpacity = false;
+        for (let cur = img; cur && cur.nodeType === 1; cur = cur.parentElement) {
+          if (parseFloat(getComputedStyle(cur).opacity) === 0) {
+            zeroOpacity = true;
+            break;
+          }
+          if (cur === sec) break;
+        }
+        const isHidden = ics.display === 'none' || ics.visibility === 'hidden' || zeroOpacity || ir.width <= 0 || ir.height <= 0;
+        if (isHidden) {
+          if (isSvg) {
+            const name = rawSrc.split('/').pop().replace(/\.svg(?:$|\?)/i, '');
+            measureErrors.push({ slide: i + 1, kind: 'image-load', detail: 'hidden svg: ' + rawSrc });
+            svgs.push({ name, status: 'error', w: 0, h: 0, runs: [] });
+          } else if (!sec.classList.contains('title-slide')) {
+            measureErrors.push({ slide: i + 1, kind: 'image-load', detail: 'hidden img: ' + rawSrc });
+          }
+          continue;
+        }
+        const ib = {
+          src: rawSrc,
+          left: ir.left / scale,
+          top: ir.top / scale,
+          right: ir.right / scale,
+          bottom: ir.bottom / scale,
+          w: ir.width / scale,
+          h: ir.height / scale
+        };
+        images.push(ib);
+        textBoxes.forEach((tb) => {
+          const ow = Math.min(tb.right, ib.right) - Math.max(tb.left, ib.left);
+          const oh = Math.min(tb.bottom, ib.bottom) - Math.max(tb.top, ib.top);
+          if (ow > 0 && oh > 0 && ow * oh > 4) {
+            textOverlap.push(Math.round(ow * oh));
+          }
+        });
+        if (isSvg) {
+          const name = rawSrc.split('/').pop().replace(/\.svg$/i, '');
+          const mStatus = (name in manifest.map) ? manifest.map[name] : 'unknown';
+          const measured = await measureSvgObject(img.src, ib.w, ib.h, mStatus);
+          if (measured.fontErrors.length) {
+            measured.fontErrors.forEach((fe) => measureErrors.push({ slide: i + 1, kind: 'font-load', detail: fe }));
+          }
+          svgs.push({ name, status: measured.status, w: measured.w, h: measured.h, runs: measured.runs });
+        }
+      }
+
+      rows.push({
+        slide: i + 1,
+        sh: sec.scrollHeight,
+        ch: sec.clientHeight,
+        limit: 876,
+        over: over.slice(0, 8),
+        clipped: clipped.slice(0, 8),
+        minText,
+        minTextTarget,
+        transformed: transformed.slice(0, 8),
+        textBoxes,
+        textOverlap,
+        images,
+        svgs
+      });
+    }
+
     const pre = document.createElement('pre');
     pre.id = 'audit';
-    pre.textContent = JSON.stringify(rows);
+    pre.textContent = JSON.stringify({
+      expected: allSections.length,
+      expectedSvg,
+      body,
+      scale: Reveal.getScale(),
+      manifestInvalid: manifest.invalid,
+      measureErrors,
+      rows
+    });
     document.body.appendChild(pre);
   });
 })();

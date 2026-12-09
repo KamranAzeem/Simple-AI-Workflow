@@ -36,15 +36,21 @@ Apply one presentation standard to every slide deck and its diagrams.
 - Bound the text and do not build a bullet wall.
 - Remove the bullet list and the paragraph when the diagram carries the slide.
 
+## Template
+
+- Size an image in canvas pixels and never in viewport units.
+- Style a slide by its content shape, by being the first slide, or by a Part or Appendix heading, and never by another title.
+
 ## Type and Palette
 
-- Use one type scale: 2.4rem body, 1.9rem appendix, and a 3.3rem diagram-slide title.
-- Keep every generated diagram label at 32 units or above.
-- Keep a legacy hand-authored SVG at 24 units or above until it is converted.
-- Use the teal and slate palette and do not add stock art.
+- Use one body text size of 2.4rem on every slide.
+- Keep every slide text element at the body text size or larger, except the slide number and the controls.
+- Use the teal and slate palette.
+- Do not add stock art.
 
 ## Source of Truth
 
+- Keep the Markdown deck free of HTML tags and CSS.
 - Treat the Markdown deck as canonical.
 - Generate the HTML deck from the Markdown.
 - Keep each diagram source beside the generated SVG.
@@ -52,18 +58,23 @@ Apply one presentation standard to every slide deck and its diagrams.
 
 ## Diagram Pipeline
 
+- Keep every diagram label at 95% of the body text size or larger, measured on the rendered slide.
+- Keep every diagram label inside its frame and clear of every other label.
+- Draw every diagram connector straight or at right angles.
+- Treat a legacy diagram as exempt from the label, frame, overlap, and connector rules only until its conversion ticket lands.
 - Use D2 by default.
 - Use Mermaid only for a flow or sequence that D2 handles poorly.
 - Keep one source per diagram in `docs/slides/diagrams/src/`.
 - Record each diagram as source-backed or legacy with a reason in `docs/slides/diagrams/manifest.tsv`.
 - Generate the SVG with `bash support-files/build-slide-diagrams.sh`.
 - Never hand-edit a generated SVG.
-- Keep a diagram that the guide already carries; do not redraw it.
-- Keep the deck's six-level ladder as the ladder standard.
 
 ## Review
 
-- Run the static guard, the build, and the render.
+- Run the static guard.
+- Run the build.
+- Run the render.
+- Run the full gate once before the commit.
 - Inspect only the changed or flagged slides.
 - Run one diff-scoped peer review.
 - Do not read every rendered PNG in a full pass.

@@ -14,16 +14,16 @@
 
 ## Current Status
 
-- **Milestone**: v7.20.0 live; standalone `ai-policy-refactoring-and-upgrading.md` (`Mode: trigger`, `refactor`/`refactoring`/`upgrade`/`upgrading`) shipped.
-- **Validation**: validator 8/8; suite 41/41; audit 80/0; index 28/19/70; markdownlint 0 (changed files); shellcheck -S warning 0; `restore-ai` PowerShell checks verified on `win11` (`pwsh 7.7.0` and `powershell 5.1.26100.9818`).
+- **Milestone**: v7.21.0 prepared; readability foundation (`2.4rem` scale, rendered-size gate, presentation policy, 6 batch tickets) implemented and approved.
+- **Validation**: validator 8/8; suite 41/41; audit 91/0 (32 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 5 open, 0 in-progress, 182 closed; GitHub #14 is closed.
-- **Release**: v7.20.0 is live; the announcement and README banner are published; the slide-deck change is docs-only, no release.
+- **Issues**: 11 open (epic + 6 diagram batch tickets + 4 prior), 0 in-progress, 183 closed; GitHub #14 is closed.
+- **Release**: v7.20.0 is live; v7.21.0 announcement, README banner, and ADR are prepared for merge and release.
 
 ## Active Working Context
 
-- **Objective**: plan and implement `readable-slide-deck-type-scale-and-diagrams.md` (unblocked now); 5 open issues remain.
-- **Slide deck**: ordering shipped as docs-only: overview slide, four moves, first D2 diagram (`compaction`, 40-unit labels, straight arrows); 27 legacy diagrams, fonts, and presentation policy remain in the readable ticket; details in `ai/knowledge/slide-deck-visual-system.md`.
+- **Objective**: ship v7.21.0 readability foundation, then plan and implement the six legacy diagram redraw batches (`readable-slide-diagrams-batch-1..6`); 11 open issues remain.
+- **Slide deck**: 91 slides at 2.4rem body (`38.4` canvas px), canvas-pixel image caps, `photo-slide`/`diagram-slide` layouts, rendered-size gate in `audit-slides.sh` (`36.48` px label floor), 27 legacy SVGs exempt until batch 6; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: solved in `v7.19.0` via `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant-skip (zero delta files), `dry run` retirement, and `>14`-day `progress.md` batch archiving.

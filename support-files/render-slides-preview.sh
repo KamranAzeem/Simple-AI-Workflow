@@ -58,7 +58,7 @@ for i in "${targets[@]}"; do
     if "$CHROME" --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
         --disable-dev-shm-usage --force-device-scale-factor=1 \
         --user-data-dir="$profile" \
-        --window-size=1600,900 --virtual-time-budget=6000 \
+        --window-size=1920,1080 --virtual-time-budget=6000 \
         --screenshot="$output" \
         "http://127.0.0.1:$PORT/docs/slides/simple-ai-workflow-slides.html#/$((i - 1))" >/dev/null 2>&1; then
         printf 'Rendered slide %s\n' "$i"

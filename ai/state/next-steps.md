@@ -25,4 +25,10 @@
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
-- Make the deck readable on a projector: type scale, D2 redraws, label-floor test, plain-Markdown presentation policy, and a failing exit for `audit-slides.sh`. `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md`
+- Redraw the 27 legacy diagrams in D2 across six batch tickets to close the readability epic. `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md`
+- Batch 1: redraw `ai-nutshell`, `context-window`, `memory-gap`, `blackbox-state`, `out-of-band`. `ai/issues/open/readable-slide-diagrams-batch-1-assistant-and-memory.md`
+- Batch 2: redraw `project-brain`, `is-isnot`, `ai-ladder`, `root-files`, `architect-peer`. `ai/issues/open/readable-slide-diagrams-batch-2-brain-ladder-and-roles.md`
+- Batch 3: redraw `architect-solution`, `daily-loop`, `three-roots`, `two-scopes`, `compliance`. `ai/issues/open/readable-slide-diagrams-batch-3-loop-roots-and-scopes.md`
+- Batch 4: redraw `knowledge-skills`, `skills-layers`, `quality-loop`, `six-jobs`, `straight-vs-zigzag`. `ai/issues/open/readable-slide-diagrams-batch-4-skills-quality-and-jobs.md`
+- Batch 5: redraw `moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`. `ai/issues/open/readable-slide-diagrams-batch-5-routing-safety-and-team.md`
+- Batch 6: redraw `road-trip` (move list), `first-loop`, and remove legacy gate exemption. `ai/issues/open/readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md`

@@ -280,6 +280,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
 - 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
 - 2026-12-08: Refactoring and upgrading ships as a standalone trigger policy enforcing baseline-first sequential execution
+- 2026-12-09: Slide deck readability is enforced by a rendered-size gate
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -2014,3 +2015,11 @@ Consequences: `AGENTS.md` and counts (`27` policies, `19` procedures, `66` trigg
 Context: upgrading a platform or dependency alongside refactoring internal structure obscures failure causes, while `ai-policy-coding-baseline.md` only loads under `## Active Expertise` and adding an unconditional `Needs:` loader key would eagerly preload `ai-policy-codebase-examination.md` on small changes. Natural single-word action triggers paired with tight `## Scope` exclusions (ignoring protocol-repo updates, OS package updates, and infrastructure SKU changes) keep the plugin independent and zero-cost at boot.
 
 Consequences: the policy count moves from `27` to `28`, module count moves from `46` to `47`, trigger count moves from `66` to `70`, `support-files/validate-protocol.sh` updates `POLICY_FLOOR=28`, and `tests/test-refactoring-and-upgrading-policy.sh` brings the suite to `41` scripts; the release is v7.20.0, MINOR.
+
+## 2026-12-09: Slide deck readability is enforced by a rendered-size gate
+
+`ai/policies/ai-policy-presentation.md` and `support-files/audit-slides.sh` enforce one 2.4rem body text size across every slide (re-paginating the appendix, moving diagram subtitles into speaker notes, and removing title-matched template special cases except `title-slide`, `Part`, and `Appendix`), size images in canvas pixels instead of viewport units, and require every source-backed diagram label to display at 95% of body text size or larger (`36.48` canvas px at default), stay inside its outer and nested SVG viewports, avoid colliding with neighboring labels, and use straight or right-angle connectors. The browser page collector records normalized canvas-unit geometry, awaited image and font readiness, and SVG text-run measurements, while a Python judge sets the failing exit status and keeps a temporary `legacy` exemption until the six batch conversion tickets replace all 27 legacy diagrams. `tests/fixtures/slides-vendor/` vendors pinned `reveal.js@4.6.1` and `marked@12.0.0` copies so the deterministic browser cases run offline with external requests blocked. This supersedes the `32`-unit and `24`-unit label floors, `1.9rem` appendix scale, and guide/ladder no-redraw rules in `2026-11-26: Slides use a code-driven diagram pipeline and a presentation policy`.
+
+Context: legacy SVG internal CSS maps and `vh`-based image sizing displayed diagram labels around half of body text size (`20.2` px against `38.4` px), while `audit-slides.sh` previously exited `0` on overflow and `tests/test-docs-audit.sh` checked no label floor across most diagrams or rendered-slide geometry.
+
+Consequences: counts stay `28` policies, `19` procedures, `70` triggers, and `41` test scripts; `tests/test-docs-audit.sh` exercises the judge, static pre-filter, and offline browser collector cases; the foundation ticket closes and six child tickets track the legacy diagram redraws against the open readability epic; the release is v7.21.0, MINOR.
