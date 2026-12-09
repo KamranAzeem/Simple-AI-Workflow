@@ -124,57 +124,18 @@ Enter Simple-AI-Workflow. Ready in five minutes instead of days or weeks.
 
 ---
 
-## Enter Simple-AI-Workflow: ready in five minutes
+## Every pain has an answer
 
-- Every policy, procedure, guardrail, and file shape is already defined.
-- Put basic facts about you and your local tools in `~/.ai/settings/user-settings.md`.
-- Run `sync --init --role` in a project or customer root, set under five config lines plus expertise roles, and let `load context` check any team knowledge repo automatically.
+Ready in five minutes instead of days or weeks.
 
-<!-- Speaker notes: Five minutes gets you onboarded and ready to take your first task because all guardrails and workflows are already wired. -->
+- **No map**: seven steps take you from clone to your first task.
+- **No proof**: guardrails, acceptance criteria, and peer review.
+- **Git and folders**: branch gating and one customization file per root.
+- **Drift**: state files, checkpoints, and knowledge stores.
+- **Backups**: `"backup ai"`, `"restore ai"`, and one `~/.ai/` folder.
+- **Backlogs**: `"triage prs"` and `"triage issues"` rank the work.
 
----
-
-## Seven steps from clone to your first task
-
-1. Clone the workflow repository to a central folder on your PC.
-2. Create `~/.ai/` with `settings/`, `knowledge/`, `skills/`, and `backups/`.
-3. Create `user-settings.md` with basic facts about you and your tools.
-4. Pick a project or customer directory and run `sync --init --role ...`.
-5. Adjust `ai-customization.md` if needed.
-6. Open VS Code in that directory and run `"bootstrap using AGENTS.md protocol"`.
-7. You are set and ready to work.
-
-<!-- Speaker notes: No package manager, no daemon, and no admin rights. Two small files in the target directory plus ~/.ai/ complete the setup. -->
-
----
-
-## Brainstorm and grill before you write code
-
-- **Brainstorm (`brainstorm`)**: widen the option space before any design exists, collect alternatives, and cluster a shortlist.
-- **Grill (`grill me`)**: challenge every assumption in rounds, one settled prerequisite at a time, with a recommended answer per question.
-- **Result**: align on scope, trade-offs, and blind spots before creating tickets, plans, or code.
-
-<!-- Speaker notes: Two explicit thinking modes prevent premature implementation. Brainstorm explores options freely; grilling converges on sound decisions before planning. -->
-
----
-
-## Backups, restore, and moving computers stay simple
-
-- **`"backup ai"`**: zips your project's `ai/` folder and `ai-customization.md` into `~/.ai/backups/` with project names and timestamps (or run `backup-ai.sh` / `backup-ai.ps1` across all projects).
-- **`"restore ai"`**: pulls the latest project backup from `~/.ai/backups/` and unpacks it back into the project root after accidental deletion.
-- **Knowledge stores and new PCs**: cross-project knowledge and skills live in `~/.ai/` (`~/.ai/knowledge/`, `~/.ai/skills/`); periodically back up `~/.ai/` to a safe location and copy it plus your projects when moving computers.
-
-<!-- Speaker notes: Project state is archived with "backup ai" and recovered with "restore ai". Keeping cross-project knowledge and skills under ~/.ai/ gives you one personal folder to back up and copy between machines. -->
-
----
-
-## Triage PRs and open issues before you review or plan
-
-- **`"triage prs"` / `"triage issues"`**: queries configured host CLIs (`gh`, `glab`, `az`) and local `ai/issues/open/` read-only, capped at 30 items.
-- **Targeted checks and ranking**: checks touched files and trunk history, then orders security fixes and blocking prerequisites ahead of priority and size (`S`/`M`/`L`/`XL`).
-- **Bulleted reports in `ai/artifacts/`**: separates Draft PRs, flags stale (30d PR / 90d issue), superseded, obsolete, or invalid items, and picks the top item to review or plan next.
-
-<!-- Speaker notes: Triage uses targeted checks instead of a full codebase examination, never modifies remote PRs or tickets, and writes a predictable bulleted report to ai/artifacts/. -->
+<!-- Speaker notes: Part 1 named six pains. This slide answers each one in a line, so you see the whole answer before the detail. The seven steps, the thinking modes, backups, and triage each get their own slide later, next to the work they belong to. Everything is already defined, so you are ready in five minutes instead of days or weeks. -->
 
 ---
 
@@ -462,6 +423,16 @@ Vibe coding accepts code because it looks plausible. The result changes with the
 
 ---
 
+## Brainstorm and grill before you write code
+
+- **Brainstorm (`brainstorm`)**: widen the option space before any design exists, collect alternatives, and cluster a shortlist.
+- **Grill (`grill me`)**: challenge every assumption in rounds, one settled prerequisite at a time, with a recommended answer per question.
+- **Result**: align on scope, trade-offs, and blind spots before creating tickets, plans, or code.
+
+<!-- Speaker notes: Two explicit thinking modes prevent premature implementation. Brainstorm explores options freely; grilling converges on sound decisions before planning. They sit next to the quality loop because they decide what the acceptance criteria and the first test will be. -->
+
+---
+
 ## Sharpening the axe is part of the job
 
 Checkpoint, knowledge capture, repair, and backup are the sharpening.
@@ -548,13 +519,9 @@ The boot reads the thin `AGENTS.md`, the customization, the common policy, and t
 
 ## When the context is compacted, the rules can vanish
 
-A long session fills the window. The task survives; the rules can drop.
+![Context window at the start, before compaction, after compaction, and after recovery](slides/diagrams/compaction.svg)
 
-![Compaction and recovery](slides/diagrams/compaction.svg)
-
-To recover, run the recovery phrase. The first reply starts with the reload line.
-
-<!-- Speaker notes: Compaction is normal in a long session. The summary keeps the task, but the rules, policies, and loaded knowledge can drop. The recovery is manual. No harness hook currently fires it. You run the phrase, and the procedure reloads the rules from disk. -->
+<!-- Speaker notes: The window is the same size in all four boxes. Only what fills it changes. At the start the rules are loaded and there is room. Before compaction the work has filled almost everything. Compaction replaces the history with a summary. The task survives, but the rules, policies, and loaded knowledge can drop out, so the assistant keeps working with a thinner context. The recovery is manual, because no harness hook currently fires it. You run the phrase, the procedure reloads the rules from disk, and the first reply starts with the reload line. -->
 
 ---
 
@@ -651,6 +618,20 @@ Clone, create, copy, set, bootstrap, load. No install scripts.
 
 ---
 
+## Seven steps from clone to your first task
+
+1. Clone the workflow repository to a central folder on your PC.
+2. Create `~/.ai/` with `settings/`, `knowledge/`, `skills/`, and `backups/`.
+3. Create `user-settings.md` with basic facts about you and your tools.
+4. Pick a project or customer directory and run `sync --init --role ...`.
+5. Adjust `ai-customization.md` if needed.
+6. Open VS Code in that directory and run `"bootstrap using AGENTS.md protocol"`.
+7. You are set and ready to work.
+
+<!-- Speaker notes: No package manager, no daemon, and no admin rights. Two small files in the target directory plus ~/.ai/ complete the setup. The first loop above is the picture; these are the seven steps behind it. -->
+
+---
+
 ## Part 3: How to Use This Workflow
 
 Day-to-day operations in practice.
@@ -684,11 +665,12 @@ Day-to-day operations in practice.
 
 ## Triage open PRs and issues in one ordered queue
 
-- **`"triage prs"`**: inspects open PRs read-only via `gh`/`glab`/`az` and tells you which unblocked PR to `"PR review"` first.
+- **`"triage prs"`**: inspects open PRs read-only via `gh`/`glab`/`az`, groups Drafts apart unless one blocks a ready PR or fixes a security hole, and tells you which unblocked PR to `"PR review"` first.
 - **`"triage issues"`**: ranks local `ai/issues/open/` and upstream issues together (with `in-progress/` as dependency context) and points to `"plan the issue"`.
-- **Output**: writes a timestamped bulleted report to `ai/artifacts/` with dependencies nested below each dependent item.
+- **Ranking**: both are capped at 30 items; security fixes and blocking prerequisites come first, then priority and size (`S`/`M`/`L`/`XL`); stale (30d PR / 90d issue), superseded, obsolete, or invalid items are flagged.
+- **Output**: a timestamped bulleted report in `ai/artifacts/`, with dependencies nested below each dependent item.
 
-<!-- Speaker notes: Screenshot slot: PR triage and issue triage bulleted reports in ai/artifacts/ showing security-first and dependency-ordered output. -->
+<!-- Speaker notes: Triage uses targeted checks of touched files and trunk history instead of a full codebase examination, and it never changes a remote PR or ticket. Screenshot slot: PR triage and issue triage bulleted reports in ai/artifacts/ showing security-first and dependency-ordered output. -->
 
 ---
 
@@ -696,7 +678,6 @@ Day-to-day operations in practice.
 
 - **`"examine this codebase"` / `"codebase refresh"`**: builds or refreshes fixed-shape `codebase-skeleton-map-<repo>.md` or nested `codebase-maps/<path>.md` maps (with CI/build entrypoints) read-only on disk.
 - **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
-- **`"triage prs"` / `"triage issues"`**: ranks open PRs or local/upstream issues by security, dependencies, priority, and size into `ai/artifacts/` before you review or plan.
 - **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.
 
 <!-- Speaker notes: Screenshot slot: codebase skeleton map, design-docs diff, and peer review report. -->
@@ -717,10 +698,19 @@ Day-to-day operations in practice.
 
 - **`"repair state files"`**: restores canonical headers, batch-archives entries older than 14 days, and condenses live context limits.
 - **`"repair knowledge files"`**: pre-scans stores, skips compliant files in place, and backs up and reviews only repair candidates.
-- **`"backup ai"` / `"restore ai"`**: archives `ai/` and `ai-customization.md` into `~/.ai/backups/`, or unpacks the latest project archive after accidental deletion.
 - Run repairs outside focus time and on a lower-cost model to save tokens.
 
-<!-- Speaker notes: Screenshot slot: repair state files report, knowledge repair manifest, and backup/restore command output. -->
+<!-- Speaker notes: Screenshot slot: repair state files report and knowledge repair manifest. -->
+
+---
+
+## Backups, restore, and moving computers stay simple
+
+- **`"backup ai"`**: zips your project's `ai/` folder and `ai-customization.md` into `~/.ai/backups/` with project names and timestamps (or run `backup-ai.sh` / `backup-ai.ps1` across all projects).
+- **`"restore ai"`**: pulls the latest project backup from `~/.ai/backups/` and unpacks it back into the project root after accidental deletion.
+- **Knowledge stores and new PCs**: cross-project knowledge and skills live in `~/.ai/` (`~/.ai/knowledge/`, `~/.ai/skills/`); periodically back up `~/.ai/` to a safe location and copy it plus your projects when moving computers.
+
+<!-- Speaker notes: Project state is archived with "backup ai" and recovered with "restore ai". Keeping cross-project knowledge and skills under ~/.ai/ gives you one personal folder to back up and copy between machines. Screenshot slot: backup and restore command output. -->
 
 ---
 

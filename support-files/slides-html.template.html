@@ -36,7 +36,6 @@
   .reveal .diagram-slide h2 { font-size: 3.3rem; }
   .reveal .diagram-slide p { font-size: 1.9rem; }
   .reveal .daily-loop-slide img { max-height: 80vh; }
-  .reveal .compaction-slide img { max-height: 77vh; }
   .reveal .diagram-only img { max-height: 98vh; }
   .reveal .road-trip-slide img { max-height: 38vh; }
   .reveal .axe-slide img { max-height: 35vh; }
@@ -114,7 +113,6 @@
     if (/^##\s+About me/m.test(part)) section.classList.add('about-slide');
     if (/^##\s+The same protocol scales to a solution root/m.test(part)) section.classList.add('solution-slide');
     if (/^##\s+When you implement an issue/m.test(part)) section.classList.add('daily-loop-slide');
-    if (/^##\s+When the context is compacted/m.test(part)) section.classList.add('compaction-slide');
     if (section.querySelector('img[src$=".svg"]') && !section.querySelector('ul, ol')) {
       section.classList.add('diagram-slide');
       const hasText = Array.from(section.querySelectorAll('h1, h2, h3, p, ul, ol')).some((el) => el.textContent.trim().length > 0);

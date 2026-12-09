@@ -1,0 +1,54 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  win: {
+    width: 297
+    height: 510
+    grid-columns: 1
+    grid-gap: 0
+    style: {stroke: "#2B3A42"; stroke-width: 8; fill: "#FFFFFF"; border-radius: 12; font-size: 40; bold: true; font-color: "#2B3A42"}
+  }
+  rules: {width: 285; style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}}
+  work: {width: 285; style: {fill: "#E6F5FA"; stroke: "#E6F5FA"; font-color: "#2B3A42"; font-size: 40; bold: true}}
+  summary: {width: 285; style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}}
+  free: {width: 285; style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#7A8A94"; font-size: 40}}
+}
+windows: "" {
+  grid-columns: 4
+  horizontal-gap: 70
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  w1: "1. Start" {
+    class: win
+    r: Rules {class: rules; height: 90}
+    k: Work {class: work; height: 70}
+    f: Free {class: free; height: 280}
+  }
+  w2: "2. Before" {
+    class: win
+    r: Rules {class: rules; height: 90}
+    k: Work {class: work; height: 300}
+    f: " " {class: free; height: 50}
+  }
+  w3: "3. Compacted" {
+    class: win
+    s: Summary {class: summary; height: 70}
+    f: Free {class: free; height: 370}
+  }
+  w4: "4. Recovered" {
+    class: win
+    s: Summary {class: summary; height: 70}
+    r: Rules {class: rules; height: 90}
+    f: Free {class: free; height: 280}
+  }
+  w1 -> w2: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  w2 -> w3: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  w3 -> w4: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+legend: "Rules = AGENTS.md, policies, procedures\nTo recover, type: \"run post-compaction recovery procedure\"" {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; font-color: "#2B3A42"}
+}

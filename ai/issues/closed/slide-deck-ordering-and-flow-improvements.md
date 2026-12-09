@@ -1,10 +1,57 @@
-# Plan: Slide deck ordering, pain-to-answer overview, and a readable compaction diagram
+Reported: 2026-12-08
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P3)
+Size: Human-to-decide (AI estimate: M)
+Label:
+URL:
+Blocked by:
+Summary: Reorder misplaced slides after Part 2 divider and improve slide-deck narrative flow
 
-## Goal
+Description:
+
+## Problem
+
+Five operational and onboarding slides currently sit directly after `## Part 2: The Solution` and before `## Solution: Concepts` in `docs/simple-ai-workflow-slides.md`:
+
+- `## Enter Simple-AI-Workflow: ready in five minutes`
+- `## Seven steps from clone to your first task`
+- `## Brainstorm and grill before you write code`
+- `## Backups, restore, and moving computers stay simple`
+- `## Triage PRs and open issues before you review or plan`
+
+These slides introduce setup steps, thinking modes, backups, and triage before the deck establishes the core mental model (`## Solution: Concepts`) and the protocol loop (`## Solution: The Workflow`), and overlap with `## Five minutes to the first loop` and `## Part 3: How to Use This Workflow`. Additional slide-deck narrative, flow, and visual improvements are also needed and should be reviewed together during planning.
+
+## Scope
+
+- Audit the full narrative sequence of `docs/simple-ai-workflow-slides.md` against `ai-policy-presentation.md` (`## Narrative`).
+- Relocate or consolidate the five misplaced slides between `## Part 2: The Solution` and `## Solution: Concepts` into their proper sections (`## Solution: The Workflow`, `## Five minutes to the first loop`, or `## Part 3: How to Use This Workflow`).
+- Identify and apply any additional slide flow, duplication, or presentation improvements agreed with the user during planning.
+- Rebuild `docs/slides/simple-ai-workflow-slides.html` and verify `0` overflow.
+
+## Acceptance criteria
+
+- `## Part 2: The Solution` flows directly into `## Solution: Concepts` (or only a high-level overview before Concepts), with onboarding steps, brainstorming/grilling, backups/restore, and triage placed in their logical narrative positions without redundant overlap.
+- All user-agreed slide-deck improvements from planning are applied cleanly in `docs/simple-ai-workflow-slides.md` and rebuilt into `docs/slides/simple-ai-workflow-slides.html`.
+- `bash support-files/audit-slides.sh` (`0` overflow), `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-09
+Plan attached below. Scope agreed with the user: a `## Every pain has an answer` overview, four slide moves and merges, and a four-window D2 compaction diagram (40-unit labels) added to the slides, the guide, and README. Font scale, arrow style, and presentation-policy work moved to `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md`.
+
+---
+2026-12-09
+Implemented on `docs/slide-deck-ordering-and-compaction-diagram`: the `## Every pain has an answer` overview, four moves and merges, a source-backed D2 compaction diagram (40-unit labels, three straight arrows, complete window borders) in the deck, the guide, and README, and the removal of the `compaction-slide` template special case. The check script passes (36 PASS, 0 FAIL, `audited 80 slides; overflow 0`, validator 8/8, full suite pass, markdownlint 0). Implementation reviews 06 to 08 requested changes (borders, band heights, triage details, the legend, and a legend check that matched a substring); review 09 is APPROVED. Docs-only, no release.
+
+## Implementation Plan
+
+### Plan: Slide deck ordering, pain-to-answer overview, and a readable compaction diagram
+
+#### Goal
 
 Make `## Part 2: The Solution` flow into `## Solution: Concepts` through one short overview slide, move the five misplaced slides to their logical homes without duplicate content, and replace the compaction diagram with a four-window D2 diagram that shows the context window before and after compaction and recovery. Add the diagram to `README.md`.
 
-## Evidence
+#### Evidence
 
 - Ticket: `ai/issues/open/slide-deck-ordering-and-flow-improvements.md`; diagram idea in `ai/notes/notes.md` (four states: start, before compaction, after compaction, after recovery).
 - Deck order (`grep -n '^## ' docs/simple-ai-workflow-slides.md`): `## Part 2: The Solution` (115) is followed by `## Enter Simple-AI-Workflow: ready in five minutes` (127), `## Seven steps from clone to your first task` (137), `## Brainstorm and grill before you write code` (151), `## Backups, restore, and moving computers stay simple` (161), and `## Triage PRs and open issues before you review or plan` (171), then `## Solution: Concepts` (181).
@@ -27,26 +74,26 @@ Make `## Part 2: The Solution` flow into `## Solution: Concepts` through one sho
 - `ai/knowledge/slide-deck-visual-system.md` records "The compaction diagram uses 77vh ... a fitted special height", which becomes stale.
 - Duplicate scan: 5 open local tickets, 0 open upstream issues (`gh issue list`), and recent trunk history show no overlapping work; font size, arrow style, and presentation-policy work moved to `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md` (blocked by this ticket).
 
-## Depth
+#### Depth
 
 Size `M`: context, decisions, deltas, and acceptance criteria with behavioral assertions. No HLD or LLD.
 
-## Context
+#### Context
 
 - Docs and slide tooling only. No change to `AGENTS.md`, a policy, a procedure, a trigger, or runtime behavior, so no protocol ADR entry and no release.
 - The compaction diagram is the pilot for the follow-up readability ticket: first D2 source-backed diagram, 40-unit labels, straight arrows, teal and slate palette.
 
-## Decisions (ADR)
+#### Decisions (ADR)
 
 - **ADR-L1 (Docs-only, no release)**: Per `2026-11-26: Docs-only changes may land without a release` and `ai/knowledge/release-practices.md`, merge without a tag or announcement.
 - **ADR-L2 (Pain-to-answer overview)**: Replace `## Enter Simple-AI-Workflow: ready in five minutes` with `## Every pain has an answer`, one bullet per Part 1 pain naming its answer. This keeps the pain-to-answer link and is the only slide between the Part 2 divider and `## Solution: Concepts`. User choice.
 - **ADR-L3 (Move and merge)**: Move `## Seven steps` directly after `## Five minutes to the first loop`; move `## Brainstorm and grill` directly after `## No vibe coding`; move `## Backups, restore` directly after `## Keep state and knowledge stores healthy` and drop that slide's backup bullet; merge `## Triage PRs and open issues before you review or plan` into `## Triage open PRs and issues in one ordered queue` and drop the triage bullet from `## Examine code, update design docs, and review`. User choice.
-- **ADR-L4 (Four-window diagram)**: Four equal windows titled `1. Start`, `2. Before`, `3. Compacted`, and `4. Recovered` (longer titles widen the D2 container and break equal widths). Bands by window: 1 is Rules, Work, Free; 2 is Rules, Work, Free (a small, unlabelled free band); 3 is Summary, Free only (the whole rules band drops, the user's choice); 4 is Summary, Rules, Free. Band heights follow `ai/notes/notes.md`: Rules 112, Work 84 then 392, Summary 84, and Free filling each window to 560. No per-window captions (prototype 2 showed they break the grid). One plain-text legend below: `Rules = AGENTS.md, policies, procedures, state` and `To recover, type: "run post-compaction recovery procedure"`. Three straight horizontal arrows. Each window shows a complete border.
+- **ADR-L4 (Four-window diagram)**: Four equal windows titled `1. Start`, `2. Before`, `3. Compacted`, and `4. Recovered` (longer titles widen the D2 container and break equal widths). Bands by window: 1 is Rules, Work, Free; 2 is Rules, Work, Free (a small, unlabelled free band); 3 is Summary, Free only (the whole rules band drops, the user's choice); 4 is Summary, Rules, Free. Band heights keep the proportions of `ai/notes/notes.md` but are scaled to a 440-unit window so the 40-unit labels display close to body size once the SVG is fitted to the slide: Rules 90, Work 70 then 300, Summary 70, and Free filling each window to 440 (implementation amendment, 2026-12-09, found in the first implementation review: the first cut at the notes' 112/84/392/84/560 heights displayed labels at about 33 px against 38 px body text, and bands covered the window border). Each window is a fixed 297 by 510 outer box holding 285-wide bands, so the 8-unit border stays visible on every side; the grid gap is 70 and the D2 pad is 10. The legend reads `Rules = AGENTS.md, policies, procedures` (second amendment, from implementation review 07: recovery does not reload the state files, so `state` is not listed as a rule). No per-window captions (prototype 2 showed they break the grid). One plain-text legend below: `Rules = AGENTS.md, policies, procedures` and `To recover, type: "run post-compaction recovery procedure"`. Three straight horizontal arrows. Each window shows a complete border.
 - **ADR-L5 (D2 pilot standard)**: Source `docs/slides/diagrams/src/compaction.d2`, manifest row `compaction|source|compaction.d2|`, generated by `support-files/build-slide-diagrams.sh`; every label at 40 units in one encoding; teal `#0090C1`, light teal `#E6F5FA`, slate `#2B3A42` and `#7A8A94`, and white only. The windows live in a `windows` container at two-space indent, one block per window, each band carrying `class: rules|work|summary|free`, so the check script can read the bands per window.
 - **ADR-L6 (Drop the special case)**: Remove the `.compaction-slide` CSS rule and its title-matching class line from `support-files/slides-html.template.html`; the slide uses the standard diagram-slide size. Remove the slide's paragraphs so the diagram carries it, and keep the speaker note.
 - **ADR-L7 (README placement)**: Embed the diagram in `README.md` under `### Maintenance`, after the `Commands` bullet. User choice.
 
-## Deltas
+#### Deltas
 
 - Add `docs/slides/diagrams/src/compaction.d2`.
 - Update `docs/slides/diagrams/manifest.tsv` (`compaction` row to `source`).
@@ -59,9 +106,9 @@ Size `M`: context, decisions, deltas, and acceptance criteria with behavioral as
 - At checkpoint: update `ai/knowledge/slide-deck-visual-system.md` (drop the 77vh compaction special height; record the D2 pilot, 40-unit labels, `d2 v0.9.0`, and that grid caption cells break D2 grids); mark the item in `ai/notes/notes.md` as Processed.
 - On the branch: update `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md` so it says 27 legacy diagrams remain, `compaction` is the source-backed pilot, and the 32-unit source guard is active; add that `support-files/audit-slides.sh` exits `0` on overflow and needs a failing exit.
 
-## Acceptance Criteria
+#### Acceptance Criteria
 
-Every assertion is a line in the check script under `## Verification`. The script prints `PASS` or `FAIL` per check and exits non-zero on any failure. It must fail against the unchanged repository before implementation (red first).
+Every assertion is a line in the check script under `#### Verification`. The script prints `PASS` or `FAIL` per check and exits non-zero on any failure. It must fail against the unchanged repository before implementation (red first).
 
 - **AC-1 (Part 2 opening)**: `## Part 2: The Solution` is directly followed by `## Every pain has an answer`, which is directly followed by `## Solution: Concepts`; each heading appears exactly once; the overview slide has exactly six bullets.
   - Assertion: checks `AC-1-order` and `AC-1-six-bullets`.
@@ -71,7 +118,7 @@ Every assertion is a line in the check script under `## Verification`. The scrip
   - Assertion: checks `AC-3-healthy`, `AC-3-examine`, and `AC-3-triage` (four strings), each scoped to one slide by the `section` helper.
 - **AC-4 (Source-backed diagram at 40 units, straight arrows)**: the manifest row is exactly `compaction|source|compaction.d2|`; the build passes; the SVG has at least one `<text>` element, at least as many font-size values as `<text>` elements in any encoding (`font-size:N`, `font-size: Npx`, or `font-size="N"`), and a minimum of 40; exactly three elements carry the `connection` class token, and each `d` is one horizontal segment `M x y L x y` with equal `y`.
   - Assertion: checks `AC-4-manifest`, `AC-4-build`, `AC-4-labels`, and `AC-4-straight`.
-- **AC-5 (Diagram content, window-scoped)**: in `compaction.d2`, the band classes per window are exactly `rules work free` (`w1`, `w2`), `summary free` (`w3`), and `summary rules free` (`w4`); the SVG contains the four window titles, `AGENTS.md, policies, procedures, state`, and `run post-compaction recovery procedure`. The rendered compaction slide shows four equal windows, complete window borders, and straight arrows (visual check of that one PNG).
+- **AC-5 (Diagram content, window-scoped)**: in `compaction.d2`, the band classes per window are exactly `rules work free` (`w1`, `w2`), `summary free` (`w3`), and `summary rules free` (`w4`); the SVG contains the four window titles, the legend line `Rules = AGENTS.md, policies, procedures`, and the legend line `To recover, type: "run post-compaction recovery procedure"`, each as the complete text of its element (so an obsolete legend with extra words fails). The rendered compaction slide shows four equal windows, complete window borders, and straight arrows (visual check of that one PNG).
   - Assertion: checks `AC-5-bands` (four windows) and `AC-5-text` (six strings), plus the visual check.
 - **AC-6 (Template special case removed)**: `support-files/slides-html.template.html` contains no `compaction-slide`.
   - Assertion: check `AC-6-template`.
@@ -80,7 +127,7 @@ Every assertion is a line in the check script under `## Verification`. The scrip
 - **AC-8 (Build and checks)**: the HTML rebuild passes; the slide audit reports `audited N slides; overflow 0`; markdownlint passes on `README.md` and the deck; the validator and the full suite pass.
   - Assertion: checks `AC-8-html`, `AC-8-overflow`, `AC-8-lint`, `AC-8-validator`, and `AC-8-suite`. `SKIP_AC8=1` skips these for the read-only red-first run.
 
-## Verification
+#### Verification
 
 1. Before implementation, run the check script with `SKIP_AC8=1` against the unchanged tree and confirm it exits non-zero.
 2. After implementation, run the check script without `SKIP_AC8` and confirm every line is `PASS` and the exit status is `0`.
@@ -173,8 +220,8 @@ for pair in "w1:rules work free " "w2:rules work free " "w3:summary free " "w4:s
     w="${pair%%:*}"; want="${pair#*:}"
     if [ "$(bands "$w")" = "$want" ]; then ok "AC-5-bands $w"; else bad "AC-5-bands $w: got '$(bands "$w")'"; fi
 done
-for s in '1. Start' '2. Before' '3. Compacted' '4. Recovered' 'AGENTS.md, policies, procedures, state' 'run post-compaction recovery procedure'; do
-    if grep -Fq -- "$s" "$SVG" 2>/dev/null; then ok "AC-5-text: $s"; else bad "AC-5-text: $s"; fi
+for s in '1. Start' '2. Before' '3. Compacted' '4. Recovered' 'Rules = AGENTS.md, policies, procedures' 'To recover, type: &#34;run post-compaction recovery procedure&#34;'; do
+    if grep -Fq -- ">$s<" "$SVG" 2>/dev/null; then ok "AC-5-text: $s"; else bad "AC-5-text: $s"; fi
 done
 
 if grep -q compaction-slide support-files/slides-html.template.html; then bad AC-6-template; else ok AC-6-template; fi
@@ -196,22 +243,26 @@ fi
 exit "$fail"
 ```
 
-## Peer Review Log
+#### Peer Review Log
 
 - `ai/code-review-reports/2026-12-09_15-49_review-01.md`: CHANGES REQUESTED (5 Major, 1 Minor). Fixed: every assertion is now a failing check in one script; font sizes are read in every encoding with a non-zero count and a minimum; connectors are matched by class token, counted, and required to be one horizontal segment; window 3 is checked per window from the D2 source; the slide audit is gated on `overflow 0`; the follow-up ticket update is a delta.
 - `ai/code-review-reports/2026-12-09_15-53_review-02.md`: CHANGES REQUESTED (4 Major). Fixed: absence checks require the target slide to exist once with content, and the heading list to be non-empty; every `<text>` must carry its own size, every font-size declaration must be a number or `px` value of at least 40 (float compare); every element outside `<marker>` with the `connection` token is counted before the three-path check; the overflow gate requires `audited <deck slide count> slides; overflow 0` and a successful audit run.
 - `ai/code-review-reports/2026-12-09_16-05_review-03.md`: CHANGES REQUESTED (1 Major). Fixed: a target slide counts as present only with at least two visible dash bullets, so a speaker-note-only slide fails; verified with notes-only fixtures (fail) and single-bullet-removed fixtures (pass).
 - `ai/code-review-reports/2026-12-09_16-10_review-04.md`: CHANGES REQUESTED (1 Major). Fixed at the root: `section` strips every HTML comment, including multi-line speaker notes, so bullet counts, absence checks, and triage strings see only visible content; verified with multi-line-note controls (fail) and six visible bullets plus one hidden note bullet (pass).
 - `ai/code-review-reports/2026-12-09_16-14_review-05.md`: APPROVED (0 Critical, 0 Major, 0 Minor). One optional Suggestion not taken: a literal `<!--` inside a code span would hide later visible lines; no planned slide contains one.
+- Implementation review `ai/code-review-reports/2026-12-09_16-29_review-06.md`: CHANGES REQUESTED (1 Major, 3 Minor, 1 Suggestion). Fixed: windows are now a fixed 297 by 510 box around 285-wide bands, so the border shows fully (verified on a 3x zoomed corner crop); band heights are recorded as an amendment in ADR-L4 with the reason; the merged triage slide restored Draft PRs and applies the 30-item cap to both commands; README and the speaker note say the rules can drop; the stale 77vh line in `ai/knowledge/slide-deck-visual-system.md` was replaced. The Suggestion moved to the follow-up ticket.
+- Implementation review `ai/code-review-reports/2026-12-09_16-36_review-07.md`: CHANGES REQUESTED (2 Major, 2 Minor). Review-06 findings [resolved]. Fixed: the legend no longer lists `state` as a rule, because the recovery procedure does not reload state files (ADR-L4 amended, the AC-5 text check and the script string updated, and the check script re-run: 36 PASS); the knowledge line no longer points at a source file; it states the displayed-size rule; the triage slide says Drafts are grouped apart unless one blocks a ready PR or fixes a security hole; the knowledge file records D2 `v0.9.0`.
+- Implementation review `ai/code-review-reports/2026-12-09_16-44_review-08.md`: CHANGES REQUESTED (1 Major). Review-07 findings [resolved]. Fixed: the AC-5 text check matches each legend line and title as the complete text of its element (`>text<`), so an obsolete or extended legend fails; verified with a real-SVG pass and two negative controls (legend ending in `, state`, and extra words), both failing the legend check.
+- `ai/code-review-reports/2026-12-09_16-50_review-09.md`: APPROVED (0 Critical, 0 Major, 0 Minor). Implementation review closed after rounds 06 to 09; the full check script passes (36 PASS, 0 FAIL, `audited 80 slides; overflow 0`).
 
-## Risks and Rollback
+#### Risks and Rollback
 
 - **Risk**: The overview slide's six bullets overflow at 2.4rem. **Mitigation**: one short line per bullet; `audit-slides.sh` gates it; trim wording if needed.
 - **Risk**: A 40-unit diagram drawn at about `1614x705` displays smaller than expected inside the 84vh diagram-slide box. **Mitigation**: inspect the rendered PNG; shorten labels or tune D2 widths, never drop below 40.
 - **Risk**: D2 layout changes between versions. **Mitigation**: record `d2 v0.9.0` in the visual-system knowledge; the build uses `D2_BIN`.
 - **Rollback**: Work stays on the branch until the squash merge; revert the single squash commit on `master` with human approval.
 
-## Close Sequence
+#### Close Sequence
 
 - **Repository**: `KamranAzeem/Simple-AI-Workflow` (`/home/kamran/Projects/Personal/Simple-AI-Workflow`).
 - **Base ref**: `master`.

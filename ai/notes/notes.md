@@ -10,7 +10,7 @@
 ---
 
 
-The context before and after compaction, and the post-compaction recovery.
+**Processed (2026-12-09)**: The context before and after compaction, and the post-compaction recovery. Delivered as the four-window diagram `docs/slides/diagrams/src/compaction.d2` in the slide deck, the workflow guide, and the README.
 
 
 Load context and start of work:

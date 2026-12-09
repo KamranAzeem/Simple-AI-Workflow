@@ -14,17 +14,18 @@ Description:
 
 - Slide text and diagram labels are hard to read on a projector or large screen. This is a long-standing complaint, and past deck iterations were slow and token heavy without fixing it.
 - Slide body text is 2.4rem (about 38 units on the 1600-wide canvas), but diagram slides, the appendix, section slides, and the title slide drop to 1.9rem, 1.65rem, and 1.5rem.
-- All 28 diagrams are legacy hand-authored SVGs. Their effective label size is about 24 to 27 units (an internal CSS map raises raw `font-size="14"` to `24px`), so diagram labels are about 60% of body text size.
+- 27 of the 28 diagrams are legacy hand-authored SVGs; `compaction` is the one source-backed D2 diagram (the pilot, 40-unit labels, straight arrows). The legacy diagrams' effective label size is about 24 to 27 units (an internal CSS map raises raw `font-size="14"` to `24px`), so their labels are about 60% of body text size.
 - Several flow diagrams use awkward curved arrows.
-- `tests/test-docs-audit.sh` checks the 32-unit floor only on source-backed diagrams (none exist yet) and the 24-unit floor only on `moe-routing.svg`; the other legacy SVGs have no size guard.
-- `support-files/slides-html.template.html` carries per-slide CSS special cases matched on slide titles; each one is a hidden coupling that makes edits costly.
+- `tests/test-docs-audit.sh` checks the 32-unit floor only on source-backed diagrams (only `compaction` today) and the 24-unit floor only on `moe-routing.svg`; the other legacy SVGs have no size guard.
+- `support-files/audit-slides.sh` prints `audited N slides; overflow M` and exits `0` even when `M` is above `0`, so it cannot fail a check by itself; it needs a failing exit status.
+- `support-files/slides-html.template.html` still carries per-slide CSS special cases matched on slide titles (`daily-loop-slide`, `road-trip-slide`, `axe-slide`, `about-slide`, `solution-slide`); each one is a hidden coupling that makes edits costly. The `compaction-slide` case was removed in the pilot.
 
 ## Scope
 
 - Raise the type scale so no slide text is smaller than the body size on diagram, section, appendix, and title slides, and verify `0` overflow.
-- Set one diagram rule: a label is never smaller than slide body text (about 40 units on the 1600-wide canvas).
+- Set one diagram rule: a label is never smaller than slide body text (about 40 units on the 1600-wide canvas), measured as the displayed size on the rendered slide (SVG units times the scale at which the slide fits the image), not as raw SVG units. The compaction pilot displays at about 37 px against 38 px body text.
 - Redraw the legacy diagrams in D2 with straight or right-angle connectors, reusing the theme from the compaction pilot in `slide-deck-ordering-and-flow-improvements.md`; split into child tickets by batch before implementation (size `XL`).
-- Make `tests/test-docs-audit.sh` enforce the label floor on every referenced SVG, legacy included.
+- Make `tests/test-docs-audit.sh` enforce the label floor on every referenced SVG, legacy included, and give `support-files/audit-slides.sh` a failing exit status when overflow is above `0`.
 - Update `ai-policy-presentation.md` for low-cost iteration: the Markdown deck stays plain (no embedded HTML or CSS), per-slide template special cases are avoided, and only changed slides are rebuilt and inspected.
 
 ## Acceptance criteria

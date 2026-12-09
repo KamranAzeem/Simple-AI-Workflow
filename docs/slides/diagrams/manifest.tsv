@@ -1,5 +1,5 @@
 # name|status|source|reason
-compaction|legacy||guide diagram; keep the existing SVG
+compaction|source|compaction.d2|
 ai-ladder|legacy||deck six-level ladder; keep the existing SVG
 six-jobs|legacy||hand-authored; text-term update; conversion deferred
 knowledge-skills|legacy||hand-authored; text-term update; conversion deferred

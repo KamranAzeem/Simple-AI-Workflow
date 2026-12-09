@@ -119,6 +119,10 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 - Keep your stores healthy over months of work: repair state or knowledge files (run repairs outside focus time on a lower-cost model), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
 - Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"restore ai"`, `"run post-compaction recovery procedure"`.
 
+Compaction replaces a long session with a summary, and the rules can drop out of the window. Recovery loads them back from disk.
+
+![Context window at the start, before compaction, after compaction, and after recovery](docs/slides/diagrams/compaction.svg)
+
 ### Team
 
 - Teams can share an optional Git repository with `knowledge/` and `skills/` by setting `Team AI Directory` and `Team AI Knowledge Repository` in `ai-customization.md`.
