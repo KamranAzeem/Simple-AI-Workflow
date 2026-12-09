@@ -11,45 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-24] Delivered the post-compaction manual fix across the procedure, always-on rule, guide, slides, setup, comparison, README, and knowledge note. Full text in the 2026-11-25 diary.
-[2026-11-24] Closed the ticket with the plan attached; review-94 CHANGES REQUESTED, review-95 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
-[2026-11-24] Released v7.2.1 and published the GitHub Release; the announcement and README banner are live.
-[2026-11-24] Restored the empty ai/pending directory; release-practices stays at prepared because post-merge commits are forbidden. Diary: 2026-11-26.
-[2026-11-24] Delivered notes and slides for one-shot guidance and the core concepts. Full text in the 2026-11-25 diary.
-[2026-11-24] Closed the seven Documentation tickets with the plan attached; review-96 CHANGES REQUESTED, review-97 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
-[2026-11-24] The two Feature tickets, idea intake and the Kanban skill, remain open; no release.
-[2026-11-24] Delivered the read-only Kanban example skill at `ai/skills/kanban-board/`; the guide Section 24 and the deck appendix document it.
-[2026-11-24] Closed the Kanban ticket with the plan attached; review-98 CHANGES REQUESTED, review-99 APPROVED; suite 31/31, validator 8/8, markdownlint 0, shellcheck 0.
-[2026-11-24] Delivered the read-only Kanban skill; the package is live as 1 global skill; no release.
-[2026-11-24] Filed the implementation-request and close-sequence wording issue with the observed extra-approval evidence and the proposed two-step wording.
-[2026-11-24] Delivered the idea intake: IssueType: Idea, one file an idea trigger, one policy bullet, and the dated Won't fix close.
-[2026-11-24] Delivered the two-step close-sequence wording and the docs-describe principle across the guide, README, deck, and common policy; two ADRs.
-[2026-11-24] Closed both tickets; review-103 CHANGES REQUESTED, fixes applied; suite 31/31, validator 8/8; the trigger count is 54; v7.3.0 is prepared.
-[2026-11-24] Released v7.3.0 and published the GitHub Release; the idea intake and the two-step wording are live.
-[2026-11-24] Planned the token slide; reviews 105-107; implemented the slide, the MoE SVG, the JIT slide, and the HTML deck; reviews 108-109; the visual and v7.3.1 approvals are pending.
-[2026-11-24] Built docs/slides/simple-ai-workflow-slides.html; updated the renderer, test, README, visual system, plan; JIT slide 32, 1.9rem type, 84/92vh. Full text in the 2026-11-25 diary.
-[2026-11-24] Restored the customization-tracking fix from the stash; it is tracked and uncommitted on the token branch.
-[2026-11-24] Split the customization-tracking fix into its own change and committed it separately; it awaits review and merge.
-[2026-11-24] Closed the token slide ticket as superseded by the full slide deck review; the token work is held; the review ticket and plan are in review. Full text in the 2026-11-25 diary.
-[2026-11-24] The full slide deck review plan is APPROVED (review-112); awaiting the implementation approval.
-[2026-11-24] Checkpoint before the full deck review implementation; the plan is approved and the state is current.
-[2026-11-24] Implemented the full deck review: 59-slide visual pass, 59-note and guide voice rewrite, 24-unit labels, catalog colon, SVG fixes, tests. Full text in the 2026-11-25 diary.
-[2026-11-24] Applied the user's 2.4rem choice: 2.4rem story, 1.9rem appendix, 84vh titled and 98vh image-only diagrams; the audit leaves slides 15, 27, and 34 to trim.
-[2026-11-24] Updated the visual system and test sizes; the slide fixture failed on four trimmed phrases; filed the slide-deck review speed issue. Full text in the 2026-11-25 diary.
-[2026-11-24] Trimmed slides 15, 27, and 34; updated four fixture phrases; rebuilt the HTML; audit 0; suite 31/31. Diary: 2026-11-26.
-[2026-11-24] Processed deck notes 93+: six-level ladder with level 2 editor chat, root customer-joe, model card centered; suite 31/31. Full text in the 2026-11-25 diary.
-[2026-11-24] Revised the ladder to six levels with level 2 marked and levels 3-5 unlabelled (multiple assistants, MCPs, agentic/swarm); rebuilt; audit 0 overflow; suite 31/31.
-[2026-11-24] Refined the daily-loop and quality-loop arrows: 3px strokes, 5-unit markers, edge-connected endpoints, smooth curves; rebuilt; audit 0; suite 31/31.
-[2026-11-24] review-115 APPROVED (0 Critical/Major/Minor); re-rendered 59 PNGs; suite 31/31; validator 8/8; audit 0. Diary: 2026-11-26.
-[2026-11-24] Prepared v7.3.1; closed the deck review ticket with the plan attached. Diary: 2026-11-26.
-[2026-11-24] Delivered v7.3.1: squash-merged, deleted the review and token branches, pushed, tagged, and published the GitHub Release; validator 8/8. Full text in the 2026-11-25 diary.
-[2026-11-24] Removed the Report anomalies and Proactive Peer Review rules from the customization at the user's request; 16616ee and 306c3eb; validator 8/8.
-[2026-11-24] Loaded context; the workflow clone is up to date; the state headers, the 28,076-byte budget, and the 54-trigger index are healthy.
-[2026-11-24] Recommended the presentation split and recorded the visual/build decisions. Diary: 2026-11-25.
-[2026-11-24] Attached the config plan to its closed ticket and deleted the loose plan. Diary: 2026-11-25.
-[2026-11-24] Filed the team-knowledge directory and repository naming ticket (P3/M) with the rename scope, the live file list, and the migration questions.
-[2026-11-24] Grilled the team-named repository decisions. Full text in the 2026-11-25 diary.
-[2026-11-24] Fixed the external team fixture lesson with the team frontmatter and body; uncommitted there; the skills root was left empty.
 [2026-11-25] Renamed the team store to team-knowledge/ across policy, publish, boot, docs, deck, fixture, validator, and ADR; split the naming check. Full text in the 2026-11-25 diary.
 [2026-11-25] Committed the parked backlog and five follow-up tickets; v7.4.0, v7.3.0, and v7.2.1 marked published; suite 31/31, validator 8/8. Full text in the 2026-11-25 diary.
 [2026-11-25] Delivered the backlog and release-status correction; the post-merge validator is 8/8; 13 open, 0 in-progress; no release.
@@ -174,3 +135,7 @@
 [2026-12-08] Planned (`review-31`) and implemented `retire-ceremonial-prose-assertions-in-doc-tests.md`: removed doc heading/prose pins across 8 tests, added `docs/` link check, updated validation doc (`40/40`, `review-32` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified doc-test cleanup on trunk (`40/40`, `8/8`), confirmed zero live-project migrations for today's releases, and ran `repair knowledge files` (`0` repairs) plus `codebase refresh` (`0` drift). Diary: 2026-12-08.
 [2026-12-08] Grilled/planned (`review-34` `APPROVED`) and implemented `refactoring-and-upgrading-policy.md`: added `ai-policy-refactoring-and-upgrading.md` (`Mode: trigger`), `41/41` suite, `v7.20.0` prepared, and closed (`review-35` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Shipped v7.20.0 on trunk, published the GitHub Release, verified 8/8 validator and 41/41 suite, and filed `slide-deck-ordering-and-flow-improvements.md`. Diary: 2026-12-08.
+[2026-12-09] Loaded context via AGENTS.md (clone up to date, index 28/19/70) and showed the 2026-12-08 issue triage report. Diary: 2026-12-09.
+[2026-12-09] Drafted the four-window compaction diagram with the user, prototyped it in D2 (40-unit labels, straight arrows), and filed `readable-slide-deck-type-scale-and-diagrams.md`. Diary: 2026-12-09.
+[2026-12-09] Planned `slide-deck-ordering-and-flow-improvements.md` with a fail-fast check script; reviews 01 to 04 CHANGES REQUESTED, review-05 APPROVED; no implementation. Diary: 2026-12-09.

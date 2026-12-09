@@ -29,6 +29,8 @@ The slide deck is the canonical Markdown story, with its SVGs beside it. The HTM
 - Draw the quality loop as acceptance criteria, test first, implement, peer review, ship, and design docs; connect every arrowhead to a box edge.
 - Put the model card in the middle of the three-part assistant diagram: memory left, model middle, tools right.
 - The compaction diagram uses 77vh with the 2.4rem body; it is a fitted special height.
+- Legacy SVGs map raw `font-size` attributes to rendered sizes through an internal `<style>` rule, for example `text[font-size="16"] { font-size: 24px; }`; read that rule, not the attribute, to know the rendered size. Rendered legacy labels are about 24 to 27 units.
+- Slide body text at 2.4rem is about 38 units on the 1600-wide canvas; a 40-unit diagram label matches it, so use 40 for a diagram meant to be read on a projector.
 - Draw loop arrows at 3px with a small 5-unit marker; start and end each arrow on the box edge, and use straight or smooth cubic segments.
 
 ## Why
@@ -50,3 +52,5 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 - Dense diagrams may keep a smaller scale only as a recorded exception with the slide and the reason; uniformity is the target, not one identical size for every label.
 - The slide audit measures HTML element boxes only; it sees each SVG as one image. Inspect the rendered PNGs for SVG-internal overlap, clipping, and margins.
 - The D2 or Mermaid source is the editable record; the SVG is generated. The deck displays the SVG at its final size, so check the font-to-canvas ratio on the rendered slide.
+- `support-files/audit-slides.sh` prints `audited N slides; overflow M` and exits 0 even when M is above 0; gate on the printed line, where N is the number of `---` separator lines in the deck plus one.
+- `tests/test-docs-audit.sh` enforces the 32 floor only on `source` manifest rows and the 24 floor only on `moe-routing.svg`; the other legacy SVGs have no size guard.

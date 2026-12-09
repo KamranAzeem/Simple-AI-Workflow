@@ -8,3 +8,77 @@
 * When updating any documentation, ensure that it is written in easy , common human readable plain english language. Ensure that no links are broken.
 
 ---
+
+
+The context before and after compaction, and the post-compaction recovery.
+
+
+Load context and start of work:
+
+```
+------
+AGENTS.md + Policies + Procedures, etc.
++
+Active chat/work session
+------
+
+
+(large free / available memort in context window)
+
+
+------
+```
+
+
+
+Just before compaction:
+
+```
+------
+
+
+AGENTS.md, Policies, Procedures
++
+long active chat/work session
+
+------
+(very small free / available  memory in context window)
+------
+```
+
+AI triggers compaction.
+
+After compaction (AGENTS.md + policies are gone):
+
+```
+------
+(just the) Session Summary
+------
+
+
+
+(large free / available  memory in context window)
+
+
+
+------
+```
+
+
+Run post-compaction recorvery procedure:
+
+```
+------
+Session Summary
++
+AGENTS.md + Policies + Procedures, etc.
+------
+
+
+
+(large free / available  memory in context window) - again
+
+
+
+------
+```
