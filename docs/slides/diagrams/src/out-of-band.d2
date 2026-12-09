@@ -1,0 +1,45 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 590
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 578
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 578
+    height: 370
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+cases: "" {
+  grid-columns: 2
+  horizontal-gap: 50
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  single: {
+    class: card
+    h: "SINGLE PROJECT (.git/)" {class: hdr}
+    b: "my-webapp/\n  src/, design-docs/\n  ai/ (git-ignored)" {class: body}
+  }
+  solution: {
+    class: card
+    h: "SOLUTION ROOT (no .git)" {class: hdr}
+    b: "solution/\n  ai/ (out of band)\n  web-api/, infra/, web/" {class: body}
+  }
+}
+takeaway: "ai/ sits beside code, out of product git history." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

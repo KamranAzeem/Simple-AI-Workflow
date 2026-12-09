@@ -1,0 +1,58 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  cardMuted: {
+    width: 590
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrMuted: {
+    width: 578
+    height: 88
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  cardTeal: {
+    width: 590
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrTeal: {
+    width: 578
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 578
+    height: 370
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+compare: "" {
+  grid-columns: 2
+  horizontal-gap: 50
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  web: {
+    class: cardMuted
+    h: "Web chat (you paste)" {class: hdrMuted}
+    b: "Prompt only\nNo project files\nGone when tab closes" {class: body}
+  }
+  local: {
+    class: cardTeal
+    h: "Local assistant (reads)" {class: hdrTeal}
+    b: "Rules, state, work, code\nMemory kept in ai/\nResumes next session" {class: body}
+  }
+}
+takeaway: "Pick up where the last session stopped." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

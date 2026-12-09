@@ -9,6 +9,7 @@ The slide deck is the canonical Markdown story, with its SVGs beside it. The HTM
 ## Rule or Fix
 
 - Use one body text size of 2.4rem (38.4 canvas px) across every slide, including the appendix, section slides, title slide, code blocks, and about slides; keep diagram-slide titles at 3.3rem and move diagram subtitles to speaker notes.
+- Keep every spoken talking point visible on the slides (either inside a <= 300-char diagram or by splitting dense/two-idea diagrams into extra slides); never rely on speaker notes for spoken content because the presenter does not use speaker notes.
 - Size images in canvas pixels (756px diagram-slide cap, 450px generic image cap) and never in viewport (`vh`) units. Keep every diagram label at 95% of body text size or larger (36.48 canvas px), inside its outer and nested viewports, and clear of neighboring labels; legacy diagrams stay exempt only until their conversion ticket lands, and dense diagrams drop words or split slides with no lower-floor exception list.
 - Use three main parts (`Part 1: The Pain`, `Part 2: The Solution` with light `Solution: Concepts`, `Solution: The Workflow`, and `Solution: Proof` sub-sections, and `Part 3: How to Use This Workflow`) before the Appendix; put a blue `Part N` section divider before each main part.
 - Make the slide title the assertion. Put a caption inside the SVG only when it adds a different idea; do not repeat the slide title in the SVG.

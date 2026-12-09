@@ -121,3 +121,4 @@
 [2026-12-09] Implemented the readability foundation (`v7.21.0` prepared): 2.4rem scale, 91-slide deck, rendered-size gate in `audit-slides.sh`, presentation policy, ADR, 35 test cases, 39/39 checks, review-20 APPROVED; closed foundation ticket. Diary: 2026-12-09.
 [2026-12-09] Shipped v7.21.0 on trunk, published the GitHub Release, and verified 39/39 checks, 8/8 validator, and 91/0 slides. Diary: 2026-12-09.
 [2026-12-10] Reconciled the issue triage report, grilled Batch 1 (no speaker notes; split `context-window` and `out-of-band`), and wrote/approved `ai/plans/readable-slide-diagrams-batch-1-assistant-and-memory.md` (`review-01` APPROVED). Diary: 2026-12-10.
+[2026-12-10] Implemented Batch 1 D2 diagrams (6 sources, split slides, no-speaker-notes rule in visual system), passed `audit-slides.sh` (`93/0`), `41/41` suite, and `review-02` APPROVED, and closed ticket. Diary: 2026-12-10.

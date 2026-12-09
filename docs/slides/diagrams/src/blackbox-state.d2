@@ -1,0 +1,58 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  cardMuted: {
+    width: 600
+    height: 500
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrMuted: {
+    width: 588
+    height: 88
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  cardTeal: {
+    width: 600
+    height: 500
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrTeal: {
+    width: 588
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 588
+    height: 400
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+compare: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  without: {
+    class: cardMuted
+    h: "Without a protocol" {class: hdrMuted}
+    b: "Assistant A: ~/.assistant-a/\nAssistant B: ~/.assistant-b/\nlogs, memory, config\nNo shared truth" {class: body}
+  }
+  with: {
+    class: cardTeal
+    h: "With the workflow" {class: hdrTeal}
+    b: "ai/state/ (now & next)\nai/issues/ (work)\nai/knowledge/ (lessons)\nai/daily-checkpoints/" {class: body}
+  }
+}
+takeaway: "Memory belongs to the project, not the tool." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

@@ -1,86 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="26"] { font-size: 34px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="22"] { font-size: 30px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">The context window is a bounded stage</title>
-  <desc id="desc">A context window with four slots for rules, state, work, and code, above a comparison of a web chat and a local assistant.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1386 576"><svg class="d2-735846943 d2-svg" width="1386" height="576" viewBox="-13 -13 1386 576"><rect x="-13" y="-13" width="1386" height="576" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-735846943 .text-bold {
+	font-family: "d2-735846943-font-bold";
+}
+@font-face {
+	font-family: d2-735846943-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">The context window is a bounded stage</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">What is inside it decides what the assistant can know.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-735846943 .fill-N7{fill:#FFFFFF;}
+		.d2-735846943 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="c3RhZ2U="><g class="shape" ><rect x="0" y="0" width="1360" height="481" rx="16" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g><text x="680" y="45" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">CONTEXT WINDOW (bounded)</text></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="679.5" y="541" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Context costs tokens, latency, and attention.</text></g><g class="c3RhZ2UuczE= slot"><g class="shape" ><rect x="24" y="61" width="310" height="360" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g></g><g class="c3RhZ2UuczI= slot"><g class="shape" ><rect x="358" y="61" width="310" height="360" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g></g><g class="c3RhZ2UuczM= slot"><g class="shape" ><rect x="692" y="61" width="310" height="360" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g></g><g class="c3RhZ2UuczQ= slot"><g class="shape" ><rect x="1026" y="61" width="310" height="360" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g></g><g class="c3RhZ2UuczEuaA== hdr"><g class="shape" ><rect x="30" y="67" width="298" height="84" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="179" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">RULES</text></g><g class="c3RhZ2UuczEuYg== body"><g class="shape" ><rect x="30" y="151" width="298" height="264" stroke="#E6F5FA" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="179" y="277.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="179" dy="0">AGENTS.md</tspan><tspan x="179" dy="45.5">preferences</tspan></text></g><g class="c3RhZ2UuczIuaA== hdr"><g class="shape" ><rect x="364" y="67" width="298" height="84" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="513" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">STATE</text></g><g class="c3RhZ2UuczIuYg== body"><g class="shape" ><rect x="364" y="151" width="298" height="264" stroke="#E6F5FA" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="513" y="277.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="513" dy="0">ai/state/</tspan><tspan x="513" dy="45.5">now &amp; next</tspan></text></g><g class="c3RhZ2UuczMuaA== hdr"><g class="shape" ><rect x="698" y="67" width="298" height="84" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="847" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">WORK</text></g><g class="c3RhZ2UuczMuYg== body"><g class="shape" ><rect x="698" y="151" width="298" height="264" stroke="#E6F5FA" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="847" y="277.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="847" dy="0">issues</tspan><tspan x="847" dy="45.5">plans</tspan></text></g><g class="c3RhZ2UuczQuaA== hdr"><g class="shape" ><rect x="1032" y="67" width="298" height="84" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1181" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">CODE</text></g><g class="c3RhZ2UuczQuYg== body"><g class="shape" ><rect x="1032" y="151" width="298" height="264" stroke="#E6F5FA" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="1181" y="277.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1181" dy="0">src/</tspan><tspan x="1181" dy="45.5">tests</tspan></text></g><mask id="d2-735846943" maskUnits="userSpaceOnUse" x="-13" y="-13" width="1386" height="576">
+<rect x="-13" y="-13" width="1386" height="576" fill="white"></rect>
 
-  <rect x="200" y="186" width="1200" height="270" rx="24" fill="#FFFFFF" stroke="#0090C1" stroke-width="3" filter="url(#shadow)"/>
-  <text x="232" y="226" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">CONTEXT WINDOW</text>
-  <text x="1368" y="226" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">limited space</text>
-
-  <rect x="232" y="250" width="266" height="170" rx="14" fill="#E6F5FA"/>
-  <text x="258" y="292" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="1">RULES</text>
-  <text x="258" y="330" font-family="Lato, Arial, sans-serif" font-size="23" font-weight="700" fill="#2B3A42">AGENTS.md</text>
-  <text x="258" y="360" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">the protocol</text>
-  <text x="258" y="386" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">and preferences</text>
-
-  <rect x="524" y="250" width="266" height="170" rx="14" fill="#E6F5FA"/>
-  <text x="550" y="292" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="1">STATE</text>
-  <text x="550" y="330" font-family="Lato, Arial, sans-serif" font-size="23" font-weight="700" fill="#2B3A42">ai/state/</text>
-  <text x="550" y="360" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">where we are</text>
-  <text x="550" y="386" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">and what is next</text>
-
-  <rect x="816" y="250" width="266" height="170" rx="14" fill="#E6F5FA"/>
-  <text x="842" y="292" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="1">WORK</text>
-  <text x="842" y="330" font-family="Lato, Arial, sans-serif" font-size="23" font-weight="700" fill="#2B3A42">issues, plans</text>
-  <text x="842" y="360" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">the ticket</text>
-  <text x="842" y="386" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">the approved plan</text>
-
-  <rect x="1108" y="250" width="266" height="170" rx="14" fill="#E6F5FA"/>
-  <text x="1134" y="292" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="1">CODE</text>
-  <text x="1134" y="330" font-family="Lato, Arial, sans-serif" font-size="23" font-weight="700" fill="#2B3A42">src/</text>
-  <text x="1134" y="360" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">the files in view</text>
-  <text x="1134" y="386" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">the tests</text>
-
-  <rect x="60" y="500" width="700" height="270" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="500" width="8" height="270" rx="4" fill="#9BAAB2"/>
-  <text x="96" y="548" font-family="Lato, Arial, sans-serif" font-size="27" font-weight="700" fill="#2B3A42">Web chat</text>
-  <text x="96" y="580" font-family="Lato, Arial, sans-serif" font-size="19" fill="#007AA3" font-weight="700">You paste it.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <text x="96" y="626">Only the current prompt.</text>
-    <text x="96" y="658">No project files.</text>
-    <text x="96" y="690">No memory after the tab closes.</text>
-  </g>
-  <text x="96" y="734" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">Start over next time.</text>
-
-  <rect x="840" y="500" width="700" height="270" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="840" y="500" width="8" height="270" rx="4" fill="#0090C1"/>
-  <text x="876" y="548" font-family="Lato, Arial, sans-serif" font-size="27" font-weight="700" fill="#2B3A42">Local assistant</text>
-  <text x="876" y="580" font-family="Lato, Arial, sans-serif" font-size="19" fill="#007AA3" font-weight="700">It reads it.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <text x="876" y="626">Your rules, state, work, and code.</text>
-    <text x="876" y="658">Memory kept on disk in ai/.</text>
-    <text x="876" y="690">Load the right context, not all of it.</text>
-  </g>
-  <text x="876" y="734" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">Pick up where the last session stopped.</text>
-
-  <rect x="60" y="788" width="1480" height="78" rx="16" fill="#E6F5FA"/>
-  <text x="92" y="822" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3" style="font-size:24px">Context is not free: it costs tokens, latency, and attention.</text>
-  <text x="92" y="852" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962" style="font-size:24px">A bigger window is not a better memory.</text>
-</svg>
+</mask></svg></svg>

@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 420
+    height: 460
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 408
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 408
+    height: 362
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+row: "" {
+  grid-columns: 3
+  horizontal-gap: 32
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  p: {
+    class: card
+    h: "PROMPT TAX" {class: hdr}
+    b: "Repeat stack & rules\nEvery session" {class: body}
+  }
+  c: {
+    class: card
+    h: "CONTEXT LOSS" {class: hdr}
+    b: "Next steps stay\nin chat only\nGone with the tab" {class: body}
+  }
+  s: {
+    class: card
+    h: "SCATTERED STATE" {class: hdr}
+    b: "Two tools, two truths\nNo shared trail" {class: body}
+  }
+}
+takeaway: "Fix: put state on disk, not in chat." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

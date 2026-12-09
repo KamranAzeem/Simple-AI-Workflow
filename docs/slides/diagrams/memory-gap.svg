@@ -1,92 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="26"] { font-size: 34px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="22"] { font-size: 30px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">The memory gap leaks in three places</title>
-  <desc id="desc">Three cards: the prompt tax, context loss, and scattered state.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1410 673"><svg class="d2-2987124317 d2-svg" width="1410" height="673" viewBox="-11 -11 1410 673"><rect x="-11" y="-11" width="1410" height="673" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-2987124317 .text-bold {
+	font-family: "d2-2987124317-font-bold";
+}
+@font-face {
+	font-family: d2-2987124317-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">The memory gap leaks in three places</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">The model is fine. The shape around it is missing.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-2987124317 .fill-N7{fill:#FFFFFF;}
+		.d2-2987124317 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cm93"><g class="shape" ><rect x="0" y="0" width="1388" height="580" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="694" y="640" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Fix: put state on disk, not in chat.</text></g><g class="cm93LnA= card"><g class="shape" ><rect x="32" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93LmM= card"><g class="shape" ><rect x="484" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93LnM= card"><g class="shape" ><rect x="936" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93LnAuaA== hdr"><g class="shape" ><rect x="38" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="242" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">PROMPT TAX</text></g><g class="cm93LnAuYg== body"><g class="shape" ><rect x="38" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="242" y="327.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="242" dy="0">Repeat stack &amp; rules</tspan><tspan x="242" dy="45.5">Every session</tspan></text></g><g class="cm93LmMuaA== hdr"><g class="shape" ><rect x="490" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="694" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">CONTEXT LOSS</text></g><g class="cm93LmMuYg== body"><g class="shape" ><rect x="490" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="694" y="307.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="694" dy="0">Next steps stay</tspan><tspan x="694" dy="43.666667">in chat only</tspan><tspan x="694" dy="43.666667">Gone with the tab</tspan></text></g><g class="cm93LnMuaA== hdr"><g class="shape" ><rect x="942" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1146" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">SCATTERED STATE</text></g><g class="cm93LnMuYg== body"><g class="shape" ><rect x="942" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1146" y="327.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1146" dy="0">Two tools, two truths</tspan><tspan x="1146" dy="45.5">No shared trail</tspan></text></g><mask id="d2-2987124317" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1410" height="673">
+<rect x="-11" y="-11" width="1410" height="673" fill="white"></rect>
 
-  <rect x="60" y="210" width="480" height="500" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="96" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">PROMPT TAX</text>
-  <rect x="120" y="300" width="300" height="120" rx="14" fill="#E6F5FA" stroke="#0090C1"/>
-  <g fill="#0090C1" opacity="0.55">
-    <rect x="144" y="326" width="220" height="8" rx="4"/>
-    <rect x="144" y="348" width="190" height="8" rx="4"/>
-    <rect x="144" y="370" width="240" height="8" rx="4"/>
-  </g>
-  <circle cx="400" cy="390" r="22" fill="#FFFFFF" stroke="#0090C1" stroke-width="2"/>
-  <path d="M 400 376 L 400 390 L 410 398" fill="none" stroke="#0090C1" stroke-width="2.5" stroke-linecap="round"/>
-  <g font-family="Lato, Arial, sans-serif" fill="#505962">
-    <text x="96" y="478" font-size="21">You re-explain the stack,</text>
-    <text x="96" y="508" font-size="21">the rules, and the goal.</text>
-    <text x="96" y="556" font-size="19">Every time.</text>
-  </g>
-  <text x="96" y="646" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">The same briefing, again.</text>
-
-  <rect x="560" y="210" width="480" height="500" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="560" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="596" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">CONTEXT LOSS</text>
-  <rect x="650" y="300" width="300" height="130" rx="10" fill="#FFFFFF" stroke="#0090C1" stroke-width="2"/>
-  <line x1="650" y1="330" x2="950" y2="330" stroke="#0090C1" stroke-width="2"/>
-  <g fill="#DCE8EC">
-    <rect x="676" y="352" width="200" height="8" rx="4"/>
-    <rect x="676" y="374" width="240" height="8" rx="4"/>
-    <rect x="676" y="396" width="150" height="8" rx="4"/>
-  </g>
-  <line x1="900" y1="300" x2="980" y2="270" stroke="#9BAAB2" stroke-width="2.5" stroke-dasharray="8 6"/>
-  <g font-family="Lato, Arial, sans-serif" fill="#505962">
-    <text x="596" y="488" font-size="21">The next steps live in</text>
-    <text x="596" y="518" font-size="21">the chat, not on disk.</text>
-    <text x="596" y="566" font-size="19">Close the tab.</text>
-  </g>
-  <text x="596" y="646" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">Gone with the session.</text>
-
-  <rect x="1060" y="210" width="480" height="500" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="1060" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="1096" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">SCATTERED STATE</text>
-  <g>
-    <rect x="1170" y="320" width="200" height="100" rx="10" fill="#FFFFFF" stroke="#9BAAB2" stroke-width="2"/>
-    <rect x="1200" y="300" width="200" height="100" rx="10" fill="#F7FAFB" stroke="#9BAAB2" stroke-width="2"/>
-    <rect x="1230" y="340" width="200" height="100" rx="10" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  </g>
-  <g fill="#0090C1" opacity="0.55">
-    <rect x="1254" y="368" width="130" height="8" rx="4"/>
-    <rect x="1254" y="390" width="100" height="8" rx="4"/>
-    <rect x="1254" y="412" width="150" height="8" rx="4"/>
-  </g>
-  <g font-family="Lato, Arial, sans-serif" fill="#505962">
-    <text x="1096" y="488" font-size="21">Each assistant keeps</text>
-    <text x="1096" y="518" font-size="21">its own logs.</text>
-    <text x="1096" y="566" font-size="19">Two tools, two truths.</text>
-  </g>
-  <text x="1096" y="646" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">Whose context is current?</text>
-
-  <rect x="60" y="760" width="1480" height="86" rx="18" fill="#E6F5FA"/>
-  <text x="92" y="796" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#007AA3">Same prompt tomorrow. A different process. A different answer.</text>
-  <text x="92" y="824" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">The fix is not a better prompt. It is a place for the state to live.</text>
-</svg>
+</mask></svg></svg>

@@ -1,88 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="26"] { font-size: 34px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="22"] { font-size: 30px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Outside any repository, beside the work</title>
-  <desc id="desc">A single project whose root is a Git repository, and a solution root whose repositories are below it. In both, ai is out of band.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1352 683"><svg class="d2-256279344 d2-svg" width="1352" height="683" viewBox="-11 -11 1352 683"><rect x="-11" y="-11" width="1352" height="683" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-256279344 .text-bold {
+	font-family: "d2-256279344-font-bold";
+}
+@font-face {
+	font-family: d2-256279344-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Outside any repository, beside the work</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">ai/ is the assistant's memory. It is not application code.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-256279344 .fill-N7{fill:#FFFFFF;}
+		.d2-256279344 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Y2FzZXM="><g class="shape" ><rect x="0" y="0" width="1330" height="590" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="665" y="650" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">ai/ sits beside code, out of product git history.</text></g><g class="Y2FzZXMuc2luZ2xl card"><g class="shape" ><rect x="50" y="60" width="590" height="470" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y2FzZXMuc29sdXRpb24= card"><g class="shape" ><rect x="690" y="60" width="590" height="470" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y2FzZXMuc2luZ2xlLmg= hdr"><g class="shape" ><rect x="56" y="66" width="578" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="345" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">SINGLE PROJECT (.git/)</text></g><g class="Y2FzZXMuc2luZ2xlLmI= body"><g class="shape" ><rect x="56" y="154" width="578" height="370" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="345" y="313.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="345" dy="0">my-webapp/</tspan><tspan x="345" dy="43.666667">  src/, design-docs/</tspan><tspan x="345" dy="43.666667">  ai/ (git-ignored)</tspan></text></g><g class="Y2FzZXMuc29sdXRpb24uaA== hdr"><g class="shape" ><rect x="696" y="66" width="578" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="985" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">SOLUTION ROOT (no .git)</text></g><g class="Y2FzZXMuc29sdXRpb24uYg== body"><g class="shape" ><rect x="696" y="154" width="578" height="370" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="985" y="313.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="985" dy="0">solution/</tspan><tspan x="985" dy="43.666667">  ai/ (out of band)</tspan><tspan x="985" dy="43.666667">  web-api/, infra/, web/</tspan></text></g><mask id="d2-256279344" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1352" height="683">
+<rect x="-11" y="-11" width="1352" height="683" fill="white"></rect>
 
-  <rect x="50" y="180" width="880" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="86" y="222" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">TWO CASES, ONE RULE</text>
-
-  <rect x="80" y="248" width="820" height="240" rx="16" fill="#FBFCFC" stroke="#DCE8EC"/>
-  <text x="104" y="282" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">SINGLE PROJECT</text>
-  <text x="104" y="310" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">The root is a Git repository.</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#505962">
-    <text x="104" y="350">my-webapp/</text>
-    <text x="104" y="380">├── src/</text>
-    <text x="104" y="410">├── design-docs/</text>
-    <text x="104" y="440">└── ai/</text>
-  </g>
-  <text x="470" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#6B7A82">.git/</text>
-  <text x="470" y="440" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">git-ignored</text>
-  <text x="104" y="472" font-family="Lato, Arial, sans-serif" font-size="16" fill="#6B7A82">The AI layer is ignored, like .git.</text>
-
-  <rect x="80" y="512" width="820" height="236" rx="16" fill="#FBFCFC" stroke="#DCE8EC"/>
-  <text x="104" y="546" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">SOLUTION ROOT</text>
-  <text x="104" y="574" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">The root is not a Git repository.</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#505962">
-    <text x="104" y="614">solution/</text>
-    <text x="104" y="644">├── ai/</text>
-    <text x="104" y="674">├── web-api/</text>
-    <text x="104" y="704">├── infrastructure/</text>
-    <text x="104" y="734">└── static-website/</text>
-  </g>
-  <text x="470" y="614" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">no .git here</text>
-  <text x="470" y="644" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">out of band</text>
-  <text x="470" y="674" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">.git + code</text>
-  <text x="470" y="704" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">.git + code</text>
-  <text x="470" y="734" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">.git + code</text>
-
-  <rect x="970" y="180" width="570" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="1002" y="230" font-family="Lato, Arial, sans-serif" font-size="26" font-weight="700" fill="#2B3A42">Why out of band</text>
-
-  <circle cx="1016" cy="284" r="7" fill="#0090C1"/>
-  <text x="1040" y="291" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">No AI clutter in the product tree.</text>
-  <circle cx="1016" cy="340" r="7" fill="#0090C1"/>
-  <text x="1040" y="347" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">No AI noise in the product history.</text>
-  <circle cx="1016" cy="396" r="7" fill="#0090C1"/>
-  <text x="1040" y="403" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">Local and personal by default.</text>
-  <circle cx="1016" cy="452" r="7" fill="#0090C1"/>
-  <text x="1040" y="459" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">Works without a Git repository.</text>
-  <circle cx="1016" cy="508" r="7" fill="#0090C1"/>
-  <text x="1040" y="515" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">Backed up with "backup ai".</text>
-
-  <rect x="1000" y="560" width="510" height="150" rx="16" fill="#F2F6F7" stroke="#DCE8EC"/>
-  <text x="1024" y="596" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="700" fill="#2B3A42">Not a vault.</text>
-  <text x="1024" y="626" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Keep long-lived secrets elsewhere.</text>
-  <text x="1024" y="654" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">ai/ is local memory, not a password store.</text>
-  <text x="1024" y="682" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Back it up with "backup ai".</text>
-
-  <rect x="60" y="800" width="1480" height="60" rx="16" fill="#E6F5FA"/>
-  <text x="92" y="827" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#007AA3">The project root is not always a Git repository. ai/ stays out of band either way.</text>
-  <text x="92" y="850" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Bootstrap makes ai/** git-ignored when the root is a repo. The code is the product.</text>
-</svg>
+</mask></svg></svg>

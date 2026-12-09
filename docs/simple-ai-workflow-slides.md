@@ -164,7 +164,15 @@ The model is not the workflow. These are the pieces around it.
 
 ![The context window](slides/diagrams/context-window.svg)
 
-<!-- Speaker notes: The context window is the assistant's whole world. A web chat knows only what you paste. The context window is bounded. Everything competes for it: rules, state, the ticket, the plan, the code, and the tests. A web chat knows only what you paste, and it forgets when the tab closes. A local assistant can read the project, but you still must tell it what matters. Context is not free. It costs tokens, latency, and attention. Load the right context, not all of it. Talk to the assistant as a peer, in plain language, not as a command line. -->
+<!-- Speaker notes: The context window is bounded. Everything competes for it: rules, state, the ticket, the plan, the code, and the tests. Context costs tokens, latency, and attention. -->
+
+---
+
+## Web chat forgets; a local assistant reads disk
+
+![Web chat vs local assistant](slides/diagrams/web-vs-local.svg)
+
+<!-- Speaker notes: A web chat knows only what you paste and forgets when the tab closes. A local assistant reads your rules, state, work, and code from ai/ so it picks up where the last session stopped. -->
 
 ---
 
@@ -188,7 +196,19 @@ The model is not the workflow. These are the pieces around it.
 
 ![Out-of-band memory](slides/diagrams/out-of-band.svg)
 
-<!-- Speaker notes: `ai/` is out of band, local, git-ignored when the root is a repository, and not application code. Bootstrap adds ai/**, ai-customization.md, and AGENTS.md to .gitignore when the project root is a Git repository. But the root is not always a repository. In the Architect layout, the customer root has no .git. web-api, infrastructure, and static-website each have their own. ai/ sits above them, out of band. It is local and personal. The product tree stays clean, and the product history keeps no AI noise. It is not a vault. Back it up with "backup ai". I corrected the out-of-band idea for the Architect case. -->
+<!-- Speaker notes: `ai/` sits outside product git history in both single-repo and multi-repo solution layouts. -->
+
+---
+
+## Why ai/ stays out of band, and not a vault
+
+- **Clean product tree:** no AI files inside app directories.
+- **Clean git history:** no AI churn in product commits.
+- **Local by default:** works with or without a Git repository.
+- **Not a password vault:** keep long-lived secrets elsewhere.
+- **Easy backup:** back up `ai/` with `"backup ai"`.
+
+<!-- Speaker notes: Bootstrap adds ai/**, ai-customization.md, and AGENTS.md to .gitignore when the project root is a Git repository. Back up ai/ with "backup ai". -->
 
 ---
 

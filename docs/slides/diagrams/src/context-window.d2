@@ -1,0 +1,55 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  slot: {
+    width: 310
+    height: 360
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#E6F5FA"; border-radius: 14}
+  }
+  hdr: {
+    width: 298
+    height: 84
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 298
+    height: 264
+    style: {fill: "#E6F5FA"; stroke: "#E6F5FA"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+stage: "CONTEXT WINDOW (bounded)" {
+  grid-columns: 4
+  horizontal-gap: 24
+  style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 16; font-size: 40; bold: true; font-color: "#007AA3"}
+  s1: {
+    class: slot
+    h: "RULES" {class: hdr}
+    b: "AGENTS.md\npreferences" {class: body}
+  }
+  s2: {
+    class: slot
+    h: "STATE" {class: hdr}
+    b: "ai/state/\nnow & next" {class: body}
+  }
+  s3: {
+    class: slot
+    h: "WORK" {class: hdr}
+    b: "issues\nplans" {class: body}
+  }
+  s4: {
+    class: slot
+    h: "CODE" {class: hdr}
+    b: "src/\ntests" {class: body}
+  }
+}
+takeaway: "Context costs tokens, latency, and attention." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

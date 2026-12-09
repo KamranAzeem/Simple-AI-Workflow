@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 420
+    height: 460
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 408
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 408
+    height: 362
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+row: "" {
+  grid-columns: 3
+  horizontal-gap: 32
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  m: {
+    class: card
+    h: "MEMORY" {class: hdr}
+    b: "Context + ai/ files\nForgets without disk" {class: body}
+  }
+  r: {
+    class: card
+    h: "BRAIN: MODEL" {class: hdr}
+    b: "LLM reasons over\nwhat it is given\nSwappable piece" {class: body}
+  }
+  t: {
+    class: card
+    h: "TOOLS" {class: hdr}
+    b: "Your machine\nFiles, grep,\ngit, and tests" {class: body}
+  }
+}
+takeaway: "Model is rented. Memory and tools are yours." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

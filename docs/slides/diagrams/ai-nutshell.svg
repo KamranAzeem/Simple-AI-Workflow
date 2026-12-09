@@ -1,109 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Three parts of an AI assistant</title>
-  <desc id="desc">The model as the brain, the context and saved files as the memory, and the operating system tools as the hands.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1410 673"><svg class="d2-3168094069 d2-svg" width="1410" height="673" viewBox="-11 -11 1410 673"><rect x="-11" y="-11" width="1410" height="673" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3168094069 .text-bold {
+	font-family: "d2-3168094069-font-bold";
+}
+@font-face {
+	font-family: d2-3168094069-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Three parts, one assistant</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">The model thinks. The context holds. The tools act.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-3168094069 .fill-N7{fill:#FFFFFF;}
+		.d2-3168094069 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cm93"><g class="shape" ><rect x="0" y="0" width="1388" height="580" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="694" y="640" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Model is rented. Memory and tools are yours.</text></g><g class="cm93Lm0= card"><g class="shape" ><rect x="32" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93LnI= card"><g class="shape" ><rect x="484" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93LnQ= card"><g class="shape" ><rect x="936" y="60" width="420" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm93Lm0uaA== hdr"><g class="shape" ><rect x="38" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="242" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">MEMORY</text></g><g class="cm93Lm0uYg== body"><g class="shape" ><rect x="38" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="242" y="327.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="242" dy="0">Context + ai/ files</tspan><tspan x="242" dy="45.5">Forgets without disk</tspan></text></g><g class="cm93LnIuaA== hdr"><g class="shape" ><rect x="490" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="694" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">BRAIN: MODEL</text></g><g class="cm93LnIuYg== body"><g class="shape" ><rect x="490" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="694" y="307.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="694" dy="0">LLM reasons over</tspan><tspan x="694" dy="43.666667">what it is given</tspan><tspan x="694" dy="43.666667">Swappable piece</tspan></text></g><g class="cm93LnQuaA== hdr"><g class="shape" ><rect x="942" y="66" width="408" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1146" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">TOOLS</text></g><g class="cm93LnQuYg== body"><g class="shape" ><rect x="942" y="152" width="408" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1146" y="307.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1146" dy="0">Your machine</tspan><tspan x="1146" dy="43.666667">Files, grep,</tspan><tspan x="1146" dy="43.666667">git, and tests</tspan></text></g><mask id="d2-3168094069" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1410" height="673">
+<rect x="-11" y="-11" width="1410" height="673" fill="white"></rect>
 
-<g transform="translate(500 0)">
-  <rect x="60" y="210" width="480" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="96" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">BRAIN</text>
-  <text x="96" y="304" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">The model</text>
-  <circle cx="300" cy="410" r="66" fill="#E6F5FA" stroke="#0090C1" stroke-width="3"/>
-  <g stroke="#0090C1" stroke-width="2" opacity="0.65">
-    <line x1="270" y1="390" x2="300" y2="370"/>
-    <line x1="300" y1="370" x2="330" y2="390"/>
-    <line x1="270" y1="390" x2="300" y2="410"/>
-    <line x1="300" y1="410" x2="330" y2="390"/>
-    <line x1="300" y1="410" x2="300" y2="450"/>
-    <line x1="300" y1="450" x2="330" y2="430"/>
-    <line x1="300" y1="450" x2="270" y2="430"/>
-  </g>
-  <g fill="#0090C1">
-    <circle cx="270" cy="390" r="6"/><circle cx="300" cy="370" r="6"/><circle cx="330" cy="390" r="6"/>
-    <circle cx="300" cy="410" r="7"/><circle cx="300" cy="450" r="6"/><circle cx="270" cy="430" r="5"/><circle cx="330" cy="430" r="5"/>
-  </g>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <text x="96" y="530">The LLM reasons over</text>
-    <text x="96" y="558">what it is given.</text>
-    <text x="96" y="596">Rented. Swappable.</text>
-    <text x="96" y="624">One model among many.</text>
-  </g>
-  <text x="96" y="686" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700" fill="#007AA3">Not the workflow.</text>
-</g>
-
-<g transform="translate(-500 0)">
-  <rect x="560" y="210" width="480" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="560" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="596" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">MEMORY</text>
-  <text x="596" y="304" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">The context</text>
-  <rect x="700" y="350" width="200" height="120" rx="10" fill="#FFFFFF" stroke="#0090C1" stroke-width="3"/>
-  <line x1="700" y1="378" x2="900" y2="378" stroke="#0090C1" stroke-width="3"/>
-  <circle cx="716" cy="364" r="4" fill="#0090C1"/><circle cx="732" cy="364" r="4" fill="#0090C1"/><circle cx="748" cy="364" r="4" fill="#0090C1"/>
-  <g fill="#DCE8EC">
-    <rect x="722" y="396" width="120" height="8" rx="4"/>
-    <rect x="722" y="414" width="150" height="8" rx="4"/>
-    <rect x="722" y="432" width="92" height="8" rx="4"/>
-  </g>
-  <rect x="735" y="476" width="180" height="40" rx="10" fill="#E6F5FA" stroke="#0090C1"/>
-  <text x="825" y="503" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#007AA3">ai/ on disk</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <text x="596" y="550">Short-term: the prompt</text>
-    <text x="596" y="578">and the files in view.</text>
-    <text x="596" y="616">Long-term: the state</text>
-    <text x="596" y="644">saved in ai/.</text>
-  </g>
-  <text x="596" y="686" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700" fill="#007AA3">Forgets without it.</text>
-</g>
-
-  <rect x="1060" y="210" width="480" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="1060" y="210" width="480" height="8" rx="4" fill="#0090C1"/>
-  <text x="1096" y="262" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">TOOLS</text>
-  <text x="1096" y="304" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">Your machine</text>
-  <rect x="1180" y="350" width="240" height="140" rx="12" fill="#22313A"/>
-  <text x="1200" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#7FD4EC">$</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#D9F1FA">
-    <text x="1218" y="386">read src/</text>
-    <text x="1200" y="414">$ grep -r TODO</text>
-    <text x="1200" y="442">$ git status</text>
-    <text x="1200" y="470">$ run tests</text>
-  </g>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <text x="1096" y="550">Files, search, shell,</text>
-    <text x="1096" y="578">git, and the network.</text>
-    <text x="1096" y="616">It can only act</text>
-    <text x="1096" y="644">through your tools.</text>
-  </g>
-  <text x="1096" y="686" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700" fill="#007AA3">Permission is yours.</text>
-
-  <rect x="60" y="770" width="1480" height="76" rx="18" fill="#E6F5FA"/>
-  <text x="92" y="803" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#007AA3">The model is rented. The memory and the tools are yours.</text>
-  <text x="92" y="829" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Same assistant. Better memory. Better work.</text>
-</svg>
+</mask></svg></svg>
