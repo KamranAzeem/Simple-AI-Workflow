@@ -125,3 +125,4 @@
 [2026-12-10] Implemented Batch 2 D2 diagrams (`project-brain`, `is-isnot`, `ai-ladder`, `root-files`, `architect-peer`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 21`), `41/41` suite, and `review-04` APPROVED, and closed ticket. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 3 D2 diagrams (`architect-solution`, `daily-loop`, `three-roots`, `two-scopes`, `compliance`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 15`), `41/41` suite, and `review-06` APPROVED; closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped Batch 3 diagrams and `(with grilling / brainstorming)` updates (docs-only, no release); verified `93/0` slides (`legacy-exempt 15`) and `8/8` validator. Diary: 2026-12-10.
+[2026-12-10] Implemented Batch 4 D2 diagrams (`knowledge-skills`, `skills-layers`, `quality-loop`, `six-jobs`, `straight-vs-zigzag`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 7`), `41/41` suite, and `review-08` APPROVED; closed ticket. Diary: 2026-12-10.

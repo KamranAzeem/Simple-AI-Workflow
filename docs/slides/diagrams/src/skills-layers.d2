@@ -1,0 +1,35 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  rules: {
+    width: 1180
+    height: 150
+    style: {fill: "#0090C1"; stroke: "#0090C1"; stroke-width: 5; border-radius: 16; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  mem: {
+    width: 1180
+    height: 150
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 5; border-radius: 16; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+  skills: {
+    width: 1180
+    height: 150
+    style: {fill: "#FFFFFF"; stroke: "#0090C1"; stroke-width: 5; stroke-dash: 6; border-radius: 16; font-color: "#2B3A42"; font-size: 40; bold: true}
+  }
+}
+stack: "" {
+  grid-columns: 1
+  vertical-gap: 24
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  l1: "1. Policies & procedures\nAlways-on rules & workflows" {class: rules}
+  l2: "2. Knowledge\nDurable project & user memory" {class: mem}
+  l3: "3. Skills (on demand)\nNarrow task packages; one task only" {class: skills}
+}
+takeaway: "Use skills inside the workflow, never instead of it." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

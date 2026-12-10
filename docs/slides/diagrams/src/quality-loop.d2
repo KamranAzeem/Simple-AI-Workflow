@@ -1,0 +1,40 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  step: {
+    width: 420
+    height: 175
+    style: {fill: "#FFFFFF"; stroke: "#0090C1"; stroke-width: 5; border-radius: 14; font-color: "#2B3A42"; font-size: 38; bold: true}
+  }
+  shipStep: {
+    width: 420
+    height: 175
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 6; border-radius: 14; font-color: "#007AA3"; font-size: 38; bold: true}
+  }
+}
+loop: "" {
+  grid-columns: 3
+  horizontal-gap: 44
+  vertical-gap: 80
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  n1: "1. Acceptance criteria\nHow done is proven" {class: step}
+  n6: "6. Design docs\nIntent & ADRs" {class: step}
+  n2: "2. Test first\nTDD: fail, then pass" {class: step}
+  n5: "5. Ship\nMerge with evidence" {class: shipStep}
+  n3: "3. Implement\nSmall, checkpointed" {class: step}
+  n4: "4. Peer review\nFull file set, verdict" {class: step}
+  n1 -> n2: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  n2 -> n3: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  n3 -> n4: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  n4 -> n5: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  n5 -> n6: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  n6 -> n1: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Tests prove behavior; review proves change; design docs prove intent." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 38; bold: true; font-color: "#007AA3"}
+}

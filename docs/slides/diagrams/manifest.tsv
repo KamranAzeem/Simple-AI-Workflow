@@ -16,15 +16,15 @@ compliance|source|compliance.d2|
 daily-loop|source|daily-loop.d2|
 three-roots|source|three-roots.d2|
 two-scopes|source|two-scopes.d2|
-six-jobs|legacy||hand-authored; text-term update; conversion deferred
-knowledge-skills|legacy||hand-authored; text-term update; conversion deferred
+six-jobs|source|six-jobs.d2|
+knowledge-skills|source|knowledge-skills.d2|
 before-after|legacy||pre-pipeline hand-authored; conversion pending
 first-loop|legacy||pre-pipeline hand-authored; conversion pending
 git-safety|legacy||pre-pipeline hand-authored; conversion pending
 moe-routing|legacy||pre-pipeline hand-authored; conversion pending
-quality-loop|legacy||pre-pipeline hand-authored; conversion pending
+quality-loop|source|quality-loop.d2|
 road-trip|legacy||pre-pipeline hand-authored; conversion pending
-skills-layers|legacy||pre-pipeline hand-authored; conversion pending
-straight-vs-zigzag|legacy||pre-pipeline hand-authored; conversion pending
+skills-layers|source|skills-layers.d2|
+straight-vs-zigzag|source|straight-vs-zigzag.d2|
 team-gate|legacy||pre-pipeline hand-authored; conversion pending
 team-publish|legacy||pre-pipeline hand-authored; conversion pending

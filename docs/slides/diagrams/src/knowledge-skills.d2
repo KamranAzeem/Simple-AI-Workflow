@@ -1,0 +1,63 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 430
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  optCard: {
+    width: 430
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 5; stroke-dash: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 418
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  optHdr: {
+    width: 418
+    height: 86
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 418
+    height: 372
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+}
+roots: "" {
+  grid-columns: 3
+  horizontal-gap: 30
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  p: {
+    class: card
+    h: "PROJECT" {class: hdr}
+    b: "ai/knowledge/\nai/skills/" {class: body}
+  }
+  u: {
+    class: card
+    h: "USER & WORKFLOW" {class: hdr}
+    b: "~/.ai/knowledge/\n~/.ai/skills/\n(clone)/ai/skills/" {class: body}
+  }
+  t: {
+    class: optCard
+    h: "TEAM (OPTIONAL)" {class: optHdr}
+    b: "team/knowledge/\nteam/skills/" {class: body}
+  }
+}
+takeaway: "Precedence: project -> team -> user -> workflow. Indexed at boot; read on demand." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 38; bold: true; font-color: "#007AA3"}
+}
