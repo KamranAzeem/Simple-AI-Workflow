@@ -16,11 +16,11 @@ User requirements (captured from `ai/notes/notes.md`):
 
 - Left image: "I am Winston Wolf. I solve problems." (`https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif`)
 - Right image: "Do as I say, when I say it." (`https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif`)
-- No heading, no title, and no body text on the slide — only the two images and the bottom YouTube video link (`https://youtu.be/ZN12-hJI7ws?si=Uu4nMLCXy_3iG9yM`).
+- No heading, no title, and no body text on the slide — only the two images (loaded directly from their Giphy URLs) and a bottom Markdown YouTube link (`https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s`).
 
-Planning notes to address during grilling/planning:
-
-- Confirm whether external GIF URLs or cached local assets under `docs/slides/assets/` (plus copyright/licensing check) are preferred, and verify how `support-files/audit-slides.sh` and `tests/test-docs-audit.sh` handle a headingless two-image slide.
+---
+2026-12-10
+Confirmed decisions: use `https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s` as a Markdown link (avoiding raw `<iframe>` for `MD033` lint and offline stability; `watch` opens directly in the browser, noting `end=54` is not enforced by `watch`), load both Pulp Fiction GIFs directly from their Giphy URLs, add a content-shape `.two-image-slide` layout in `support-files/slides-html.template.html`, and deliver as a docs-only squash merge (no release). Planned at `ai/plans/winston-wolf-intro-slide.md` (branch to open on implementation: `docs/winston-wolf-intro-slide`).
 
 Acceptance criteria (to refine during planning):
 

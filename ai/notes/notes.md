@@ -5,5 +5,3 @@
 * When you process ideas/notes in this file, and have filed them successfully as issue , then remove those from this file. 
 
 ---
-
-
