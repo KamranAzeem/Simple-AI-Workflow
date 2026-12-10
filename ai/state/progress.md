@@ -130,3 +130,4 @@
 [2026-12-10] Implemented Batch 5 D2 diagrams (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 2`), `41/41` suite, and `review-10` APPROVED; closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped Batch 5 slide diagrams (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`) docs-only; verified `93/0` slides (`legacy-exempt 2`), `8/8` validator, and `test-docs-audit.sh`. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 6 D2 diagrams (`road-trip`, `first-loop`), removed legacy gate exemption, prepared `v7.21.1`, passed `41/41` suite, `8/8` validator, and `review-12` APPROVED; closed Batch 6 and epic. Diary: 2026-12-10.
+[2026-12-10] Shipped v7.21.1 on trunk, published the GitHub Release, and verified post-merge audit (93/0, 0 legacy), policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
