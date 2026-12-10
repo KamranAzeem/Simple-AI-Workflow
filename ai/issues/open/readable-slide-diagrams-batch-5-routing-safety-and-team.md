@@ -29,3 +29,6 @@ Description:
 - Every diagram in this ticket has manifest status source.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 5 grilling choices (all 5 diagrams on 1 slide each within `<= 300` chars; `before-after` updated with `Plan the issue (with grilling / brainstorming)` and 1 trimmed `BEFORE` line). Planned in `ai/plans/readable-slide-diagrams-batch-5-routing-safety-and-team.md`; plan review `ai/code-review-reports/2026-12-10_02-22_review-09.md` **APPROVED**.
