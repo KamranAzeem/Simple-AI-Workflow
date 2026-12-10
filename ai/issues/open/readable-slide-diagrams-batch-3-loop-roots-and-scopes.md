@@ -29,3 +29,6 @@ Description:
 - Every diagram in this ticket has manifest status source.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 3 grilling choices (`three-roots` top-level folders on 1 slide, `daily-loop` straight/right-angle flow with `Plan the issue (with grilling / brainstorming)`, condensed `architect-solution`, `two-scopes`, and `compliance`, plus `(with grilling / brainstorming)` text updates in slides and guide) and planned at `ai/plans/readable-slide-diagrams-batch-3-loop-roots-and-scopes.md`. Plan review `ai/code-review-reports/2026-12-10_01-19_review-05.md` **APPROVED**.
