@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.21.1 (2026-12-10).** Finished redrawing all 27 legacy slide diagrams in D2, kept every talking point visible on the slides, and removed the legacy exception from the slide audit and presentation policy. Read the announcement: [docs/announcements/v7.21.1.md](docs/announcements/v7.21.1.md). |
+| **v7.21.2 (2026-12-10).** Consolidated `design-docs/protocol-decisions.md` from 230 KB to 51 KB, archived superseded entries and receipts in `design-docs/protocol-decisions-archive.md`, and narrowed the maintainer ADR trigger in `ai/policies/ai-policy-meta.md`. Read the announcement: [docs/announcements/v7.21.2.md](docs/announcements/v7.21.2.md). |
 
 # Simple AI Workflow
 
@@ -172,4 +172,4 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
 
-The 28 policies and 19 procedures are the fixed background. The 70 triggers in v7.21.1 include no temporary aliases.
+The 28 policies and 19 procedures are the fixed background. The 70 triggers in v7.21.2 include no temporary aliases.

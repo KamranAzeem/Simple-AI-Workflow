@@ -24,6 +24,7 @@ ANNOUNCE6="$ROOT/docs/announcements/v7.6.0.md"
 ANNOUNCE61="$ROOT/docs/announcements/v7.6.1.md"
 ANNOUNCE62="$ROOT/docs/announcements/v7.6.2.md"
 DECISIONS="$ROOT/design-docs/protocol-decisions.md"
+ARCHIVE="$ROOT/design-docs/protocol-decisions-archive.md"
 MAP="$ROOT/ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md"
 SPEC="$ROOT/design-docs/specs/policy-loading-contract.md"
 ANNOUNCE771="$ROOT/docs/announcements/v7.7.1.md"
@@ -54,6 +55,7 @@ ANNOUNCE7190="$ROOT/docs/announcements/v7.19.0.md"
 ANNOUNCE7200="$ROOT/docs/announcements/v7.20.0.md"
 ANNOUNCE7210="$ROOT/docs/announcements/v7.21.0.md"
 ANNOUNCE7211="$ROOT/docs/announcements/v7.21.1.md"
+ANNOUNCE7212="$ROOT/docs/announcements/v7.21.2.md"
 SCOPE_KNOWLEDGE="$ROOT/ai/knowledge/scope-vocabulary-and-storage-roots.md"
 RELEASE_KNOWLEDGE="$ROOT/ai/knowledge/release-practices.md"
 
@@ -224,7 +226,10 @@ present "$ANNOUNCE7210" "https://github.com/KamranAzeem/Simple-AI-Workflow/relea
 absent "$README" "v7.21.0" "README drops the v7.21.0 release banner"
 exists "docs/announcements/v7.21.1.md"
 present "$ANNOUNCE7211" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.21.1" "v7.21.1 announcement records the release URL"
-present "$README" "docs/announcements/v7.21.1.md" "README points at the v7.21.1 release announcement"
+absent "$README" "v7.21.1" "README drops the v7.21.1 release banner"
+exists "docs/announcements/v7.21.2.md"
+present "$ANNOUNCE7212" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.21.2" "v7.21.2 announcement records the release URL"
+present "$README" "docs/announcements/v7.21.2.md" "README points at the v7.21.2 release announcement"
 absent "$GUIDE" "dry run to see the plan first" "workflow guide drops retired dry run for knowledge repair"
 present "$SCOPE_KNOWLEDGE" "ai/notes/" "scope knowledge documents ai/notes/ exemption"
 present "$SCOPE_KNOWLEDGE" "ai/pending/" "scope knowledge documents ai/pending/ exemption"
@@ -247,6 +252,19 @@ if [ -z "$adr_dups" ]; then
 else
     fail_case "ADR store has duplicate dated headings"
     printf '%s\n' "$adr_dups"
+fi
+archive_headings="$(grep -E '^## [0-9]{4}-[0-9]{2}-[0-9]{2}:' "$ARCHIVE" || true)"
+if [ -f "$ARCHIVE" ] && [ -n "$archive_headings" ]; then
+    pass "ADR archive exists and has dated entries"
+else
+    fail_case "ADR archive missing or empty"
+fi
+archive_dups="$(printf '%s\n' "$archive_headings" | sort | uniq -d)"
+if [ -z "$archive_dups" ]; then
+    pass "ADR archive has no duplicate dated headings"
+else
+    fail_case "ADR archive has duplicate dated headings"
+    printf '%s\n' "$archive_dups"
 fi
 
 present "$SPEC" "|workflow|" "spec asserts the workflow scope token"

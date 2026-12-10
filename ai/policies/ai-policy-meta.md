@@ -16,7 +16,7 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 
 - Apply this policy to `AGENTS.md`, files under `ai/`, `README.md`, and `docs/`.
 - Apply this policy to `support-files/` in the protocol repository.
-- Resolve every `support-files/` path and the `design-docs/protocol-decisions.md` path from the **Workflow AI Directory**.
+- Resolve every `support-files/` path, `design-docs/protocol-decisions.md`, and `design-docs/protocol-decisions-archive.md` from the **Workflow AI Directory**.
 - Treat those files as protocol-repository content that does not exist in a user project.
 - Do not apply this policy to domain guidance owned by another policy.
 
@@ -39,8 +39,11 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 - Run the full dev suite with `bash tests/run-all.sh` before a merge or release.
 - Present a summary and a proposed commit message.
 - Treat the approved plan and the implement request as the human approval for staging, committing, merging, pushing, opening a pull request, releasing, and the external writes the work names.
-- Apply the ADR entry rule in `design-docs/protocol-decisions.md` to every protocol or policy change.
-- Append the new decision and its `ADR-INDEX` line; the docs-audit fixture fails on a stale index.
+- Add an ADR entry in `design-docs/protocol-decisions.md` only when a change adds, modifies, or removes a protocol rule, contract, procedure behavior, or validator or script interface.
+- Exempt docs-only changes, count updates, and mechanical authoring-standard rewrites that preserve existing rules from adding an ADR entry.
+- Write each ADR entry with terse Decision, Context, and Consequences prose, omitting file lists and count tables.
+- Append each new decision heading and its matching `ADR-INDEX` line in `design-docs/protocol-decisions.md` because the docs-audit fixture fails on a stale index.
+- Move superseded or retired ADR entries from `design-docs/protocol-decisions.md` to `design-docs/protocol-decisions-archive.md` rather than deleting them silently.
 
 ## Forbidden Actions
 
@@ -192,6 +195,7 @@ This section defines how to write and edit `AGENTS.md`, policy files, and proced
 
 - `ai-policy-common.md` (`## Markdown Output`, `## Humanized Output`, `## Universal Operational Guardrails`, `## Skills`).
 - `design-docs/protocol-decisions.md`.
+- `design-docs/protocol-decisions-archive.md`.
 - `support-files/validate-protocol.sh`.
 - `support-files/validate-policy-authoring.sh`.
 
@@ -208,5 +212,6 @@ This section defines how to write and edit `AGENTS.md`, policy files, and proced
 - `support-files/validate-protocol.sh`
 - `support-files/validate-policy-authoring.sh`
 - `design-docs/protocol-decisions.md`
+- `design-docs/protocol-decisions-archive.md`
 
 <!-- AI-ASSISTANT: READ-ONLY END -->

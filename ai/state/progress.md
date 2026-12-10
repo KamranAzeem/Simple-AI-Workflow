@@ -131,3 +131,4 @@
 [2026-12-10] Shipped Batch 5 slide diagrams (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`) docs-only; verified `93/0` slides (`legacy-exempt 2`), `8/8` validator, and `test-docs-audit.sh`. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 6 D2 diagrams (`road-trip`, `first-loop`), removed legacy gate exemption, prepared `v7.21.1`, passed `41/41` suite, `8/8` validator, and `review-12` APPROVED; closed Batch 6 and epic. Diary: 2026-12-10.
 [2026-12-10] Shipped v7.21.1 on trunk, published the GitHub Release, and verified post-merge audit (93/0, 0 legacy), policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
+[2026-12-10] Audited `design-docs/`, consolidated `protocol-decisions.md` (230 KB -> 51 KB, 141 entries), archived 138 entries, narrowed `ai-policy-meta.md` ADR rule, prepared `v7.21.2` (`41/41` suite, `review-15` APPROVED), and closed ticket. Diary: 2026-12-10.

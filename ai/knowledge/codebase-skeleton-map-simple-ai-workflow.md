@@ -4,7 +4,7 @@
 
 ## Context
 
-- **Last examined**: 2026-12-08
+- **Last examined**: 2026-12-10
 - The repository is both the workflow clone and the protocol product (`AGENTS.md`, policy tree, procedure tree, distribution scripts, tests, and user docs).
 - Its own `ai/` holds state, tickets, plans, knowledge, reviews, notes, and artifacts on the same root.
 - This is a Level 0 map (`<= 15,000` bytes): directories, build/test/CI entrypoints, and key dependencies, not a signature dump.
@@ -19,7 +19,7 @@
 - `ai/procedures/`: 19 triggered procedure modules (`load-context`, `manage-issues`, `implement-plan`, `run-peer-review`, `examine-codebase`, `triage-prs`, `triage-issues`, `write-checkpoint`, etc.).
 - `ai/state/`, `ai/daily-checkpoints/`, `ai/issues/`, `ai/plans/`, `ai/knowledge/`, `ai/shared/`, `ai/skills/`: operational state, diary archive, ticket directories (`open/`, `in-progress/`, `closed/`), transient plans, JIT knowledge, coordination board/handoffs, and `kanban-board` skill.
 - `ai/code-review-reports/`, `ai/artifacts/`, `ai/notes/`, `ai/pending/`, `ai/secrets/`: local working areas excluded from boot scans.
-- `design-docs/`: `protocol-decisions.md` ADR store and `specs/` templates.
+- `design-docs/`: `protocol-decisions.md` active ADR store, `protocol-decisions-archive.md` historical archive, and `specs/` templates.
 - `docs/`: user-facing guides, presets, exercises, announcements, and slide deck (`docs/simple-ai-workflow-slides.md` and `docs/slides/`).
 - `support-files/`: sync scripts (`sync-agents-md.sh`, `sync-agents-md.ps1`), `validate-protocol.sh`, `validate-policy-authoring.sh`, backup helpers, and slide build/audit/render tools.
 - `tests/`: automated fixture suite (`tests/run-all.sh`); includes `test-issue-policy.sh`, `test-peer-review-policy.sh`, `test-codebase-examination.sh`, `test-refactoring-and-upgrading-policy.sh`, `test-docs-audit.sh`, `test-readme-shape.sh`.
