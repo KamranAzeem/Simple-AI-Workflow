@@ -1,76 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">One fixed shape, every session</title>
-  <desc id="desc">The fixed few-step loop: load context, plan, implement, review, checkpoint.</desc>
-  <defs>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1356 659"><svg class="d2-3348829317 d2-svg" width="1356" height="659" viewBox="-11 -11 1356 659"><rect x="-11" y="-11" width="1356" height="659" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3348829317 .text-bold {
+	font-family: "d2-3348829317-font-bold";
+}
+@font-face {
+	font-family: d2-3348829317-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">One fixed shape, every session</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">The order is the protocol.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-3348829317 .fill-N7{fill:#FFFFFF;}
+		.d2-3348829317 .fill-B5{fill:#EDF0FD;}
+		.d2-3348829317 .stroke-B1{stroke:#0D32B2;}
+		.d2-3348829317 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="bG9vcA=="><g class="shape" ><rect x="0" y="0" width="1334" height="566" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="666.5" y="626" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Same fixed shape every session.</text></g><g class="bG9vcC5zMQ== step"><g class="shape" ><rect x="36" y="72" width="360" height="175" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g><text x="216" y="174" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">1. Load context</text></g><g class="bG9vcC5zNQ== step"><g class="shape" ><rect x="36" y="319" width="360" height="175" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g><text x="216" y="421" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">5. Checkpoint</text></g><g class="bG9vcC5zMg== planStep"><g class="shape" ><rect x="432" y="72" width="470" height="180" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g><text x="667" y="136.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="667" dy="0">2. Plan the issue</tspan><tspan x="667" dy="43.666667">(with grilling /</tspan><tspan x="667" dy="43.666667">brainstorming)</tspan></text></g><g class="bG9vcC5zcA== spacer" style='opacity:0'><g class="shape" ><rect x="432" y="324" width="470" height="170" stroke="#0D32B2" fill="#EDF0FD" class=" stroke-B1 fill-B5" style="stroke-width:2;" /></g></g><g class="bG9vcC5zMw== step"><g class="shape" ><rect x="938" y="72" width="360" height="175" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g><text x="1118" y="174" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">3. Implement</text></g><g class="bG9vcC5zNA== step"><g class="shape" ><rect x="938" y="319" width="360" height="175" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g><text x="1118" y="421" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">4. Review</text></g><g class="bG9vcC4oczEgLSZndDsgczIpWzBd"><marker id="mk-d2-3348829317-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 401 160 L 421.5 160" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3348829317-1634445292)" mask="url(#d2-3348829317)" /></g><g class="bG9vcC4oczIgLSZndDsgczMpWzBd"><path d="M 907.5 160.5 L 928 160.5" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3348829317-1634445292)" mask="url(#d2-3348829317)" /></g><g class="bG9vcC4oczMgLSZndDsgczQpWzBd"><path d="M 1118 251.5 L 1118 309.5" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3348829317-1634445292)" mask="url(#d2-3348829317)" /></g><g class="bG9vcC4oczQgLSZndDsgczUpWzBd"><path d="M 933 406.5 L 406 406.5" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3348829317-1634445292)" mask="url(#d2-3348829317)" /></g><g class="bG9vcC4oczUgLSZndDsgczEpWzBd"><path d="M 216 314.5 L 216 256.5" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3348829317-1634445292)" mask="url(#d2-3348829317)" /></g><mask id="d2-3348829317" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1356" height="659">
+<rect x="-11" y="-11" width="1356" height="659" fill="white"></rect>
 
-  <circle cx="800" cy="470" r="252" fill="none" stroke="#C9E6F1" stroke-width="3" stroke-dasharray="10 10"/>
-  <circle cx="800" cy="470" r="120" fill="#E6F5FA"/>
-  <circle cx="800" cy="470" r="104" fill="none" stroke="#0090C1" stroke-width="2" stroke-dasharray="6 6"/>
-  <text x="800" y="448" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="25" font-weight="700" fill="#2B3A42">The same shape</text>
-  <text x="800" y="478" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="19" fill="#505962">every time</text>
-  <text x="800" y="512" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" fill="#6B7A82">predictable, reproducible,</text>
-  <text x="800" y="546" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" fill="#6B7A82">auditable</text>
-
-  <g filter="url(#shadow)">
-    <rect x="660" y="170" width="280" height="86" rx="18" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <rect x="1080" y="350" width="280" height="86" rx="18" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <rect x="990" y="640" width="280" height="86" rx="18" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <rect x="330" y="640" width="280" height="86" rx="18" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <rect x="240" y="350" width="280" height="86" rx="18" fill="#FFFFFF" stroke="#DCE8EC"/>
-  </g>
-
-  <g font-family="Lato, Arial, sans-serif">
-    <circle cx="694" cy="213" r="18" fill="#0090C1"/><text x="694" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
-    <text x="726" y="221" font-size="23" font-weight="700" fill="#2B3A42">Load context</text>
-
-    <circle cx="1114" cy="393" r="18" fill="#0090C1"/><text x="1114" y="400" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
-    <text x="1146" y="401" font-size="23" font-weight="700" fill="#2B3A42">Plan the issue</text>
-
-    <circle cx="1024" cy="683" r="18" fill="#0090C1"/><text x="1024" y="690" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
-    <text x="1056" y="691" font-size="23" font-weight="700" fill="#2B3A42">Implement</text>
-
-    <circle cx="364" cy="683" r="18" fill="#0090C1"/><text x="364" y="690" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">4</text>
-    <text x="396" y="691" font-size="23" font-weight="700" fill="#2B3A42">Review</text>
-
-    <circle cx="274" cy="393" r="18" fill="#0090C1"/><text x="274" y="400" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">5</text>
-    <text x="306" y="401" font-size="23" font-weight="700" fill="#2B3A42">Checkpoint</text>
-  </g>
-
-  <path d="M 940 213 C 1030 213 1040 393 1076 393" fill="none" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M 1220 436 C 1220 540 1130 540 1130 636" fill="none" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M 990 683 L 614 683" fill="none" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M 470 640 C 470 560 380 500 380 440" fill="none" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M 380 350 C 380 270 560 213 656 213" fill="none" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <text x="80" y="840" font-family="Lato, Arial, sans-serif" font-size="19" fill="#6B7A82">The detail lives in the procedures.</text>
-</svg>
+</mask></svg></svg>

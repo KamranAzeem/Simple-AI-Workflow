@@ -1,0 +1,45 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 600
+    height: 490
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 588
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 588
+    height: 390
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+layout: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  root: {
+    class: card
+    h: "customer-joe/ (root)" {class: hdr}
+    b: "AGENTS.md\nai-customization.md\nai/ (state, knowledge, plans)\nweb-api/, infra/, static-site/" {class: body}
+  }
+  why: {
+    class: card
+    h: "WHY ONE ROOT" {class: hdr}
+    b: "One brain across repos\nOne shared customer memory\nEach repo keeps .git + code\nWorks from opened dir" {class: body}
+  }
+}
+takeaway: "Start with one project; add customer root for multi-repo work." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

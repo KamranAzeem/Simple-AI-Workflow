@@ -1,94 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Where everything lives</title>
-  <desc id="desc">The user store and the workflow clone on the left, the project root tree on the right.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1432 683"><svg class="d2-38856449 d2-svg" width="1432" height="683" viewBox="-11 -11 1432 683"><rect x="-11" y="-11" width="1432" height="683" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-38856449 .text-bold {
+	font-family: "d2-38856449-font-bold";
+}
+@font-face {
+	font-family: d2-38856449-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Where everything lives</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">The user store and the clone on the left. The project tree on the right.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-38856449 .fill-N7{fill:#FFFFFF;}
+		.d2-38856449 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cm9vdHM="><g class="shape" ><rect x="0" y="0" width="1410" height="590" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="705" y="650" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Load context reads all three.</text></g><g class="cm9vdHMudQ== card"><g class="shape" ><rect x="30" y="60" width="430" height="470" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm9vdHMudw== card"><g class="shape" ><rect x="490" y="60" width="430" height="470" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm9vdHMucA== card"><g class="shape" ><rect x="950" y="60" width="430" height="470" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm9vdHMudS5o hdr"><g class="shape" ><rect x="36" y="66" width="418" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="245" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">USER (~/.ai/)</text></g><g class="cm9vdHMudS5i body"><g class="shape" ><rect x="36" y="152" width="418" height="372" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="245" y="295" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="245" dy="0">settings/</tspan><tspan x="245" dy="40.5">knowledge/</tspan><tspan x="245" dy="40.5">skills/</tspan><tspan x="245" dy="40.5">backups/</tspan></text></g><g class="cm9vdHMudy5o hdr"><g class="shape" ><rect x="496" y="66" width="418" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="705" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">WORKFLOW CLONE</text></g><g class="cm9vdHMudy5i body"><g class="shape" ><rect x="496" y="152" width="418" height="372" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="705" y="295" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="705" dy="0">AGENTS.md</tspan><tspan x="705" dy="40.5">ai/policies/</tspan><tspan x="705" dy="40.5">ai/procedures/</tspan><tspan x="705" dy="40.5">ai/skills/, docs/</tspan></text></g><g class="cm9vdHMucC5o hdr"><g class="shape" ><rect x="956" y="66" width="418" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1165" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">PROJECT ROOT</text></g><g class="cm9vdHMucC5i body"><g class="shape" ><rect x="956" y="152" width="418" height="372" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1165" y="295" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="1165" dy="0">AGENTS.md</tspan><tspan x="1165" dy="40.5">ai-customization.md</tspan><tspan x="1165" dy="40.5">ai/, design-docs/</tspan><tspan x="1165" dy="40.5">src/</tspan></text></g><mask id="d2-38856449" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1432" height="683">
+<rect x="-11" y="-11" width="1432" height="683" fill="white"></rect>
 
-  <rect x="60" y="170" width="460" height="300" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <circle cx="102" cy="213" r="8" fill="#505962"/>
-  <text x="122" y="222" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">User</text>
-  <text x="122" y="252" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">~/.ai/ across all projects</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#505962">
-    <text x="100" y="292">~/.ai/</text>
-    <text x="100" y="318">├── settings/</text>
-    <text x="100" y="344">│   └── user-settings.md</text>
-    <text x="100" y="370">├── knowledge/</text>
-    <text x="100" y="396">├── skills/</text>
-    <text x="100" y="422">└── backups/</text>
-  </g>
-  <text x="100" y="440" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">Identity, tools, shell, and lessons.</text>
-
-  <rect x="60" y="500" width="460" height="290" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <circle cx="102" cy="543" r="8" fill="#505962"/>
-  <text x="122" y="552" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">Workflow clone</text>
-  <text x="122" y="582" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">The rulebook</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#505962">
-    <text x="100" y="620">Simple-AI-Workflow/</text>
-    <text x="100" y="643">├── AGENTS.md</text>
-    <text x="100" y="666">├── ai/</text>
-    <text x="100" y="689">│   ├── policies/</text>
-    <text x="100" y="712">│   ├── procedures/</text>
-    <text x="100" y="735">│   └── skills/</text>
-    <text x="100" y="758">├── docs/</text>
-    <text x="100" y="781">└── support-files/</text>
-  </g>
-
-  <rect x="570" y="170" width="460" height="610" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="570" y="170" width="460" height="8" rx="4" fill="#0090C1"/>
-  <circle cx="612" cy="213" r="8" fill="#0090C1"/>
-  <text x="632" y="222" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">Project root</text>
-  <text x="632" y="252" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">This project only</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#505962">
-    <text x="600" y="288">my-webapp/</text>
-    <text x="600" y="312">├── AGENTS.md</text>
-    <text x="600" y="336">├── ai-customization.md</text>
-    <text x="600" y="360" fill="#0090C1" font-weight="700">├── ai/</text>
-    <text x="600" y="384">│   ├── state/</text>
-    <text x="600" y="408">│   ├── daily-checkpoints/</text>
-    <text x="600" y="432">│   ├── issues/</text>
-    <text x="600" y="456">│   ├── plans/</text>
-    <text x="600" y="480">│   ├── knowledge/</text>
-    <text x="600" y="504">│   ├── shared/</text>
-    <text x="600" y="528">│   │   └── handoffs/</text>
-    <text x="600" y="552">│   ├── policies/</text>
-    <text x="600" y="576">│   ├── skills/</text>
-    <text x="600" y="600">│   ├── notes/</text>
-    <text x="600" y="624">│   ├── artifacts/</text>
-    <text x="600" y="648">│   ├── code-review-reports/</text>
-    <text x="600" y="672">│   ├── secrets/</text>
-    <text x="600" y="696">│   └── pending/</text>
-    <text x="600" y="720">├── design-docs/</text>
-    <text x="600" y="744">└── src/</text>
-  </g>
-
-
-  <rect x="60" y="800" width="1480" height="64" rx="18" fill="#E6F5FA"/>
-  <text x="92" y="830" font-family="Lato, Arial, sans-serif" font-size="22" font-weight="700" fill="#007AA3">Load context reads all three.</text>
-  <text x="92" y="860" font-family="Lato, Arial, sans-serif" font-size="20" fill="#505962">The project tree is the memory. The clone is the rulebook. The user store is you.</text>
-</svg>
+</mask></svg></svg>

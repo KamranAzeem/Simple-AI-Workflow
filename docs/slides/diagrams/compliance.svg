@@ -1,52 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">Compliance is a dial, not a badge</title>
-  <desc id="desc">A project lists standards in ai-customization.md. The AI applies the controls from its own knowledge and leaves evidence in plans and reviews.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1354 703"><svg class="d2-1297916585 d2-svg" width="1354" height="703" viewBox="-11 -11 1354 703"><rect x="-11" y="-11" width="1354" height="703" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-1297916585 .text-bold {
+	font-family: "d2-1297916585-font-bold";
+}
+@font-face {
+	font-family: d2-1297916585-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="50" font-weight="700" fill="#2B3A42">The project compliance dial</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="28" fill="#6B7A82">Standards in. Controls out.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-1297916585 .fill-N7{fill:#FFFFFF;}
+		.d2-1297916585 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="ZGlhbA=="><g class="shape" ><rect x="0" y="0" width="1332" height="610" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="666" y="670" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Not a certification; evidence ready.</text></g><g class="ZGlhbC5yZXE= card"><g class="shape" ><rect x="44" y="60" width="600" height="490" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="ZGlhbC5hcHA= card"><g class="shape" ><rect x="688" y="60" width="600" height="490" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="ZGlhbC5yZXEuaA== hdr"><g class="shape" ><rect x="50" y="66" width="588" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="344" y="124" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:38px">## Required Compliance</text></g><g class="ZGlhbC5yZXEuYg== body"><g class="shape" ><rect x="50" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="344" y="306" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="344" dy="0">SOC 2, ISO-27001, GDPR</tspan><tspan x="344" dy="40.5">HIPAA, PCI-DSS, CCPA</tspan><tspan x="344" dy="40.5">No files to scan</tspan><tspan x="344" dy="40.5">dora rejected (guard)</tspan></text></g><g class="ZGlhbC5hcHAuaA== hdr"><g class="shape" ><rect x="694" y="66" width="588" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="988" y="124" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:38px">What the AI applies</text></g><g class="ZGlhbC5hcHAuYg== body"><g class="shape" ><rect x="694" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="988" y="306" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="988" dy="0">Data handling &amp; retention</tspan><tspan x="988" dy="40.5">Auth &amp; access control</tspan><tspan x="988" dy="40.5">Logging &amp; encryption</tspan><tspan x="988" dy="40.5">Evidence in plans/reviews</tspan></text></g><mask id="d2-1297916585" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1354" height="703">
+<rect x="-11" y="-11" width="1354" height="703" fill="white"></rect>
 
-  <rect x="60" y="200" width="720" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="96" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#007AA3">## Required Compliance</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700">
-    <rect x="96" y="286" width="160" height="48" rx="24" fill="#E6F5FA"/><text x="176" y="317" text-anchor="middle" fill="#007AA3">SOC 2</text>
-    <rect x="276" y="286" width="190" height="48" rx="24" fill="#E6F5FA"/><text x="371" y="317" text-anchor="middle" fill="#007AA3">ISO-27001</text>
-    <rect x="486" y="286" width="140" height="48" rx="24" fill="#E6F5FA"/><text x="556" y="317" text-anchor="middle" fill="#007AA3">GDPR</text>
-    <rect x="646" y="286" width="110" height="48" rx="24" fill="#E6F5FA"/><text x="701" y="317" text-anchor="middle" fill="#007AA3">HIPAA</text>
-    <rect x="96" y="352" width="170" height="48" rx="24" fill="#E6F5FA"/><text x="181" y="383" text-anchor="middle" fill="#007AA3">PCI-DSS</text>
-    <rect x="286" y="352" width="140" height="48" rx="24" fill="#E6F5FA"/><text x="356" y="383" text-anchor="middle" fill="#007AA3">CCPA</text>
-  </g>
-  <g font-family="Lato, Arial, sans-serif" font-size="25" fill="#505962">
-    <text x="96" y="460">No files to download.</text>
-    <text x="96" y="500">No compliance directory to scan.</text>
-    <text x="96" y="540">The AI uses its own knowledge.</text>
-    <text x="96" y="580">Unrecognized names are rejected.</text>
-  </g>
-  <rect x="96" y="612" width="648" height="76" rx="14" fill="#F2F6F7" stroke="#DCE8EC"/>
-  <text x="120" y="646" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">Validation guard.</text>
-  <text x="120" y="674" font-family="Lato, Arial, sans-serif" font-size="24" fill="#6B7A82">dora is a metrics framework, not a compliance standard.</text>
-
-  <rect x="820" y="200" width="720" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="856" y="252" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">What the AI applies</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="25" fill="#505962">
-    <circle cx="870" cy="306" r="7" fill="#0090C1"/><text x="894" y="314">Data handling and retention.</text>
-    <circle cx="870" cy="362" r="7" fill="#0090C1"/><text x="894" y="370">Authentication and access control.</text>
-    <circle cx="870" cy="418" r="7" fill="#0090C1"/><text x="894" y="426">Logging and audit trails.</text>
-    <circle cx="870" cy="474" r="7" fill="#0090C1"/><text x="894" y="482">Encryption and secret handling.</text>
-    <circle cx="870" cy="530" r="7" fill="#0090C1"/><text x="894" y="538">Evidence in plans and reviews.</text>
-  </g>
-  <rect x="856" y="586" width="648" height="106" rx="14" fill="#E6F5FA"/>
-  <text x="880" y="624" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3">Not a certification.</text>
-  <text x="880" y="656" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">The workflow helps you apply the standard.</text>
-  <text x="880" y="682" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">Your auditor still audits. Your evidence is ready.</text>
-
-  <rect x="60" y="780" width="1480" height="76" rx="16" fill="#E6F5FA"/>
-  <text x="92" y="814" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3">The dial lives in ai-customization.md.</text>
-  <text x="92" y="842" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">Change the list, reload context, and the controls follow the project.</text>
-</svg>
+</mask></svg></svg>

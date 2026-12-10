@@ -15,15 +15,15 @@
 ## Current Status
 
 - **Milestone**: v7.21.0 shipped; readability foundation (`2.4rem` scale, rendered-size gate, presentation policy, 6 batch tickets) is live.
-- **Validation**: validator 8/8; suite 41/41; audit 93/0 (21 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
+- **Validation**: validator 8/8; suite 41/41; audit 93/0 (15 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 9 open (epic + batch 3..6 + 4 prior), 0 in-progress, 185 closed; GitHub #14 is closed.
+- **Issues**: 8 open (epic + batch 4..6 + 4 prior), 0 in-progress, 186 closed; GitHub #14 is closed.
 - **Release**: v7.21.0 is live; announcement, README banner, and ADR are published.
 
 ## Active Working Context
 
-- **Objective**: plan and implement batches 3..6 (`readable-slide-diagrams-batch-3..6`), adding `(with grilling / brainstorming)` to `Plan the issue` in batches 3 and 5 plus deck/guide text; 9 open issues remain.
-- **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, `audit-slides.sh` gate (`36.48` px label floor), 12 D2 source diagrams live, 17 legacy SVGs exempt until batch 6; details in `ai/knowledge/slide-deck-visual-system.md`.
+- **Objective**: plan and implement batches 4..6 (`readable-slide-diagrams-batch-4..6`), adding `(with grilling / brainstorming)` to `Plan the issue` in `before-after` (batch 5); 8 open issues remain.
+- **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, `audit-slides.sh` gate (`36.48` px label floor), 17 D2 source diagrams live, 12 legacy SVGs exempt until batch 6; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: solved in `v7.19.0` via `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant-skip (zero delta files), `dry run` retirement, and `>14`-day `progress.md` batch archiving.

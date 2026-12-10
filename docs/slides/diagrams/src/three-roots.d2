@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 430
+    height: 470
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 418
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 418
+    height: 372
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+}
+roots: "" {
+  grid-columns: 3
+  horizontal-gap: 30
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  u: {
+    class: card
+    h: "USER (~/.ai/)" {class: hdr}
+    b: "settings/\nknowledge/\nskills/\nbackups/" {class: body}
+  }
+  w: {
+    class: card
+    h: "WORKFLOW CLONE" {class: hdr}
+    b: "AGENTS.md\nai/policies/\nai/procedures/\nai/skills/, docs/" {class: body}
+  }
+  p: {
+    class: card
+    h: "PROJECT ROOT" {class: hdr}
+    b: "AGENTS.md\nai-customization.md\nai/, design-docs/\nsrc/" {class: body}
+  }
+}
+takeaway: "Load context reads all three." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

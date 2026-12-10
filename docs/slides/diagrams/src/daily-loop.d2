@@ -1,0 +1,44 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  step: {
+    width: 360
+    height: 170
+    style: {fill: "#FFFFFF"; stroke: "#0090C1"; stroke-width: 5; border-radius: 14; font-color: "#2B3A42"; font-size: 40; bold: true}
+  }
+  planStep: {
+    width: 470
+    height: 180
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 6; border-radius: 14; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+  spacer: {
+    width: 470
+    height: 170
+    style: {opacity: 0}
+  }
+}
+loop: "" {
+  grid-columns: 3
+  horizontal-gap: 36
+  vertical-gap: 72
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  s1: "1. Load context" {class: step}
+  s5: "5. Checkpoint" {class: step}
+  s2: "2. Plan the issue\n(with grilling /\nbrainstorming)" {class: planStep}
+  sp: " " {class: spacer}
+  s3: "3. Implement" {class: step}
+  s4: "4. Review" {class: step}
+  s1 -> s2: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s2 -> s3: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s3 -> s4: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s4 -> s5: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s5 -> s1: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Same fixed shape every session." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

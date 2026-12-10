@@ -346,7 +346,7 @@ The protocol, step by step.
 Plain files give the work an explicit shape.
 
 - **Load** the context and the rules.
-- **Plan the issue** as a ticket.
+- **Plan the issue** (with grilling / brainstorming) as a ticket.
 - **Implement the plan** after review.
 - **Review** the result.
 - **Checkpoint** the state, the diary, and the knowledge.
@@ -546,7 +546,7 @@ Checkpoint, knowledge capture, repair, and backup are the sharpening.
 ## A few commands, deliberate friction
 
 - **Load context** at the start of every session.
-- **Plan the issue** before the code.
+- **Plan the issue** (with grilling / brainstorming) before the code.
 - **Implement the plan**, then review.
 - **Checkpoint** after each unit of work.
 - **Repair** and **back up** when the workspace needs it.
@@ -724,7 +724,7 @@ Day-to-day operations in practice.
 
 - **`"file an issue"` / `"file an idea"`**: captures bugs, features, or ideas under `ai/issues/open/` without jumping into code.
 - **`"brainstorm"` / `"grill me"`**: explores alternatives and challenges assumptions before locking a design.
-- **`"plan the issue <file or #N>"`**: writes `ai/plans/<slug>.md` with evidence, ADRs, acceptance criteria, and automatic peer review.
+- **`"plan the issue <file or #N>"`** (with grilling / brainstorming): writes `ai/plans/<slug>.md` with evidence, ADRs, acceptance criteria, and automatic peer review.
 
 <!-- Speaker notes: Screenshot slot: open ticket draft, grilling round with recommended answer, and an APPROVED plan. -->
 
@@ -733,7 +733,7 @@ Day-to-day operations in practice.
 ## Triage open PRs and issues in one ordered queue
 
 - **`"triage prs"`**: inspects open PRs read-only via `gh`/`glab`/`az`, groups Drafts apart unless one blocks a ready PR or fixes a security hole, and tells you which unblocked PR to `"PR review"` first.
-- **`"triage issues"`**: ranks local `ai/issues/open/` and upstream issues together (with `in-progress/` as dependency context) and points to `"plan the issue"`.
+- **`"triage issues"`**: ranks local `ai/issues/open/` and upstream issues together (with `in-progress/` as dependency context) and points to `"plan the issue"` (with grilling / brainstorming).
 - **Ranking**: both are capped at 30 items; security fixes and blocking prerequisites come first, then priority and size (`S`/`M`/`L`/`XL`); stale (30d PR / 90d issue), superseded, obsolete, or invalid items are flagged.
 - **Output**: a timestamped bulleted report in `ai/artifacts/`, with dependencies nested below each dependent item.
 
@@ -1109,7 +1109,7 @@ The commands you type.
 
 - `"bootstrap using AGENTS.md protocol"`
 - `"load context using AGENTS.md protocol"`
-- `"plan the issue <file or #N>"`
+- `"plan the issue <file or #N>"` (with grilling / brainstorming)
 - `"implement the plan"`
 - `"peer review"`, `"code review"`, `"PR review"`
 

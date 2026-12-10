@@ -1,0 +1,45 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 600
+    height: 490
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 588
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 38; bold: true}
+  }
+  body: {
+    width: 588
+    height: 390
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+}
+dial: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  req: {
+    class: card
+    h: "## Required Compliance" {class: hdr}
+    b: "SOC 2, ISO-27001, GDPR\nHIPAA, PCI-DSS, CCPA\nNo files to scan\ndora rejected (guard)" {class: body}
+  }
+  app: {
+    class: card
+    h: "What the AI applies" {class: hdr}
+    b: "Data handling & retention\nAuth & access control\nLogging & encryption\nEvidence in plans/reviews" {class: body}
+  }
+}
+takeaway: "Not a certification; evidence ready." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

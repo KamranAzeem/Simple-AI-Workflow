@@ -1,91 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Two dials, one assistant</title>
-  <desc id="desc">User settings and the project ai-customization file meet at load context.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1546 745"><svg class="d2-3381985805 d2-svg" width="1546" height="745" viewBox="-11 -11 1546 745"><rect x="-11" y="-11" width="1546" height="745" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3381985805 .text-bold {
+	font-family: "d2-3381985805-font-bold";
+}
+@font-face {
+	font-family: d2-3381985805-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Two inputs meet at load context</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">User settings shape you. ai-customization.md shapes this project.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-3381985805 .fill-N7{fill:#FFFFFF;}
+		.d2-3381985805 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Zmxvdw=="><g class="shape" ><rect x="0" y="0" width="1524" height="652" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="762" y="712" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Two scopes. One fixed shape.</text></g><g class="Zmxvdy5kaWFscw=="><g class="shape" ><rect x="56" y="60" width="620" height="532" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="Zmxvdy5sYw== outbox"><g class="shape" ><rect x="732" y="60" width="340" height="532" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:5;" /></g><text x="902" y="320.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="902" dy="0">load context</tspan><tspan x="902" dy="45.5">policies + index</tspan></text></g><g class="Zmxvdy5iZWg= outbox"><g class="shape" ><rect x="1128" y="60" width="340" height="532" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:5;" /></g><text x="1298" y="320.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1298" dy="0">AI behavior</tspan><tspan x="1298" dy="45.5">fixed shape</tspan></text></g><g class="Zmxvdy5kaWFscy51 card"><g class="shape" ><rect x="116" y="84" width="500" height="230" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Zmxvdy5kaWFscy5w card"><g class="shape" ><rect x="116" y="338" width="500" height="230" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Zmxvdy5kaWFscy51Lmg= hdr"><g class="shape" ><rect x="122" y="90" width="488" height="70" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="366" y="139.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">User settings (all)</text></g><g class="Zmxvdy5kaWFscy51LmI= body"><g class="shape" ><rect x="122" y="160" width="488" height="148" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="366" y="228.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="366" dy="0">~/.ai/settings/</tspan><tspan x="366" dy="45.5">Identity, tools, style</tspan></text></g><g class="Zmxvdy5kaWFscy5wLmg= hdr"><g class="shape" ><rect x="122" y="344" width="488" height="70" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="366" y="393.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">ai-customization.md</text></g><g class="Zmxvdy5kaWFscy5wLmI= body"><g class="shape" ><rect x="122" y="414" width="488" height="148" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="366" y="482.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="366" dy="0">Expertise, traits,</tspan><tspan x="366" dy="45.5">compliance, merge</tspan></text></g><g class="Zmxvdy4oZGlhbHMgLSZndDsgbGMpWzBd"><marker id="mk-d2-3381985805-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 679.5 326 L 722 326" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3381985805-1634445292)" mask="url(#d2-3381985805)" /></g><g class="Zmxvdy4obGMgLSZndDsgYmVoKVswXQ=="><path d="M 1077 326 L 1118 326" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-3381985805-1634445292)" mask="url(#d2-3381985805)" /></g><mask id="d2-3381985805" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1546" height="745">
+<rect x="-11" y="-11" width="1546" height="745" fill="white"></rect>
 
-  <rect x="60" y="170" width="610" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <circle cx="102" cy="213" r="8" fill="#505962"/>
-  <text x="122" y="222" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">User settings</text>
-  <rect x="476" y="190" width="178" height="38" rx="19" fill="#E6F5FA"/>
-  <text x="565" y="216" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3">ALL PROJECTS</text>
-  <text x="100" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#6B7A82">~/.ai/settings/user-settings.md</text>
-
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <circle cx="108" cy="330" r="5" fill="#0090C1"/><text x="128" y="337">Identity and profile</text>
-    <circle cx="108" cy="386" r="5" fill="#0090C1"/><text x="128" y="393">Tools and shell</text>
-    <circle cx="108" cy="442" r="5" fill="#0090C1"/><text x="128" y="449">Communication style</text>
-    <circle cx="108" cy="498" r="5" fill="#0090C1"/><text x="128" y="505">Cross-project lessons</text>
-    <circle cx="108" cy="554" r="5" fill="#0090C1"/><text x="128" y="561">Sensitive names</text>
-  </g>
-  <line x1="100" y1="612" x2="630" y2="612" stroke="#E3EDF0" stroke-width="2"/>
-  <text x="100" y="656" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">The whole settings directory loads at boot.</text>
-  <text x="100" y="690" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">It follows you into every project.</text>
-
-  <rect x="930" y="170" width="610" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <circle cx="972" cy="213" r="8" fill="#0090C1"/>
-  <text x="992" y="222" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">ai-customization.md</text>
-  <rect x="1330" y="190" width="178" height="38" rx="19" fill="#E6F5FA"/>
-  <text x="1419" y="216" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3">THIS PROJECT</text>
-  <text x="970" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#6B7A82">project root / ai-customization.md</text>
-
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <circle cx="978" cy="322" r="5" fill="#0090C1"/><text x="998" y="329">Workflow directory</text>
-    <circle cx="978" cy="370" r="5" fill="#0090C1"/><text x="998" y="377">Active expertise</text>
-    <circle cx="978" cy="418" r="5" fill="#0090C1"/><text x="998" y="425">Traits and engagement</text>
-    <circle cx="978" cy="466" r="5" fill="#0090C1"/><text x="998" y="473">Compliance</text>
-    <circle cx="978" cy="514" r="5" fill="#0090C1"/><text x="998" y="521">Design docs and merge policy</text>
-  </g>
-  <rect x="970" y="548" width="290" height="44" rx="12" fill="#F7FAFB" stroke="#9BAAB2" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="990" y="576" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">Team keys: optional</text>
-  <line x1="970" y1="622" x2="1500" y2="622" stroke="#E3EDF0" stroke-width="2"/>
-  <text x="970" y="666" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">The project file selects the work.</text>
-  <text x="970" y="700" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">It never leaves this project.</text>
-
-  <rect x="716" y="250" width="168" height="62" rx="18" fill="#0090C1" filter="url(#shadow)"/>
-  <text x="800" y="288" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">load context</text>
-  <path d="M 670 330 C 690 320 700 300 712 288" fill="none" stroke="#0090C1" stroke-width="4" marker-end="url(#arrow)"/>
-  <path d="M 930 330 C 910 320 900 300 888 288" fill="none" stroke="#0090C1" stroke-width="4" marker-end="url(#arrow)"/>
-  <text x="800" y="350" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" fill="#6B7A82">reads both</text>
-
-  <rect x="700" y="390" width="200" height="120" rx="18" fill="#FFFFFF" stroke="#0090C1" stroke-width="2" filter="url(#shadow)"/>
-  <text x="800" y="432" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#2B3A42">active policies</text>
-  <text x="800" y="458" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">+ knowledge and</text>
-  <text x="800" y="482" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">skills index</text>
-  <path d="M 800 312 L 800 382" fill="none" stroke="#0090C1" stroke-width="4" marker-end="url(#arrow)"/>
-  <path d="M 800 510 L 800 570" fill="none" stroke="#0090C1" stroke-width="4" marker-end="url(#arrow)"/>
-
-  <rect x="700" y="580" width="200" height="62" rx="18" fill="#505962" filter="url(#shadow)"/>
-  <text x="800" y="618" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">the AI's behavior</text>
-
-  <text x="80" y="845" font-family="Lato, Arial, sans-serif" font-size="20" fill="#6B7A82">One assistant. Two scopes. One fixed shape.</text>
-</svg>
+</mask></svg></svg>

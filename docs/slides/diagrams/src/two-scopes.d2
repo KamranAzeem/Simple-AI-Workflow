@@ -1,0 +1,59 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 500
+    height: 230
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 488
+    height: 70
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 488
+    height: 148
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+  outbox: {
+    width: 340
+    height: 180
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 5; border-radius: 14; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+}
+flow: "" {
+  grid-columns: 3
+  horizontal-gap: 56
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  dials: "" {
+    grid-columns: 1
+    vertical-gap: 24
+    style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+    u: {
+      class: card
+      h: "User settings (all)" {class: hdr}
+      b: "~/.ai/settings/\nIdentity, tools, style" {class: body}
+    }
+    p: {
+      class: card
+      h: "ai-customization.md" {class: hdr}
+      b: "Expertise, traits,\ncompliance, merge" {class: body}
+    }
+  }
+  lc: "load context\npolicies + index" {class: outbox}
+  beh: "AI behavior\nfixed shape" {class: outbox}
+  dials -> lc: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  lc -> beh: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Two scopes. One fixed shape." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

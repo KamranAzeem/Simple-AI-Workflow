@@ -1,80 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="26"] { font-size: 34px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="22"] { font-size: 30px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">The Architect layout</title>
-  <desc id="desc">One AGENTS.md and one ai directory at a customer root above several repositories.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1354 703"><svg class="d2-138817392 d2-svg" width="1354" height="703" viewBox="-11 -11 1354 703"><rect x="-11" y="-11" width="1354" height="703" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-138817392 .text-bold {
+	font-family: "d2-138817392-font-bold";
+}
+@font-face {
+	font-family: d2-138817392-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">The Architect layout</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">One memory above many repositories.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-138817392 .fill-N7{fill:#FFFFFF;}
+		.d2-138817392 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="bGF5b3V0"><g class="shape" ><rect x="0" y="0" width="1332" height="610" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="665.5" y="670" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Start with one project; add customer root for multi-repo work.</text></g><g class="bGF5b3V0LnJvb3Q= card"><g class="shape" ><rect x="44" y="60" width="600" height="490" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="bGF5b3V0LndoeQ== card"><g class="shape" ><rect x="688" y="60" width="600" height="490" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="bGF5b3V0LnJvb3QuaA== hdr"><g class="shape" ><rect x="50" y="66" width="588" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="344" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">customer-joe/ (root)</text></g><g class="bGF5b3V0LnJvb3QuYg== body"><g class="shape" ><rect x="50" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="344" y="303.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="344" dy="0">AGENTS.md</tspan><tspan x="344" dy="42.75">ai-customization.md</tspan><tspan x="344" dy="42.75">ai/ (state, knowledge, plans)</tspan><tspan x="344" dy="42.75">web-api/, infra/, static-site/</tspan></text></g><g class="bGF5b3V0LndoeS5o hdr"><g class="shape" ><rect x="694" y="66" width="588" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="988" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">WHY ONE ROOT</text></g><g class="bGF5b3V0LndoeS5i body"><g class="shape" ><rect x="694" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="988" y="303.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="988" dy="0">One brain across repos</tspan><tspan x="988" dy="42.75">One shared customer memory</tspan><tspan x="988" dy="42.75">Each repo keeps .git + code</tspan><tspan x="988" dy="42.75">Works from opened dir</tspan></text></g><mask id="d2-138817392" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1354" height="703">
+<rect x="-11" y="-11" width="1354" height="703" fill="white"></rect>
 
-  <rect x="50" y="180" width="880" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="86" y="224" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">CUSTOMER ROOT</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#505962">
-    <text x="86" y="276">customer-joe/</text>
-    <text x="86" y="312">├── AGENTS.md</text>
-    <text x="86" y="348">├── ai-customization.md</text>
-    <text x="86" y="384" fill="#007AA3" font-weight="700">├── ai/</text>
-    <text x="86" y="420">│   └── state, knowledge, plans, diary</text>
-    <text x="86" y="456">├── web-api/</text>
-    <text x="86" y="492">│   └── .git + code</text>
-    <text x="86" y="528">├── infrastructure/</text>
-    <text x="86" y="564">│   └── .git + code</text>
-    <text x="86" y="600">└── static-website/</text>
-    <text x="86" y="636">    └── .git + code</text>
-  </g>
-  <rect x="86" y="680" width="250" height="44" rx="10" fill="#E6F5FA"/>
-  <text x="211" y="708" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700" fill="#007AA3">one protocol</text>
-  <rect x="356" y="680" width="250" height="44" rx="10" fill="#E6F5FA"/>
-  <text x="481" y="708" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700" fill="#007AA3">one memory</text>
-
-  <rect x="970" y="180" width="570" height="126" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="970" y="180" width="8" height="126" rx="4" fill="#0090C1"/>
-  <text x="1002" y="220" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">ONE BRAIN</text>
-  <text x="1002" y="254" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">The assistant sees every project</text>
-  <text x="1002" y="282" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">under the root.</text>
-
-  <rect x="970" y="326" width="570" height="126" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="970" y="326" width="8" height="126" rx="4" fill="#0090C1"/>
-  <text x="1002" y="366" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">ONE MEMORY</text>
-  <text x="1002" y="400" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">Decisions and lessons span</text>
-  <text x="1002" y="428" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">the customer.</text>
-
-  <rect x="970" y="472" width="570" height="126" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="970" y="472" width="8" height="126" rx="4" fill="#0090C1"/>
-  <text x="1002" y="512" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">MANY HISTORIES</text>
-  <text x="1002" y="546" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">Each project keeps its own</text>
-  <text x="1002" y="574" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">Git repository.</text>
-
-  <rect x="970" y="618" width="570" height="126" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="970" y="618" width="8" height="126" rx="4" fill="#0090C1"/>
-  <text x="1002" y="658" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">STILL SCOPED</text>
-  <text x="1002" y="692" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">The assistant works from the</text>
-  <text x="1002" y="720" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">directory you open.</text>
-
-  <rect x="50" y="796" width="1490" height="92" rx="18" fill="#E6F5FA"/>
-  <text x="82" y="832" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="700" fill="#007AA3" style="font-size:24px">Start with one project. Add the customer root when the work spans repositories.</text>
-  <text x="82" y="866" font-family="Lato, Arial, sans-serif" font-size="17" fill="#505962">One protocol. One memory. Many repositories.</text>
-</svg>
+</mask></svg></svg>

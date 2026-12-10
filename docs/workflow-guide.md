@@ -636,7 +636,7 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Start of every session | `"load context using AGENTS.md protocol"` |
 | End of a task, to save progress | `"checkpoint"` |
 | Create a ticket for a task or bug | `"file an issue: <summary>"` |
-| Analyze and plan a ticket | `"plan the issue <ticket file or #N>"` |
+| Analyze and plan a ticket (with grilling / brainstorming) | `"plan the issue <ticket file or #N>"` |
 | Implement an approved plan | `"implement the plan"` |
 | Close or list tickets | `"close issue <ticket file or #N>"`, `"list issues"` |
 | Back up the `ai/` directory | `"backup ai"` |
@@ -662,7 +662,7 @@ A typical cycle: file the issue, plan it when you are ready, then implement the 
 
 ## 26. PR and Open-Issue Triage
 
-Repositories often accumulate open pull requests and open issues without a clear order for what to handle first. Security fixes sit buried when labels are unset, stacked or dependent PRs fail if merged out of order, and stale or already-resolved items waste review time. Two read-only triage commands solve this before you run `"PR review"` or `"plan the issue"`.
+Repositories often accumulate open pull requests and open issues without a clear order for what to handle first. Security fixes sit buried when labels are unset, stacked or dependent PRs fail if merged out of order, and stale or already-resolved items waste review time. Two read-only triage commands solve this before you run `"PR review"` or `"plan the issue"` (with grilling / brainstorming).
 
 ### Triggers and scope
 
@@ -689,6 +689,6 @@ Draft PRs are grouped separately under `## Drafts (Not Ready)` unless one blocks
 
 ### Bulleted report output
 
-Each run writes a timestamped bulleted report (never tables) under `ai/artifacts/` (`YYYY-MM-DD_HH-MM_pr-triage.md` or `issue-triage.md`) with a metadata header, `## Recommended Next`, `## Priority Queue` (dependencies nested under each dependent item), `## Drafts (Not Ready)` (PR triage only), `## Flagged Items (Stale, Superseded, Obsolete, Invalid)`, and `## Not Checked`, then suggests `"pr review #<N>"` or `"plan the issue <path or #N>"` for the top unblocked item. Nothing is ever edited, labeled, closed, or merged during triage.
+Each run writes a timestamped bulleted report (never tables) under `ai/artifacts/` (`YYYY-MM-DD_HH-MM_pr-triage.md` or `issue-triage.md`) with a metadata header, `## Recommended Next`, `## Priority Queue` (dependencies nested under each dependent item), `## Drafts (Not Ready)` (PR triage only), `## Flagged Items (Stale, Superseded, Obsolete, Invalid)`, and `## Not Checked`, then suggests `"pr review #<N>"` or `"plan the issue <path or #N>"` (with grilling / brainstorming) for the top unblocked item. Nothing is ever edited, labeled, closed, or merged during triage.
 
 This guide describes the protocol. The protocol modules (`AGENTS.md`, the policies, and the procedures) are authoritative.
