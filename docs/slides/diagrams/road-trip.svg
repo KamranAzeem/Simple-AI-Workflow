@@ -1,68 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Several drivers, one project</title>
-  <desc id="desc">A road trip where one assistant checkpoints and the next reads the same state.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1438 735"><svg class="d2-2472359627 d2-svg" width="1438" height="735" viewBox="-11 -11 1438 735"><rect x="-11" y="-11" width="1438" height="735" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-2472359627 .text-bold {
+	font-family: "d2-2472359627-font-bold";
+}
+@font-face {
+	font-family: d2-2472359627-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Several drivers, one project</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">Turn by turn, or on a handoff.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-2472359627 .fill-N7{fill:#FFFFFF;}
+		.d2-2472359627 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Zmxvdw=="><g class="shape" ><rect x="0" y="0" width="1416" height="642" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="708" y="702" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">One stops; the next reads state and continues.</text></g><g class="Zmxvdy50cmFja3M="><g class="shape" ><rect x="72" y="60" width="730" height="522" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="Zmxvdy5zdA== stateCard"><g class="shape" ><rect x="874" y="60" width="470" height="522" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Zmxvdy50cmFja3MudDE= card"><g class="shape" ><rect x="132" y="84" width="610" height="225" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g></g><g class="Zmxvdy50cmFja3MudDI= card"><g class="shape" ><rect x="132" y="333" width="610" height="225" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;" /></g></g><g class="Zmxvdy5zdC5o stateHdr"><g class="shape" ><rect x="880" y="66" width="458" height="82" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="1109" y="121.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">ai/state/</text></g><g class="Zmxvdy5zdC5i stateBody"><g class="shape" ><rect x="880" y="148" width="458" height="380" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1109" y="312.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1109" dy="0">context.md</tspan><tspan x="1109" dy="43.666667">next-steps.md</tspan><tspan x="1109" dy="43.666667">progress.md</tspan></text></g><g class="Zmxvdy50cmFja3MudDEuaA== hdr"><g class="shape" ><rect x="138" y="90" width="598" height="70" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="437" y="139" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:38px">1. Turn by turn</text></g><g class="Zmxvdy50cmFja3MudDEuYg== body"><g class="shape" ><rect x="138" y="160" width="598" height="143" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="437" y="226.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="437" dy="0">Assistant A -&gt; checkpoint -&gt;</tspan><tspan x="437" dy="43">Assistant B continues</tspan></text></g><g class="Zmxvdy50cmFja3MudDIuaA== hdr"><g class="shape" ><rect x="138" y="339" width="598" height="70" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="437" y="388" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:38px">2. Parallel handoffs</text></g><g class="Zmxvdy50cmFja3MudDIuYg== body"><g class="shape" ><rect x="138" y="409" width="598" height="143" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="437" y="475.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="437" dy="0">Main track + independent</tspan><tspan x="437" dy="43">handoff track</tspan></text></g><g class="Zmxvdy4odHJhY2tzIC0mZ3Q7IHN0KVswXQ=="><marker id="mk-d2-2472359627-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 805.5 321 L 863.5 321" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-2472359627-1634445292)" mask="url(#d2-2472359627)" /></g><mask id="d2-2472359627" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1438" height="735">
+<rect x="-11" y="-11" width="1438" height="735" fill="white"></rect>
 
-  <path d="M -80 610 C 330 520 700 690 1110 600 C 1320 552 1510 570 1660 548" fill="none" stroke="#8C9BA3" stroke-width="112" stroke-linecap="round"/>
-  <path d="M -80 610 C 330 520 700 690 1110 600 C 1320 552 1510 570 1660 548" fill="none" stroke="#F7FAFB" stroke-width="6" stroke-dasharray="24 20"/>
-
-  <g transform="translate(230 492)">
-    <path d="M 30 36 L 48 4 L 108 4 L 126 36 Z" fill="#0090C1"/>
-    <rect x="0" y="34" width="150" height="62" rx="18" fill="#0090C1"/>
-    <rect x="52" y="12" width="52" height="24" rx="6" fill="#E6F5FA"/>
-    <circle cx="34" cy="98" r="17" fill="#2B3A42"/><circle cx="34" cy="98" r="7" fill="#C9D3D8"/>
-    <circle cx="116" cy="98" r="17" fill="#2B3A42"/><circle cx="116" cy="98" r="7" fill="#C9D3D8"/>
-  </g>
-
-  <g font-family="Lato, Arial, sans-serif">
-    <circle cx="520" cy="560" r="30" fill="#505962"/><text x="520" y="569" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">A</text>
-    <circle cx="880" cy="600" r="30" fill="#505962"/><text x="880" y="609" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">B</text>
-    <circle cx="1230" cy="560" r="30" fill="#505962"/><text x="1230" y="569" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">C</text>
-  </g>
-
-  <g>
-    <rect x="770" y="360" width="12" height="190" fill="#505962"/>
-    <rect x="690" y="300" width="180" height="66" rx="14" fill="#0090C1" filter="url(#shadow)"/>
-    <text x="780" y="342" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">checkpoint</text>
-  </g>
-
-  <rect x="1280" y="250" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="1306" y="292" font-family="monospace" font-size="21" font-weight="700" fill="#0090C1">ai/state/</text>
-  <g font-family="monospace" font-size="24" fill="#505962">
-    <text x="1306" y="330">context.md</text>
-    <text x="1306" y="360">next-steps.md</text>
-    <text x="1306" y="390">progress.md</text>
-  </g>
-  <text x="1306" y="414" font-family="Lato, Arial, sans-serif" font-size="15" fill="#6B7A82">State travels.</text>
-
-  <rect x="80" y="742" width="640" height="64" rx="18" fill="#E6F5FA"/>
-  <text x="104" y="781" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#007AA3">One assistant stops. The next reads the state and continues.</text>
-  <text x="80" y="845" font-family="Lato, Arial, sans-serif" font-size="19" fill="#6B7A82">The handoff policy makes the independence explicit.</text>
-</svg>
+</mask></svg></svg>

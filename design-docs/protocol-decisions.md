@@ -281,6 +281,7 @@ Curated record of the protocol's design decisions, oldest first. Session bookkee
 - 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
 - 2026-12-08: Refactoring and upgrading ships as a standalone trigger policy enforcing baseline-first sequential execution
 - 2026-12-09: Slide deck readability is enforced by a rendered-size gate
+- 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -2023,3 +2024,11 @@ Consequences: the policy count moves from `27` to `28`, module count moves from 
 Context: legacy SVG internal CSS maps and `vh`-based image sizing displayed diagram labels around half of body text size (`20.2` px against `38.4` px), while `audit-slides.sh` previously exited `0` on overflow and `tests/test-docs-audit.sh` checked no label floor across most diagrams or rendered-slide geometry.
 
 Consequences: counts stay `28` policies, `19` procedures, `70` triggers, and `41` test scripts; `tests/test-docs-audit.sh` exercises the judge, static pre-filter, and offline browser collector cases; the foundation ticket closes and six child tickets track the legacy diagram redraws against the open readability epic; the release is v7.21.0, MINOR.
+
+## 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
+
+All `29` referenced slide diagrams are generated from D2 sources under `docs/slides/diagrams/src/` with `status=source` in `docs/slides/diagrams/manifest.tsv`. `ai/policies/ai-policy-presentation.md`, `support-files/build-slide-diagrams.sh`, `support-files/audit-slides.sh`, and `tests/test-docs-audit.sh` drop the temporary `legacy` status exemption so any `legacy` row fails both diagram generation and the rendered-size gate (`measure-errors 1`). `ai/knowledge/slide-deck-visual-system.md` records the no-speaker-notes presentation rule: spoken points stay visible on slides inside `<= 300`-character diagrams or split `2.4rem` slides instead of hidden speaker notes.
+
+Context: `2026-12-09: Slide deck readability is enforced by a rendered-size gate` kept a temporary `legacy` exemption in `audit-slides.sh` and `ai-policy-presentation.md` until the six diagram conversion batches finished redrawing all `27` hand-authored legacy SVGs in D2.
+
+Consequences: counts stay `28` policies, `19` procedures, `70` triggers, and `41` test scripts; `tests/test-docs-audit.sh` verifies that `legacy` manifest rows fail the build and judge; both the final diagram batch and the readability epic close; the release is v7.21.1, PATCH.

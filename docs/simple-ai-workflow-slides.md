@@ -581,11 +581,6 @@ The proof is not a benchmark. It is the repository.
 
 ## Multiple assistants, turn by turn
 
-- **Turn by turn**: one assistant drives, checkpoints, and the next continues.
-- **Handoffs**: run one track on a handoff while you work on the main task.
-  - **Some parallelism**: two tracks can move at once.
-  - **The condition**: the handoff must be independent.
-
 ![The road trip](slides/diagrams/road-trip.svg)
 
 <!-- Speaker notes: The protocol supports multiple assistants, turn by turn. The handoff policy spells out the independence. The state is the handoff. -->

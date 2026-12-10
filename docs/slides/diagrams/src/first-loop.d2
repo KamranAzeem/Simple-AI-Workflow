@@ -1,0 +1,39 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  step: {
+    width: 430
+    height: 210
+    style: {fill: "#FFFFFF"; stroke: "#0090C1"; stroke-width: 5; border-radius: 14; font-color: "#2B3A42"; font-size: 38; bold: true}
+  }
+  bootStep: {
+    width: 430
+    height: 210
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 6; border-radius: 14; font-color: "#007AA3"; font-size: 38; bold: true}
+  }
+}
+loop: "" {
+  grid-columns: 3
+  horizontal-gap: 36
+  vertical-gap: 64
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  s1: "1. Clone\nCentral repo" {class: step}
+  s6: "6. Load context\n\"load context\"\nevery session" {class: bootStep}
+  s2: "2. Create ~/.ai\nsettings, knowledge,\nskills, backups" {class: step}
+  s5: "5. Bootstrap\n\"bootstrap using\nAGENTS.md\"" {class: bootStep}
+  s3: "3. Copy two\nAGENTS.md +\nai-customization.md" {class: step}
+  s4: "4. Set keys\nWorkflow + User\ndirs" {class: step}
+  s1 -> s2: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s2 -> s3: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s3 -> s4: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s4 -> s5: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s5 -> s6: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "No install scripts, admin, pip, or npm. State builds on boot." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 38; bold: true; font-color: "#007AA3"}
+}

@@ -14,16 +14,16 @@
 
 ## Current Status
 
-- **Milestone**: v7.21.0 shipped; diagram Batches 1-5 shipped docs-only; Batch 6 remains.
-- **Validation**: validator 8/8; suite 41/41; audit 93/0 (2 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
+- **Milestone**: v7.21.1 prepared (readability epic and Batches 1-6 complete; strict source-only slide gate active).
+- **Validation**: validator 8/8; suite 41/41; audit 93/0 (0 legacy); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open (epic + batch 6 + 4 prior), 0 in-progress, 188 closed; GitHub #14 is closed.
-- **Release**: v7.21.0 is live; announcement, README banner, and ADR are published.
+- **Issues**: 4 open (4 prior backlog), 0 in-progress, 190 closed; GitHub #14 is closed.
+- **Release**: v7.21.1 announcement, README banner, and ADR are prepared (pending tag and GitHub Release after merge).
 
 ## Active Working Context
 
-- **Objective**: plan and implement batch 6 (`readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md`), remove legacy gate exemption, close epic, and ship release; 6 open issues remain.
-- **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, `audit-slides.sh` gate (`36.48` px label floor), 27 D2 source diagrams live, 2 legacy SVGs exempt until batch 6; details in `ai/knowledge/slide-deck-visual-system.md`.
+- **Objective**: ship v7.21.1, then review open backlog items (`protocol-decisions.md` audit, young learner, TDD verification, validator modals, protected spec paths).
+- **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, strict `audit-slides.sh` gate (`36.48` px label floor, fails on `legacy`), all 29 diagrams D2 source-backed (`0` legacy); details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Triage design (grilled)**: one shared `ai-policy-triage.md` (`Mode: trigger`) plus `triage-prs.md` (`v7.14.0`) and `triage-issues.md` (`v7.15.0`); targeted checks, 30-item cap, `ai/artifacts/` reports.
 - **Windows verification**: run real `.ps1` checks in an available Windows environment per `ai-customization.md`; personal `win11` VM details live in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Repair cost**: solved in `v7.19.0` via `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant-skip (zero delta files), `dry run` retirement, and `>14`-day `progress.md` batch archiving.

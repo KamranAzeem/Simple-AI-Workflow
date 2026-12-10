@@ -10,7 +10,7 @@ The slide deck is the canonical Markdown story, with its SVGs beside it. The HTM
 
 - Use one body text size of 2.4rem (38.4 canvas px) across every slide, including the appendix, section slides, title slide, code blocks, and about slides; keep diagram-slide titles at 3.3rem and move diagram subtitles to speaker notes.
 - Keep every spoken talking point visible on the slides (either inside a <= 300-char diagram or by splitting dense/two-idea diagrams into extra slides); never rely on speaker notes for spoken content because the presenter does not use speaker notes.
-- Size images in canvas pixels (756px diagram-slide cap, 450px generic image cap) and never in viewport (`vh`) units. Keep every diagram label at 95% of body text size or larger (36.48 canvas px), inside its outer and nested viewports, and clear of neighboring labels; legacy diagrams stay exempt only until their conversion ticket lands, and dense diagrams drop words or split slides with no lower-floor exception list.
+- Size images in canvas pixels (756px diagram-slide cap, 450px generic image cap) and never in viewport (`vh`) units. Keep every diagram label at 95% of body text size or larger (36.48 canvas px), inside its outer and nested viewports, and clear of neighboring labels; every referenced diagram is source-backed, and dense diagrams drop words or split slides with no lower-floor or legacy exception list.
 - Use three main parts (`Part 1: The Pain`, `Part 2: The Solution` with light `Solution: Concepts`, `Solution: The Workflow`, and `Solution: Proof` sub-sections, and `Part 3: How to Use This Workflow`) before the Appendix; put a blue `Part N` section divider before each main part.
 - Make the slide title the assertion. Put a caption inside the SVG only when it adds a different idea; do not repeat the slide title in the SVG.
 - Style slides by content shape (`diagram-slide` for an SVG without a list, `photo-slide` for a raster image beside text) rather than by slide title; only `title-slide`, `Part`, and `Appendix` match structural headings. When a diagram carries the slide, remove the bullet list and the paragraph.
@@ -20,7 +20,7 @@ The slide deck is the canonical Markdown story, with its SVGs beside it. The HTM
 - Keep one idea per story slide; use a full-slide diagram instead of a small image on a sparse slide.
 - Use the teal and slate palette and the axe photo; do not add stock art.
 - Redraw legacy diagrams in D2 from `docs/slides/diagrams/src/` targeting a `1472x756` viewBox (scale 1.0), within 300 characters and 20 text elements, with labels at 36.48 or above and straight or right-angle connectors; this supersedes the earlier 32/24 floors and the guide/ladder no-redraw rule.
-- Keep one source per diagram in `docs/slides/diagrams/src/`; record it as source-backed or legacy in `docs/slides/diagrams/manifest.tsv`; never hand-edit a generated SVG; rebuild a PPTX-origin diagram in D2 with the PPTX as the reference, or export it.
+- Keep one source per diagram in `docs/slides/diagrams/src/`; record every diagram as `source` in `docs/slides/diagrams/manifest.tsv` (no `legacy` entries); never hand-edit a generated SVG; rebuild a PPTX-origin diagram in D2 with the PPTX as the reference, or export it.
 - Read the reveal.js hash as zero-based: `#/32` is the 33rd slide, and its rendered PNG is `slide-33.png`.
 - Check every rendered PNG for overlap after a type or layout change.
 - Treat the Markdown as canonical and Google Slides as a manual copy after Gate 1.
@@ -42,7 +42,7 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 
 - Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest, the static SVG source pre-filter (`source_svg_problem`), the deterministic judge rules, offline browser collector cases, asset references, and derived repository counts.
 - Run `bash support-files/build-slide-diagrams.sh`; the source-backed diagrams regenerate cleanly.
-- Run `bash support-files/audit-slides.sh`; a clean deck exits 0 and prints `audited N slides; svg-slides S; overflow 0; text-below-body 0; text-overlap 0; labels-below-floor 0; labels-out-of-frame 0; labels-overlapping 0; measure-errors 0; legacy-exempt X`.
+- Run `bash support-files/audit-slides.sh`; a clean deck exits 0 and prints `audited N slides; svg-slides S; overflow 0; text-below-body 0; text-overlap 0; labels-below-floor 0; labels-out-of-frame 0; labels-overlapping 0; measure-errors 0`.
 - Run `bash support-files/render-slides-preview.sh` (at 1920x1080) and inspect changed layouts or contact sheets (`montage`); `#/32` maps to `slide-33.png`.
 - Confirm 2.4rem body across all slides, canvas-pixel image sizing, and all source diagram labels at or above 36.48 canvas px.
 - Confirm every catalog group is present: Setup, Daily loop, Memory, Quality, Delivery, Maintenance, Team, Compliance, Domain expertise, Traits and skills, Commands.
@@ -52,4 +52,4 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 - Google Slides may not preserve the SVG's internal type rules; check each inserted diagram at its final size and adjust it there.
 - The slide audit uses Google Chrome (`--window-size=1920,1080`, normalized to canvas units) for live deck measurement; offline test fixtures use pinned local copies of the presentation libraries and print `SKIPPED` only when Chrome is missing.
 - The D2 or Mermaid source is the editable record; the SVG is generated. The deck displays the SVG at its final size, so check the font-to-canvas ratio on the rendered slide. The grid layout behaviors above were observed on D2 `v0.9.0`; recheck them after a D2 upgrade.
-- Legacy diagrams remain exempt from failing the label, frame, overlap, and connector rules until the final conversion batch removes `legacy` from `manifest.tsv` and removes the exemption.
+- Every diagram is source-backed; `audit-slides.sh` fails on any `legacy` or missing manifest entry.

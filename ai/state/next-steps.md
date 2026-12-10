@@ -25,6 +25,4 @@
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
-- Redraw the 27 legacy diagrams in D2 across six batch tickets to close the readability epic. `ai/issues/open/readable-slide-deck-type-scale-and-diagrams.md`
-- Batch 6: redraw `road-trip` (move list), `first-loop`, and remove legacy gate exemption. `ai/issues/open/readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md`
 - Analyze `design-docs/protocol-decisions.md` and `design-docs/` for stale entries, bloat, or consolidation opportunities; file a separate ticket if warranted.

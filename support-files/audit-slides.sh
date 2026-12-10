@@ -176,7 +176,6 @@ text_overlap = 0
 labels_below_floor = 0
 labels_out_of_frame = 0
 labels_overlapping = 0
-legacy_exempt = 0
 
 def box_overlap(a, b):
     ow = min(a[2], b[2]) - max(a[0], b[0])
@@ -205,7 +204,7 @@ for row in rows:
     for svg in row.get('svgs') or []:
         st = svg.get('status')
         name = svg.get('name', '?')
-        if st not in ('source', 'legacy'):
+        if st != 'source':
             measure_errors += 1
             print(f"slide {snum:02d}: measure-errors svg={name} status={st}")
             continue
@@ -232,25 +231,21 @@ for row in rows:
                     break
             if overlap:
                 break
-        if st == 'source':
-            if below:
-                labels_below_floor += 1
-                print(f"slide {snum:02d}: labels-below-floor svg={name} min={min(sizes):.2f}<{floor:.2f}")
-            if out_frame:
-                labels_out_of_frame += 1
-                print(f"slide {snum:02d}: labels-out-of-frame svg={name}")
-            if overlap:
-                labels_overlapping += 1
-                print(f"slide {snum:02d}: labels-overlapping svg={name}")
-        else:
-            legacy_exempt += int(below) + int(out_frame) + int(overlap)
+        if below:
+            labels_below_floor += 1
+            print(f"slide {snum:02d}: labels-below-floor svg={name} min={min(sizes):.2f}<{floor:.2f}")
+        if out_frame:
+            labels_out_of_frame += 1
+            print(f"slide {snum:02d}: labels-out-of-frame svg={name}")
+        if overlap:
+            labels_overlapping += 1
+            print(f"slide {snum:02d}: labels-overlapping svg={name}")
 
 print(
     f"audited {len(rows)} slides; svg-slides {measured_svg}; overflow {overflow}; "
     f"text-below-body {text_below_body}; text-overlap {text_overlap}; "
     f"labels-below-floor {labels_below_floor}; labels-out-of-frame {labels_out_of_frame}; "
-    f"labels-overlapping {labels_overlapping}; measure-errors {measure_errors}; "
-    f"legacy-exempt {legacy_exempt}"
+    f"labels-overlapping {labels_overlapping}; measure-errors {measure_errors}"
 )
 bad = overflow + text_below_body + text_overlap + labels_below_floor + labels_out_of_frame + labels_overlapping + measure_errors
 sys.exit(1 if bad > 0 else 0)

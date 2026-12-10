@@ -1,3 +1,43 @@
+Reported: 2026-12-09
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: M)
+Label:
+URL:
+Blocked by: readable-slide-deck-foundation-type-scale-and-gate.md, readable-slide-diagrams-batch-1-assistant-and-memory.md, readable-slide-diagrams-batch-2-brain-ladder-and-roles.md, readable-slide-diagrams-batch-3-loop-roots-and-scopes.md, readable-slide-diagrams-batch-4-skills-quality-and-jobs.md, readable-slide-diagrams-batch-5-routing-safety-and-team.md
+Summary: Redraw slide diagrams batch 6 in D2 (assistants and first loop), move the road-trip list, and enforce the strict gate
+
+Description:
+
+## Diagrams
+
+- `road-trip`
+- `first-loop`
+
+## Scope
+
+- Redraw each diagram above from a D2 source in `docs/slides/diagrams/src/` with a `1472x756` viewBox, labels at or above `36.48` canvas px, and straight or right-angle connectors.
+- Keep each diagram within `300 characters` and `20 text elements` carrying one idea; move extra detail into the slide speaker note or the workflow guide, and split a two-idea diagram into two slides when needed.
+- Put the road-trip list into the `road-trip` diagram or its speaker note so the slide uses the standard `diagram-slide` size.
+- Remove the `legacy` status from `docs/slides/diagrams/manifest.tsv` and remove the legacy exemption from `support-files/audit-slides.sh` and `ai/policies/ai-policy-presentation.md`.
+
+## Acceptance criteria
+
+- `bash support-files/audit-slides.sh` exits 0 with zero defects.
+- Every diagram in this ticket has manifest status source.
+- The manifest has no legacy row.
+- `bash support-files/audit-slides.sh` fails on a legacy row.
+- The road-trip slide has no list and uses the diagram-slide size.
+- Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
+- `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, `bash support-files/validate-policy-authoring.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 6 grilling choices (`road-trip` list moved inside `road-trip.d2` on 1 `.diagram-slide`, `first-loop.d2` on 1 slide, strict source-only gate across `audit-slides.sh`, `build-slide-diagrams.sh`, `manifest.tsv`, `ai-policy-presentation.md` + ADR, `slide-deck-visual-system.md`, and `tests/test-docs-audit.sh`, plus `v7.21.1` PATCH release closing both Batch 6 and the epic). Plan review `ai/code-review-reports/2026-12-10_02-46_review-11.md` **APPROVED**. Implemented `road-trip.d2` and `first-loop.d2`, removed `legacy` exemptions and legacy-exempt tests, added protocol ADR, drafted and obtained user approval for `v7.21.1` announcement and README banner, and passed `audit-slides.sh` (`93/0`, `0` legacy), visual inspection of slides `57` and `58`, `validate-policy-authoring.sh`, `markdownlint-cli2` `0`, `shellcheck` `0`, `validate-protocol.sh` `8/8`, `tests/run-all.sh` `41/41`, and `ai/code-review-reports/2026-12-10_02-54_review-12.md` **APPROVED**. Plan attached below.
+
+## Implementation Plan
+
+```markdown
 # Plan: Redraw slide diagrams batch 6 in D2 (assistants and first loop), move the road-trip list, enforce the strict gate, close the epic, and ship v7.21.1
 
 ## Goal
@@ -95,6 +135,7 @@ User grilling (`2026-12-10`) settled all Batch 6 choices:
 ## Peer Review Log
 
 - Round 1 (`ai/code-review-reports/2026-12-10_02-46_review-11.md`): **APPROVED** (0 Critical, 0 Major, 0 Minor).
+- Implementation (`ai/code-review-reports/2026-12-10_02-54_review-12.md`): **APPROVED** (0 Critical, 0 Major, 0 Minor).
 
 ## Risks and Rollback
 
@@ -113,3 +154,4 @@ User grilling (`2026-12-10`) settled all Batch 6 choices:
 - **Checkpoint:** run `PROCEDURE WRITE-CHECKPOINT` on the branch before the final branch commit.
 - **Release:** `v7.21.1` (`PATCH`). Draft `docs/announcements/v7.21.1.md`, `README.md` banner, and release notes in a temp file and obtain user approval before committing them on the branch; after squash-merge and pushing `master`, create annotated tag `v7.21.1`, push the tag, and publish the GitHub Release `v7.21.1`.
 - **Evidence required:** `build-slide-diagrams.sh` exit `0`, Python SVG check (`<= 300` chars, `<= 20` `<text>`, `0` `foreignObject`, `0` curves), `audit-slides.sh` exit `0` with `0` defects and `0` `legacy` rows, visual inspection of slides `57` and `58`, `validate-policy-authoring.sh` `0` errors, `markdownlint-cli2` `0` issues, `shellcheck` `0` warnings, `validate-protocol.sh` `8/8`, `tests/run-all.sh` `41/41`, `APPROVED` implementation peer review report, clean terminal gate, pushed `master`, `v7.21.1` tag and GitHub Release live, and post-merge `audit-slides.sh`, `validate-protocol.sh`, and `test-docs-audit.sh` passing.
+```

@@ -61,11 +61,10 @@ Apply one presentation standard to every slide deck and its diagrams.
 - Keep every diagram label at 95% of the body text size or larger, measured on the rendered slide.
 - Keep every diagram label inside its frame and clear of every other label.
 - Draw every diagram connector straight or at right angles.
-- Treat a legacy diagram as exempt from the label, frame, overlap, and connector rules only until its conversion ticket lands.
 - Use D2 by default.
 - Use Mermaid only for a flow or sequence that D2 handles poorly.
 - Keep one source per diagram in `docs/slides/diagrams/src/`.
-- Record each diagram as source-backed or legacy with a reason in `docs/slides/diagrams/manifest.tsv`.
+- Record each diagram as source-backed in `docs/slides/diagrams/manifest.tsv`.
 - Generate the SVG with `bash support-files/build-slide-diagrams.sh`.
 - Never hand-edit a generated SVG.
 

@@ -39,3 +39,4 @@ Description:
 ## Epic note
 
 - 2026-12-09: this ticket is the epic. It stays open until its work lands through `readable-slide-deck-foundation-type-scale-and-gate.md` (type scale, gate, template, policy) and six child tickets that redraw the legacy diagrams in D2. Its original acceptance criteria stay in force and close with the last child. The foundation plan fixes the label floor at 95% of body text (`36.48` canvas px) instead of the 40-unit estimate above.
+- 2026-12-10: Closed alongside `readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md` (`v7.21.1`) after shipping the readability foundation (`v7.21.0`), redrawing all 27 legacy diagrams in D2 across Batches 1 to 6 (`29` source-backed diagrams total), and enforcing the strict `source`-only slide gate (`0` legacy rows, `0` defects).

@@ -19,11 +19,11 @@ two-scopes|source|two-scopes.d2|
 six-jobs|source|six-jobs.d2|
 knowledge-skills|source|knowledge-skills.d2|
 before-after|source|before-after.d2|
-first-loop|legacy||pre-pipeline hand-authored; conversion pending
+first-loop|source|first-loop.d2|
 git-safety|source|git-safety.d2|
 moe-routing|source|moe-routing.d2|
 quality-loop|source|quality-loop.d2|
-road-trip|legacy||pre-pipeline hand-authored; conversion pending
+road-trip|source|road-trip.d2|
 skills-layers|source|skills-layers.d2|
 straight-vs-zigzag|source|straight-vs-zigzag.d2|
 team-gate|source|team-gate.d2|

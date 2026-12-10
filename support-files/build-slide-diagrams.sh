@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the source-backed slide diagrams from docs/slides/diagrams/src.
 # Usage: D2_BIN=/path/to/d2 bash support-files/build-slide-diagrams.sh
-# The manifest records each diagram as source-backed or legacy with a reason.
+# The manifest requires every diagram to be source-backed.
 
 set -euo pipefail
 export LC_ALL=C
@@ -20,7 +20,7 @@ if [ ! -f "$MANIFEST" ]; then
 fi
 
 fail=0
-while IFS='|' read -r name status source reason; do
+while IFS='|' read -r name status source _reason; do
     case "$name" in
         ''|'#'*) continue ;;
     esac
@@ -55,14 +55,8 @@ while IFS='|' read -r name status source reason; do
                 ;;
         esac
     elif [ "$status" = "legacy" ]; then
-        if [ ! -f "$out" ]; then
-            echo "Missing legacy output: $out" >&2
-            fail=1
-        fi
-        if [ -z "$reason" ]; then
-            echo "Legacy diagram without a reason: $name" >&2
-            fail=1
-        fi
+        echo "Legacy diagram not permitted: $name" >&2
+        fail=1
     else
         echo "Unknown status for $name: $status" >&2
         fail=1

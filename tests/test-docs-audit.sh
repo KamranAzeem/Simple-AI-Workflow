@@ -53,6 +53,7 @@ ANNOUNCE7182="$ROOT/docs/announcements/v7.18.2.md"
 ANNOUNCE7190="$ROOT/docs/announcements/v7.19.0.md"
 ANNOUNCE7200="$ROOT/docs/announcements/v7.20.0.md"
 ANNOUNCE7210="$ROOT/docs/announcements/v7.21.0.md"
+ANNOUNCE7211="$ROOT/docs/announcements/v7.21.1.md"
 SCOPE_KNOWLEDGE="$ROOT/ai/knowledge/scope-vocabulary-and-storage-roots.md"
 RELEASE_KNOWLEDGE="$ROOT/ai/knowledge/release-practices.md"
 
@@ -220,7 +221,10 @@ present "$ANNOUNCE7200" "https://github.com/KamranAzeem/Simple-AI-Workflow/relea
 absent "$README" "v7.20.0" "README drops the v7.20.0 release banner"
 exists "docs/announcements/v7.21.0.md"
 present "$ANNOUNCE7210" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.21.0" "v7.21.0 announcement records the release URL"
-present "$README" "docs/announcements/v7.21.0.md" "README points at the v7.21.0 release announcement"
+absent "$README" "v7.21.0" "README drops the v7.21.0 release banner"
+exists "docs/announcements/v7.21.1.md"
+present "$ANNOUNCE7211" "https://github.com/KamranAzeem/Simple-AI-Workflow/releases/tag/v7.21.1" "v7.21.1 announcement records the release URL"
+present "$README" "docs/announcements/v7.21.1.md" "README points at the v7.21.1 release announcement"
 absent "$GUIDE" "dry run to see the plan first" "workflow guide drops retired dry run for knowledge repair"
 present "$SCOPE_KNOWLEDGE" "ai/notes/" "scope knowledge documents ai/notes/ exemption"
 present "$SCOPE_KNOWLEDGE" "ai/pending/" "scope knowledge documents ai/pending/ exemption"
@@ -364,7 +368,7 @@ if [ ! -f "$MANIFEST" ]; then
 else
     pass "diagram manifest exists"
 fi
-while IFS='|' read -r name status source reason; do
+while IFS='|' read -r name status source _reason; do
     case "$name" in
         ''|'#'*) continue ;;
     esac
@@ -383,9 +387,7 @@ while IFS='|' read -r name status source reason; do
             fail_case "source diagram fails static pre-filter: $name"
         fi
     elif [ "$status" = "legacy" ]; then
-        if [ -z "$reason" ]; then
-            fail_case "legacy diagram without a reason: $name"
-        fi
+        fail_case "legacy diagram not allowed in manifest: $name"
     else
         fail_case "unknown diagram status: $name"
     fi
@@ -544,10 +546,10 @@ d = base_metrics(); d["expectedSvg"] = 1
 d["rows"][0]["svgs"] = [{"name": "x", "status": "source", "w": 1472, "h": 756, "runs": [{"size": 36.48, "rect": {"left": 10, "top": 10, "right": 100, "bottom": 50}, "clips": []}]}]
 all_ok &= run_judge("gate judge: source label at floor exits 0", d, 0, "labels-below-floor 0;")
 
-# 10. legacy label below floor exempt
+# 10. legacy status fails
 d = base_metrics(); d["expectedSvg"] = 1
-d["rows"][0]["svgs"] = [{"name": "x", "status": "legacy", "w": 1472, "h": 756, "runs": [{"size": 20.0, "rect": {"left": 10, "top": 10, "right": 100, "bottom": 50}, "clips": []}]}]
-all_ok &= run_judge("gate judge: legacy label below floor is exempt", d, 0, "legacy-exempt 1")
+d["rows"][0]["svgs"] = [{"name": "x", "status": "legacy", "w": 1472, "h": 756, "runs": [{"size": 40.0, "rect": {"left": 10, "top": 10, "right": 100, "bottom": 50}, "clips": []}]}]
+all_ok &= run_judge("gate judge: legacy status exits 1", d, 1, "measure-errors 1")
 
 # 11. source label out of frame
 d = base_metrics(); d["expectedSvg"] = 1
@@ -573,20 +575,20 @@ all_ok &= run_judge("gate judge: missing slide rows exit 1", d, 1, "incomplete s
 # 15. svg load error
 d = base_metrics(); d["expectedSvg"] = 1
 d["rows"][0]["svgs"] = [{"name": "x", "status": "error", "w": 1472, "h": 756, "runs": []}]
-all_ok &= run_judge("gate judge: svg load error exits 1", d, 1, "measure-errors 1;")
+all_ok &= run_judge("gate judge: svg load error exits 1", d, 1, "measure-errors 1")
 
 # 16. html image load error
 d = base_metrics(); d["measureErrors"] = [{"slide": 1, "kind": "image-load", "detail": "bad.png"}]
-all_ok &= run_judge("gate judge: html image load error exits 1", d, 1, "measure-errors 1;")
+all_ok &= run_judge("gate judge: html image load error exits 1", d, 1, "measure-errors 1")
 
 # 17. font load error
 d = base_metrics(); d["measureErrors"] = [{"slide": 1, "kind": "font-load", "detail": "BadFont"}]
-all_ok &= run_judge("gate judge: font load error exits 1", d, 1, "measure-errors 1;")
+all_ok &= run_judge("gate judge: font load error exits 1", d, 1, "measure-errors 1")
 
 # 18. unknown or duplicate manifest row
 d = base_metrics(); d["expectedSvg"] = 1
 d["rows"][0]["svgs"] = [{"name": "x", "status": "unknown", "w": 1472, "h": 756, "runs": []}]
-all_ok &= run_judge("gate judge: unknown or duplicate manifest row exits 1", d, 1, "measure-errors 1;")
+all_ok &= run_judge("gate judge: unknown or duplicate manifest row exits 1", d, 1, "measure-errors 1")
 
 # 19. missing metrics
 all_ok &= run_judge("gate judge: missing metrics exit 1", None, 1, "invalid metrics JSON")
@@ -1004,7 +1006,7 @@ def emit(name, cond):
     all_ok &= bool(cond)
     print(('PASS ' if cond else 'FAIL ') + name)
 
-emit("gate browser: clean fixture deck exits 0", clean_rc == 0 and "overflow 0; text-below-body 0; text-overlap 0; labels-below-floor 0; labels-out-of-frame 0; labels-overlapping 0; measure-errors 0;" in clean_out)
+emit("gate browser: clean fixture deck exits 0", clean_rc == 0 and "overflow 0; text-below-body 0; text-overlap 0; labels-below-floor 0; labels-out-of-frame 0; labels-overlapping 0; measure-errors 0" in clean_out)
 emit("gate browser: defective fixture deck exits 1", def_rc == 1)
 
 # xform slide is slide 5 in defective.md

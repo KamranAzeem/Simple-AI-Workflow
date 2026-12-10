@@ -1,0 +1,74 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 610
+    height: 225
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 5; fill: "#FFFFFF"; border-radius: 14}
+  }
+  stateCard: {
+    width: 470
+    height: 474
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 598
+    height: 70
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 38; bold: true}
+  }
+  stateHdr: {
+    width: 458
+    height: 82
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 598
+    height: 143
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+  stateBody: {
+    width: 458
+    height: 380
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+flow: "" {
+  grid-columns: 2
+  horizontal-gap: 72
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  tracks: "" {
+    grid-columns: 1
+    vertical-gap: 24
+    style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+    t1: {
+      class: card
+      h: "1. Turn by turn" {class: hdr}
+      b: "Assistant A -> checkpoint ->\nAssistant B continues" {class: body}
+    }
+    t2: {
+      class: card
+      h: "2. Parallel handoffs" {class: hdr}
+      b: "Main track + independent\nhandoff track" {class: body}
+    }
+  }
+  st: {
+    class: stateCard
+    h: "ai/state/" {class: stateHdr}
+    b: "context.md\nnext-steps.md\nprogress.md" {class: stateBody}
+  }
+  tracks -> st: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "One stops; the next reads state and continues." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}
