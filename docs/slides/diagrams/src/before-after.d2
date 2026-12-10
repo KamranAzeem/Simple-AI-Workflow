@@ -1,0 +1,71 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  bCard: {
+    width: 480
+    height: 510
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 5; fill: "#FFFFFF"; border-radius: 14}
+  }
+  bHdr: {
+    width: 468
+    height: 84
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  aCard: {
+    width: 540
+    height: 510
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  aHdr: {
+    width: 528
+    height: 84
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  bBody: {
+    width: 468
+    height: 414
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+  aBody: {
+    width: 528
+    height: 414
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+  pill: {
+    width: 210
+    height: 90
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 4; border-radius: 14; font-color: "#007AA3"; font-size: 38; bold: true}
+  }
+}
+compare: "" {
+  grid-columns: 3
+  horizontal-gap: 30
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  b: {
+    class: bCard
+    h: "BEFORE: Ad-hoc" {class: bHdr}
+    b: "What did we decide?\nWhere is the plan?\nDid we review this?\nNo state or record." {class: bBody}
+  }
+  mid: "same task" {class: pill}
+  a: {
+    class: aCard
+    h: "AFTER: Fixed loop" {class: aHdr}
+    b: "Load context\nPlan the issue (with\ngrilling / brainstorming)\nImplement, review\nCheckpoint\nState. Plan. Review." {class: aBody}
+  }
+  b -> mid: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  mid -> a: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "The difference is the shape, not the model." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

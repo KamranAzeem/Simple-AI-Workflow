@@ -1,76 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Before and after</title>
-  <desc id="desc">An improvised chat with no state, against the fixed loop with state, plan, review, and record.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1372 723"><svg class="d2-311090944 d2-svg" width="1372" height="723" viewBox="-11 -11 1372 723"><rect x="-11" y="-11" width="1372" height="723" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-311090944 .text-bold {
+	font-family: "d2-311090944-font-bold";
+}
+@font-face {
+	font-family: d2-311090944-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Before and after</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">One improvised chat, one fixed loop.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-311090944 .fill-N7{fill:#FFFFFF;}
+		.d2-311090944 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Y29tcGFyZQ=="><g class="shape" ><rect x="0" y="0" width="1350" height="630" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="675" y="690" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">The difference is the shape, not the model.</text></g><g class="Y29tcGFyZS5i bCard"><g class="shape" ><rect x="30" y="60" width="480" height="510" rx="14" stroke="#7A8A94" fill="#FFFFFF" style="stroke-width:5;" /></g></g><g class="Y29tcGFyZS5taWQ= pill"><g class="shape" ><rect x="540" y="60" width="210" height="510" rx="14" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:4;" /></g><text x="645" y="329" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:38px">same task</text></g><g class="Y29tcGFyZS5h aCard"><g class="shape" ><rect x="780" y="60" width="540" height="510" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y29tcGFyZS5iLmg= bHdr"><g class="shape" ><rect x="36" y="66" width="468" height="84" stroke="#7A8A94" fill="#7A8A94" style="stroke-width:2;" /></g><text x="270" y="122.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">BEFORE: Ad-hoc</text></g><g class="Y29tcGFyZS5iLmI= bBody"><g class="shape" ><rect x="36" y="150" width="468" height="414" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="270" y="314" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="270" dy="0">What did we decide?</tspan><tspan x="270" dy="40.5">Where is the plan?</tspan><tspan x="270" dy="40.5">Did we review this?</tspan><tspan x="270" dy="40.5">No state or record.</tspan></text></g><g class="Y29tcGFyZS5hLmg= aHdr"><g class="shape" ><rect x="786" y="66" width="528" height="84" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1050" y="122.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">AFTER: Fixed loop</text></g><g class="Y29tcGFyZS5hLmI= aBody"><g class="shape" ><rect x="786" y="150" width="528" height="414" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1050" y="276" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="1050" dy="0">Load context</tspan><tspan x="1050" dy="39.666667">Plan the issue (with</tspan><tspan x="1050" dy="39.666667">grilling / brainstorming)</tspan><tspan x="1050" dy="39.666667">Implement, review</tspan><tspan x="1050" dy="39.666667">Checkpoint</tspan><tspan x="1050" dy="39.666667">State. Plan. Review.</tspan></text></g><g class="Y29tcGFyZS4oYiAtJmd0OyBtaWQpWzBd"><marker id="mk-d2-311090944-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 515 315 L 530.5 315" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-311090944-1634445292)" mask="url(#d2-311090944)" /></g><g class="Y29tcGFyZS4obWlkIC0mZ3Q7IGEpWzBd"><path d="M 754.5 315 L 769.5 315" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-311090944-1634445292)" mask="url(#d2-311090944)" /></g><mask id="d2-311090944" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1372" height="723">
+<rect x="-11" y="-11" width="1372" height="723" fill="white"></rect>
 
-  <rect x="60" y="170" width="680" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="100" y="205" width="118" height="34" rx="17" fill="#E7EAEB"/>
-  <text x="159" y="227" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#6B7A82">BEFORE</text>
-  <text x="100" y="278" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">Ad-hoc chat</text>
-
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#6B7A82">
-    <rect x="100" y="322" width="390" height="64" rx="18" fill="#EEF2F3" stroke="#D5DEE2"/>
-    <text x="124" y="360">What did we decide?</text>
-    <rect x="180" y="406" width="430" height="64" rx="18" fill="#EEF2F3" stroke="#D5DEE2"/>
-    <text x="204" y="444">Where is the plan?</text>
-    <rect x="100" y="490" width="440" height="64" rx="18" fill="#EEF2F3" stroke="#D5DEE2"/>
-    <text x="124" y="528">Did we review this?</text>
-    <rect x="200" y="574" width="380" height="64" rx="18" fill="#EEF2F3" stroke="#D5DEE2"/>
-    <text x="224" y="612">What changed?</text>
-  </g>
-  <line x1="100" y1="680" x2="700" y2="680" stroke="#E3EDF0" stroke-width="2"/>
-  <text x="100" y="720" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="700" fill="#6B7A82">No state. No plan. No review. No record.</text>
-
-  <rect x="860" y="170" width="680" height="600" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="900" y="205" width="118" height="34" rx="17" fill="#E6F5FA"/>
-  <text x="959" y="227" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3">AFTER</text>
-  <text x="900" y="278" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">The fixed loop</text>
-
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#2B3A42">
-    <rect x="900" y="322" width="470" height="52" rx="14" fill="#F2FAFC" stroke="#C9E6F1"/><text x="926" y="356">Load context</text>
-    <rect x="900" y="388" width="470" height="52" rx="14" fill="#F2FAFC" stroke="#C9E6F1"/><text x="926" y="422">Plan the issue</text>
-    <rect x="900" y="454" width="470" height="52" rx="14" fill="#F2FAFC" stroke="#C9E6F1"/><text x="926" y="488">Implement the plan</text>
-    <rect x="900" y="520" width="470" height="52" rx="14" fill="#F2FAFC" stroke="#C9E6F1"/><text x="926" y="554">Review</text>
-    <rect x="900" y="586" width="470" height="52" rx="14" fill="#F2FAFC" stroke="#C9E6F1"/><text x="926" y="620">Checkpoint</text>
-  </g>
-  <g fill="#0090C1">
-    <circle cx="1340" cy="348" r="10"/><circle cx="1340" cy="414" r="10"/><circle cx="1340" cy="480" r="10"/><circle cx="1340" cy="546" r="10"/><circle cx="1340" cy="612" r="10"/>
-  </g>
-  <line x1="900" y1="680" x2="1500" y2="680" stroke="#E3EDF0" stroke-width="2"/>
-  <text x="900" y="720" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="700" fill="#007AA3">State. Plan. Review. Record.</text>
-
-  <path d="M 748 470 L 852 470" fill="none" stroke="#0090C1" stroke-width="4" marker-end="url(#arrow)"/>
-  <text x="800" y="440" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#6B7A82">same task</text>
-
-  <text x="80" y="838" font-family="Lato, Arial, sans-serif" font-size="19" fill="#6B7A82">The difference is the shape, not the model.</text>
-</svg>
+</mask></svg></svg>

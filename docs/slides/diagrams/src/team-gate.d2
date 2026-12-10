@@ -1,0 +1,66 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  soloCard: {
+    width: 510
+    height: 460
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  teamCard: {
+    width: 510
+    height: 460
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 5; stroke-dash: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 498
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  optHdr: {
+    width: 498
+    height: 86
+    style: {fill: "#E6F5FA"; stroke: "#E6F5FA"; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 498
+    height: 362
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+  gateBox: {
+    width: 170
+    height: 120
+    style: {fill: "#22313A"; stroke: "#22313A"; border-radius: 14; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+}
+flow: "" {
+  grid-columns: 3
+  horizontal-gap: 40
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  s: {
+    class: soloCard
+    h: "SOLO (COMPLETE)" {class: hdr}
+    b: "One project, one peer\nOne memory; no team store\nYou can stop here" {class: body}
+  }
+  g: "GATE" {class: gateBox}
+  t: {
+    class: teamCard
+    h: "TEAM (OPTIONAL)" {class: optHdr}
+    b: "Shared lessons & skills\nOne reviewer merges\nAdd when needed" {class: body}
+  }
+  s -> g: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  g -> t: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Team layer is additive; daily loop never changes." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

@@ -1,0 +1,63 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 330
+    height: 390
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 5; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 318
+    height: 80
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 38; bold: true}
+  }
+  revHdr: {
+    width: 318
+    height: 80
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; font-color: "#007AA3"; font-size: 38; bold: true}
+  }
+  body: {
+    width: 318
+    height: 298
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+}
+flow: "" {
+  grid-columns: 4
+  horizontal-gap: 26
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  s1: {
+    class: card
+    h: "1. Lesson / skill" {class: hdr}
+    b: "Secrets scrubbed;\nhash & title\ndeduped" {class: body}
+  }
+  s2: {
+    class: card
+    h: "2. Branch" {class: hdr}
+    b: "Lesson written;\nskill copied" {class: body}
+  }
+  s3: {
+    class: card
+    h: "3. Pull request" {class: hdr}
+    b: "AI opens PR;\nnever merges" {class: body}
+  }
+  s4: {
+    class: card
+    h: "4. One reviewer" {class: revHdr}
+    b: "Trust boundary;\nrepo access =\nprivacy" {class: body}
+  }
+  s1 -> s2: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s2 -> s3: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  s3 -> s4: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "One contribution, one reviewer, one shared memory." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

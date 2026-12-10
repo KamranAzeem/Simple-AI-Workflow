@@ -1,47 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">Team features are not for everyone</title>
-  <desc id="desc">A gate between the complete solo story and the optional team layer.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1372 673"><svg class="d2-2635684671 d2-svg" width="1372" height="673" viewBox="-11 -11 1372 673"><rect x="-11" y="-11" width="1372" height="673" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-2635684671 .text-bold {
+	font-family: "d2-2635684671-font-bold";
+}
+@font-face {
+	font-family: d2-2635684671-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="56" font-weight="700" fill="#2B3A42">Solo or team</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="32" fill="#6B7A82">The gate is explicit.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-2635684671 .fill-N7{fill:#FFFFFF;}
+		.d2-2635684671 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Zmxvdw=="><g class="shape" ><rect x="0" y="0" width="1350" height="580" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="674.5" y="640" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Team layer is additive; daily loop never changes.</text></g><g class="Zmxvdy5z soloCard"><g class="shape" ><rect x="40" y="60" width="510" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Zmxvdy5n gateBox"><g class="shape" ><rect x="590" y="60" width="170" height="460" rx="14" stroke="#22313A" fill="#22313A" style="stroke-width:2;" /></g><text x="675" y="304.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">GATE</text></g><g class="Zmxvdy50 teamCard"><g class="shape" ><rect x="800" y="60" width="510" height="460" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:5;stroke-dasharray:30.000000,28.212204;" /></g></g><g class="Zmxvdy5zLmg= hdr"><g class="shape" ><rect x="46" y="66" width="498" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="295" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">SOLO (COMPLETE)</text></g><g class="Zmxvdy5zLmI= body"><g class="shape" ><rect x="46" y="152" width="498" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="295" y="309" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="295" dy="0">One project, one peer</tspan><tspan x="295" dy="41.333333">One memory; no team store</tspan><tspan x="295" dy="41.333333">You can stop here</tspan></text></g><g class="Zmxvdy50Lmg= optHdr"><g class="shape" ><rect x="806" y="66" width="498" height="86" stroke="#E6F5FA" fill="#E6F5FA" style="stroke-width:2;" /></g><text x="1055" y="123.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">TEAM (OPTIONAL)</text></g><g class="Zmxvdy50LmI= body"><g class="shape" ><rect x="806" y="152" width="498" height="362" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1055" y="309" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="1055" dy="0">Shared lessons &amp; skills</tspan><tspan x="1055" dy="41.333333">One reviewer merges</tspan><tspan x="1055" dy="41.333333">Add when needed</tspan></text></g><g class="Zmxvdy4ocyAtJmd0OyBnKVswXQ=="><marker id="mk-d2-2635684671-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 555.5 290 L 581.5 290" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-2635684671-1634445292)" mask="url(#d2-2635684671)" /></g><g class="Zmxvdy4oZyAtJmd0OyB0KVswXQ=="><path d="M 763.5 290 L 790 290" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-end="url(#mk-d2-2635684671-1634445292)" mask="url(#d2-2635684671)" /></g><mask id="d2-2635684671" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1372" height="673">
+<rect x="-11" y="-11" width="1372" height="673" fill="white"></rect>
 
-  <rect x="60" y="230" width="580" height="460" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="96" y="290" font-family="Lato, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B3A42">Solo</text>
-  <text x="96" y="332" font-family="Lato, Arial, sans-serif" font-size="30" fill="#505962">The story is complete.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="32" fill="#505962">
-    <text x="96" y="400">One project.</text>
-    <text x="96" y="460">One peer.</text>
-    <text x="96" y="520">One memory.</text>
-    <text x="96" y="580">No team store.</text>
-  </g>
-  <text x="96" y="640" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#007AA3">You can stop here.</text>
-
-  <path d="M 660 460 L 760 460" fill="none" stroke="#0090C1" stroke-width="5" marker-end="url(#arrow)"/>
-  <rect x="770" y="390" width="60" height="140" rx="14" fill="#22313A"/>
-  <text x="800" y="470" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" transform="rotate(-90 800 470)">GATE</text>
-
-  <rect x="960" y="230" width="580" height="460" rx="24" fill="#FFFFFF" stroke="#0090C1" stroke-width="2" stroke-dasharray="10 8" filter="url(#shadow)"/>
-  <text x="996" y="290" font-family="Lato, Arial, sans-serif" font-size="40" font-weight="700" fill="#007AA3">Team</text>
-  <text x="996" y="332" font-family="Lato, Arial, sans-serif" font-size="30" fill="#505962">Optional shared memory.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="32" fill="#505962">
-    <text x="996" y="400">Shared lessons.</text>
-    <text x="996" y="460">Shared skills.</text>
-    <text x="996" y="520">One reviewer merges.</text>
-    <text x="996" y="580">The same fixed shape.</text>
-  </g>
-  <text x="996" y="640" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#007AA3">Add it when you need it.</text>
-
-  <rect x="60" y="750" width="1480" height="86" rx="18" fill="#E6F5FA"/>
-  <text x="92" y="790" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#007AA3">The team layer is additive.</text>
-  <text x="92" y="822" font-family="Lato, Arial, sans-serif" font-size="26" fill="#505962">It never changes the daily loop. It adds shared lessons, shared skills, and a one-reviewer gate.</text>
-</svg>
+</mask></svg></svg>

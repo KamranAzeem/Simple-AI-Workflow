@@ -1,95 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">MoE-inspired context routing</title>
-  <desc id="desc">A Mixture-of-Experts router sends each token to a few experts and saves compute per token. The protocol routes a task to the relevant policy or skill and saves context tokens. Sparse activation is not sparse context.</desc>
-  <style>
-    text { font-family: 'Lato', Arial, sans-serif; }
-    .kicker { font-size: 30px; font-weight: 700; fill: #007AA3; letter-spacing: 0.02em; }
-    .h { font-size: 30px; font-weight: 700; fill: #2B3A42; }
-    .sub { font-size: 24px; fill: #6B7A82; }
-    .lbl { font-size: 24px; fill: #505962; }
-    .lbl-strong { font-size: 24px; font-weight: 700; fill: #007AA3; }
-    .card-title { font-size: 26px; font-weight: 700; fill: #2B3A42; }
-    .chip { font-size: 24px; fill: #505962; }
-    .cap { font-size: 30px; font-weight: 700; fill: #2B3A42; }
-    .muted { fill: #6B7A82; }
-  </style>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 z" fill="#0090C1"/>
-    </marker>
-    <marker id="arrow-muted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 z" fill="#B8C8CE"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1354 703"><svg class="d2-3231553368 d2-svg" width="1354" height="703" viewBox="-11 -11 1354 703"><rect x="-11" y="-11" width="1354" height="703" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3231553368 .text-bold {
+	font-family: "d2-3231553368-font-bold";
+}
+@font-face {
+	font-family: d2-3231553368-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="70" class="kicker">MoE-inspired conditional loading</text>
+		.d2-3231553368 .fill-N7{fill:#FFFFFF;}
+		.d2-3231553368 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Y29tcGFyZQ=="><g class="shape" ><rect x="0" y="0" width="1332" height="610" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="665.5" y="670" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Sparse activation is not sparse context.</text></g><g class="Y29tcGFyZS5t mutedCard"><g class="shape" ><rect x="44" y="60" width="600" height="490" rx="14" stroke="#7A8A94" fill="#FFFFFF" style="stroke-width:5;" /></g></g><g class="Y29tcGFyZS5w card"><g class="shape" ><rect x="688" y="60" width="600" height="490" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y29tcGFyZS5tLmg= mutedHdr"><g class="shape" ><rect x="50" y="66" width="588" height="88" stroke="#7A8A94" fill="#7A8A94" style="stroke-width:2;" /></g><text x="344" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">MODEL: MoE</text></g><g class="Y29tcGFyZS5tLmI= body"><g class="shape" ><rect x="50" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="344" y="306" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="344" dy="0">token router -&gt; 2 of 6</tspan><tspan x="344" dy="40.5">Cloud, Code (active)</tspan><tspan x="344" dy="40.5">Medicine, Finance, Law</tspan><tspan x="344" dy="40.5">Saves compute/token</tspan></text></g><g class="Y29tcGFyZS5wLmg= hdr"><g class="shape" ><rect x="694" y="66" width="588" height="88" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="988" y="124.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">PROTOCOL: ROUTED</text></g><g class="Y29tcGFyZS5wLmI= body"><g class="shape" ><rect x="694" y="154" width="588" height="390" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="988" y="306" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:38px"><tspan x="988" dy="0">expertise / trigger</tspan><tspan x="988" dy="40.5">common + state (on)</tspan><tspan x="988" dy="40.5">knowledge/skills index</tspan><tspan x="988" dy="40.5">cloud active; others off</tspan></text></g><mask id="d2-3231553368" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1354" height="703">
+<rect x="-11" y="-11" width="1354" height="703" fill="white"></rect>
 
-  <!-- Left panel: the model -->
-  <rect x="60" y="110" width="720" height="650" rx="22" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="110" width="8" height="650" rx="4" fill="#0090C1"/>
-  <text x="96" y="162" class="h">The model: Mixture of Experts</text>
-  <text x="96" y="196" class="sub">a learned gate sends each token to a few experts</text>
-
-  <rect x="300" y="228" width="240" height="56" rx="28" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <text x="420" y="263" text-anchor="middle" class="card-title" fill="#007AA3">token router</text>
-
-  <line x1="420" y1="284" x2="196" y2="330" stroke="#B8C8CE" stroke-width="3" marker-end="url(#arrow-muted)"/>
-  <line x1="420" y1="284" x2="416" y2="330" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="420" y1="284" x2="636" y2="330" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <rect x="96" y="338" width="200" height="84" rx="14" fill="#FFFFFF" stroke="#B8C8CE" stroke-width="2"/>
-  <text x="196" y="388" text-anchor="middle" class="card-title muted">Medicine</text>
-  <rect x="316" y="338" width="200" height="84" rx="14" fill="#E6F5FA" stroke="#0090C1" stroke-width="3"/>
-  <text x="416" y="388" text-anchor="middle" class="card-title" fill="#007AA3">Cloud</text>
-  <rect x="536" y="338" width="200" height="84" rx="14" fill="#E6F5FA" stroke="#0090C1" stroke-width="3"/>
-  <text x="636" y="388" text-anchor="middle" class="card-title" fill="#007AA3">Programming</text>
-
-  <rect x="96" y="438" width="200" height="84" rx="14" fill="#FFFFFF" stroke="#B8C8CE" stroke-width="2"/>
-  <text x="196" y="488" text-anchor="middle" class="card-title muted">Automobiles</text>
-  <rect x="316" y="438" width="200" height="84" rx="14" fill="#FFFFFF" stroke="#B8C8CE" stroke-width="2"/>
-  <text x="416" y="488" text-anchor="middle" class="card-title muted">Finance</text>
-  <rect x="536" y="438" width="200" height="84" rx="14" fill="#FFFFFF" stroke="#B8C8CE" stroke-width="2"/>
-  <text x="636" y="488" text-anchor="middle" class="card-title muted">Law</text>
-
-  <text x="96" y="572" class="lbl">all 6 experts stay resident</text>
-  <text x="96" y="606" class="lbl">2 active per token</text>
-  <text x="96" y="640" class="lbl-strong">saves compute per token</text>
-  <text x="96" y="674" class="lbl">not fewer prompt tokens</text>
-  <text x="96" y="708" class="lbl">routing has a cost</text>
-
-  <!-- Right panel: the protocol -->
-  <rect x="820" y="110" width="720" height="650" rx="22" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="820" y="110" width="8" height="650" rx="4" fill="#0090C1"/>
-  <text x="856" y="162" class="h">This protocol: conditional loading</text>
-  <text x="856" y="196" class="sub">the router is you, a trigger, or the Active Expertise</text>
-
-  <rect x="1060" y="228" width="240" height="56" rx="28" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <text x="1180" y="263" text-anchor="middle" class="card-title" fill="#007AA3">expertise / trigger</text>
-
-  <line x1="1180" y1="284" x2="1180" y2="312" stroke="#0090C1" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <rect x="850" y="320" width="660" height="64" rx="14" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <text x="870" y="358" class="card-title" fill="#007AA3">common policy + state</text>
-  <text x="1490" y="358" text-anchor="end" class="chip" fill="#007AA3">boot set + active expertise</text>
-
-  <rect x="850" y="400" width="660" height="64" rx="14" fill="#FFFFFF" stroke="#DCE8EC" stroke-width="2"/>
-  <text x="870" y="438" class="card-title">knowledge / skills index</text>
-  <text x="1490" y="438" text-anchor="end" class="chip">knowledge index · skill index</text>
-
-  <rect x="850" y="480" width="660" height="64" rx="14" fill="#F7FAFB" stroke="#B8C8CE" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="870" y="518" class="card-title muted">other policies: not loaded</text>
-  <text x="1490" y="518" text-anchor="end" class="chip muted">not loaded</text>
-
-  <rect x="850" y="560" width="660" height="64" rx="14" fill="#FFFFFF" stroke="#0090C1" stroke-width="2"/>
-  <text x="870" y="598" class="card-title">cloud policy: active</text>
-  <text x="1490" y="598" text-anchor="end" class="chip">scoped reads · ephemeral triggers</text>
-
-  <text x="850" y="664" class="chip">release-time checks</text>
-  <text x="850" y="704" class="lbl-strong">the common policy is the floor</text>
-
-  <text x="80" y="852" class="cap">Sparse activation is not sparse context.</text>
-</svg>
+</mask></svg></svg>

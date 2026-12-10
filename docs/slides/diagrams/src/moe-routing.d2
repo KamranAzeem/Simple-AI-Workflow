@@ -1,0 +1,58 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 600
+    height: 490
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  mutedCard: {
+    width: 600
+    height: 490
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 5; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 588
+    height: 88
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  mutedHdr: {
+    width: 588
+    height: 88
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 588
+    height: 390
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 38}
+  }
+}
+compare: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  m: {
+    class: mutedCard
+    h: "MODEL: MoE" {class: mutedHdr}
+    b: "token router -> 2 of 6\nCloud, Code (active)\nMedicine, Finance, Law\nSaves compute/token" {class: body}
+  }
+  p: {
+    class: card
+    h: "PROTOCOL: ROUTED" {class: hdr}
+    b: "expertise / trigger\ncommon + state (on)\nknowledge/skills index\ncloud active; others off" {class: body}
+  }
+}
+takeaway: "Sparse activation is not sparse context." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

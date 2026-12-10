@@ -1,3 +1,41 @@
+Reported: 2026-12-09
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: M)
+Label:
+URL:
+Blocked by: readable-slide-deck-foundation-type-scale-and-gate.md
+Summary: Redraw slide diagrams batch 5 in D2 (routing, safety, and team) to pass the rendered-size gate
+
+Description:
+
+## Diagrams
+
+- `moe-routing`
+- `git-safety`
+- `before-after`
+- `team-gate`
+- `team-publish`
+
+## Scope
+
+- Redraw each diagram above from a D2 source in `docs/slides/diagrams/src/` with a `1472x756` viewBox, labels at or above `36.48` canvas px, and straight or right-angle connectors.
+- Keep each diagram within `300 characters` and `20 text elements` carrying one idea; move extra detail into the slide speaker note or the workflow guide, and split a two-idea diagram into two slides when needed.
+
+## Acceptance criteria
+
+- `bash support-files/audit-slides.sh` exits 0 with zero defects.
+- Every diagram in this ticket has manifest status source.
+- Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
+- `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 5 grilling choices (all 5 diagrams on 1 slide each within `<= 300` chars; `before-after` updated with `Plan the issue (with grilling / brainstorming)` and 1 trimmed `BEFORE` line). Plan review `ai/code-review-reports/2026-12-10_02-22_review-09.md` **APPROVED**. Implemented all five Batch 5 D2 sources (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`), updated `manifest.tsv`, rebuilt deck HTML, and passed `audit-slides.sh` (`93/0`, `legacy-exempt 2`), visual inspection of slides `48, 50, 52, 54, 56`, `41/41` suite, `8/8` validator, and `ai/code-review-reports/2026-12-10_02-32_review-10.md` **APPROVED**. Plan attached below.
+
+## Implementation Plan
+
+```markdown
 # Plan: Redraw slide diagrams batch 5 in D2 (routing, safety, and team)
 
 ## Goal
@@ -86,6 +124,7 @@ User grilling (`2026-12-10`) confirmed both Batch 5 choices:
 ## Peer Review Log
 
 - Round 1 (`ai/code-review-reports/2026-12-10_02-22_review-09.md`): **APPROVED** (0 Critical, 0 Major, 0 Minor).
+- Implementation (`ai/code-review-reports/2026-12-10_02-32_review-10.md`): **APPROVED** (0 Critical, 0 Major, 0 Minor).
 
 ## Risks and Rollback
 
@@ -104,3 +143,4 @@ User grilling (`2026-12-10`) confirmed both Batch 5 choices:
 - **Checkpoint:** run `PROCEDURE WRITE-CHECKPOINT` on the branch before the final branch commit.
 - **Release:** none (docs-only diagram batch per `ai/knowledge/release-practices.md`; release ships with Batch 6).
 - **Evidence required:** `build-slide-diagrams.sh` exit `0`, Python SVG budget check (`<= 300` chars, `<= 20` `<text>`, `0` `foreignObject`, `0` curves, and `Plan the issue (with grilling / brainstorming)` in `before-after.svg`), `audit-slides.sh` exit `0` with `0` defects and `legacy-exempt < 7`, visual inspection of slides `48, 50, 52, 54, 56`, `markdownlint-cli2` `0` issues, `shellcheck` `0` warnings, `validate-protocol.sh` `8/8`, `tests/run-all.sh` `41/41`, `APPROVED` implementation peer review report, clean terminal gate, and pushed `master`.
+```
