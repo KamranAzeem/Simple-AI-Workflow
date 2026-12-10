@@ -30,3 +30,6 @@ Description:
 - Every diagram in this ticket has manifest status source.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 4 grilling recommendations (`six-jobs` 1 compact 3x2 slide, `knowledge-skills` fixing `User & Workflow` roots with `~/.ai/skills/` and keeping 1 shared diagram across slides 37 and 55, condensed `skills-layers`, `quality-loop`, and `straight-vs-zigzag` on 1 slide each). Planned in `ai/plans/readable-slide-diagrams-batch-4-skills-quality-and-jobs.md`; plan review `ai/code-review-reports/2026-12-10_02-06_review-07.md` **APPROVED**.

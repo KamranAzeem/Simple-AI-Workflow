@@ -14,7 +14,7 @@
 
 ## Current Status
 
-- **Milestone**: v7.21.0 shipped; readability foundation (`2.4rem` scale, rendered-size gate, presentation policy, 6 batch tickets) is live.
+- **Milestone**: v7.21.0 shipped; diagram Batches 1-3 shipped docs-only; Batches 4-6 remain.
 - **Validation**: validator 8/8; suite 41/41; audit 93/0 (15 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 8 open (epic + batch 4..6 + 4 prior), 0 in-progress, 186 closed; GitHub #14 is closed.
@@ -35,4 +35,4 @@
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
 - **Young learner design**: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types; decisions in the 2026-11-26 diary.
-- **Skills**: 1 workflow package (`kanban-board`), 0 project packages, user root live; team skills only when configured.
+- **Skills**: 1 workflow package (`kanban-board`), 0 project packages, 0 user packages; team skills only when configured.
