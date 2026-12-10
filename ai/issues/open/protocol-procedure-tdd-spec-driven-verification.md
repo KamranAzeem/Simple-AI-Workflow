@@ -63,3 +63,8 @@ The handoff validity fixture is delivered as part of the handoff work at `tests/
 
 2026-11-19
 Backlog sweep: the `/tests/` move and the handoff fixture are delivered. The precedent is `tests/test-trigger-rules.sh`. This ticket now owns the test strategy, the protected-spec mechanism, and the phased coverage.
+
+---
+
+2026-12-10
+Grilled in nine decisions and planned at `ai/plans/write-checkpoint-artifact-checker-and-spec.md`. After a ceremony and cost review the user chose the slim scope: one `WRITE-CHECKPOINT` pilot with an LLM-free checker, a git-range check of real checkpoints, a dev-only red-first rule in `ai-customization.md`, and a 2027-01-10 review where the user decides to keep, expand, or retire the checker. Live replay, `MANAGE-ISSUES`, and the phase 2-5 program wait for that review. No branch yet.

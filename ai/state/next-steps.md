@@ -24,4 +24,5 @@
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
-- Re-scope or close `protocol-procedure-tdd-spec-driven-verification.md` (`/tests/` and 36 fixtures shipped; 3 pilot scenarios remain). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
+- Plan the TDD verification ticket with the slim scope (one pilot, git-transition check, dev-only red-first rule, stop rule). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
+- After that plan: rewrite the stale ticket text, append the decisions entry, and update the blocker note on `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`.

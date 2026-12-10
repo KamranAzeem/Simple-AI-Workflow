@@ -132,3 +132,6 @@
 [2026-12-10] Implemented Batch 6 D2 diagrams (`road-trip`, `first-loop`), removed legacy gate exemption, prepared `v7.21.1`, passed `41/41` suite, `8/8` validator, and `review-12` APPROVED; closed Batch 6 and epic. Diary: 2026-12-10.
 [2026-12-10] Shipped v7.21.1 on trunk, published the GitHub Release, and verified post-merge audit (93/0, 0 legacy), policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
 [2026-12-10] Audited `design-docs/`, consolidated `protocol-decisions.md` (230 KB -> 51 KB, 141 entries), archived 138 entries, narrowed `ai-policy-meta.md` ADR rule, prepared `v7.21.2` (`41/41` suite, `review-15` APPROVED), and closed ticket. Diary: 2026-12-10.
+[2026-12-10] Shipped v7.21.2 on trunk, published the GitHub Release, and verified post-merge policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
+[2026-12-10] Grilled `protocol-procedure-tdd-spec-driven-verification.md` (nine decisions: script-only `tests/` checkers, pilots `WRITE-CHECKPOINT` and `MANAGE-ISSUES`, live replay smoke deferred) and reviewed its ceremony and cost. Diary: 2026-12-10.
+[2026-12-10] Chose the slim trim for the TDD verification ticket (one pilot, git-transition check, dev-only red-first rule, stop rule). Diary: 2026-12-10.
