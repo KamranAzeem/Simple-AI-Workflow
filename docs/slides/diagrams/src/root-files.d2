@@ -1,0 +1,45 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 600
+    height: 480
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 588
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 588
+    height: 382
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+pair: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  ag: {
+    class: card
+    h: "AGENTS.md (pointer)" {class: hdr}
+    b: "Thin, read-only (~150 lines)\nPoints to Workflow dir\nNo policy dump, no state" {class: body}
+  }
+  cust: {
+    class: card
+    h: "ai-customization.md (dial)" {class: hdr}
+    b: "Expertise, traits, compliance\nDesign docs, merge, ~/.ai/\nLocal, git-ignored" {class: body}
+  }
+}
+takeaway: "Load context reads both." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

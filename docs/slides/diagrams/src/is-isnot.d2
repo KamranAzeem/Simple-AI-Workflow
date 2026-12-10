@@ -1,0 +1,58 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  cardTeal: {
+    width: 600
+    height: 480
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrTeal: {
+    width: 588
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  cardMuted: {
+    width: 600
+    height: 480
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#7A8A94"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrMuted: {
+    width: 588
+    height: 86
+    style: {fill: "#7A8A94"; stroke: "#7A8A94"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 588
+    height: 382
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+compare: "" {
+  grid-columns: 2
+  horizontal-gap: 44
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  yes: {
+    class: cardTeal
+    h: "IT IS" {class: hdrTeal}
+    b: "A protocol: plain files\nOne peer: you lead\nLocal to your machine\nPortable across tools" {class: body}
+  }
+  no: {
+    class: cardMuted
+    h: "IT IS NOT" {class: hdrMuted}
+    b: "A model or AI swarm\nA team platform\nCI/CD, tests, or review\nA secrets vault" {class: body}
+  }
+}
+takeaway: "Human in the loop; no lock-in." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

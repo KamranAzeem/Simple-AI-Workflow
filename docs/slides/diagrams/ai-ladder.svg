@@ -1,54 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">The AI ladder</title>
-  <desc id="desc">Six levels of AI use, with the editor chat at level two and the higher levels left unlabelled.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#22313A" flood-opacity="0.07"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1402 679"><svg class="d2-4033416287 d2-svg" width="1402" height="679" viewBox="-11 -11 1402 679"><rect x="-11" y="-11" width="1402" height="679" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-4033416287 .text-bold {
+	font-family: "d2-4033416287-font-bold";
+}
+@font-face {
+	font-family: d2-4033416287-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="50" font-weight="700" fill="#2B3A42">Personal AI proficiency model</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="28" fill="#6B7A82">Where am I now?</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-4033416287 .fill-N7{fill:#FFFFFF;}
+		.d2-4033416287 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="bGFkZGVy"><g class="shape" ><rect x="0" y="0" width="1380" height="586" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="689.5" y="646" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Level 2: 100% of work; state lives in project.</text></g><g class="bGFkZGVyLmww lvl"><g class="shape" ><rect x="60" y="12" width="1260" height="82" rx="12" stroke="#DCE8EC" fill="#FFFFFF" style="stroke-width:4;" /></g><text x="690" y="67.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">0   Not using AI</text></g><g class="bGFkZGVyLmwx lvl"><g class="shape" ><rect x="60" y="106" width="1260" height="82" rx="12" stroke="#DCE8EC" fill="#FFFFFF" style="stroke-width:4;" /></g><text x="690" y="161.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">1   Browser chat (copy / paste)</text></g><g class="bGFkZGVyLmwy lvl2"><g class="shape" ><rect x="60" y="200" width="1260" height="92" rx="12" stroke="#0090C1" fill="#E6F5FA" style="stroke-width:6;" /></g><text x="690" y="260.5" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">2   Editor chat: context, memory, tools  [THE WORKFLOW]</text></g><g class="bGFkZGVyLmwz lvl"><g class="shape" ><rect x="60" y="304" width="1260" height="82" rx="12" stroke="#DCE8EC" fill="#FFFFFF" style="stroke-width:4;" /></g><text x="690" y="359.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">3   Multiple assistants</text></g><g class="bGFkZGVyLmw0 lvl"><g class="shape" ><rect x="60" y="398" width="1260" height="82" rx="12" stroke="#DCE8EC" fill="#FFFFFF" style="stroke-width:4;" /></g><text x="690" y="453.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">4   MCPs</text></g><g class="bGFkZGVyLmw1 lvl"><g class="shape" ><rect x="60" y="492" width="1260" height="82" rx="12" stroke="#DCE8EC" fill="#FFFFFF" style="stroke-width:4;" /></g><text x="690" y="547.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px">5   Agentic / swarm mode</text></g><mask id="d2-4033416287" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1402" height="679">
+<rect x="-11" y="-11" width="1402" height="679" fill="white"></rect>
 
-  <g font-family="Lato, Arial, sans-serif">
-    <rect x="80" y="180" width="1440" height="82" rx="16" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <circle cx="126" cy="221" r="24" fill="#EEF3F5"/><text x="126" y="229" text-anchor="middle" font-size="26" font-weight="700" fill="#505962">0</text>
-    <text x="180" y="229" font-size="28" font-weight="700" fill="#2B3A42">Not using AI</text>
-    <text x="640" y="229" font-size="25" fill="#6B7A82">No assistant in the loop.</text>
-
-    <rect x="80" y="274" width="1440" height="82" rx="16" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <circle cx="126" cy="315" r="24" fill="#EEF3F5"/><text x="126" y="323" text-anchor="middle" font-size="26" font-weight="700" fill="#505962">1</text>
-    <text x="180" y="323" font-size="28" font-weight="700" fill="#2B3A42">Browser chat</text>
-    <text x="640" y="323" font-size="25" fill="#6B7A82">AI assistants in the browser.</text>
-    <text x="1300" y="323" font-size="25" fill="#6B7A82">copy/paste hell</text>
-
-    <rect x="80" y="368" width="1440" height="82" rx="16" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-    <circle cx="126" cy="409" r="24" fill="#0090C1"/><text x="126" y="417" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">2</text>
-    <text x="180" y="413" font-size="28" font-weight="700" fill="#2B3A42">Editor chat</text>
-    <text x="640" y="405" font-size="25" fill="#505962">Project assistant: context, memory, tools.</text>
-    <text x="640" y="433" font-size="24" font-weight="700" fill="#007AA3">Gets 100% of the work done.</text>
-    <rect x="1260" y="391" width="220" height="34" rx="17" fill="#0090C1"/>
-    <text x="1370" y="415" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">THE WORKFLOW</text>
-
-    <rect x="80" y="462" width="1440" height="82" rx="16" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <circle cx="126" cy="503" r="24" fill="#EEF3F5"/><text x="126" y="511" text-anchor="middle" font-size="26" font-weight="700" fill="#505962">3</text>
-    <text x="180" y="511" font-size="28" font-weight="700" fill="#2B3A42">Multiple assistants</text>
-    <text x="640" y="511" font-size="25" fill="#6B7A82">Several assistants on one project.</text>
-
-    <rect x="80" y="556" width="1440" height="82" rx="16" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <circle cx="126" cy="597" r="24" fill="#EEF3F5"/><text x="126" y="605" text-anchor="middle" font-size="26" font-weight="700" fill="#505962">4</text>
-    <text x="180" y="605" font-size="28" font-weight="700" fill="#2B3A42">MCPs</text>
-    <text x="640" y="605" font-size="25" fill="#6B7A82">Tool bridges and reusable skills.</text>
-
-    <rect x="80" y="650" width="1440" height="82" rx="16" fill="#FFFFFF" stroke="#DCE8EC"/>
-    <circle cx="126" cy="691" r="24" fill="#EEF3F5"/><text x="126" y="699" text-anchor="middle" font-size="26" font-weight="700" fill="#505962">5</text>
-    <text x="180" y="699" font-size="28" font-weight="700" fill="#2B3A42">Agentic/swarm mode</text>
-    <text x="640" y="699" font-size="25" fill="#6B7A82">Agents and swarms that run tasks for you.</text>
-  </g>
-
-  <rect x="80" y="752" width="1440" height="100" rx="18" fill="#E6F5FA"/>
-  <text x="112" y="790" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#007AA3">I work at level 2: the project assistant with context, memory, and tools.</text>
-  <text x="112" y="824" font-family="Lato, Arial, sans-serif" font-size="26" fill="#505962">The state lives in the project, not in the assistant.</text>
-</svg>
+</mask></svg></svg>

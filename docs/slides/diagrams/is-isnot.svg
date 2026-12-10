@@ -1,78 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 54px; }
-    text[font-size="30"] { font-size: 38px; }
-    text[font-size="28"] { font-size: 36px; }
-    text[font-size="26"] { font-size: 34px; }
-    text[font-size="25"] { font-size: 33px; }
-    text[font-size="24"] { font-size: 32px; }
-    text[font-size="23"] { font-size: 31px; }
-    text[font-size="22"] { font-size: 30px; }
-    text[font-size="21"] { font-size: 29px; }
-    text[font-size="20"] { font-size: 28px; }
-    text[font-size="19"] { font-size: 27px; }
-    text[font-size="18"] { font-size: 26px; }
-    text[font-size="17"] { font-size: 25px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">A protocol, not a platform</title>
-  <desc id="desc">Two columns: what the workflow is and what it is not.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1354 693"><svg class="d2-4012597998 d2-svg" width="1354" height="693" viewBox="-11 -11 1354 693"><rect x="-11" y="-11" width="1354" height="693" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-4012597998 .text-bold {
+	font-family: "d2-4012597998-font-bold";
+}
+@font-face {
+	font-family: d2-4012597998-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">A protocol, not a platform</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">The boundary keeps the promise honest.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-4012597998 .fill-N7{fill:#FFFFFF;}
+		.d2-4012597998 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Y29tcGFyZQ=="><g class="shape" ><rect x="0" y="0" width="1332" height="600" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="665.5" y="660" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Human in the loop; no lock-in.</text></g><g class="Y29tcGFyZS55ZXM= cardTeal"><g class="shape" ><rect x="44" y="60" width="600" height="480" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y29tcGFyZS5ubw== cardMuted"><g class="shape" ><rect x="688" y="60" width="600" height="480" rx="14" stroke="#7A8A94" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Y29tcGFyZS55ZXMuaA== hdrTeal"><g class="shape" ><rect x="50" y="66" width="588" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="344" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">IT IS</text></g><g class="Y29tcGFyZS55ZXMuYg== body"><g class="shape" ><rect x="50" y="152" width="588" height="382" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="344" y="297.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="344" dy="0">A protocol: plain files</tspan><tspan x="344" dy="42.75">One peer: you lead</tspan><tspan x="344" dy="42.75">Local to your machine</tspan><tspan x="344" dy="42.75">Portable across tools</tspan></text></g><g class="Y29tcGFyZS5uby5o hdrMuted"><g class="shape" ><rect x="694" y="66" width="588" height="86" stroke="#7A8A94" fill="#7A8A94" style="stroke-width:2;" /></g><text x="988" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">IT IS NOT</text></g><g class="Y29tcGFyZS5uby5i body"><g class="shape" ><rect x="694" y="152" width="588" height="382" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="988" y="297.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="988" dy="0">A model or AI swarm</tspan><tspan x="988" dy="42.75">A team platform</tspan><tspan x="988" dy="42.75">CI/CD, tests, or review</tspan><tspan x="988" dy="42.75">A secrets vault</tspan></text></g><mask id="d2-4012597998" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1354" height="693">
+<rect x="-11" y="-11" width="1354" height="693" fill="white"></rect>
 
-  <rect x="60" y="196" width="720" height="520" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="196" width="720" height="8" rx="4" fill="#0090C1"/>
-  <text x="96" y="252" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="700" fill="#007AA3" letter-spacing="2">IT IS</text>
-
-  <circle cx="112" cy="312" r="12" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <path d="M 106 312 L 110 317 L 119 306" fill="none" stroke="#007AA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="142" y="310" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">A protocol</text>
-  <text x="142" y="338" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Plain files and a fixed order.</text>
-
-  <circle cx="112" cy="396" r="12" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <path d="M 106 396 L 110 401 L 119 390" fill="none" stroke="#007AA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="142" y="394" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">One peer</text>
-  <text x="142" y="422" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Your judgment stays in charge.</text>
-
-  <circle cx="112" cy="480" r="12" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <path d="M 106 480 L 110 485 L 119 474" fill="none" stroke="#007AA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="142" y="478" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">Local</text>
-  <text x="142" y="506" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Your machine, your rules, your memory.</text>
-
-  <circle cx="112" cy="564" r="12" fill="#E6F5FA" stroke="#0090C1" stroke-width="2"/>
-  <path d="M 106 564 L 110 569 L 119 558" fill="none" stroke="#007AA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="142" y="562" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#2B3A42">Portable</text>
-  <text x="142" y="590" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">Any assistant that can read files.</text>
-
-  <text x="96" y="664" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">A shape around the assistant, not another assistant.</text>
-
-  <rect x="820" y="196" width="720" height="520" rx="24" fill="#FBFCFC" stroke="#9BAAB2" stroke-width="2" stroke-dasharray="10 8"/>
-  <text x="856" y="252" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="700" fill="#6B7A82" letter-spacing="2">IT IS NOT</text>
-
-  <circle cx="872" cy="306" r="4" fill="#9BAAB2"/>
-  <text x="902" y="312" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">A model, a provider, or a local AI server.</text>
-  <circle cx="872" cy="364" r="4" fill="#9BAAB2"/>
-  <text x="902" y="370" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">An agent swarm or an autonomous robot.</text>
-  <circle cx="872" cy="422" r="4" fill="#9BAAB2"/>
-  <text x="902" y="428" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">A team coordination platform.</text>
-  <circle cx="872" cy="480" r="4" fill="#9BAAB2"/>
-  <text x="902" y="486" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">A replacement for CI/CD, tests, or code review.</text>
-  <circle cx="872" cy="538" r="4" fill="#9BAAB2"/>
-  <text x="902" y="544" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">A secrets vault.</text>
-
-  <text x="856" y="626" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">It does not replace your tools. It gives them a shape.</text>
-
-  <rect x="60" y="770" width="1480" height="76" rx="18" fill="#E6F5FA"/>
-  <text x="92" y="803" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="700" fill="#007AA3">Human in the loop. The AI executes, remembers, and reports.</text>
-  <text x="92" y="829" font-family="Lato, Arial, sans-serif" font-size="18" fill="#505962">No autonomy. No lock-in. No hidden platform.</text>
-</svg>
+</mask></svg></svg>

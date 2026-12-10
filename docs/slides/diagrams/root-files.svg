@@ -1,49 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">Two small files start the whole thing</title>
-  <desc id="desc">AGENTS.md is a thin pointer to the workflow clone. ai-customization.md is the project dial.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1354 693"><svg class="d2-2198319839 d2-svg" width="1354" height="693" viewBox="-11 -11 1354 693"><rect x="-11" y="-11" width="1354" height="693" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-2198319839 .text-bold {
+	font-family: "d2-2198319839-font-bold";
+}
+@font-face {
+	font-family: d2-2198319839-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="50" font-weight="700" fill="#2B3A42">The pointer and the dial</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="28" fill="#6B7A82">The rulebook stays in the clone.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-2198319839 .fill-N7{fill:#FFFFFF;}
+		.d2-2198319839 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cGFpcg=="><g class="shape" ><rect x="0" y="0" width="1332" height="600" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="666" y="660" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Load context reads both.</text></g><g class="cGFpci5hZw== card"><g class="shape" ><rect x="44" y="60" width="600" height="480" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cGFpci5jdXN0 card"><g class="shape" ><rect x="688" y="60" width="600" height="480" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cGFpci5hZy5o hdr"><g class="shape" ><rect x="50" y="66" width="588" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="344" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">AGENTS.md (pointer)</text></g><g class="cGFpci5hZy5i body"><g class="shape" ><rect x="50" y="152" width="588" height="382" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="344" y="317.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="344" dy="0">Thin, read-only (~150 lines)</tspan><tspan x="344" dy="43.666667">Points to Workflow dir</tspan><tspan x="344" dy="43.666667">No policy dump, no state</tspan></text></g><g class="cGFpci5jdXN0Lmg= hdr"><g class="shape" ><rect x="694" y="66" width="588" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="988" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">ai-customization.md (dial)</text></g><g class="cGFpci5jdXN0LmI= body"><g class="shape" ><rect x="694" y="152" width="588" height="382" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="988" y="317.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="988" dy="0">Expertise, traits, compliance</tspan><tspan x="988" dy="43.666667">Design docs, merge, ~/.ai/</tspan><tspan x="988" dy="43.666667">Local, git-ignored</tspan></text></g><mask id="d2-2198319839" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1354" height="693">
+<rect x="-11" y="-11" width="1354" height="693" fill="white"></rect>
 
-  <rect x="60" y="200" width="720" height="550" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="200" width="720" height="8" rx="4" fill="#0090C1"/>
-  <text x="96" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#007AA3">AGENTS.md</text>
-  <text x="96" y="300" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">Thin. Read-only. A pointer.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="25" fill="#505962">
-    <text x="96" y="356">The boot entry point.</text>
-    <text x="96" y="396">Points at the Workflow AI Directory.</text>
-    <text x="96" y="436">Asks the assistant to read the policy.</text>
-    <text x="96" y="476">Does not store project context.</text>
-  </g>
-  <rect x="96" y="530" width="560" height="150" rx="14" fill="#22313A"/>
-  <text x="120" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#7FD4EC">$ wc -l AGENTS.md</text>
-  <text x="120" y="606" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#D9F1FA">~150 lines</text>
-  <text x="120" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#D9F1FA">No policy dump. No project state.</text>
-
-  <rect x="820" y="200" width="720" height="550" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="820" y="200" width="720" height="8" rx="4" fill="#0090C1"/>
-  <text x="856" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#007AA3">ai-customization.md</text>
-  <text x="856" y="300" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#2B3A42">The project dial.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="25" fill="#505962">
-    <text x="856" y="356">Active Expertise: cloud, api-backend.</text>
-    <text x="856" y="396">Active Traits: system architect.</text>
-    <text x="856" y="436">Required Compliance: soc2, iso-27001.</text>
-    <text x="856" y="476">Design docs and merge policy.</text>
-    <text x="856" y="516">User AI Directory: ~/.ai/.</text>
-  </g>
-  <rect x="856" y="548" width="648" height="132" rx="14" fill="#E6F5FA"/>
-  <text x="880" y="588" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#007AA3">Local. Git-ignored.</text>
-  <text x="880" y="622" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">The clone holds the policy. The project holds the dials.</text>
-  <text x="880" y="652" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">Change the dials without touching the rulebook.</text>
-
-  <rect x="60" y="790" width="1480" height="64" rx="16" fill="#E6F5FA"/>
-  <text x="92" y="830" font-family="Lato, Arial, sans-serif" font-size="25" font-weight="700" fill="#007AA3">Load context reads both.</text>
-  <text x="400" y="830" font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">The pointer finds the rules. The dial shapes this project.</text>
-</svg>
+</mask></svg></svg>

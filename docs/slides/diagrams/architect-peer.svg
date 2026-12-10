@@ -1,78 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">Two roles, one loop</title>
-  <desc id="desc">The architect decides, the AI peer executes and remembers, and this is not an agent swarm.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#22313A" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0090C1"/>
-    </marker>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1412 713"><svg class="d2-3719827424 d2-svg" width="1412" height="713" viewBox="-11 -11 1412 713"><rect x="-11" y="-11" width="1412" height="713" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3719827424 .text-bold {
+	font-family: "d2-3719827424-font-bold";
+}
+@font-face {
+	font-family: d2-3719827424-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">Two roles, one loop</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">Pair programming, not an agent swarm.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-3719827424 .fill-N7{fill:#FFFFFF;}
+		.d2-3719827424 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cm9sZXM="><g class="shape" ><rect x="0" y="0" width="1390" height="620" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="695" y="680" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Pair programming; not an agent swarm.</text></g><g class="cm9sZXMuYQ== cardTeal"><g class="shape" ><rect x="90" y="60" width="540" height="500" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm9sZXMucA== cardSlate"><g class="shape" ><rect x="720" y="60" width="580" height="500" rx="14" stroke="#505962" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="cm9sZXMuYS5o hdrTeal"><g class="shape" ><rect x="96" y="66" width="528" height="86" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="360" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">You, the architect</text></g><g class="cm9sZXMuYS5i bodyTeal"><g class="shape" ><rect x="96" y="152" width="528" height="402" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="360" y="327.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="360" dy="0">Set vision &amp; decisions</tspan><tspan x="360" dy="43.666667">Define done &amp; approve plan</tspan><tspan x="360" dy="43.666667">Merge the work</tspan></text></g><g class="cm9sZXMucC5o hdrSlate"><g class="shape" ><rect x="726" y="66" width="568" height="86" stroke="#505962" fill="#505962" style="stroke-width:2;" /></g><text x="1010" y="123.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">The AI peer</text></g><g class="cm9sZXMucC5i bodySlate"><g class="shape" ><rect x="726" y="152" width="568" height="402" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1010" y="307.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1010" dy="0">Loads context</tspan><tspan x="1010" dy="42.75">Plans the issue with human -</tspan><tspan x="1010" dy="42.75">using grilling/brainstorming</tspan><tspan x="1010" dy="42.75">Implements, reviews, records</tspan></text></g><g class="cm9sZXMuKGEgJmx0Oy0mZ3Q7IHApWzBd"><marker id="mk-d2-3719827424-1115951263" markerWidth="19" markerHeight="24" refX="7.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="19,0 0,12 19,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><marker id="mk-d2-3719827424-1634445292" markerWidth="19" markerHeight="24" refX="11.5" refY="12" viewBox="0 0 19 24" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0,0 19,12 0,24" fill="#0090C1" class="connection" stroke-width="5" /> </marker><path d="M 640.5 310 L 709.5 310" stroke="#0090C1" fill="none" class="connection" style="stroke-width:5;" marker-start="url(#mk-d2-3719827424-1115951263)" marker-end="url(#mk-d2-3719827424-1634445292)" mask="url(#d2-3719827424)" /></g><mask id="d2-3719827424" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1412" height="713">
+<rect x="-11" y="-11" width="1412" height="713" fill="white"></rect>
 
-  <rect x="60" y="170" width="600" height="550" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="60" y="170" width="600" height="8" rx="4" fill="#0090C1"/>
-  <text x="100" y="230" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">You, the architect</text>
-  <text x="100" y="262" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">The vision and the decisions are yours.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <circle cx="110" cy="310" r="7" fill="#0090C1"/><text x="132" y="318">Set the vision</text>
-    <circle cx="110" cy="362" r="7" fill="#0090C1"/><text x="132" y="370">Make the decisions</text>
-    <circle cx="110" cy="414" r="7" fill="#0090C1"/><text x="132" y="422">Define done</text>
-    <circle cx="110" cy="466" r="7" fill="#0090C1"/><text x="132" y="474">Approve the plan</text>
-    <circle cx="110" cy="518" r="7" fill="#0090C1"/><text x="132" y="526">Merge the work</text>
-  </g>
-  <g transform="translate(520 585)">
-    <circle r="58" fill="#E6F5FA"/>
-    <circle r="42" fill="none" stroke="#0090C1" stroke-width="4"/>
-    <path d="M -14 18 L 0 -22 L 14 18 L 0 9 Z" fill="#0090C1"/>
-    <circle r="5" fill="#FFFFFF"/>
-  </g>
-
-  <rect x="940" y="170" width="600" height="550" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="940" y="170" width="600" height="8" rx="4" fill="#505962"/>
-  <text x="980" y="230" font-family="Lato, Arial, sans-serif" font-size="30" font-weight="700" fill="#2B3A42">The AI peer</text>
-  <text x="980" y="262" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">Reliable execution, in the same shape.</text>
-  <g font-family="Lato, Arial, sans-serif" font-size="24" fill="#505962">
-    <circle cx="990" cy="318" r="7" fill="#505962"/><text x="1012" y="326">Loads the context</text>
-    <circle cx="990" cy="374" r="7" fill="#505962"/><text x="1012" y="382">Plans the issue</text>
-    <circle cx="990" cy="430" r="7" fill="#505962"/><text x="1012" y="438">Implements the plan</text>
-    <circle cx="990" cy="486" r="7" fill="#505962"/><text x="1012" y="494">Reviews the work</text>
-    <circle cx="990" cy="542" r="7" fill="#505962"/><text x="1012" y="550">Checkpoints the state</text>
-  </g>
-  <g transform="translate(1400 600)">
-    <rect x="-54" y="-54" width="108" height="108" rx="24" fill="#EEF3F5"/>
-    <path d="M -26 0 L -6 22 L 30 -20" fill="none" stroke="#0090C1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-
-  <path d="M 674 430 L 926 430" fill="none" stroke="#0090C1" stroke-width="4" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <rect x="694" y="356" width="212" height="46" rx="23" fill="#E6F5FA"/>
-  <text x="800" y="386" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#007AA3">pair programming</text>
-  <text x="800" y="488" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="19" fill="#6B7A82">one architect + one peer</text>
-
-  <rect x="590" y="760" width="420" height="96" rx="18" fill="#FFFFFF" stroke="#9BAAB2" stroke-width="2" stroke-dasharray="10 8"/>
-  <text x="614" y="800" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="700" fill="#505962">Not a swarm of parallel agents</text>
-  <text x="614" y="828" font-family="Lato, Arial, sans-serif" font-size="16" fill="#6B7A82">One person, one peer, one predictable flow.</text>
-</svg>
+</mask></svg></svg>

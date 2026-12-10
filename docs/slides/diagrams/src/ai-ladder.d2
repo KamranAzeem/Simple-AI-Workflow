@@ -1,0 +1,33 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  lvl: {
+    width: 1260
+    height: 82
+    style: {fill: "#FFFFFF"; stroke: "#DCE8EC"; stroke-width: 4; border-radius: 12; font-color: "#2B3A42"; font-size: 40}
+  }
+  lvl2: {
+    width: 1260
+    height: 92
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 6; border-radius: 12; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+}
+ladder: "" {
+  grid-columns: 1
+  vertical-gap: 12
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  l0: "0   Not using AI" {class: lvl}
+  l1: "1   Browser chat (copy / paste)" {class: lvl}
+  l2: "2   Editor chat: context, memory, tools  [THE WORKFLOW]" {class: lvl2}
+  l3: "3   Multiple assistants" {class: lvl}
+  l4: "4   MCPs" {class: lvl}
+  l5: "5   Agentic / swarm mode" {class: lvl}
+}
+takeaway: "Level 2: 100% of work; state lives in project." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

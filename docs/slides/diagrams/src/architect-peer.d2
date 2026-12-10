@@ -1,0 +1,64 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  cardTeal: {
+    width: 540
+    height: 500
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrTeal: {
+    width: 528
+    height: 86
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  cardSlate: {
+    width: 580
+    height: 500
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#505962"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdrSlate: {
+    width: 568
+    height: 86
+    style: {fill: "#505962"; stroke: "#505962"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  bodyTeal: {
+    width: 528
+    height: 402
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+  bodySlate: {
+    width: 568
+    height: 402
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+roles: "" {
+  grid-columns: 2
+  horizontal-gap: 90
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  a: {
+    class: cardTeal
+    h: "You, the architect" {class: hdrTeal}
+    b: "Set vision & decisions\nDefine done & approve plan\nMerge the work" {class: bodyTeal}
+  }
+  p: {
+    class: cardSlate
+    h: "The AI peer" {class: hdrSlate}
+    b: "Loads context\nPlans the issue with human -\nusing grilling/brainstorming\nImplements, reviews, records" {class: bodySlate}
+  }
+  a <-> p: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Pair programming; not an agent swarm." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

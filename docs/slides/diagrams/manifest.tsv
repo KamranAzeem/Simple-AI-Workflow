@@ -6,24 +6,24 @@ blackbox-state|source|blackbox-state.d2|
 context-window|source|context-window.d2|
 memory-gap|source|memory-gap.d2|
 out-of-band|source|out-of-band.d2|
-ai-ladder|legacy||deck six-level ladder; keep the existing SVG
+ai-ladder|source|ai-ladder.d2|
+architect-peer|source|architect-peer.d2|
+is-isnot|source|is-isnot.d2|
+project-brain|source|project-brain.d2|
+root-files|source|root-files.d2|
 six-jobs|legacy||hand-authored; text-term update; conversion deferred
 knowledge-skills|legacy||hand-authored; text-term update; conversion deferred
 three-roots|legacy||dense file tree; text-term update only; conversion pending
 two-scopes|legacy||dense two-column layout; text-term update only; conversion pending
-architect-peer|legacy||pre-pipeline hand-authored; conversion pending
 architect-solution|legacy||pre-pipeline hand-authored; conversion pending
 before-after|legacy||pre-pipeline hand-authored; conversion pending
 compliance|legacy||pre-pipeline hand-authored; conversion pending
 daily-loop|legacy||pre-pipeline hand-authored; conversion pending
 first-loop|legacy||pre-pipeline hand-authored; conversion pending
 git-safety|legacy||pre-pipeline hand-authored; conversion pending
-is-isnot|legacy||pre-pipeline hand-authored; conversion pending
 moe-routing|legacy||pre-pipeline hand-authored; conversion pending
-project-brain|legacy||pre-pipeline hand-authored; conversion pending
 quality-loop|legacy||pre-pipeline hand-authored; conversion pending
 road-trip|legacy||pre-pipeline hand-authored; conversion pending
-root-files|legacy||pre-pipeline hand-authored; conversion pending
 skills-layers|legacy||pre-pipeline hand-authored; conversion pending
 straight-vs-zigzag|legacy||pre-pipeline hand-authored; conversion pending
 team-gate|legacy||pre-pipeline hand-authored; conversion pending

@@ -1,88 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
-  <style>
-    text[font-size="42"] { font-size: 48px; }
-    text[font-size="30"] { font-size: 34px; }
-    text[font-size="28"] { font-size: 32px; }
-    text[font-size="26"] { font-size: 30px; }
-    text[font-size="25"] { font-size: 29px; }
-    text[font-size="24"] { font-size: 28px; }
-    text[font-size="23"] { font-size: 27px; }
-    text[font-size="22"] { font-size: 26px; }
-    text[font-size="21"] { font-size: 25px; }
-    text[font-size="20"] { font-size: 24px; }
-    text[font-size="19"] { font-size: 24px; }
-    text[font-size="18"] { font-size: 24px; }
-    text[font-size="17"] { font-size: 24px; }
-    text[font-size="16"] { font-size: 24px; }
-    text[font-size="15"] { font-size: 24px; }
-    text[font-size="14"] { font-size: 24px; }
-  </style>
-  <title id="title">What lives in the ai directory</title>
-  <desc id="desc">An annotated project ai tree: state, diary, knowledge, work, and inbox.</desc>
-  <defs>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#22313A" flood-opacity="0.07"/>
-    </filter>
-  </defs>
-  <rect width="1600" height="900" fill="#F7FAFB"/>
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1394 687"><svg class="d2-4134755666 d2-svg" width="1394" height="687" viewBox="-11 -11 1394 687"><rect x="-11" y="-11" width="1394" height="687" rx="0" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-4134755666 .text-bold {
+	font-family: "d2-4134755666-font-bold";
+}
+@font-face {
+	font-family: d2-4134755666-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
 
-  <text x="80" y="80" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#2B3A42">What lives in ai/</text>
-  <text x="80" y="118" font-family="Lato, Arial, sans-serif" font-size="21" fill="#6B7A82">Five jobs for the project's memory.</text>
-  <rect x="80" y="138" width="86" height="5" rx="2.5" fill="#0090C1"/>
+		.d2-4134755666 .fill-N7{fill:#FFFFFF;}
+		.d2-4134755666 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="Z3JpZA=="><g class="shape" ><rect x="0" y="0" width="1372" height="594" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g></g><g class="dGFrZWF3YXk="><g class="shape" ></g><text x="685.5" y="654" fill="#007AA3" class="text-bold" style="text-anchor:middle;font-size:40px">Index first; open files only on demand.</text></g><g class="Z3JpZC5jMQ== card"><g class="shape" ><rect x="28" y="22" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jMg== card"><g class="shape" ><rect x="28" y="308" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jMw== card"><g class="shape" ><rect x="476" y="22" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jNA== card"><g class="shape" ><rect x="476" y="308" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jNQ== card"><g class="shape" ><rect x="924" y="22" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jNg== card"><g class="shape" ><rect x="924" y="308" width="420" height="264" rx="14" stroke="#0090C1" fill="#FFFFFF" style="stroke-width:6;" /></g></g><g class="Z3JpZC5jMS5o hdr"><g class="shape" ><rect x="34" y="28" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="238" y="80.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">STATE</text></g><g class="Z3JpZC5jMS5i body"><g class="shape" ><rect x="34" y="104" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="238" y="166.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="238" dy="0">ai/state/</tspan><tspan x="238" dy="43.666667">context, next,</tspan><tspan x="238" dy="43.666667">progress</tspan></text></g><g class="Z3JpZC5jMi5o hdr"><g class="shape" ><rect x="34" y="314" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="238" y="366.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">DIARY</text></g><g class="Z3JpZC5jMi5i body"><g class="shape" ><rect x="34" y="390" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="238" y="472.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="238" dy="0">ai/daily-checkpoints/</tspan><tspan x="238" dy="45.5">what happened</tspan></text></g><g class="Z3JpZC5jMy5o hdr"><g class="shape" ><rect x="482" y="28" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="686" y="80.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">KNOWLEDGE</text></g><g class="Z3JpZC5jMy5i body"><g class="shape" ><rect x="482" y="104" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="686" y="186.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="686" dy="0">ai/knowledge/</tspan><tspan x="686" dy="45.5">lessons learned</tspan></text></g><g class="Z3JpZC5jNC5o hdr"><g class="shape" ><rect x="482" y="314" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="686" y="366.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">WORK</text></g><g class="Z3JpZC5jNC5i body"><g class="shape" ><rect x="482" y="390" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="686" y="472.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="686" dy="0">ai/issues/, plans/</tspan><tspan x="686" dy="45.5">review reports</tspan></text></g><g class="Z3JpZC5jNS5o hdr"><g class="shape" ><rect x="930" y="28" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1134" y="80.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">INBOX</text></g><g class="Z3JpZC5jNS5i body"><g class="shape" ><rect x="930" y="104" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1134" y="186.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1134" dy="0">notes/, artifacts/</tspan><tspan x="1134" dy="45.5">pending/</tspan></text></g><g class="Z3JpZC5jNi5o hdr"><g class="shape" ><rect x="930" y="314" width="408" height="76" stroke="#0090C1" fill="#0090C1" style="stroke-width:2;" /></g><text x="1134" y="366.5" fill="#FFFFFF" class="text-bold" style="text-anchor:middle;font-size:40px">SECRETS (local)</text></g><g class="Z3JpZC5jNi5i body"><g class="shape" ><rect x="930" y="390" width="408" height="176" stroke="#FFFFFF" fill="#FFFFFF" style="stroke-width:2;" /></g><text x="1134" y="472.5" fill="#2B3A42" class="text-bold" style="text-anchor:middle;font-size:40px"><tspan x="1134" dy="0">ai/secrets/</tspan><tspan x="1134" dy="45.5">not a vault</tspan></text></g><mask id="d2-4134755666" maskUnits="userSpaceOnUse" x="-11" y="-11" width="1394" height="687">
+<rect x="-11" y="-11" width="1394" height="687" fill="white"></rect>
 
-  <rect x="50" y="180" width="720" height="620" rx="24" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <text x="86" y="224" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">PROJECT ROOT / ai/</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#505962">
-    <text x="86" y="268">ai/</text>
-    <text x="86" y="298">├── state/</text>
-    <text x="86" y="328">│   ├── context.md</text>
-    <text x="86" y="358">│   ├── next-steps.md</text>
-    <text x="86" y="388">│   └── progress.md</text>
-    <text x="86" y="418">├── daily-checkpoints/</text>
-    <text x="86" y="448">├── shared/</text>
-    <text x="86" y="478">│   ├── knowledge/</text>
-    <text x="86" y="508">│   └── handoffs/</text>
-    <text x="86" y="538">├── issues/</text>
-    <text x="86" y="568">├── plans/</text>
-    <text x="86" y="598">├── code-review-reports/</text>
-    <text x="86" y="628">├── notes/</text>
-    <text x="86" y="658">├── artifacts/</text>
-    <text x="86" y="688">├── secrets/</text>
-    <text x="86" y="718">└── pending/</text>
-  </g>
-  <text x="86" y="766" font-family="Lato, Arial, sans-serif" font-size="17" fill="#6B7A82">Secrets stay local. This is not a vault.</text>
-
-  <rect x="810" y="180" width="740" height="104" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="810" y="180" width="8" height="104" rx="4" fill="#0090C1"/>
-  <text x="842" y="220" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">STATE</text>
-  <text x="842" y="254" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">Where we are now.</text>
-  <text x="1180" y="254" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">context, next steps, progress</text>
-
-  <rect x="810" y="300" width="740" height="104" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="810" y="300" width="8" height="104" rx="4" fill="#0090C1"/>
-  <text x="842" y="340" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">DIARY</text>
-  <text x="842" y="374" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">What happened.</text>
-  <text x="1180" y="374" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">daily-checkpoints/</text>
-
-  <rect x="810" y="420" width="740" height="104" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="810" y="420" width="8" height="104" rx="4" fill="#0090C1"/>
-  <text x="842" y="460" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">KNOWLEDGE</text>
-  <text x="842" y="494" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">What we learned.</text>
-  <text x="1180" y="494" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">ai/knowledge/</text>
-
-  <rect x="810" y="540" width="740" height="104" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="810" y="540" width="8" height="104" rx="4" fill="#0090C1"/>
-  <text x="842" y="580" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">WORK</text>
-  <text x="842" y="614" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">Tickets and plans.</text>
-  <text x="1180" y="614" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">issues/, plans/, reports/</text>
-
-  <rect x="810" y="660" width="740" height="104" rx="18" fill="#FFFFFF" stroke="#DCE8EC" filter="url(#shadow)"/>
-  <rect x="810" y="660" width="8" height="104" rx="4" fill="#0090C1"/>
-  <text x="842" y="700" font-family="Lato, Arial, sans-serif" font-size="14" font-weight="700" fill="#007AA3" letter-spacing="2">INBOX</text>
-  <text x="842" y="734" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#2B3A42">Notes and artifacts.</text>
-  <text x="1180" y="734" font-family="Lato, Arial, sans-serif" font-size="18" fill="#6B7A82">notes/, artifacts/, pending/</text>
-
-  <rect x="50" y="796" width="1500" height="94" rx="16" fill="#E6F5FA"/>
-  <text x="82" y="830" font-family="Lato, Arial, sans-serif" font-size="23" font-weight="700" fill="#007AA3">Load context reads the index. It opens a file only when the task needs it.</text>
-  <text x="82" y="862" font-family="Lato, Arial, sans-serif" font-size="21" fill="#505962">Plain text you can inspect, diff, and delete.</text>
-</svg>
+</mask></svg></svg>

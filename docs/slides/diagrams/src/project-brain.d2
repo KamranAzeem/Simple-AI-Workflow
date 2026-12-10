@@ -1,0 +1,66 @@
+vars: {
+  d2-config: {
+    pad: 10
+  }
+}
+classes: {
+  card: {
+    width: 420
+    height: 264
+    grid-columns: 1
+    grid-gap: 0
+    label: ""
+    style: {stroke: "#0090C1"; stroke-width: 6; fill: "#FFFFFF"; border-radius: 14}
+  }
+  hdr: {
+    width: 408
+    height: 76
+    style: {fill: "#0090C1"; stroke: "#0090C1"; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  body: {
+    width: 408
+    height: 176
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#2B3A42"; font-size: 40}
+  }
+}
+grid: "" {
+  grid-columns: 3
+  horizontal-gap: 28
+  vertical-gap: 22
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  c1: {
+    class: card
+    h: "STATE" {class: hdr}
+    b: "ai/state/\ncontext, next,\nprogress" {class: body}
+  }
+  c2: {
+    class: card
+    h: "DIARY" {class: hdr}
+    b: "ai/daily-checkpoints/\nwhat happened" {class: body}
+  }
+  c3: {
+    class: card
+    h: "KNOWLEDGE" {class: hdr}
+    b: "ai/knowledge/\nlessons learned" {class: body}
+  }
+  c4: {
+    class: card
+    h: "WORK" {class: hdr}
+    b: "ai/issues/, plans/\nreview reports" {class: body}
+  }
+  c5: {
+    class: card
+    h: "INBOX" {class: hdr}
+    b: "notes/, artifacts/\npending/" {class: body}
+  }
+  c6: {
+    class: card
+    h: "SECRETS (local)" {class: hdr}
+    b: "ai/secrets/\nnot a vault" {class: body}
+  }
+}
+takeaway: "Index first; open files only on demand." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}
