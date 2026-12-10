@@ -14,23 +14,23 @@
 
 ## Current Status
 
-- **Milestone**: v7.21.2 shipped and live (`protocol-decisions.md` under 50 KB, archive split, `ai-policy-meta.md` ADR rule narrowed).
-- **Validation**: validator 8/8; suite 42/42; audit 93/0 (0 legacy); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
+- **Milestone**: PowerShell 7 checkpoint checker live on `origin/master` (no release); v7.21.2 live.
+- **Validation**: validator 8/8; suite 42/42; audit 93/0; markdownlint 0; shellcheck 0; `win11` `.ps1` 104/104 and `.sh` 61/61.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 7 open, 0 in-progress, 193 closed; GitHub #14 is closed.
+- **Issues**: 9 open (2 new untracked), 0 in-progress, 193 closed; GitHub #14 is closed.
 - **Release**: v7.21.2 is live; announcement, README banner, and ADR are published.
 
 ## Active Working Context
 
-- **Objective**: ship the PowerShell 7 checkpoint-artifact checker (no release), shut down `win11`, and process `ai/notes/notes.md`.
+- **Objective**: commit pending `master` edits (review-cap guardrail, 2 slide tickets, checkpoint) and choose next open issue.
 - **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, strict `audit-slides.sh` gate (`36.48` px label floor, fails on `legacy`), all 29 diagrams D2 source-backed (`0` legacy); details in `ai/knowledge/slide-deck-visual-system.md`.
-- **Windows verification**: run real `.ps1` checks on `win11` (`192.168.122.171`, currently running; keep running until delivered and pushed); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
+- **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and Bash/PowerShell 7 checkers implemented; `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.
 - **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`142` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
-- **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, and `2026-12-08_21-11_issue-triage.md`.
+- **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, and `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
 - **Young learner design**: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types; decisions in the 2026-11-26 diary.

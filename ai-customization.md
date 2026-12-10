@@ -41,6 +41,11 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 
 - Follow `ai-policy-meta.md` (`## Procedure and Policy Authoring`) when writing or editing `AGENTS.md` or any policy file.
 
+### Rule: Peer review round cap and targeted re-verification
+
+- Pause and present the remaining findings to the user whenever an implementation or plan peer review has not reached `APPROVED` after **3 rounds** (or **2 rounds** for a change scoped only to `tests/` scripts); do not start round 4+ autonomously, even in autopilot mode.
+- Run only the targeted test script while iterating on review fixes; run full cross-platform suites (`tests/verify-powershell-scripts.ps1`, `tests/run-all.sh`, `support-files/validate-protocol.sh`) once after fixes converge.
+
 ### Rule: PowerShell and Windows checks run in a real Windows environment
 
 - Run real PowerShell checks in an available Windows environment before reporting any PowerShell or Windows result; never infer a result from reading the code.

@@ -27,3 +27,4 @@
 - Review checkpoint-artifact checker on 2027-01-10: count Diary catches vs waivers; keep, expand, or retire with user approval (no expansion if zero catches).
 - Plan `cross-platform-helper-scripts-macos-and-powershell-parity.md`. `ai/issues/open/cross-platform-helper-scripts-macos-and-powershell-parity.md`
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
+- Plan `winston-wolf-intro-slide.md` and `multitool-vs-two-tools-slide.md`.
