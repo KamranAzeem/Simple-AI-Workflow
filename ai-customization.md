@@ -44,6 +44,7 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 ### Rule: PowerShell and Windows checks run in a real Windows environment
 
 - Run real PowerShell checks in an available Windows environment before reporting any PowerShell or Windows result; never infer a result from reading the code.
+- When a configured Windows test VM is stopped and a task needs Windows checks, start it once, use it, and keep it running until the related work is fully complete, delivered, and pushed to remote.
 - Do not store passwords or other credentials in any file, note, or knowledge file.
 - Stop and report when no Windows environment is reachable; do not claim a Windows result.
 

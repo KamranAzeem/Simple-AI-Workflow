@@ -136,3 +136,4 @@
 [2026-12-10] Grilled `protocol-procedure-tdd-spec-driven-verification.md` (nine decisions: script-only `tests/` checkers, pilots `WRITE-CHECKPOINT` and `MANAGE-ISSUES`, live replay smoke deferred) and reviewed its ceremony and cost. Diary: 2026-12-10.
 [2026-12-10] Chose the slim trim for the TDD verification ticket (one pilot, git-transition check, dev-only red-first rule, stop rule). Diary: 2026-12-10.
 [2026-12-10] Implemented `WRITE-CHECKPOINT` artifact spec and checker (`tests/test-write-checkpoint-artifacts.sh` 59/59, `42/42` suite, `review-30` APPROVED, 83-commit replay classified) and closed ticket. Diary: 2026-12-10.
+[2026-12-10] Shipped `WRITE-CHECKPOINT` pilot to `origin/master`, filed 3 open issues (pending/secrets removal, cross-platform helpers, PS7 checker), updated `win11` keep-until-pushed rule, and started `win11`. Diary: 2026-12-10.
