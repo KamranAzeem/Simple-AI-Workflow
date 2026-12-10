@@ -17,17 +17,17 @@
 - **Milestone**: v7.21.2 shipped and live (`protocol-decisions.md` under 50 KB, archive split, `ai-policy-meta.md` ADR rule narrowed).
 - **Validation**: validator 8/8; suite 42/42; audit 93/0 (0 legacy); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open (3 prior + 3 new untracked), 0 in-progress, 192 closed; GitHub #14 is closed.
+- **Issues**: 7 open, 0 in-progress, 193 closed; GitHub #14 is closed.
 - **Release**: v7.21.2 is live; announcement, README banner, and ADR are published.
 
 ## Active Working Context
 
-- **Objective**: run fresh issue triage, then work on Windows issues with `win11` running and the remaining backlog (`6` open issues).
+- **Objective**: ship the PowerShell 7 checkpoint-artifact checker (no release), shut down `win11`, and process `ai/notes/notes.md`.
 - **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, strict `audit-slides.sh` gate (`36.48` px label floor, fails on `legacy`), all 29 diagrams D2 source-backed (`0` legacy); details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: run real `.ps1` checks on `win11` (`192.168.122.171`, currently running; keep running until delivered and pushed); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
-- **TDD verification pilot**: `WRITE-CHECKPOINT` artifact spec (`design-docs/specs/write-checkpoint-artifacts.md`) and checker (`tests/test-write-checkpoint-artifacts.sh`) shipped; `2027-01-10` review.
+- **TDD verification pilot**: `WRITE-CHECKPOINT` spec and Bash/PowerShell 7 checkers implemented; `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (31 files); no old-layout fallback present; confirm the migration item is done.
 - **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`142` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, and `2026-12-08_21-11_issue-triage.md`.

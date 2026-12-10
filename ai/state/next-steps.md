@@ -25,6 +25,5 @@
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Review checkpoint-artifact checker on 2027-01-10: count Diary catches vs waivers; keep, expand, or retire with user approval (no expansion if zero catches).
-- Plan `powershell-7-equivalent-for-write-checkpoint-checker.md` (with `win11` running, no release) after committing new open tickets. `ai/issues/open/powershell-7-equivalent-for-write-checkpoint-checker.md`
 - Plan `cross-platform-helper-scripts-macos-and-powershell-parity.md`. `ai/issues/open/cross-platform-helper-scripts-macos-and-powershell-parity.md`
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`

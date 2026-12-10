@@ -145,6 +145,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
 - 2026-12-10: Active protocol decisions stay under 50 KB with an archive and narrow meta ADR trigger
 - 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
+- 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -739,3 +740,11 @@ Mechanical verification of `PROCEDURE WRITE-CHECKPOINT` uses a declarative contr
 Context: validators checked static headers and diary titles only, leaving retention, chronological order, 14-day archiving, backlog completion markers, length limits, diary append-only rules, and commit-hash prohibitions unchecked without adding end-user token overhead.
 
 Consequences: artifact regressions and real checkpoint drift are caught deterministically at zero token cost without modifying `support-files/validate-protocol.sh` or end-user policies; transcript-only behavior and further pilots remain deferred pending the 2027-01-10 catch-and-waiver review.
+
+## 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
+
+`tests/test-write-checkpoint-artifacts.ps1` mirrors `tests/test-write-checkpoint-artifacts.sh` under PowerShell 7 using named `-Range`, `-Live`, `-ExpectCheckpoint`, and `-Help` parameters, UTF-8 without BOM I/O, Unicode scalar counting, integer calendar math parity, and `tests/verify-powershell-scripts.ps1` parse and execution coverage without cutting a release.
+
+Context: Windows 11 developer environments using PowerShell 7 lacked a native counterpart to the Bash checkpoint checker, while `.gitattributes` CRLF checkouts also required `\r` stripping in Bash spec and header extraction.
+
+Consequences: Windows 11 and POSIX sessions enforce identical `CK-01` through `CK-07` artifact rules; both scripts remain dev-only until the 2027-01-10 review decides broader rollout.

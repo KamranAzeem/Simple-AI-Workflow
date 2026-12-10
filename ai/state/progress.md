@@ -137,3 +137,4 @@
 [2026-12-10] Chose the slim trim for the TDD verification ticket (one pilot, git-transition check, dev-only red-first rule, stop rule). Diary: 2026-12-10.
 [2026-12-10] Implemented `WRITE-CHECKPOINT` artifact spec and checker (`tests/test-write-checkpoint-artifacts.sh` 59/59, `42/42` suite, `review-30` APPROVED, 83-commit replay classified) and closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped `WRITE-CHECKPOINT` pilot to `origin/master`, filed 3 open issues (pending/secrets removal, cross-platform helpers, PS7 checker), updated `win11` keep-until-pushed rule, and started `win11`. Diary: 2026-12-10.
+[2026-12-10] Implemented PowerShell 7 checkpoint-artifact checker (`tests/test-write-checkpoint-artifacts.ps1` 104/104, `verify-powershell-scripts.ps1` and Git Bash 61/61 on `win11`, `review-35` APPROVED, no release) and closed ticket. Diary: 2026-12-10.

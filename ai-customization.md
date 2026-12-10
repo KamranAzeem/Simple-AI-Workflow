@@ -50,7 +50,7 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 
 ### Rule: WRITE-CHECKPOINT artifacts are checked mechanically
 
-- Run `bash tests/test-write-checkpoint-artifacts.sh --live --expect-checkpoint` after each checkpoint and before the commit.
+- Run `bash tests/test-write-checkpoint-artifacts.sh --live --expect-checkpoint` (or `pwsh -NoProfile -File tests/test-write-checkpoint-artifacts.ps1 -Live -ExpectCheckpoint` on Windows) after each checkpoint and before the commit.
 - Fix the checkpoint output when a check fails; never loosen the checker or `design-docs/specs/write-checkpoint-artifacts.md` to pass a real failure.
 - Correct a proven checker error only together with a new fixture case and the user's approval.
 - Accept a genuinely `not condensable` item or a hash-like identifier that is not git metadata only with a diary waiver line (`Checkpoint checker accepted: CK-05 <state file name> | <item line>`, or `Checkpoint checker accepted: CK-07 <state file name> | <token> | <item line>`).

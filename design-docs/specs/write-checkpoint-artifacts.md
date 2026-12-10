@@ -14,6 +14,7 @@
 ## Preconditions
 
 - `tests/test-write-checkpoint-artifacts.sh` runs fixture tests by default, or checks a git transition via `--range BEFORE_REV AFTER_REV [DATE] [--expect-checkpoint]` or `--live [DATE] [--expect-checkpoint]`.
+- `tests/test-write-checkpoint-artifacts.ps1` provides the PowerShell 7 equivalent (`-Range -BeforeRev <rev> -AfterRev <rev|WORKTREE> [-Date YYYY-MM-DD] [-ExpectCheckpoint]`, `-Live [-Date YYYY-MM-DD] [-ExpectCheckpoint]`, or `-Help`).
 - `DATE` defaults to the date of the newest `ai/daily-checkpoints/YYYY-MM-DD.md` in the after tree.
 - Both trees contain `ai/state/context.md`, `ai/state/progress.md`, and `ai/state/next-steps.md` with their canonical `END` markers; any existing checked diary file also carries its `END` marker (a diary absent from the base tree counts as empty).
 - For a header-less base broken manually, recovery runs `repair state files`, commits that repair alone, then checkpoints and re-runs the check; `--range <revision> WORKTREE` inspects read-only against a header-bearing revision.
@@ -49,3 +50,4 @@
 - `ai/procedures/repair-state-files.md` (`STEP-REPAIR-STATE`).
 - `ai/policies/ai-policy-common.md` (`## State File Ownership Protocol`, `### Canonical State-File Headers`).
 - `tests/test-write-checkpoint-artifacts.sh`.
+- `tests/test-write-checkpoint-artifacts.ps1`.

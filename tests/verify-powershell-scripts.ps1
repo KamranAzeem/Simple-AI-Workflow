@@ -24,6 +24,9 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$hadNativePref = Test-Path Variable:\PSNativeCommandUseErrorActionPreference
+$origNativePref = if ($hadNativePref) { $PSNativeCommandUseErrorActionPreference } else { $null }
+if ($hadNativePref) { $PSNativeCommandUseErrorActionPreference = $false }
 
 $failures = New-Object System.Collections.Generic.List[string]
 function Check([string]$Name, [bool]$Condition) {
@@ -35,7 +38,7 @@ function Check([string]$Name, [bool]$Condition) {
   }
 }
 function Read-Output($Lines) {
-  ($Lines | ForEach-Object { $_.ToString() }) -join "`n"
+  ($Lines | Where-Object { $null -ne $_ } | ForEach-Object { $_.ToString() }) -join "`n"
 }
 function Get-ProfileSnapshot([string]$ProfileRoot) {
   $snapshots = New-Object System.Collections.Generic.List[string]
@@ -66,8 +69,9 @@ function Get-ProfileSnapshot([string]$ProfileRoot) {
 $sync = Join-Path (Join-Path $WorkflowDir 'support-files') 'sync-agents-md.ps1'
 $backup = Join-Path (Join-Path $WorkflowDir 'support-files') 'backup-ai.ps1'
 $probe = Join-Path (Join-Path $WorkflowDir 'support-files') 'path-probe.ps1'
+$checkpointPs1 = Join-Path (Join-Path $WorkflowDir 'tests') 'test-write-checkpoint-artifacts.ps1'
 $agents = Join-Path $WorkflowDir 'AGENTS.md'
-foreach ($path in @($sync, $backup, $probe, $agents)) {
+foreach ($path in @($sync, $backup, $probe, $checkpointPs1, $agents)) {
   if (-not (Test-Path -LiteralPath $path)) { throw "Missing required file: $path" }
 }
 
@@ -411,12 +415,20 @@ try {
   }
 }
 
-foreach ($script in @($sync, $backup, $probe, $PSCommandPath)) {
+Write-Host "=== checkpoint-artifacts ps1 ==="
+$cpOut = & $realPwsh -NoProfile -ExecutionPolicy Bypass -File $checkpointPs1 2>&1
+$cpRc = $LASTEXITCODE
+Write-Host (Read-Output $cpOut)
+Check 'checkpoint-artifacts ps1 exits 0' ($cpRc -eq 0)
+
+foreach ($script in @($sync, $backup, $probe, $checkpointPs1, $PSCommandPath)) {
   $tokens = $null
   $errors = $null
   [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors) | Out-Null
   Check "parses $(Split-Path -Leaf $script)" ($errors.Count -eq 0)
 }
+
+if ($hadNativePref) { $PSNativeCommandUseErrorActionPreference = $origNativePref }
 
 Write-Host ""
 if ($failures.Count -eq 0) {

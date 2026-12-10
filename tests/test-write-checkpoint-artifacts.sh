@@ -20,6 +20,7 @@ EOF
 extract_spec_ids() {
     local spec="$1"
     awk '
+        { sub(/\r$/, "") }
         /^## Failure Modes$/ { in_sec = 1; next }
         in_sec && /^## / { exit }
         in_sec {
@@ -730,9 +731,10 @@ trap 'rm -rf "$TMP_FIX"' EXIT
 
 extract_header() {
     local type="$1"
+    local src_policy="${2:-$POLICY_FILE}"
     local start="<!-- STATE-FILE-HEADER: $type START -->"
     local end="<!-- STATE-FILE-HEADER: $type END -->"
-    awk -v s="$start" -v e="$end" '$0==s{f=1} f{print} $0==e && f{exit}' "$POLICY_FILE"
+    awk -v s="$start" -v e="$end" '{sub(/\r$/, "")} $0==s{f=1} f{print} $0==e && f{exit}' "$src_policy"
 }
 
 HDR_CTX="$TMP_FIX/hdr_ctx"
@@ -1123,6 +1125,22 @@ if check_spec_consistency "$SPEC_FILE" "$SCRIPT_PATH" >/dev/null 2>&1; then
     pass "AC3 live spec matches checker IDs"
 else
     fail "AC3 live spec mismatch"
+fi
+
+CRLF_SPEC="$TMP_FIX/crlf_spec.md"
+awk '{sub(/\r$/, ""); printf "%s\r\n", $0}' "$SPEC_FILE" > "$CRLF_SPEC"
+if check_spec_consistency "$CRLF_SPEC" "$SCRIPT_PATH" >/dev/null 2>&1; then
+    pass "AC3 CRLF spec matches checker IDs"
+else
+    fail "AC3 CRLF spec mismatch"
+fi
+
+CRLF_POLICY="$TMP_FIX/crlf_policy.md"
+awk '{sub(/\r$/, ""); printf "%s\r\n", $0}' "$POLICY_FILE" > "$CRLF_POLICY"
+if [ "$(extract_header "context.md" "$CRLF_POLICY" | wc -l)" -eq "$(wc -l < "$HDR_CTX")" ]; then
+    pass "AC1 CRLF policy header extraction matches"
+else
+    fail "AC1 CRLF policy header extraction failed"
 fi
 
 BAD_SPEC="$TMP_FIX/bad_spec.md"
