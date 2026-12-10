@@ -11,49 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-26] Implemented the checkpoint report split; review-159/160 APPROVED. Full text in the 2026-11-26 diary.
-[2026-11-26] Merged the checkpoint report fix; post-merge validator 8/8 and fixtures pass; no release.
-[2026-11-26] Replaced the bracketed queue with a plain full Next steps list; reviews 161/162 APPROVED; no release.
-[2026-11-26] Merged the plain list; validator 8/8.
-[2026-11-26] Retired the verification runbook and verdict-hash rules; reviews 163/164 APPROVED; v7.7.1 released. Full text in the 2026-11-26 diary.
-[2026-11-26] Created the slide authoring pipeline ticket; added D2, mmdc, and Chrome paths plus the Puppeteer config to the user settings; D2 and mmdc smoke tests pass; no plan yet.
-[2026-11-26] Added the presentation policy and D2/Mermaid pipeline; v7.8.0 prepared. Diary: 2026-11-26.
-[2026-11-26] Released v7.8.0 (public URL verified, post-merge validator 8/8); dropped the live Google Slides deck update and physical Gate 2 from the queue at the user's request.
-[2026-11-26] Retired the user-space review-verdict-binding lesson; user store 28 to 27; the other 27 unchanged; manifest and backup recorded; reviews 167/168 APPROVED.
-[2026-11-26] Fixed the checkpoint transaction log: removed the stale [NEXT-STEPS] line; the plain Next steps is the only queue; reviews 169/170 APPROVED; v7.8.1 prepared.
-[2026-11-26] Scoped eight customization presets and three traits. Full text in the 2026-11-26 diary.
-[2026-11-26] Delivered the customization presets v7.8.2 (eight roles, three traits, five ADRs); validator 8/8, suite 34/34; reviews 175/176. Diary: 2026-11-26.
-[2026-11-26] Released v7.8.2 (public URL 200); post-merge validator 8/8; no post-release code changes.
-[2026-11-26] Sync-init plan approved at review 181; coordination reconciliation remained. Diary: 2026-11-26.
-[2026-11-26] Implemented sync --init --role (v7.9.0): Bash/PowerShell modes, preset whitelist, Default Shell removal, setup docs, 35-script suite, review-183 APPROVED.
-[2026-11-26] Reconciled the sync-init planning handoff: added the coordination board entry, recorded the completion in state, and deleted the handoff.
-[2026-11-26] Checkpoint after v7.9.0: state current; the handoff is reconciled; validator 8/8; the queue starts with the User AI Directory migration.
-[2026-11-26] Filed sync-list-presets-live-directory.md; accepted the live-directory design and the docs/directory consistency test; supersedes ADR-002.
-[2026-11-26] Implemented live --list-presets (v7.10.0): live directory role source, no fixed list, consistency test, docs, 35-script suite, review-190 APPROVED.
-[2026-11-26] Released v7.10.0 (public URL 200); live role list shipped; post-merge validator 8/8; no post-release code changes.
-[2026-11-26] Loaded context per AGENTS.md: clone up to date; headers healthy; index 42 modules, 59 triggers; 6 open issues; state over the advisory budget.
-[2026-11-26] Grilled the young learner ticket and locked the design: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types, Linux-first; plan next.
-[2026-11-26] Planned and reviewed the legacy alias retirement: reviews 191/192 APPROVED; v7.11.0 MINOR.
-[2026-11-26] Implemented and reviewed the alias retirement: index 55/0/0, suite 35/35, validators and lint clean; reviews 193/194 APPROVED; v7.11.0 prepared.
-[2026-11-26] Released v7.11.0 (public URL 200); the alias retirement merged to master; post-merge validator 8/8 and index 55/0/0; no post-release code changes.
-[2026-11-26] Planned and reviewed the F2 to F5 docs batch: reviews 195/196 APPROVED; no release.
-[2026-11-26] Implemented the F2 to F5 docs batch: workflow token, map refresh, bash usage lines, README index, docs-only release rule; suite 35/35; review 197 APPROVED; no release.
-[2026-11-26] Repaired the state files: 83 progress entries condensed into the 2026-11-26 diary; the shared budget is clear.
-[2026-11-26] Planned and reviewed the ADR index: reviews 198/199 APPROVED; PATCH v7.11.1.
-[2026-11-26] Implemented the ADR index and the docs-audit gate; suite 35/35; review 200 APPROVED; v7.11.1 prepared.
-[2026-11-26] Released v7.11.1 (public URL 200); the ADR index merged to master; post-merge validator 8/8 and index 55/0/0; no post-release code changes.
-[2026-11-26] Removed the volatile counts from the skeleton map; the map is navigation and the live tree is the count source.
-[2026-11-26] Planned and reviewed the grilling sharpening: review 201 APPROVED; MINOR v7.12.0.
-[2026-11-26] Implemented the grilling sharpening; review 202 APPROVED; v7.12.0 prepared.
-[2026-11-26] Released v7.12.0 (public URL 200); the grilling sharpening merged to master; post-merge validator 8/8 and index 55/0/0; no post-release code changes.
-[2026-11-26] Planned and reviewed the plan-review ADR check: reviews 203/204 APPROVED; PATCH v7.12.1.
-[2026-11-26] Implemented the plan-review ADR check; suite 35/35; review 205 APPROVED; v7.12.1 prepared.
-[2026-11-26] Released v7.12.1 (public URL 200); post-merge validator 8/8 and index 55/0/0; no post-release code changes.
-[2026-11-26] Delivered the Azure exercise pack (six labs, two Bicep templates, 36th fixture); reviews 210/211; suite 36/36. Diary: 2026-11-26.
-[2026-11-26] Merged the Azure companion-architect exercise pack to master; the post-merge validator is 8/8 and the tree is clean; no release.
-[2026-11-26] Audited and repaired project knowledge (findings 1-3; review-212 APPROVED); deleted the stray migration backup. Diary: 2026-11-26.
-[2026-11-26] Closed the always-on consolidation ticket as superseded by the 2026-08-31 ADRs and filed `non-negotiables-index-enforcement.md`. Diary: 2026-11-26.
-[2026-11-26] Prepared v7.12.2 after enforcing the Non-Negotiables index. Diary: 2026-11-26.
 [2026-11-27] Released v7.12.2; post-merge validator 8/8 and suite 36/36. Diary: 2026-11-27.
 [2026-11-27] Evaluated protected spec paths: layout exists, mechanical gates remain. Diary: 2026-11-27.
 [2026-11-30] Added the repair token-cost note (run outside focus time, use a lower-cost model) to the workflow guide, setup, and README; docs-only, no release. Diary: 2026-11-30.
@@ -93,11 +50,8 @@
 [2026-12-08] Removed wave-surfer lines from Slide 1, added `About me` Slide 2 with `docs/slides/assets/kamran-azeem.jpg` and `.about-slide` CSS, rebuilt HTML (`81` slides, `0` overflow), and approved (`review-08` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified Slide 1 cleanup and `About me` Slide 2 post-merge on trunk (`6c08165`): validator `8/8`, `81` slides `0` overflow, suite `38/38`. Diary: 2026-12-08.
 [2026-12-08] Ran post-compaction recovery, filed `reduce-repair-state-and-knowledge-time-and-token-cost.md`, and drafted/approved plan for `peer-review-pipeline-blast-radius-and-testing-gaps.md` (`review-10` `APPROVED`). Diary: 2026-12-08.
-[2026-12-08] Updated `ai-policy-code-review.md` and `run-peer-review.md` (pipeline impact, caller blast radius, `Testing`, provider CLIs, waivers), added `tests/test-peer-review-policy.sh` (`39/39`), `v7.16.0` docs/ADR, and closed ticket (`review-12` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.16.0` on trunk, published the GitHub Release, verified `8/8` validator, `81/0` slides, and `39/39` tests, and reviewed the `v7.16.0` grilling choices with the user. Diary: 2026-12-08.
-[2026-12-08] Grilled/planned `thinking-modes-contradiction-reask-and-interactive-mode-guard.md` (`review-13` `APPROVED`), added Interactive Mode Guard, contradiction re-ask, and structured brainstorming (`v7.16.1`, `39/39`), and closed (`review-14` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.16.1` on trunk, published the GitHub Release, verified `8/8` validator, `39/39` tests, and clean tree, and summarized the 12 issues filed over 2026-12-06 to 2026-12-08. Diary: 2026-12-08.
-[2026-12-08] Grilled/planned `issue-management-dedup-dependencies-and-tracker-cli.md` (`review-16` `APPROVED`), added dedup/trunk checks, `Blocked by` gating, CLI/`URL:` sync, and `issue-template.md` (`v7.17.0`, `39/39`), and closed (`review-17` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.17.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `39/39` tests, and clean working tree. Diary: 2026-12-08.
 [2026-12-08] Grilled/planned `codebase-examination-map-refresh-and-ci-entrypoints.md` (`review-19` `APPROVED`), added `codebase refresh`, fixed-shape maps, `tests/test-codebase-examination.sh` (`40/40`), `v7.18.0`, and closed (`review-20` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.18.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, and `40/40` tests. Diary: 2026-12-08.
@@ -105,7 +59,6 @@
 [2026-12-08] Shipped `v7.18.1` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Grilled/planned (`review-25` `APPROVED`) and implemented `define-shapes-for-unstructured-workflow-items.md`: coordination, `tickets/*.md`, `manifest.md`, `ai/notes/`/`ai/pending/`, `v7.18.2`, and closed (`review-26` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.18.2` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `40/40` tests, and clean tree. Diary: 2026-12-08.
-[2026-12-08] Grilled/planned (`review-28` `APPROVED`) and implemented `reduce-repair-state-and-knowledge-time-and-token-cost.md`: `STEP-PRESCAN-KNOWLEDGE-CORPUS` compliant skip, `dry run` retired, `progress.md` batch archive, `v7.19.0`, and closed (`review-29` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.19.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Planned (`review-31`) and implemented `retire-ceremonial-prose-assertions-in-doc-tests.md`: removed doc heading/prose pins across 8 tests, added `docs/` link check, updated validation doc (`40/40`, `review-32` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified doc-test cleanup on trunk (`40/40`, `8/8`), confirmed zero live-project migrations for today's releases, and ran `repair knowledge files` (`0` repairs) plus `codebase refresh` (`0` drift). Diary: 2026-12-08.
@@ -114,7 +67,6 @@
 [2026-12-09] Loaded context via AGENTS.md (clone up to date, index 28/19/70) and showed the 2026-12-08 issue triage report. Diary: 2026-12-09.
 [2026-12-09] Drafted the four-window compaction diagram with the user, prototyped it in D2 (40-unit labels, straight arrows), and filed `readable-slide-deck-type-scale-and-diagrams.md`. Diary: 2026-12-09.
 [2026-12-09] Planned `slide-deck-ordering-and-flow-improvements.md` with a fail-fast check script; reviews 01 to 04 CHANGES REQUESTED, review-05 APPROVED; no implementation. Diary: 2026-12-09.
-[2026-12-09] Implemented the slide-deck ticket on `docs/slide-deck-ordering-and-compaction-diagram`: `Every pain has an answer` overview, four moves and merges, first D2 compaction diagram (40-unit labels, straight arrows), README image; check script 36/36, audit 80/0. Diary: 2026-12-09.
 [2026-12-09] Implementation reviews 06 to 08 requested changes (borders, legend, check strength); review-09 APPROVED; closed the ticket with the plan attached and updated the follow-up readability ticket. Diary: 2026-12-09.
 [2026-12-09] Squash-merged the slide-deck change to trunk (`6d9abb1`, docs-only, no release), pushed, and reran the check script on master: 36/36, audit 80/0, clean tree. Diary: 2026-12-09.
 [2026-12-09] Planned the readability foundation (`readable-slide-deck-foundation-type-scale-and-gate.md`), split the 27 diagram redraws into 6 batch tickets under the epic; plan review-15 APPROVED. Diary: 2026-12-09.
@@ -141,3 +93,7 @@
 [2026-12-10] Pushed PS7 checkpoint checker to `origin/master` (no release), initiated `win11` shutdown, filed 2 `notes.md` slide tickets, updated PowerShell User Knowledge, and wrote the 6-hour/SMB report in `ai/artifacts/`. Diary: 2026-12-10.
 [2026-12-10] Added 2/3-round review-cap rule to `ai-customization.md`, configured boot-persistent `virbr0` read-only Samba share on host, mapped `Z:` + cloned on `win11`, and updated `windows-win11-vm-powershell-testing.md`. Diary: 2026-12-10.
 [2026-12-10] Added Winston Wolf two-image introduction slide (`.two-image-slide` layout, 94 slides, `audit-slides.sh` 94/0, visual PNG check, `tests/run-all.sh` 42/42, `review-39` APPROVED, no release) and closed ticket. Diary: 2026-12-10.
+[2026-12-10] Delivered Winston Wolf slide (docs-only, no release); workspace ready for next open ticket. Diary: 2026-12-10.
+[2026-12-10] Ran post-compaction recovery, repaired state files (29,869/30,720 bytes), grilled multitool slide, and dropped the plan after 5 review rounds while keeping ticket open. Diary: 2026-12-10.
+[2026-12-11] Grilled day-2-maintenance-and-vendor-lock-in-doc-and-slides.md (2 rounds: doc-only, no slides, no ai/artifacts staging, standalone docs/why-structured-ai-workflow.md, 7-row Day-1/Day-2 table, README links); archived 43 >14-day progress entries. Diary: 2026-12-11.
+[2026-12-11] Created docs/why-structured-ai-workflow.md, updated README.md and 19-doc slide count, closed day-2-maintenance-and-vendor-lock-in-doc-and-slides.md, and filed restore-lean-workflow-and-simplify-docs-rules.md. Diary: 2026-12-11.

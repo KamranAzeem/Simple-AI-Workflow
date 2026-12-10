@@ -14,6 +14,7 @@ COMPARED="$ROOT/docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.
 GUIDE="$ROOT/docs/workflow-guide.md"
 README="$ROOT/README.md"
 DECK="$ROOT/docs/simple-ai-workflow-slides.md"
+WHY_DOC="$ROOT/docs/why-structured-ai-workflow.md"
 PREVIEW="$ROOT/docs/slides/simple-ai-workflow-slides.html"
 RENDER="$ROOT/support-files/render-slides-preview.sh"
 COMPACTION_KNOWLEDGE="$ROOT/ai/knowledge/compaction-trigger-problem.md"
@@ -83,6 +84,15 @@ absent() {
     fi
 }
 
+absent_ci() {
+    local file="$1" needle="$2" label="$3"
+    if [ -f "$file" ] && grep -qiwF -- "$needle" "$file"; then
+        fail_case "$label"
+    else
+        pass "$label"
+    fi
+}
+
 exists() {
     if [ -f "$ROOT/$1" ]; then
         pass "kept doc: $1"
@@ -122,6 +132,7 @@ for doc in \
     docs/example-learning-session-runbook.md \
     docs/simple-ai-workflow-slides.md \
     docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md \
+    docs/why-structured-ai-workflow.md \
     docs/ai-provider-selection-guide.md; do
     exists "$doc"
 done
@@ -326,9 +337,12 @@ done
 
 absent "$DECK" "—" "deck has no em dashes"
 absent "$GUIDE" "—" "guide has no em dashes"
+absent "$WHY_DOC" "—" "why-doc has no em dashes"
+absent "$WHY_DOC" "simple-ai-workflow-compared-to-all-ai-assistants-out-there.md" "why-doc stays independent of retired-candidate comparison doc"
 for word in delve pivotal underscore testament tapestry showcase vibrant boasts meticulous intricate landscape foster garner interplay bolster; do
     absent "$DECK" "$word" "deck drops the AI-tell word: $word"
     absent "$GUIDE" "$word" "guide drops the AI-tell word: $word"
+    absent_ci "$WHY_DOC" "$word" "why-doc drops the AI-tell word: $word"
 done
 
 policies="$(find "$ROOT/ai/policies" -maxdepth 1 -name '*.md' | wc -l)"
@@ -411,20 +425,20 @@ while IFS='|' read -r name status source _reason; do
     fi
 done < "$MANIFEST"
 
-for ref in $(grep -oE 'slides/diagrams/[a-z0-9-]+\.svg' "$DECK" | sort -u); do
+while IFS= read -r ref; do
     name="$(basename "$ref" .svg)"
     if ! grep -qE "^$name\|" "$MANIFEST"; then
         fail_case "diagram reference not in the manifest: $name"
     fi
-done
+done < <(grep -oE 'slides/diagrams/[a-z0-9-]+\.svg' "$DECK" | sort -u)
 
-for asset in $(grep -oE 'slides/(assets|diagrams)/[a-zA-Z0-9._/-]+' "$DECK" | sort -u); do
+while IFS= read -r asset; do
     if [ -f "$ROOT/docs/$asset" ]; then
         pass "slide asset exists: $asset"
     else
         fail_case "slide asset missing: $asset"
     fi
-done
+done < <(grep -oE 'slides/(assets|diagrams)/[a-zA-Z0-9._/-]+' "$DECK" | sort -u)
 
 present "$ROOT/support-files/build-slides-html.sh" "docs/slides/simple-ai-workflow-slides.html" "the build script targets docs/slides/simple-ai-workflow-slides.html"
 present "$RENDER" "PORT=\"\${PORT:-8765}\"" "the renderer defaults to the confirmed port"

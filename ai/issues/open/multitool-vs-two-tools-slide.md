@@ -29,3 +29,7 @@ Acceptance criteria (to refine during planning):
 - Passes `support-files/audit-slides.sh`, visual PNG inspection at `1920x1080`, `markdownlint-cli2`, `tests/test-docs-audit.sh`, and `tests/run-all.sh`.
 
 Related: `docs/simple-ai-workflow-slides.md`, `ai/knowledge/boot-baseline-token-cost-levers.md`, `ai/knowledge/slide-deck-visual-system.md`, `ai/policies/ai-policy-presentation.md`.
+
+---
+2026-12-10
+Grilling settled: place immediately after `Route the context, do not load it all` in `docs/simple-ai-workflow-slides.md`, use `.two-image-slide` with heading `Carrying a multitool is much better than carrying just two loose tools` and bottom line `Extra rules stay folded until needed: why search for a knife or a saw when your toolset already carries them?`, and store local Wikimedia Commons CC0 assets at `docs/slides/assets/screwdriver-and-pliers.jpg` and `docs/slides/assets/expanded-multitool.jpg` (user plans to swap in personal tool photos later). Plan dropped after review; grilling decisions retained.

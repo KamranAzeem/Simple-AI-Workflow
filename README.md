@@ -33,6 +33,8 @@ Starting with an AI assistant from scratch creates the same friction every time:
 - **Inconsistent behavior and team drift:** You lack a clean way to control assistant behavior, work the same way as teammates, and use or contribute to a team knowledge store.
 - **No confidence or speed to value:** Working confidently, securely, effectively, efficiently, and uniformly is impossible from scratch: building that understanding of you, your flow, and your file shapes takes days to weeks, and no company, team, or customer will wait that long.
 
+For why fast Day-1 AI demos break down on Day 2 and how portable repository state avoids single-vendor lock-in, see [why use a structured AI workflow](docs/why-structured-ai-workflow.md).
+
 ## The solution
 
 I built Simple AI Workflow so you can start working with an AI assistant in five minutes instead of spending days or weeks writing setup prompts. Every policy, procedure, guardrail, and file shape is already written and ready to load.
@@ -148,6 +150,7 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 
 ## Docs and slides
 
+- [Why use a structured AI workflow](docs/why-structured-ai-workflow.md): Day-1 demos vs. Day-2 maintenance, silent regressions, and vendor independence.
 - [Workflow guide](docs/workflow-guide.md): the reference manual.
 - [AI Customization Guide](docs/ai-customization-guide.md): expertise, traits, compliance, merge policy.
 - [Customization presets by role](docs/examples/customization-presets/): ready-to-copy starting points for the roles in the presets directory.
