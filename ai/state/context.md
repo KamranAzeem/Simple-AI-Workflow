@@ -14,7 +14,7 @@
 
 ## Current Status
 
-- **Milestone**: v7.21.0 shipped; diagram Batches 1-5 implemented/approved; Batch 6 remains.
+- **Milestone**: v7.21.0 shipped; diagram Batches 1-5 shipped docs-only; Batch 6 remains.
 - **Validation**: validator 8/8; suite 41/41; audit 93/0 (2 legacy exempt); index 28/19/70; markdownlint 0; shellcheck 0; `restore-ai` PowerShell checks verified on `win11`.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 6 open (epic + batch 6 + 4 prior), 0 in-progress, 188 closed; GitHub #14 is closed.

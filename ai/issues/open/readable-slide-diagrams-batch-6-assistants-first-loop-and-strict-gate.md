@@ -31,3 +31,6 @@ Description:
 - The road-trip slide has no list and uses the diagram-slide size.
 - Every diagram uses straight or right-angle connectors and fits within `300 characters` and `20 text elements`.
 - `markdownlint-cli2`, `bash support-files/validate-protocol.sh`, `bash support-files/validate-policy-authoring.sh`, and `bash tests/run-all.sh` pass.
+
+---
+2026-12-10: Confirmed Batch 6 grilling choices (`road-trip` list moved inside `road-trip.d2` on 1 `.diagram-slide`, `first-loop.d2` on 1 slide, strict source-only gate across `audit-slides.sh`, `build-slide-diagrams.sh`, `manifest.tsv`, `ai-policy-presentation.md` + ADR, `slide-deck-visual-system.md`, and `tests/test-docs-audit.sh`, plus `v7.21.1` PATCH release closing both Batch 6 and the epic). Planned in `ai/plans/readable-slide-diagrams-batch-6-assistants-first-loop-and-strict-gate.md`; plan review `ai/code-review-reports/2026-12-10_02-46_review-11.md` **APPROVED**.
