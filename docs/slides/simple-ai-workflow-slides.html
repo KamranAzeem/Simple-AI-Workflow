@@ -61,6 +61,11 @@
   .reveal .photo-slide blockquote p { max-width: none; }
   .reveal .photo-slide li { font-size: var(--body-size); line-height: 1.3; margin-bottom: 0.22em; }
 
+  .reveal .slides section.two-image-slide.present { display: grid !important; grid-template-columns: 1fr 1fr; gap: 28px 36px; align-items: center; }
+  .reveal .two-image-slide h2, .reveal .two-image-slide p:not(:has(img)) { grid-column: 1 / -1; margin: 0; text-align: center; }
+  .reveal .two-image-slide p:has(img) { margin: 0; display: flex; justify-content: center; align-items: center; }
+  .reveal .two-image-slide img { width: 100%; max-height: 620px; margin: 0; border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); object-fit: contain; }
+
   .reveal .section-slide {
     background: linear-gradient(135deg, #007AA3 0%, #0090C1 100%);
   }
@@ -112,6 +117,14 @@ This session is about the design of the workflow, why to use it, and how to use 
 ![Kamran Azeem](slides/assets/kamran-azeem.jpg)
 
 <!-- Speaker notes: Brief introduction so the audience knows the background behind this workflow: systems, security, consulting, and teaching. -->
+
+---
+
+![I am Winston Wolf. I solve problems.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif)
+
+![Do as I say, when I say it.](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif)
+
+[Watch the clip on YouTube](https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s)
 
 ---
 
@@ -1136,9 +1149,12 @@ The commands you type.
     if (index === 0) section.classList.add('title-slide');
     if (/^##\s+Appendix/m.test(part)) section.classList.add('appendix');
     if (/^##\s+Part \d/m.test(part)) section.classList.add('section-slide');
+    const nonSvgImgs = section.querySelectorAll('img:not([src$=".svg"])');
     if (section.querySelector('img[src$=".svg"]') && !section.querySelector('ul, ol')) {
       section.classList.add('diagram-slide');
-    } else if (index > 0 && section.querySelector('img:not([src$=".svg"])') && Array.from(section.querySelectorAll('h1, h2, h3, p, ul, ol, blockquote')).some((el) => el.textContent.trim().length > 0)) {
+    } else if (index > 0 && nonSvgImgs.length >= 2 && !section.querySelector('ul, ol')) {
+      section.classList.add('two-image-slide');
+    } else if (index > 0 && nonSvgImgs.length > 0 && Array.from(section.querySelectorAll('h1, h2, h3, p, ul, ol, blockquote')).some((el) => el.textContent.trim().length > 0)) {
       section.classList.add('photo-slide');
     }
     section.querySelectorAll('img').forEach((img) => {
@@ -1505,8 +1521,14 @@ The commands you type.
         }
       }
 
+      const links = Array.from(sec.querySelectorAll('a')).map((a) => {
+        const ar = a.getBoundingClientRect();
+        return { href: a.getAttribute('href') || '', left: ar.left / scale, top: ar.top / scale, right: ar.right / scale, bottom: ar.bottom / scale };
+      });
+
       rows.push({
         slide: i + 1,
+        classes: Array.from(sec.classList),
         sh: sec.scrollHeight,
         ch: sec.clientHeight,
         limit: 876,
@@ -1518,6 +1540,7 @@ The commands you type.
         textBoxes,
         textOverlap,
         images,
+        links,
         svgs
       });
     }

@@ -437,7 +437,42 @@ else
     pass "the template uses no vh units"
 fi
 present "$ROOT/support-files/slides-html.template.html" "photo-slide" "the template defines photo-slide layout"
+present "$ROOT/support-files/slides-html.template.html" "two-image-slide" "the template defines two-image-slide layout"
 present "$ROOT/support-files/slides-html.template.html" "diagram-slide" "the template defines diagram-slide layout"
+
+if python3 - "$DECK" <<'PY'
+import re, sys
+deck = open(sys.argv[1], encoding='utf-8').read()
+parts = [p.strip() for p in re.split(r'^---\s*$', deck, flags=re.M)]
+about_idx = next((i for i, p in enumerate(parts) if re.match(r'^##\s+About me\b', p)), -1)
+pain_idx = next((i for i, p in enumerate(parts) if re.match(r'^##\s+Part 1: The Pain\b', p)), -1)
+if about_idx != 1 or pain_idx != 3:
+    print(f"Expected About me at index 1 ({about_idx}) and Part 1 at index 3 ({pain_idx})", file=sys.stderr)
+    sys.exit(1)
+raw_lines = [ln.rstrip() for ln in parts[2].splitlines()]
+left_url = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif"
+right_url = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif"
+yt_url = "https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s"
+img_re = re.compile(r'^!\[[^\]]*\]\(([^)]+)\)$')
+link_re = re.compile(r'^\[[^\]]+\]\(([^)]+)\)$')
+ok = (
+    len(raw_lines) == 5
+    and raw_lines[1] == ''
+    and raw_lines[3] == ''
+    and not any(ln.lstrip().startswith('#') for ln in raw_lines)
+    and img_re.match(raw_lines[0]) is not None and img_re.match(raw_lines[0]).group(1) == left_url
+    and img_re.match(raw_lines[2]) is not None and img_re.match(raw_lines[2]).group(1) == right_url
+    and link_re.match(raw_lines[4]) is not None and link_re.match(raw_lines[4]).group(1) == yt_url
+)
+if not ok:
+    print(f"Unexpected Slide 3 lines: {raw_lines}", file=sys.stderr)
+    sys.exit(1)
+PY
+then
+    pass "Slide 3 (Winston Wolf) holds exact left/right GIF URLs, YouTube watch link, and no headings or body text"
+else
+    fail_case "Slide 3 (Winston Wolf) holds exact left/right GIF URLs, YouTube watch link, and no headings or body text"
+fi
 present "$PREVIEW" "deck-source" "the HTML embeds the Markdown deck"
 present "$PREVIEW" "section-slide" "the HTML styles the section dividers"
 build_tmp="$(mktemp)"
@@ -778,6 +813,14 @@ Side text stays left.
 - Bullet before image
 
 ![Delayed](http://127.0.0.1:$slow_port/slow.png)
+
+---
+
+![Left image](slides/assets/axe.jpg)
+
+![Right image](slides/assets/axe.jpg)
+
+[Reference link](https://example.com)
 MD
     DECK_FILE="$fix_root/clean.md" bash "$ROOT/support-files/build-slides-html.sh" "$fix_root/docs/slides/clean.html" >/dev/null
     localize_html "$fix_root/docs/slides/clean.html"
@@ -1056,6 +1099,22 @@ emit("gate browser: colliding labels are flagged and stacked lines are not", "sl
 
 diag_img = clean['rows'][2]['images'][0]
 emit("gate browser: diagram image is capped at 756 canvas px", 755.0 <= diag_img['h'] <= 756.5)
+
+photo_row = clean['rows'][1]
+two_row = clean['rows'][5]
+two_imgs = two_row['images']
+two_links = two_row['links']
+emit("gate browser: photo-slide class stays exclusive on 1-image slides", 'photo-slide' in photo_row.get('classes', []) and 'two-image-slide' not in photo_row.get('classes', []))
+emit(
+    "gate browser: two-image-slide renders side-by-side images with link below and excludes photo-slide",
+    'two-image-slide' in two_row.get('classes', [])
+    and 'photo-slide' not in two_row.get('classes', [])
+    and len(two_imgs) == 2
+    and two_imgs[0]['right'] <= two_imgs[1]['left']
+    and min(two_imgs[0]['bottom'], two_imgs[1]['bottom']) > max(two_imgs[0]['top'], two_imgs[1]['top'])
+    and len(two_links) == 1
+    and two_links[0]['top'] >= max(two_imgs[0]['bottom'], two_imgs[1]['bottom'])
+)
 
 s1 = [l for l in ov1_out.splitlines() if l.startswith('audited ')][-1:]
 s2 = [l for l in ov2_out.splitlines() if l.startswith('audited ')][-1:]

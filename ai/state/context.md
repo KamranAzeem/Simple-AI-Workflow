@@ -15,15 +15,15 @@
 ## Current Status
 
 - **Milestone**: PowerShell 7 checkpoint checker live on `origin/master` (no release); v7.21.2 live.
-- **Validation**: validator 8/8; suite 42/42; audit 93/0; markdownlint 0; shellcheck 0; `win11` `.ps1` 104/104 and `.sh` 61/61.
+- **Validation**: validator 8/8; suite 42/42; audit 94/0; markdownlint 0; shellcheck 0; `win11` `.ps1` 104/104 and `.sh` 61/61.
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 9 open (2 new untracked), 0 in-progress, 193 closed; GitHub #14 is closed.
+- **Issues**: 8 open, 0 in-progress, 194 closed; GitHub #14 is closed.
 - **Release**: v7.21.2 is live; announcement, README banner, and ADR are published.
 
 ## Active Working Context
 
-- **Objective**: commit pending `master` edits (review-cap guardrail, 2 slide tickets, checkpoint) and choose next open issue.
-- **Slide deck**: 93 slides at 2.4rem body (`38.4` canvas px), no speaker notes used, strict `audit-slides.sh` gate (`36.48` px label floor, fails on `legacy`), all 29 diagrams D2 source-backed (`0` legacy); details in `ai/knowledge/slide-deck-visual-system.md`.
+- **Objective**: ship `docs/winston-wolf-intro-slide` (docs-only) and choose next open slide or backlog ticket to plan.
+- **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.

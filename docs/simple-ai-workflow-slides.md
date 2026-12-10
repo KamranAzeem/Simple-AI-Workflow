@@ -30,6 +30,14 @@ This session is about the design of the workflow, why to use it, and how to use 
 
 ---
 
+![I am Winston Wolf. I solve problems.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif)
+
+![Do as I say, when I say it.](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif)
+
+[Watch the clip on YouTube](https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s)
+
+---
+
 ## Part 1: The Pain
 
 What happens when you start with an AI assistant from scratch.

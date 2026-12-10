@@ -1,3 +1,30 @@
+Reported: 2026-12-10
+Reporter: Kamran Azeem
+IssueType: Documentation
+Severity: Human-to-decide (AI estimate: P3)
+Size: Human-to-decide (AI estimate: S)
+Label:
+URL:
+Blocked by:
+Summary: Add Winston Wolf (Pulp Fiction) two-image slide right after introduction
+
+Description:
+
+Goal: add a slide at the beginning of `docs/simple-ai-workflow-slides.md` immediately after the `About me` introduction slide featuring two Pulp Fiction images side by side and a YouTube link at the bottom.
+
+User requirements (captured from `ai/notes/notes.md`):
+
+- Left image: "I am Winston Wolf. I solve problems." (`https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif`)
+- Right image: "Do as I say, when I say it." (`https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif`)
+- No heading, no title, and no body text on the slide — only the two images (loaded directly from their Giphy URLs) and a bottom Markdown YouTube link (`https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s`).
+
+---
+2026-12-10
+Confirmed decisions: use `https://www.youtube.com/watch?v=yOZB6mNqhuA&t=0s` as a Markdown link (avoiding raw `<iframe>` for `MD033` lint and offline stability; `watch` opens directly in the browser, noting `end=54` is not enforced by `watch`), load both Pulp Fiction GIFs directly from their Giphy URLs, add a content-shape `.two-image-slide` layout in `support-files/slides-html.template.html`, and deliver as a docs-only squash merge (no release). Plan attached below. Implemented on `docs/winston-wolf-intro-slide`: added `.two-image-slide` CSS/JS in `support-files/slides-html.template.html`, inserted Slide 3 in `docs/simple-ai-workflow-slides.md`, rebuilt `docs/slides/simple-ai-workflow-slides.html`, added exact Slide 3 content and headless Chrome layout assertions in `tests/test-docs-audit.sh`, verified `audit-slides.sh` (`94/0`), inspected `slide-03.png` (`1920x1080`), passed `tests/run-all.sh` (`42/42`), `validate-protocol.sh` (`8/8`), `shellcheck` (`0`), `markdownlint-cli2` (`0`), and implementation peer review (`ai/code-review-reports/2026-12-10_22-29_review-39.md` **APPROVED**).
+
+## Implementation Plan
+
+```markdown
 # Plan: Winston Wolf two-image introduction slide
 
 ## Goal
@@ -84,3 +111,11 @@ Ticket size `S`; risk low (docs-only deck and slide template update, no release,
   3. In `STEP-COMMIT`: run `markdownlint-cli2` over changed `.md` files, `bash support-files/audit-slides.sh`, `bash support-files/validate-protocol.sh`, and `bash tests/run-all.sh`, then commit all changes on `docs/winston-wolf-intro-slide`.
   4. Terminal gate (clean tree): confirm branch `>= 1` commit ahead of `master`, `git status --short` clean, and `bash tests/test-write-checkpoint-artifacts.sh --range master HEAD --expect-checkpoint` passes.
   5. Squash-merge (`docs(slides): add Winston Wolf two-image introduction slide`) to `master`, delete the branch, and push `origin/master` (no release, no tag, no announcement).
+```
+
+Acceptance criteria (to refine during planning):
+
+- Slide added immediately after `About me` in `docs/simple-ai-workflow-slides.md` and rebuilt into `docs/slides/simple-ai-workflow-slides.html` with no heading/title/body text, two side-by-side images, and the bottom YouTube link.
+- Passes `support-files/audit-slides.sh`, visual PNG inspection at `1920x1080`, `markdownlint-cli2`, `tests/test-docs-audit.sh`, and `tests/run-all.sh`.
+
+Related: `docs/simple-ai-workflow-slides.md`, `docs/slides/assets/kamran-azeem.jpg`, `ai/knowledge/slide-deck-visual-system.md`, `ai/policies/ai-policy-presentation.md`.
