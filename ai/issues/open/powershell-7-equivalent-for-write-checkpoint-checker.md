@@ -27,3 +27,7 @@ Acceptance criteria (to refine during planning):
 - No release tag or public announcement is created, and `tests/run-all.sh` plus `validate-protocol.sh` stay green on Linux.
 
 Related: `tests/test-write-checkpoint-artifacts.sh`, `design-docs/specs/write-checkpoint-artifacts.md`, `ai-customization.md`, `tests/verify-powershell-scripts.ps1`.
+
+---
+2026-12-10
+Planned at `ai/plans/powershell-7-equivalent-for-write-checkpoint-checker.md` (branch to open on implementation: `feature/powershell-checkpoint-checker`, no release/announcement).
