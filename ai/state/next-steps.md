@@ -24,5 +24,6 @@
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
-- Plan the TDD verification ticket with the slim scope (one pilot, git-transition check, dev-only red-first rule, stop rule). `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`
-- After that plan: rewrite the stale ticket text, append the decisions entry, and update the blocker note on `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`.
+- Review checkpoint-artifact checker on 2027-01-10: count Diary catches vs waivers; keep, expand, or retire with user approval (no expansion if zero catches).
+- File separate issue: remove `ai/pending/` and `ai/secrets/` from workflow directories/checks, and add strict `ai/secrets/` ignore-only rule to common policy and load-context proof.
+- File separate issue: require macOS-compatible Bash and PowerShell 7 parity for any helper script used by end-user AI assistants.

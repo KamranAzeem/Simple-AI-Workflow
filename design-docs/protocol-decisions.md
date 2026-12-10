@@ -144,6 +144,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-09: Slide deck readability is enforced by a rendered-size gate
 - 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
 - 2026-12-10: Active protocol decisions stay under 50 KB with an archive and narrow meta ADR trigger
+- 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -730,3 +731,11 @@ Active decisions remain in `design-docs/protocol-decisions.md` (`<= 50 KB` soft 
 Context: loading `230 KB` in Protocol Developer Mode exceeded the `140 KB` project boot baseline due to inline superseded chains, migration receipts, and release inventories.
 
 Consequences: Protocol Developer Mode stays lean while preserving full searchable history in `design-docs/`; `tests/test-docs-audit.sh` verifies archive presence and unique headings alongside active `ADR-INDEX` sync.
+
+## 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
+
+Mechanical verification of `PROCEDURE WRITE-CHECKPOINT` uses a declarative contract in `design-docs/specs/write-checkpoint-artifacts.md` (`CK-01` through `CK-07`) enforced by a standalone, LLM-free checker (`tests/test-write-checkpoint-artifacts.sh`) across fixture trees, git ranges, and working-tree checks, governed by a dev-only rule in `ai-customization.md` with a 2027-01-10 review.
+
+Context: validators checked static headers and diary titles only, leaving retention, chronological order, 14-day archiving, backlog completion markers, length limits, diary append-only rules, and commit-hash prohibitions unchecked without adding end-user token overhead.
+
+Consequences: artifact regressions and real checkpoint drift are caught deterministically at zero token cost without modifying `support-files/validate-protocol.sh` or end-user policies; transcript-only behavior and further pilots remain deferred pending the 2027-01-10 catch-and-waiver review.

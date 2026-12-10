@@ -1,3 +1,75 @@
+Reported: 2026-11-09
+Reporter: Kamran Azeem
+IssueType: Improvement/Refactor
+Severity: Human-to-decide (AI estimate: P2)
+Size: Human-to-decide (AI estimate: L for design and pilot; XL as a full program)
+Label:
+URL:
+Summary: Verify procedure behavior through TDD or spec-driven acceptance tests, then extend to the whole protocol
+
+Description:
+
+Problem: the protocol is verified for shape, not behavior. The validators, the reference test, and the trigger fixture prove that modules are well-formed and that the trigger namespace is sound. Nothing proves that following a procedure produces its intended artifacts: state-file writes, header and size rules, diary appends, ticket transitions, dispatch choices, the recovery refusal to read state files, and failure handling. A change can pass every check and still alter behavior silently. "If you cannot verify it, do not ship it" is not satisfiable for most procedures today.
+
+Idea: drive procedure behavior through TDD or spec-driven development. Specify the observable contract of a procedure, write a failing acceptance scenario, then change the procedure until the scenario passes.
+
+Proposed direction (to mature):
+
+- Treat a procedure's observable contract as its spec: trigger and inputs, preconditions, side effects, postconditions, invariants, and failure modes.
+- Test behavior with scenario fixtures. Run a procedure against a throwaway fixture project with a workflow clone, then assert on artifacts, not prose. Assert canonical headers, ordering, sizes, required sections, ticket moves, dispatch decisions, and refusal paths.
+- Keep the runtime script-free. Dev-time tests live at the project-root `/tests/`. The `support-files/` directory stays thin: validators, sync scripts, and other dev tooling only, with no tests. (Delivered: test scripts moved to `/tests/`.)
+- Extend the existing fixture pattern; `tests/test-trigger-rules.sh` is the precedent.
+- Pilot procedures with observable artifacts (`WRITE-CHECKPOINT` delivered in the slim pilot; `MANAGE-ISSUES` and `POST-COMPACTION-RECOVERY` deferred pending the 2027-01-10 review).
+
+Scope expansion (2026-11-13, human decision):
+
+- Goal: bring the whole protocol under spec-driven development, slowly and in steps, not in one pass.
+- Tests live at the project-root `/tests/`. (Delivered.)
+- Specs live under `design-docs/specs/`, alongside the design documents they describe (`spec-template.md` and `policy-loading-contract.md` delivered).
+- `support-files/` stays thin and minimal: as few files as possible, and no tests. (Delivered.)
+- Specs are read-only to the AI during implementation. The AI must not weaken or rewrite a test or spec to make it pass. See the child ticket for the protection mechanism.
+- Every protocol change names the failing test it will make pass (red first). A smoke subset runs per change; the full suite runs before a release tag.
+- Testability split: mechanical invariants gate every change; behavioral scenarios use fixtures; judgment stays with peer review. Do not assert prose.
+- Phases:
+  1. Inventory the existing invariants and map each to a test.
+  2. Cover state-file headers and chronology, issue schema, handoff validity (`tests/test-create-handoff.sh` delivered), scrub fixtures, and ADR per change.
+  3. Add behavioral fixtures for dispatch and refusal.
+  4. Add protected-path enforcement.
+  5. Require a failing test in every protocol-change plan.
+- Risks: brittle prose tests, the AI optimizing the checker (Goodhart), spec drift away from the policy, and cost per change. Mitigate with structure-level assertions, a link from each spec to the policy section it guards, a fast smoke subset, and a sanctioned spec-change path.
+
+Open questions resolved during 2026-12-10 grilling (slim scope):
+
+- Specs live in `design-docs/specs/` using the 6-section template (`spec-template.md`), one spec per procedure or policy section linked via `## Source Anchor`.
+- Gate is an LLM-free deterministic post-condition checker under `tests/` (with good trees, known-bad mutants, and `--range`/`--live` git modes); live LLM replay moves to a deferred manual smoke.
+- Verification classes: mechanical artifact invariants to checkers, instruction-following transcript properties to deferred live-replay smoke, judgment to peer review; no test asserts prose.
+- Red-first rule for the pilot lives in dev-only `ai-customization.md`, with a 2027-01-10 catch-and-waiver review before filing any phase 2-5 or smoke child tickets.
+
+Scope: this ticket covers the design and slim pilot (`WRITE-CHECKPOINT` artifact spec and checker), not a rewrite of all procedures. Expansion waits for the 2027-01-10 review.
+
+Related: `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`, `ai/issues/closed/protocol-design-docs.md`, `design-docs/protocol-decisions.md`, `tests/test-trigger-rules.sh`, `design-docs/specs/spec-template.md`.
+
+---
+2026-11-13
+The `/tests/` structural move is delivered as step 0 of `ai/plans/outbound-content-scrub-implementation-plan.md`. The phases below start from the new layout. This ticket still owns the test strategy, the protected-spec mechanism, and the phased coverage.
+
+---
+2026-11-13
+The handoff validity fixture is delivered as part of the handoff work at `tests/test-create-handoff.sh`, which covers a phase 2 item. The phases below start with the handoff fixture in place.
+
+---
+
+2026-11-19
+Backlog sweep: the `/tests/` move and the handoff fixture are delivered. The precedent is `tests/test-trigger-rules.sh`. This ticket now owns the test strategy, the protected-spec mechanism, and the phased coverage.
+
+---
+
+2026-12-10
+Grilled in nine decisions and planned (Plan attached below.). After a ceremony and cost review the user chose the slim scope: one `WRITE-CHECKPOINT` pilot with an LLM-free checker, a git-range check of real checkpoints, a dev-only red-first rule in `ai-customization.md`, and a 2027-01-10 review where the user decides to keep, expand, or retire the checker. Implemented on `test/write-checkpoint-artifact-checker`: added `design-docs/specs/write-checkpoint-artifacts.md`, `tests/test-write-checkpoint-artifacts.sh` (59/59 passing controls, mutants, waivers, spec-ID check, and `--live`/`--range` git checks; 83-commit replay 53 passed, 30 verified historical defects, 0 checker errors), dev rule in `ai-customization.md` (with user-approved D12 `CK-01` bulleted-archive fix), ADR entry and `ADR-INDEX`, docs/slide updates (`42 tests`, rebuilt HTML), skeleton map update, and `protected-specification-paths-and-spec-change-approval.md` update. Passed `tests/run-all.sh` (`42/42`), `validate-protocol.sh` (`8/8`), `audit-slides.sh` (`93/0`), `shellcheck`, `markdownlint-cli2` (`0`), and implementation peer review (`2026-12-10_12-09_review-30.md` **APPROVED**; `win11` Windows Git Bash `core.autocrlf=true` reported `not verified`). Plan attached below.
+
+## Implementation Plan
+
+```markdown
 # Plan: WRITE-CHECKPOINT artifact spec and checker (slim TDD verification pilot)
 
 ## Goal
@@ -141,3 +213,4 @@ Ticket size `L`; risk low (dev-only files, no end-user load path). HLD and LLD f
 - Evidence before the merge: `tests/run-all.sh` 42/42, `validate-protocol.sh` 8/8, `audit-slides.sh` 93/0, `markdownlint-cli2` 0 over the full changed list, `shellcheck` 0, the AC5 history replay result, the `--live` result, and an `APPROVED` implementation review.
 - Terminal gate: confirm the branch is at least one commit ahead of `master` and the tree is clean, then squash merge, delete the branch, and push `master`. Make no post-merge commit.
 - Checkpoint on the branch before the commit; it adds the 2027-01-10 review item to `ai/state/next-steps.md`.
+```

@@ -49,4 +49,9 @@ Open questions:
 - How does a spec change stay atomic with the implementation it enables?
 - Who signs off on a spec change, and does that differ for an ADR-only change?
 
-Related: `ai/issues/open/protocol-procedure-tdd-spec-driven-verification.md`, `design-docs/protocol-decisions.md`, `support-files/validate-protocol.sh`.
+Related: `protocol-procedure-tdd-spec-driven-verification.md`, `design-docs/protocol-decisions.md`, `support-files/validate-protocol.sh`.
+
+---
+
+2026-12-10
+The parent TDD ticket settled the spec location (`design-docs/specs/`) and 6-section template (`spec-template.md`), and delivered the slim pilot (`design-docs/specs/write-checkpoint-artifacts.md` and `tests/test-write-checkpoint-artifacts.sh`). The approval marker and path allow-list gate questions in this ticket remain open.

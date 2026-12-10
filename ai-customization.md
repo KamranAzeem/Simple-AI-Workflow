@@ -46,3 +46,13 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 - Run real PowerShell checks in an available Windows environment before reporting any PowerShell or Windows result; never infer a result from reading the code.
 - Do not store passwords or other credentials in any file, note, or knowledge file.
 - Stop and report when no Windows environment is reachable; do not claim a Windows result.
+
+### Rule: WRITE-CHECKPOINT artifacts are checked mechanically
+
+- Run `bash tests/test-write-checkpoint-artifacts.sh --live --expect-checkpoint` after each checkpoint and before the commit.
+- Fix the checkpoint output when a check fails; never loosen the checker or `design-docs/specs/write-checkpoint-artifacts.md` to pass a real failure.
+- Correct a proven checker error only together with a new fixture case and the user's approval.
+- Accept a genuinely `not condensable` item or a hash-like identifier that is not git metadata only with a diary waiver line (`Checkpoint checker accepted: CK-05 <state file name> | <item line>`, or `Checkpoint checker accepted: CK-07 <state file name> | <token> | <item line>`).
+- Name the failing mutant in any plan that changes a `WRITE-CHECKPOINT` artifact rule.
+- Record each real catch in the daily diary as `Checkpoint checker caught: <ID>`.
+- On 2027-01-10 count both `Checkpoint checker caught:` lines and `Checkpoint checker accepted:` waiver lines, report both counts to the user, do not expand the checker when there is no real catch, and ask whether to keep, expand, or retire it.
