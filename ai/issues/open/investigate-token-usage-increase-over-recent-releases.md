@@ -38,3 +38,13 @@ Acceptance criteria:
 - `git status` shows no change outside `ai/artifacts/` and this ticket.
 
 Related: `ai/knowledge/boot-baseline-token-cost-levers.md`, `ai/issues/closed/reduce-repair-state-and-knowledge-time-and-token-cost.md`, `ai/issues/closed/token-saving-strategies-slide.md`, `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`.
+
+---
+2026-12-11
+Findings (details in the local report `ai/artifacts/2026-12-11_19-15_token-usage-increase-investigation-v7-8-0-to-v7-21-2.md`):
+
+- The fixed boot payload grew only about 3% from v7.8.0 to v7.21.2 (measured); `AGENTS.md`, the common policy, `load-context.md`, and `implement-plan.md` are essentially unchanged.
+- Best-supported causes: unbounded review loops (no round cap in any shipped procedure), heavier reviews since v7.16.0, `repair knowledge files`, and a large latest diary read at boot.
+- Friend's data: 58 knowledge files of 15 KB to 30 KB each, some with garbage. A repair reads about 0.9 MB to 1.7 MB once (estimated 220,000 to 435,000 tokens), before backups, candidates, and review rounds. The checkpoint recommends a repair at 50 files.
+- Still not verified: his state-file and diary sizes, number of repairs and review rounds, assistant and model, and usage figures.
+- Follow-up tickets filed: `cap-peer-review-rounds-in-shipped-procedures.md`, `make-repair-knowledge-files-cheaper-and-bounded.md`, `bound-latest-diary-read-at-boot-and-cap-diary-growth.md`, `move-knowledge-repair-detail-out-of-boot-loaded-policy.md`, `add-read-only-boot-and-state-size-report.md`. Review scope and plan-review proportion stay in `restore-lean-workflow-and-simplify-docs-rules.md`.
