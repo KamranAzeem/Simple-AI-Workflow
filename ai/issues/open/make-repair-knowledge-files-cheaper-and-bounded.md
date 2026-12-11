@@ -20,7 +20,7 @@ Decisions to settle while grilling:
 
 - Batch by size: repair a fixed number of files per run (for example 5 or 10) and report what is left.
 - Warn with an estimated cost and ask before a run over a set number of candidates or bytes.
-- Review only the candidates and the manifest, with no repo-wide search, and cap the review loop (see `ai/issues/open/cap-peer-review-rounds-in-shipped-procedures.md`).
+- Review only the candidates and the manifest, with no repo-wide search, and cap the review loop (see `ai/issues/open/cap-review-and-fix-loops-in-shipped-procedures.md`).
 - Trim garbage before the full read where a cheap pre-scan finds it (`head`, `wc -c`, `grep`).
 - Default scope: keep `all` only below the 50-file threshold; above it, start with the largest files.
 - Recommend a lower-cost model for the run (the docs already advise running it outside focus time).
