@@ -36,13 +36,13 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 - Run `support-files/validate-protocol.sh`.
 - Run `support-files/validate-policy-authoring.sh` on each changed `AGENTS.md`, policy file, or procedure module.
 - Run `support-files/validate-policy-authoring.sh --triggers AGENTS.md $(find ai/policies ai/procedures -name '*.md' -print)` after a trigger change.
-- Run the full dev suite with `bash tests/run-all.sh` before a merge or release.
+- Run the full dev suite with `bash tests/run-all.sh` before a merge or release, except for a docs-only change, meaning prose under `README.md` and `docs/` that excludes `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`, which runs `markdownlint-cli2` and `bash tests/test-docs-links.sh` instead, plus `bash tests/test-docs-audit.sh` when it touches `docs/simple-ai-workflow-slides.md` or `docs/slides/`.
 - Present a summary and a proposed commit message.
 - Treat the approved plan and the implement request as the human approval for staging, committing, merging, pushing, opening a pull request, releasing, and the external writes the work names.
 - Add an ADR entry in `design-docs/protocol-decisions.md` only when a change adds, modifies, or removes a protocol rule, contract, procedure behavior, or validator or script interface.
 - Exempt docs-only changes, count updates, and mechanical authoring-standard rewrites that preserve existing rules from adding an ADR entry.
 - Write each ADR entry with terse Decision, Context, and Consequences prose, omitting file lists and count tables.
-- Append each new decision heading and its matching `ADR-INDEX` line in `design-docs/protocol-decisions.md` because the docs-audit fixture fails on a stale index.
+- Append each new decision heading and its matching `ADR-INDEX` line in `design-docs/protocol-decisions.md` because the docs-links fixture fails on a stale index.
 - Move superseded or retired ADR entries from `design-docs/protocol-decisions.md` to `design-docs/protocol-decisions-archive.md` rather than deleting them silently.
 
 ## Forbidden Actions

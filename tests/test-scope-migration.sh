@@ -108,10 +108,6 @@ else
     fail_case "sync marks legacy detection"
 fi
 
-# --- README pointer and announcement link ---
-present README.md "docs/announcements/v7.7.0.md" "README links the v7.7.0 announcement"
-absent README.md "## Path migration in v7.7.0" "README omits the inline migration table"
-
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: scope migration fixture."
     exit 1

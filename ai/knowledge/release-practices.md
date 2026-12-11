@@ -52,7 +52,7 @@ Why this matters: <concise reason before the details.>
 8. Push the default branch and the tag.
 9. Publish the GitHub Release.
 
-A docs-only change that lands without a release still runs markdownlint, the validators, and the suite, and records the change in the merge commit and the checkpoint.
+A docs-only change (prose under `README.md` and `docs/`, excluding `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`) that lands without a release runs markdownlint and `tests/test-docs-links.sh`, adds `tests/test-docs-audit.sh` when slides change, and records the change in the merge commit and the checkpoint.
 
 ## Why
 

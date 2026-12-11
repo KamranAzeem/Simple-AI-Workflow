@@ -146,6 +146,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-10: Active protocol decisions stay under 50 KB with an archive and narrow meta ADR trigger
 - 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
 - 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
+- 2026-12-11: Documentation is checked for links only, not for wording or counts
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -663,7 +664,7 @@ Docs-only changes with no policy, procedure, trigger, or runtime behavior change
 
 ## 2026-11-26: The ADR store carries a checked index
 
-`design-docs/protocol-decisions.md` maintains a marked `ADR-INDEX` mirroring every `## YYYY-MM-DD:` heading, verified against drift and duplicates by `tests/test-docs-audit.sh`.
+`design-docs/protocol-decisions.md` maintains a marked `ADR-INDEX` mirroring every `## YYYY-MM-DD:` heading, verified against drift and duplicates by `tests/test-docs-links.sh`.
 
 ## 2026-11-26: Grilling uses a frontier, numbered questions, and a facts-decisions split
 
@@ -731,7 +732,7 @@ Active decisions remain in `design-docs/protocol-decisions.md` (`<= 50 KB` soft 
 
 Context: loading `230 KB` in Protocol Developer Mode exceeded the `140 KB` project boot baseline due to inline superseded chains, migration receipts, and release inventories.
 
-Consequences: Protocol Developer Mode stays lean while preserving full searchable history in `design-docs/`; `tests/test-docs-audit.sh` verifies archive presence and unique headings alongside active `ADR-INDEX` sync.
+Consequences: Protocol Developer Mode stays lean while preserving full searchable history in `design-docs/`; `tests/test-docs-links.sh` verifies archive presence and unique headings alongside active `ADR-INDEX` sync.
 
 ## 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
 
@@ -748,3 +749,11 @@ Consequences: artifact regressions and real checkpoint drift are caught determin
 Context: Windows 11 developer environments using PowerShell 7 lacked a native counterpart to the Bash checkpoint checker, while `.gitattributes` CRLF checkouts also required `\r` stripping in Bash spec and header extraction.
 
 Consequences: Windows 11 and POSIX sessions enforce identical `CK-01` through `CK-07` artifact rules; both scripts remain dev-only until the 2027-01-10 review decides broader rollout.
+
+## 2026-12-11: Documentation is checked for links only, not for wording or counts
+
+Decision: `tests/test-docs-links.sh` checks local markdown links in `README.md` and `docs/` and the `ADR-INDEX` sync; `tests/test-docs-audit.sh` keeps only the slide tooling fixtures; a docs-only change (prose under `README.md` and `docs/`, excluding `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`) runs `markdownlint-cli2` and the link check instead of the full suite, plus the slide fixture when slides change.
+
+Context: pins on retired-doc lists, release banners, word bans, live protocol counts, and README size made every doc or trigger change break unrelated tests and slowed documentation work without protecting any end-user behavior.
+
+Consequences: `tests/test-readme-shape.sh` is removed; docs and slide prose carry no volatile counts; the customization and user-settings templates, presets, and the sync and repair fixtures that consume them stay fully tested.

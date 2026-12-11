@@ -552,14 +552,13 @@ The claims are inspectable.
 
 ## The repository is the proof
 
-- It has 28 policies, 19 procedures, and 70 triggers.
-- It has 42 tests, 19 user-facing docs, and hundreds of review reports.
+- It has policies, procedures, a test suite, and hundreds of review reports.
 - It has a public issue tracker, daily checkpoints, and release notes.
 - Every change went through the same plan, review, and checkpoint shape.
 
 The proof is not a benchmark. It is the repository.
 
-<!-- Speaker notes: These counts are current for this deck. The test suite pins them. The repository itself is the case study. -->
+<!-- Speaker notes: The repository itself is the case study. -->
 
 ---
 

@@ -111,7 +111,7 @@ for proc in MANAGE-ISSUES IMPLEMENT-PLAN; do
     fi
 done
 
-for f in ai/policies/ai-policy-common.md ai/knowledge/issue-template.md docs/workflow-guide.md README.md docs/ai-agent-collaboration.md; do
+for f in ai/policies/ai-policy-common.md ai/knowledge/issue-template.md; do
     for phrase in "Squash-merge to trunk" "Run the checkpoint on the branch" "Attach the final plan" "Replace the active plan link" "replace its link with"; do
         if grep -Fiq "$phrase" "$f" 2>/dev/null; then
             echo "FAIL: ordered close phrase '$phrase' found in $f; the order belongs only in the procedure modules."

@@ -469,15 +469,6 @@ expect "missing canonical AGENTS writes nothing" neither "$t/AGENTS.md" "$t/ai-c
 expect "template has no Default Shell" absent "$ROOT/docs/ai-customization.md" '**Default Shell**:'
 expect "presets have no Default Shell" bash -c "! grep -q '\\*\\*Default Shell\\*\\*:' '$PRESETS'/*.md"
 
-btick=$(printf '\140')
-guide_roles=$(grep -oE "^\| ${btick}[a-z0-9-]+${btick}" "$ROOT/docs/ai-customization-guide.md" | sed "s/^| ${btick}//; s/${btick}\$//" | LC_ALL=C sort)
-expect "guide table matches the live presets" test "$guide_roles" = "$live_list"
-setup_roles=$(grep -oE -- '--role [a-z0-9-]+' "$ROOT/docs/setup.md" | awk '{print $2}' | sort -u)
-expect "setup has an example role" test -n "$setup_roles"
-for r in $setup_roles; do
-  expect "setup example $r is live" grep -qxF "$r" <<< "$live_list"
-done
-
 # --- Case 17: no fixed list, usage, and static parity ---
 for slug in $live_list; do
   [ "$slug" = "web-developer" ] && continue

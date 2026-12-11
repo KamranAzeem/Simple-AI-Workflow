@@ -8,7 +8,6 @@ export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PACK="$ROOT/docs/exercises/azure-companion-architect"
-README="$ROOT/README.md"
 CORE="$PACK/reference/core.bicep"
 HUB="$PACK/reference/hub-spoke.bicep"
 LABS="lab-01-briefing lab-02-design lab-03-plan lab-04-build-verify-teardown lab-05-capstone-sysadmin lab-06-capstone-architect"
@@ -82,12 +81,6 @@ if [ -z "$pem" ]; then
 else
     fail_case "private key file in the pack"
     printf '%s\n' "$pem"
-fi
-
-if grep -qF -- 'docs/exercises/azure-companion-architect/' "$README"; then
-    pass "README links the pack"
-else
-    fail_case "README does not link the pack"
 fi
 
 for md in "$PACK"/*.md; do

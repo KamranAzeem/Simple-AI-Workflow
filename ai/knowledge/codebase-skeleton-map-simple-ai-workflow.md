@@ -22,7 +22,7 @@
 - `design-docs/`: `protocol-decisions.md` active ADR store, `protocol-decisions-archive.md` historical archive, and `specs/` templates and acceptance contracts (including `write-checkpoint-artifacts.md`).
 - `docs/`: user-facing guides, presets, exercises, announcements, and slide deck (`docs/simple-ai-workflow-slides.md` and `docs/slides/`).
 - `support-files/`: sync scripts (`sync-agents-md.sh`, `sync-agents-md.ps1`), `validate-protocol.sh`, `validate-policy-authoring.sh`, backup helpers, and slide build/audit/render tools.
-- `tests/`: automated fixture suite (`tests/run-all.sh`); includes `test-write-checkpoint-artifacts.sh` (and PowerShell 7 `test-write-checkpoint-artifacts.ps1`), `verify-powershell-scripts.ps1`, `test-issue-policy.sh`, `test-peer-review-policy.sh`, `test-codebase-examination.sh`, `test-refactoring-and-upgrading-policy.sh`, `test-docs-audit.sh`, `test-readme-shape.sh`.
+- `tests/`: automated fixture suite (`tests/run-all.sh`); includes `test-write-checkpoint-artifacts.sh` (and PowerShell 7 `test-write-checkpoint-artifacts.ps1`), `verify-powershell-scripts.ps1`, `test-issue-policy.sh`, `test-peer-review-policy.sh`, `test-codebase-examination.sh`, `test-refactoring-and-upgrading-policy.sh`, `test-docs-audit.sh`, `test-docs-links.sh`.
 - `README.md`, `LICENSE.md`, `.gitignore`, `.markdownlint-cli2.jsonc`, `.aiignore.example`, `.gitattributes`, `gitignore-example.txt`: repo metadata and distribution examples.
 - `.kilo/`: Kilo runtime directory; not protocol state.
 
@@ -41,7 +41,7 @@
 - `ai/policies/*` -> `support-files/validate-policy-authoring.sh` and policy fixtures.
 - `support-files/validate-protocol.sh` -> `AGENTS.md`, mandatory `ai/` directories, and `ai/shared/coordination.md`.
 - `support-files/sync-agents-md.sh` and `.ps1` -> `AGENTS.md`, `ai/policies/`, `ai/procedures/`, and `docs/examples/customization-presets/`.
-- `tests/*` -> policies, procedures, docs, slides, and support scripts (`tests/test-issue-policy.sh`, `tests/test-peer-review-policy.sh`, `tests/test-codebase-examination.sh`, `tests/test-docs-audit.sh`).
+- `tests/*` -> policies, procedures, docs, slides, and support scripts (`tests/test-issue-policy.sh`, `tests/test-peer-review-policy.sh`, `tests/test-codebase-examination.sh`, `tests/test-docs-audit.sh`, `tests/test-docs-links.sh`).
 - `docs/*` -> authoritative protocol modules under `AGENTS.md`, `ai/policies/`, and `ai/procedures/`.
 - `docs/exercises/azure-companion-architect/*` -> README docs index and `tests/test-azure-exercises.sh`.
 - `design-docs/protocol-decisions.md` -> decisions binding policy and procedure changes.

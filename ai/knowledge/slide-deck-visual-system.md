@@ -40,7 +40,7 @@ The deck teaches and then serves as a reference. A uniform type scale and a comp
 
 ## Verify
 
-- Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest, the static SVG source pre-filter (`source_svg_problem`), the deterministic judge rules, offline browser collector cases, asset references, and derived repository counts.
+- Run `bash tests/test-docs-audit.sh`; the fixture checks the HTML rebuild sync, the diagram manifest, the static SVG source pre-filter (`source_svg_problem`), the deterministic judge rules, offline browser collector cases, and asset references.
 - Run `bash support-files/build-slide-diagrams.sh`; the source-backed diagrams regenerate cleanly.
 - Run `bash support-files/audit-slides.sh`; a clean deck exits 0 and prints `audited N slides; svg-slides S; overflow 0; text-below-body 0; text-overlap 0; labels-below-floor 0; labels-out-of-frame 0; labels-overlapping 0; measure-errors 0`.
 - Run `bash support-files/render-slides-preview.sh` (at 1920x1080) and inspect changed layouts or contact sheets (`montage`); `#/32` maps to `slide-33.png`.

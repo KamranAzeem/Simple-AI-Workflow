@@ -171,7 +171,6 @@ else
 fi
 
 # --- docs and validator ---
-present "$ROOT/docs/slides/diagrams/knowledge-skills.svg" "team/knowledge/" "the diagram labels the team knowledge path"
 present "$ROOT/docs/ai-customization.md" "Team AI Directory" "customization template has the team root key"
 present "$ROOT/docs/ai-customization.md" "Team AI Knowledge Repository" "customization template has the team repository key"
 present "$MAIN_VALIDATOR" "POLICY_FLOOR=28" "validator policy floor is 28"
@@ -184,11 +183,7 @@ LIVE_FILES=(
     "$POLICY"
     "$PROC"
     "$LOAD_CONTEXT"
-    "$ROOT/docs/ai-customization-guide.md"
-    "$ROOT/docs/workflow-guide.md"
-    "$ROOT/docs/simple-ai-workflow-slides.md"
     "$ROOT/docs/ai-customization.md"
-    "$ROOT/docs/slides/diagrams/knowledge-skills.svg"
 )
 for live in "${LIVE_FILES[@]}"; do
     if [ ! -f "$live" ]; then

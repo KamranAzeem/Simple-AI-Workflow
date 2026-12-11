@@ -174,5 +174,3 @@ I built this for myself, to stop improvising with AI. The idea started with my f
 - [Markdown slides](docs/simple-ai-workflow-slides.md).
 - [HTML slides](docs/slides/simple-ai-workflow-slides.html).
 - [Release announcements](docs/announcements/).
-
-The 28 policies and 19 procedures are the fixed background. The 70 triggers in v7.21.2 include no temporary aliases.
