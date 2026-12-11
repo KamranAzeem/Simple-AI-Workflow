@@ -29,4 +29,4 @@
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
-- Plan `restore-lean-workflow-and-simplify-docs-rules.md` (P1 lean workflow and docs fast-path simplification). `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`
+- Plan `restore-lean-workflow-and-simplify-docs-rules.md` from a small scope (workflow rules only: plan and review gates, baseline commit, checkpoints). `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`
