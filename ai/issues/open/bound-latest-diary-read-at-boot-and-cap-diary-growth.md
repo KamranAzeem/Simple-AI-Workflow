@@ -51,3 +51,9 @@ Grilling settled (4 rounds). These replace the "Decisions to settle" list above:
 - Q9: the checker also fails a new section that contains a "Current position", "Next steps", or "Transaction log" heading.
 - Delivery: update `load-context.md`, `write-checkpoint.md`, `repair-state-files.md`, the common policy's diary rules where they apply, the checker spec, the Bash and PowerShell 7 checkers (with a `win11` run and a named failing mutant per `ai-customization.md`), an ADR, and a MINOR release `v7.23.0` with a short announcement.
 - Out of scope: how often checkpoints run (24 in one day on 2026-12-10); with the last-section boot read, frequency affects file size, not boot cost.
+
+---
+2026-12-12
+Q2 revised during plan review: a last-section read needs an exception in `AGENTS.md` (Full File Reads) and a project sync, so the user chose that boot does not read the diary at all and reads it only on demand. `AGENTS.md` does not change.
+
+Plan: `ai/plans/bound-latest-diary-read-and-short-diary-sections.md` (APPROVED in round 2 of 3).
