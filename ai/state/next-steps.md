@@ -33,4 +33,5 @@
 - Get the friend's state-file, diary, review-report, and usage numbers to confirm the token cause. `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`
 - Plan `make-repair-knowledge-files-cheaper-and-bounded.md`. `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
-- Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`. `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
+- Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`; the user also wants no shell-script tests where possible (repo only). `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
+- Plan `make-grilling-questions-detailed-plain-and-unambiguous.md` (small: edit `## Grilling` in the thinking-modes policy). `ai/issues/open/make-grilling-questions-detailed-plain-and-unambiguous.md`

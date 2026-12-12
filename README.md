@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.23.0 (2026-12-12).** Load context no longer reads the daily diary, diary sections stay short, and the checkpoint checker fails a long diary line or a copied report block. Read the announcement: [docs/announcements/v7.23.0.md](docs/announcements/v7.23.0.md). |
+| **v7.23.1 (2026-12-12).** The daily diary now holds short bullets only: no fenced code, tables, or commands. Read the announcement: [docs/announcements/v7.23.1.md](docs/announcements/v7.23.1.md). |
 
 # Simple AI Workflow
 

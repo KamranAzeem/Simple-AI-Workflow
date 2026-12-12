@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.23.0 ready: boot no longer reads the diary; diary bullets capped at 300 characters (`CK-08`, `CK-09`).
+- **Milestone**: v7.23.1 ready: v7.23.0 stopped the boot diary read; v7.23.1 keeps fenced code, tables, and commands out of the diary.
 - **Validation**: validator 8/8; suite 42/42; checker Bash 65/65, PowerShell 7 108/108 on `win11` (PowerShell only; no Bash on the VM); docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 14 open, 0 in-progress, 198 closed; GitHub #14 is closed.
-- **Release**: v7.22.0 is live; v7.23.0 is built on `feature/bound-diary-read-and-short-sections` and not yet shipped.
+- **Issues**: 15 open, 0 in-progress, 199 closed; GitHub #14 is closed.
+- **Release**: v7.23.0 is live; v7.23.1 is built on `feature/no-fenced-code-in-the-diary` and not yet shipped.
 
 ## Active Working Context
 
-- **Objective**: ship v7.23.0, then pick the next token ticket (repair knowledge files) or the small slide-build ticket.
+- **Objective**: ship v7.23.1, then pick the next ticket: grilling questions, repair knowledge files, or the small slide-build ticket.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); run PowerShell tests only, never Bash or Git Bash on the VM (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: boot no longer reads the diary (v7.23.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

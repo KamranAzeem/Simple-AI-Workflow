@@ -100,3 +100,4 @@
 [2026-12-12] Shipped the review loop cap (3 rounds, stuck report, round header), converging later rounds, and narrowed reference search; closed cap-review-and-fix-loops-in-shipped-procedures.md (v7.22.0). Diary: 2026-12-12.
 [2026-12-12] Released v7.22.0 (tag and GitHub Release) and filed review-all-tests-for-fixed-phrases-and-keep-them-structural.md and build-slides-html-only-on-user-request.md from notes. Diary: 2026-12-12.
 [2026-12-12] Stopped the boot diary read and capped diary bullets at 300 characters (CK-08, CK-09 in both checkers); closed bound-latest-diary-read-at-boot-and-cap-diary-growth.md (v7.23.0). Diary: 2026-12-12.
+[2026-12-12] Told the checkpoint writer to keep fenced code, tables, and commands out of the diary; closed no-fenced-code-in-the-diary.md (v7.23.1) and filed the grilling-questions ticket. Diary: 2026-12-12.
