@@ -570,6 +570,21 @@ This file contains the universal operating rules for all AI assistants in this r
 - Use direct, actionable language.
 - **Readability**: use clear headings, bullet points, and copy-friendly code blocks.
 
+### Questions to the User
+
+- Apply this section when the user must decide something with consequences: a design choice, a behavior, a scope, a trade-off, or a review finding.
+- Keep a routine confirmation, such as "proceed?", to one short line.
+- Write the question in plain words and short sentences.
+- Explain every term the user may not know.
+- Give one real example in the question: a line, a file, or a command.
+- State what each answer changes.
+- State the default the AI proposes when the user does not answer.
+- Never treat silence as the decision or as an approval.
+- Ask one decision per question.
+- Give one recommended answer.
+- Rewrite a review finding that needs the user's decision in this form.
+- Never paste the finding text into the question.
+
 ### Humanized Output
 
 #### Sentence Structure

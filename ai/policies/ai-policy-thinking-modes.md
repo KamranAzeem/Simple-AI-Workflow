@@ -46,7 +46,9 @@ Govern the convergent grilling and divergent brainstorming modes.
 - Map the idea as a design tree and work in rounds that ask only decisions whose prerequisites are settled.
 - Never place two dependent questions in the same round.
 - Reopen any branch invalidated by an answer before asking the next frontier.
-- Number each question with a short title, a concise body, and one recommended answer on its own line so the user can answer by number.
+- Number each question with a short title so the user can answer by number.
+- Put one recommended answer on its own line in each question.
+- Write the question body as `### Questions to the User` in `ai-policy-common.md` requires.
 - Resolve facts directly by reading files and running read-only checks, using a sub-agent where the protocol allows.
 - Leave every decision to the user and never mark a decision settled on the user's behalf.
 - Produce a one-paragraph gist that feeds a design document or a next-steps entry.

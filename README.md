@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.23.1 (2026-12-12).** The daily diary now holds short bullets only: no fenced code, tables, or commands. Read the announcement: [docs/announcements/v7.23.1.md](docs/announcements/v7.23.1.md). |
+| **v7.23.2 (2026-12-13).** Questions to you now explain themselves: plain words, a real example, what each answer changes, and a default that never decides for you. Read the announcement: [docs/announcements/v7.23.2.md](docs/announcements/v7.23.2.md). |
 
 # Simple AI Workflow
 

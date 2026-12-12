@@ -149,6 +149,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-11: Documentation is checked for links only, not for wording or counts
 - 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
 - 2026-12-12: Load context does not read the diary, and diary sections stay short
+- 2026-12-13: Questions to the user are written in plain words with an example
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -775,3 +776,11 @@ Decision: `PROCEDURE LOAD-CONTEXT` reads the three state files and the coordinat
 Context: the diary is read in full at every boot, and it grew to 125 KB in a day, mostly from copied report blocks (the next-steps lists alone were 37%). A last-section read would need an `AGENTS.md` exception and a project sync, so boot stops reading the diary instead.
 
 Consequences: boot cost no longer depends on the diary size; history questions need an on-demand diary read; a long diary bullet or a copied report block fails the checker; a project that has not pulled the new procedures keeps its old behavior.
+
+## 2026-12-13: Questions to the user are written in plain words with an example
+
+Decision: `ai-policy-common.md` gains `### Questions to the User` under `## Communication Standards`. A question where the user decides something with consequences (a design choice, a behavior, a scope, a trade-off, or a review finding) uses plain words, one real example, the effect of each answer, the default the AI proposes, one decision, and one recommended answer. A routine confirmation stays one line. A default never settles a decision and never replaces an approval. `## Grilling` points to the common rule and keeps its numbering, short title, and recommended-answer line.
+
+Context: a review finding about `##` lines inside a code fence reached the user as a bare question with no example or effect, and led to extra engineering. The question came up during a review, and the thinking-modes policy loads only on a trigger, so the rule belongs in the policy that is always loaded.
+
+Consequences: every decision question is longer and carries an example; boot reads about a dozen more bullets; no test changes, because the policy test checks only that `## Grilling` exists; the full form is bounded to decisions with consequences.

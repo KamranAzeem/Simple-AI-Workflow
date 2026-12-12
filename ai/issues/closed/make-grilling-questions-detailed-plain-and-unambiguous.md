@@ -54,4 +54,48 @@ Delta for the plan: edit `ai-policy-common.md` (`### Communication Standards`, r
 
 ---
 2026-12-13
-Plan: `ai/plans/write-decision-questions-in-plain-words-with-an-example.md` (APPROVED in round 3 of 3).
+Plan attached below. (APPROVED in round 3 of 3. The implementation review took 3 rounds: round 1 split compound bullets and tightened the announcement, round 2 fixed a stale ticket path in the plan, round 3 approved.)
+
+## Implementation Plan
+
+### Plan: Write every decision question to the user in plain words with an example
+
+Max review rounds: 3
+
+#### Goal
+
+- Every question where the user decides something with consequences is written so it cannot be misread, wherever the question comes from.
+
+#### Evidence
+
+- Decisions: this ticket, section 2026-12-13 (2 rounds, Q1 to Q5).
+- Trigger: a review finding about `##` lines inside a code fence reached the user as a bare question with no example and no effect. It came up during a review, not a grilling.
+- `ai-policy-thinking-modes.md` `## Grilling` asked for "a concise body". The policy loads on the triggers `grill me` and `brainstorm` or when a procedure loads it, so it is not necessarily in context during a review.
+- `ai-policy-common.md` `## Communication Standards` (always loaded) had no rule for questions to the user. It is read-only, so the plan named it as the file to change.
+- `tests/test-thinking-modes-policy.sh` only checks that `## Grilling` exists; `tests/test-common-prose-shape.sh` requires one sentence per bullet and no banned words in the common policy.
+
+#### Decisions (ADR)
+
+- D1: add `### Questions to the User` under `## Communication Standards` in `ai-policy-common.md`.
+- D2: the full form is plain words in short sentences with no unexplained term, one real example, what each answer changes, the default the AI proposes, one decision per question, and a recommended answer. A default never settles a decision and never replaces an approval gate.
+- D3: the full form applies only when the user decides something with consequences; a routine confirmation stays one short line.
+- D4: the rule names review findings: the AI rewrites a finding that needs the user's decision in the full form and never pastes the finding text.
+- D5: `## Grilling` points to the common subsection, drops "a concise body", and keeps its numbering, short title, and recommended-answer line.
+- D6: no test changes. D7: PATCH release `v7.23.2`.
+
+#### Acceptance Criteria
+
+- AC1: the common policy keeps its shape. Assertion: `tests/test-common-prose-shape.sh` and `validate-policy-authoring.sh` pass.
+- AC2: the rule exists once, in the common policy, and `## Grilling` only points to it. Assertion: one-off structural checks at build time (the heading occurs once with at least 5 bullets, exactly one pointer line in `## Grilling`, "concise body" absent); the bullet content is checked by the review reading it, not by a prose match.
+- AC3: nothing else breaks. Assertion: `tests/run-all.sh`, `support-files/validate-protocol.sh`, and `tests/test-docs-links.sh` pass.
+
+#### Peer Review Log
+
+- Plan round 1 of 3: CHANGES REQUESTED (5 Major, 1 Minor), all fixed. Round 2 of 3: CHANGES REQUESTED (1 Major, 1 Minor); AC2 got structural checks and a prose match was declined on purpose. Round 3 of 3: APPROVED.
+- Implementation round 1 of 3: CHANGES REQUESTED (3 Major). Round 2 of 3: one open item, fixed. Round 3 of 3: APPROVED.
+
+#### Risks and Rollback
+
+- A longer question costs a few more tokens per decision; D3 keeps routine confirmations short.
+- The AI must judge whether a question is a decision with consequences; D3 names the criteria.
+- Rollback: revert the squash commit.
