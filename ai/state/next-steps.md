@@ -30,3 +30,6 @@
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
 - Plan `restore-lean-workflow-and-simplify-docs-rules.md` from a small scope (workflow rules only: plan and review gates, baseline commit, checkpoints). `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`
+- Re-evaluate `cap-review-and-fix-loops-in-shipped-procedures.md`: keep, shrink, or delete the paused plan `ai/plans/cap-review-and-fix-loops-in-shipped-procedures.md`.
+- Get the friend's state-file, diary, review-report, and usage numbers to confirm the token cause. `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`
+- Plan `make-repair-knowledge-files-cheaper-and-bounded.md` and `bound-latest-diary-read-at-boot-and-cap-diary-growth.md`. `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`

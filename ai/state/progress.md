@@ -98,3 +98,4 @@
 [2026-12-11] Grilled day-2-maintenance-and-vendor-lock-in-doc-and-slides.md (2 rounds: doc-only, no slides, no ai/artifacts staging, standalone docs/why-structured-ai-workflow.md, 7-row Day-1/Day-2 table, README links); archived 43 >14-day progress entries. Diary: 2026-12-11.
 [2026-12-11] Created docs/why-structured-ai-workflow.md, updated README.md and 19-doc slide count, closed day-2-maintenance-and-vendor-lock-in-doc-and-slides.md, and filed restore-lean-workflow-and-simplify-docs-rules.md. Diary: 2026-12-11.
 [2026-12-11] Removed documentation test ceremony (link-only doc checks, volatile counts gone), split the lean-workflow ticket, closed remove-documentation-tests-and-count-pins.md, and merged to master (no release). Diary: 2026-12-11.
+[2026-12-11] Investigated the token usage increase (report in ai/artifacts/), filed five follow-up tickets, and paused the loop-cap plan after 3 review rounds; user chose to re-evaluate. Diary: 2026-12-11.

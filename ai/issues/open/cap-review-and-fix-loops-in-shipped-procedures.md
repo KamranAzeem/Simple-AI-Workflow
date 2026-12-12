@@ -6,7 +6,7 @@ Size: Human-to-decide (AI estimate: S)
 Label:
 URL:
 Blocked by:
-Summary: Cap review and fix-and-verify loops at 3 attempts in every shipped procedure, in autopilot too
+Summary: Cap review and fix-and-verify loops at 3 rounds and narrow the caller and CI search, in every shipped procedure
 
 Description:
 
@@ -56,3 +56,27 @@ Gap check (after the first grilling), settled:
 - Autopilot: the rule states it applies in autopilot and that finishing a task is never a reason to start another round. Whether a harness honors this cannot be proven from this repo (not verified).
 - Evidence: this repo's own cap rule landed on 2026-12-10 at 21:51, after that day's review bursts, so it has no record of working unattended.
 - Known limits: the fixture only checks the rule text, not behavior; each round still runs the repo-wide searches until `restore-lean-workflow-and-simplify-docs-rules.md` narrows them.
+
+---
+2026-12-12
+Re-evaluated after the paused plan (3 plan-review rounds, all `CHANGES REQUESTED`). The paused plan was deleted. These decisions replace the earlier ones where they differ:
+
+- **First-pass plans:** a plan states the decisions, the files, and the acceptance criteria; it cites the grilling decisions and does not draft final policy wording.
+- **Converging reviews:** round 1 is complete. Rounds 2 and 3 check only the earlier findings and the text that changed; a new finding on unchanged text is a non-blocking note.
+- **Max rounds travel with the artifact:** the plan template gets a `Max review rounds: 3` header line; every review report gets `Artifact: <path>` and `Round: N of 3`; the Peer Review Log records `Round N of 3`. Only the user can raise the max. This keeps the limit visible after a conversation is compacted.
+- **At the cap:** stop, write the stuck report (open findings with severity, the pattern behind them, whether to revisit the issue or the approach, one alternative), and wait for the user's direction. In an unattended run also write it to the coordination board, and never merge while waiting. The count restarts only on the user's explicit instruction. It applies in autopilot; finishing a task is never a reason to start another round.
+- **Dropped:** the "accept the open findings" answer and the waiver handling from the gap check. The user's direction at the cap decides.
+- **Fix-and-verify:** one rule: when the same check fails 3 times, stop and write the stuck report.
+- **Caller and CI search (moved here from `restore-lean-workflow-and-simplify-docs-rules.md`):**
+  - Search only when a function, file path, config key, script argument, or interface is renamed, moved, deleted, or changed in shape. Internal logic changes need no caller search.
+  - Search with `git grep` for the old name or path. It reads tracked files only and finds references in code, docs, and any CI definition without a provider list.
+  - Read only the matching lines, not whole files.
+  - Skip `node_modules`, `vendor`, `dist`, and `build` even when tracked.
+  - Review a changed CI file like any changed file. Check live CI runs only in a PR or MR review with a provider CLI.
+  - The named provider list (`.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Dockerfile`) leaves the code-review policy. The codebase-examination inventory keeps its list.
+- **PR or MR review:** once per request, as settled earlier.
+- **Delivery:** ADR entry; fixture updates in `tests/test-peer-review-policy.sh` and `tests/test-issue-policy.sh`; docs (`docs/workflow-guide.md`, `docs/simple-ai-workflow-slides.md`); MINOR release with a short announcement.
+
+---
+2026-12-12
+Plan: `ai/plans/cap-review-and-fix-loops-in-shipped-procedures.md` (APPROVED in round 3 of 3; the caller search uses the built-in search instead of `git grep`, to respect `## Tool Selection`).

@@ -52,3 +52,7 @@ Token evidence from `investigate-token-usage-increase-over-recent-releases.md`: 
 - Block only on Critical and Major findings in the changed lines or the ticket scope; keep security and compliance blocking.
 - Run the repo-wide caller, CI/CD, and testing search for code changes only, not for knowledge, settings, or doc reviews.
 - Run plan review automatically only for large or protocol-rule plans.
+
+---
+2026-12-12
+The caller and CI/CD search narrowing moved to `cap-review-and-fix-loops-in-shipped-procedures.md`. This ticket keeps the Critical and Major blocking scope and the proportional plan review.
