@@ -95,7 +95,7 @@ This file contains the universal operating rules for all AI assistants in this r
 - Do not read the state files during Post-Compaction Recovery.
 
 1. `ai/state/next-steps.md`
-2. Latest daily checkpoint in **Project Daily Checkpoints Directory**
+2. Latest daily checkpoint in **Project Daily Checkpoints Directory**, read on demand when the state files do not answer the question
 3. `ai/state/progress.md`
 4. `ai/state/context.md`
 

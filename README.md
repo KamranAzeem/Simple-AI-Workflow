@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.22.0 (2026-12-12).** Reviews and fix-and-test loops stop after 3 rounds with a stuck report, the round limit is written in every plan and review report, and the caller and CI search runs only when a name or path changes. Read the announcement: [docs/announcements/v7.22.0.md](docs/announcements/v7.22.0.md). |
+| **v7.23.0 (2026-12-12).** Load context no longer reads the daily diary, diary sections stay short, and the checkpoint checker fails a long diary line or a copied report block. Read the announcement: [docs/announcements/v7.23.0.md](docs/announcements/v7.23.0.md). |
 
 # Simple AI Workflow
 

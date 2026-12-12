@@ -297,7 +297,7 @@ Every Critical, Major, and Minor finding blocks approval. Suggestion stays optio
 
 At boot (the "load context" procedure), the AI fully loads the small, always-relevant context: settings, the common policy, and every policy referenced in `ai-customization.md`. It applies **Token Rationing** to the knowledge sets. **User Knowledge** and **Project Knowledge** are indexed at boot and read on demand.
 
-The boot discovery is scoped. The AI lists only the boot roots and applies the boot exclusion list. It never lists or reads secrets, artifacts, code-review reports, notes, pending items, plans, closed issues, `.git`, archives, or backups. The output is bounded at 16 KB. When a root would exceed it, the AI prints the counts and queries the remainder on demand. The latest checkpoint is read once. The boot builds the index with built-in tools and reports `index-source=builtin`. The optional `support-files/index-protocol.sh` helper is for maintainer and release checks.
+The boot discovery is scoped. The AI lists only the boot roots and applies the boot exclusion list. It never lists or reads secrets, artifacts, code-review reports, notes, pending items, plans, closed issues, `.git`, archives, or backups. The output is bounded at 16 KB. When a root would exceed it, the AI prints the counts and queries the remainder on demand. The diary is not read at boot. The boot builds the index with built-in tools and reports `index-source=builtin`. The optional `support-files/index-protocol.sh` helper is for maintainer and release checks.
 
 A workflow policy that declares triggers is indexed by filename, trigger line, and headings. Its body loads only when a phrase selects it. A project policy is still loaded at boot by the existing project-policy rule. The index is ephemeral. It is rebuilt at load context, post-compaction recovery, and checkpoint re-affirmation.
 
@@ -353,8 +353,9 @@ In the same transaction as the state files, every checkpoint also appends an ent
 
 - **One file per day**: `YYYY-MM-DD.md`, created on the first checkpoint of that day.
 - **One section per checkpoint**: a new `## <short title>` section is appended for each checkpoint that day. Earlier sections are never edited or removed.
-- **Fuller narrative than the state files**: this is where the detail lives (files touched, validator or review outcomes). The state files stay lean.
-- **The archive**: the diary is the only archive. Old `progress.md` entries and resolved `context.md` items move here. There are no separate archive files.
+- **Short sections**: each section is short bullets of at most 300 characters. Detail lives in the ticket, the review report, or project knowledge. The checkpoint report (current position, next steps, transaction log) stays in chat and is never copied into the diary.
+- **The archive**: the diary is the only archive. Old `progress.md` entries and resolved `context.md` items move here, each batch under its own `##` heading. There are no separate archive files.
+- **Read on demand**: `"load context"` does not read the diary. The state files carry the current status, and the AI reads the diary only when they do not answer the question.
 
 ### What a Checkpoint Covers
 

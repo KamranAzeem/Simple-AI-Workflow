@@ -52,6 +52,8 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 - When a configured Windows test VM is stopped and a task needs Windows checks, start it once, use it, and keep it running until the related work is fully complete, delivered, and pushed to remote.
 - Do not store passwords or other credentials in any file, note, or knowledge file.
 - Stop and report when no Windows environment is reachable; do not claim a Windows result.
+- Never run Bash tests, Git Bash, or any `.sh` script on the Windows VM; run every Bash test on the Linux host only.
+- Run only PowerShell tests (for example `tests/test-write-checkpoint-artifacts.ps1`) on the Windows VM.
 
 ### Rule: WRITE-CHECKPOINT artifacts are checked mechanically
 

@@ -591,6 +591,35 @@ function Invoke-CheckpointTransition {
         $rc = 1
     }
 
+    # CK-08 and CK-09: diary shape in the appended content.
+    $exemptSection = $false
+    $inFence = $false
+    $fenceMark = ''
+    foreach ($rawLine in $appendedDiary) {
+        if ($rawLine -cmatch '^ {0,3}(```|~~~)') {
+            $mark = $Matches[1]
+            if (-not $inFence) { $inFence = $true; $fenceMark = $mark }
+            elseif ($mark -ceq $fenceMark) { $inFence = $false }
+        }
+        if ((-not $inFence) -and ($rawLine -cmatch '^##+[ \t]')) {
+            $title = $rawLine -creplace '^##+[ \t]+', ''
+            $exemptSection = ($title -cmatch '^(Archived progress entries|Condensed originals)')
+            if ($title -cmatch '^(Current position|Next steps|Transaction log)') {
+                Emit-Fail "FAIL CK-09 ai/daily-checkpoints/${DateStr}.md: appended section has a report heading ($title)"
+                $rc = 1
+            }
+            continue
+        }
+        if ($rawLine -cmatch '^[ \t]*$') { continue }
+        $shapeLine = $rawLine -creplace '^[ \t]*([-*][ \t]+)?', ''
+        if ($shapeLine.StartsWith('Checkpoint checker accepted: ', [System.StringComparison]::Ordinal)) { continue }
+        $shapeLen = Get-RuneLength -Text $rawLine
+        if (-not $exemptSection -and $shapeLen -gt 300) {
+            Emit-Fail "FAIL CK-08 ai/daily-checkpoints/${DateStr}.md: appended line exceeds 300 characters ($shapeLen chars)"
+            $rc = 1
+        }
+    }
+
     # Extract CK-05 and CK-07 waivers from appended diary lines.
     $waiversCk05 = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $waiversCk07 = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
@@ -1141,7 +1170,7 @@ if ($PSBoundParameters.Count -gt 0) {
     exit 2
 }
 
-# Self-test harness (104 cases: 24 AC1 + 29 AC2 + 3 AC3 + 48 AC4)
+# Self-test harness (108 cases: 26 AC1 + 31 AC2 + 3 AC3 + 48 AC4)
 $TmpFix = Join-Path ([System.IO.Path]::GetTempPath()) ("sa-wf-selftest-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $TmpFix | Out-Null
 $TmpFixFull = [System.IO.Path]::GetFullPath($TmpFix)
@@ -1377,6 +1406,19 @@ try {
     Write-Utf8NoBom -Path (Join-Path $C18A 'ai\daily-checkpoints\2026-12-10.md') -Text ($HdrDay + "`n# Daily Checkpoint 2026-12-10`n`n## Morning work`n`n- Earlier diary entry.`n`n## Afternoon checkpoint`n`n- Recorded checkpoint work.`n`n### Archived progress entries (>14 days)`n`n- [2026-11-25] Overlap entry.`n- - [2026-11-25] Overlap entry.`n")
     Assert-PassCase '18 overlapping bulleted archive matching (reversed order)' $C17B $C18A '2026-12-10' -Exp
 
+    $C19Shape = Join-Path $TmpFix 'c19_shape'; Copy-Tree $AfterG $C19Shape
+    $c19Diary = Join-Path $C19Shape 'ai\daily-checkpoints\2026-12-10.md'
+    Write-Utf8NoBom -Path $c19Diary -Text (([System.IO.File]::ReadAllText($c19Diary)) + "`n## Archived progress entries (>14 days)`n`n[2026-11-20] $Long310`n`n## Condensed originals`n`n- $Long310`n`n## Short follow-up checkpoint`n`n- Short bullet.`n- Checkpoint checker accepted: CK-05 context.md | $Long310`n")
+    Assert-PassCase '19b long exempt sections and waiver line' $BaseG $C19Shape '2026-12-10' -Exp
+
+    $C20Shape = Join-Path $TmpFix 'c20_shape'; Copy-Tree $AfterG $C20Shape
+    $c20Diary = Join-Path $C20Shape 'ai\daily-checkpoints\2026-12-10.md'
+    Write-Utf8NoBom -Path $c20Diary -Text (([System.IO.File]::ReadAllText($c20Diary)) + "`n## Fenced example checkpoint`n`n- Short bullet.`n`n```````n## Next steps`n~~~`n## Archived progress entries`n```````n`n- $Ascii301`n")
+    $r20 = Invoke-TransitionCapture -BDir $BaseG -ADir $C20Shape -DVal '2026-12-10' -Exp
+    if (($r20.Output -cmatch 'FAIL CK-09') ) { Fail "AC1 20 fenced headings must not trigger CK-09: $($r20.Output)" }
+    elseif ($r20.Output -cmatch 'FAIL CK-08') { Pass 'AC1 20 fenced archive heading does not exempt a later long line' }
+    else { Fail "AC1 20 expected CK-08 for the long line after the fence: $($r20.Output)" }
+
     $C19 = Join-Path $TmpFix 'c19'; Copy-Tree $AfterG $C19
     Write-Utf8NoBom -Path (Join-Path $C19 'ai\state\context.md') -Text (([System.IO.File]::ReadAllText((Join-Path $C19 'ai\state\context.md'))) + "$NonBmp300`n")
     Assert-PassCase '19 exactly 300 non-BMP runes (600 UTF-16 code units)' $BaseG $C19 '2026-12-10' -Exp
@@ -1519,6 +1561,16 @@ try {
     Write-Utf8NoBom -Path (Join-Path $M22 'ai\state\progress.md') -Text (([System.IO.File]::ReadAllText((Join-Path $M22 'ai\state\progress.md'))) + "$HMix`n")
     Write-Utf8NoBom -Path (Join-Path $M22 'ai\daily-checkpoints\2026-12-10.md') -Text (([System.IO.File]::ReadAllText((Join-Path $M22 'ai\daily-checkpoints\2026-12-10.md'))) + "- Checkpoint checker accepted: CK-07 progress.md | $RealHash | $HMix`n")
     Assert-MutantCase 'CK-07' '22 one line with two resolving tokens, one waived' $BaseG $M22 '2026-12-10' -Exp
+
+    $M27 = Join-Path $TmpFix 'm27'; Copy-Tree $AfterG $M27
+    $m27Diary = Join-Path $M27 'ai\daily-checkpoints\2026-12-10.md'
+    Write-Utf8NoBom -Path $m27Diary -Text (([System.IO.File]::ReadAllText($m27Diary)) + "`n## Long narrative checkpoint`n`n- $Ascii301`n")
+    Assert-MutantCase 'CK-08' '27 301-char bullet in a new checkpoint section' $BaseG $M27 '2026-12-10' -Exp
+
+    $M28 = Join-Path $TmpFix 'm28'; Copy-Tree $AfterG $M28
+    $m28Diary = Join-Path $M28 'ai\daily-checkpoints\2026-12-10.md'
+    Write-Utf8NoBom -Path $m28Diary -Text (([System.IO.File]::ReadAllText($m28Diary)) + "`n## Copied report checkpoint`n`n- Short bullet.`n`n### Next steps`n`n- Open task one.`n")
+    Assert-MutantCase 'CK-09' '28 copied Next steps heading in a new section' $BaseG $M28 '2026-12-10' -Exp
 
     $MEmptyPrg = Join-Path $TmpFix 'm_empty_prg'; Copy-Tree $AfterG $MEmptyPrg
     Write-Utf8NoBom -Path (Join-Path $MEmptyPrg 'ai\state\progress.md') -Text ($HdrPrg + "`n")

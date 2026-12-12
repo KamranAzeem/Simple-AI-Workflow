@@ -302,6 +302,41 @@ check_transition() {
         rc=1
     fi
 
+    # CK-08 and CK-09: diary shape in the appended content.
+    local ck89
+    ck89=$(awk '
+        function clen(s,   t, cont) { t = s; cont = gsub(/[\200-\277]/, "", t); return length(s) - cont }
+        BEGIN { exempt = 0; fence = 0; fmark = "" }
+        /^ ? ? ?(```|~~~)/ {
+            m = ($0 ~ /^ ? ? ?```/) ? "b" : "t"
+            if (!fence) { fence = 1; fmark = m } else if (m == fmark) fence = 0
+        }
+        !fence && /^##+[ \t]/ {
+            title = $0
+            sub(/^##+[ \t]+/, "", title)
+            exempt = (title ~ /^(Archived progress entries|Condensed originals)/)
+            if (title ~ /^(Current position|Next steps|Transaction log)/) print "CK-09|" title
+            next
+        }
+        /^[ \t]*$/ { next }
+        {
+            line = $0
+            sub(/^[ \t]*([-*][ \t]+)?/, "", line)
+            if (index(line, "Checkpoint checker accepted: ") == 1) next
+            n = clen($0)
+            if (!exempt && n > 300) print "CK-08|" n
+        }
+    ' "$work_tmp/appended_diary")
+    while IFS='|' read -r ck89_id ck89_val; do
+        [ -n "$ck89_id" ] || continue
+        if [ "$ck89_id" = "CK-08" ]; then
+            printf 'FAIL CK-08 ai/daily-checkpoints/%s.md: appended line exceeds 300 characters (%s chars)\n' "$date_str" "$ck89_val"
+        else
+            printf 'FAIL CK-09 ai/daily-checkpoints/%s.md: appended section has a report heading (%s)\n' "$date_str" "$ck89_val"
+        fi
+        rc=1
+    done <<< "$ck89"
+
     # Extract CK-05 and CK-07 waivers from appended diary lines.
     : > "$work_tmp/waivers_ck05"
     : > "$work_tmp/waivers_ck07"
@@ -951,6 +986,31 @@ cp -a "$AFTER_G" "$C18_A"
 { cat "$HDR_DAY"; printf '\n# Daily Checkpoint 2026-12-10\n\n## Morning work\n\n- Earlier diary entry.\n\n## Afternoon checkpoint\n\n- Recorded checkpoint work.\n\n### Archived progress entries (>14 days)\n\n- [2026-11-25] Overlap entry.\n- - [2026-11-25] Overlap entry.\n'; } > "$C18_A/ai/daily-checkpoints/2026-12-10.md"
 run_pass_case "18 overlapping bulleted archive matching (reversed order defeats first-fit greedy)" "$C17_B" "$C18_A" "2026-12-10" 1
 
+# 19. Long lines under the exempt archive and condensed-original headings, and a long waiver line, pass CK-08.
+C19="$TMP_FIX/c19"
+cp -a "$AFTER_G" "$C19"
+{
+    printf '\n## Archived progress entries (>14 days)\n\n[2026-11-20] %s\n' "$LONG_310"
+    printf '\n## Condensed originals\n\n- %s\n' "$LONG_310"
+    printf '\n## Short follow-up checkpoint\n\n- Short bullet.\n- Checkpoint checker accepted: CK-05 context.md | %s\n' "$LONG_310"
+} >> "$C19/ai/daily-checkpoints/2026-12-10.md"
+run_pass_case "19 long exempt sections and waiver line" "$BASE_G" "$C19" "2026-12-10" 1
+
+# 20. A fenced example holding report and archive headings is not a heading.
+C20="$TMP_FIX/c20"
+cp -a "$AFTER_G" "$C20"
+{
+    printf '\n## Fenced example checkpoint\n\n- Short bullet.\n\n```\n## Next steps\n~~~\n## Archived progress entries\n```\n\n- %s\n' "$ASCII_301"
+} >> "$C20/ai/daily-checkpoints/2026-12-10.md"
+out_c20=$(check_transition "$BASE_G" "$C20" "2026-12-10" "$GIT_REPO" 1 2>&1) || true
+if printf '%s\n' "$out_c20" | grep -qF "FAIL CK-09" ; then
+    fail "AC1 20 fenced headings must not trigger CK-09: $out_c20"
+elif printf '%s\n' "$out_c20" | grep -qF "FAIL CK-08"; then
+    pass "AC1 20 fenced archive heading does not exempt a later long line"
+else
+    fail "AC1 20 expected CK-08 for the long line after the fence: $out_c20"
+fi
+
 # --- AC2: 22 mutant trees ---
 # CK-01 (3)
 M01="$TMP_FIX/m01"
@@ -1091,6 +1151,17 @@ H_MIX="[2026-12-10] Mixed \`$REAL_HASH\` and \`$REAL_HASH_2\` on one line."
 printf '%s\n' "$H_MIX" >> "$M22/ai/state/progress.md"
 printf '%s\n' "- Checkpoint checker accepted: CK-07 progress.md | $REAL_HASH | $H_MIX" >> "$M22/ai/daily-checkpoints/2026-12-10.md"
 run_mutant_case "CK-07" "22 one line with two resolving tokens, one waived" "$BASE_G" "$M22" "2026-12-10" 1
+
+# CK-08 and CK-09 (diary shape)
+M25="$TMP_FIX/m25"
+cp -a "$AFTER_G" "$M25"
+printf '\n## Long narrative checkpoint\n\n- %s\n' "$ASCII_301" >> "$M25/ai/daily-checkpoints/2026-12-10.md"
+run_mutant_case "CK-08" "25 301-char bullet in a new checkpoint section" "$BASE_G" "$M25" "2026-12-10" 1
+
+M26="$TMP_FIX/m26"
+cp -a "$AFTER_G" "$M26"
+printf '\n## Copied report checkpoint\n\n- Short bullet.\n\n### Next steps\n\n- Open task one.\n' >> "$M26/ai/daily-checkpoints/2026-12-10.md"
+run_mutant_case "CK-09" "26 copied Next steps heading in a new section" "$BASE_G" "$M26" "2026-12-10" 1
 
 # Additional regression mutants (empty-file-safe joins, numeric string compare, and legacy diary filename)
 M_NUM_B="$TMP_FIX/m_num_b"

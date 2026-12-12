@@ -2,7 +2,7 @@
 
 ## Contract
 
-- Every transition between a base tree and an after tree of `ai/state/*.md` and `ai/daily-checkpoints/*.md` preserves mechanical invariants `CK-01` through `CK-07`.
+- Every transition between a base tree and an after tree of `ai/state/*.md` and `ai/daily-checkpoints/*.md` preserves mechanical invariants `CK-01` through `CK-09`.
 - Both `PROCEDURE WRITE-CHECKPOINT` and `PROCEDURE REPAIR-STATE-FILES` write these files, so the invariants accept what both may do (BOM and CRLF normalization, header or title normalization, entry reordering, archiving, and item condensation) and reject what neither may do.
 - Normalization drops a leading UTF-8 BOM, strips carriage returns, and removes trailing horizontal whitespace before comparison; character lengths count Unicode characters rather than UTF-8 bytes.
 - An item line is a non-empty line strictly after the `<!-- STATE-FILE-HEADER: <type> END -->` marker that is not an ATX heading. A progress entry is an item line starting with `[YYYY-MM-DD]`.
@@ -22,8 +22,8 @@
 ## Scenario
 
 1. Build control and mutant fixture trees in a temporary directory, extracting canonical headers from `ai/policies/ai-policy-common.md`, plus a temporary git repository for range, live, and `CK-07` commit-resolution checks.
-2. Run the checker on the fifteen control trees (`AC1`) and assert exit `0`.
-3. Run the checker on the twenty-two known-bad mutants (`AC2`) and assert exit `1` with the matching `FAIL CK-NN` line.
+2. Run the checker on the control trees (`AC1`) and assert exit `0`.
+3. Run the checker on the known-bad mutants (`AC2`) and assert exit `1` with the matching `FAIL CK-NN` line.
 4. Compare the `CK-NN` ID set in this file's `## Failure Modes` section against the checker's implemented ID set (`AC3`).
 5. Exercise `--live`, `--range`, `--expect-checkpoint`, no-op transitions, midnight-boundary multi-diary selection, and exit `2` error cases in the temporary git repository (`AC4`).
 
@@ -43,6 +43,8 @@
 - `CK-05`: no new item line in `context.md`, `progress.md`, or `next-steps.md` may exceed 300 characters unless byte-equal to a before line or waived in appended diary content. Message: `FAIL CK-05 ai/state/<file>: new item line exceeds 300 characters`.
 - `CK-06`: for each changed diary, the normalized before content from its first `##` heading onward must be a prefix of the normalized after content from its first `##` heading onward; when any state file changed, at least one changed diary must gain a `##` heading; with `--expect-checkpoint`, `ai/daily-checkpoints/<DATE>.md` must itself gain a `##` heading. Message: `FAIL CK-06 <diary-or-state>: <reason>`.
 - `CK-07`: no new item line in `context.md`, `progress.md`, or `next-steps.md` may contain a backticked 7-to-40-character hex token that resolves to a commit in the repository unless waived in appended diary content. Message: `FAIL CK-07 ai/state/<file>: backticked commit hash present`.
+- `CK-08`: no line in the content appended to a changed diary may exceed 300 characters, except a waiver line and any line under a `##` or `###` heading that starts with `Archived progress entries` or `Condensed originals`. Message: `FAIL CK-08 ai/daily-checkpoints/<date>.md: appended line exceeds 300 characters`.
+- `CK-09`: no appended heading of level two or deeper may start with `Current position`, `Next steps`, or `Transaction log`, because the checkpoint report stays in chat. Message: `FAIL CK-09 ai/daily-checkpoints/<date>.md: appended section has a report heading`.
 
 ## Source Anchor
 

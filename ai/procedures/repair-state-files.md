@@ -7,7 +7,7 @@
 - heal state files
 
 1. **STEP-LOAD-STATE-RULES**: Load `ai-policy-common.md` and read `### Canonical State-File Headers`. Verify exactly one block for each type. If the policy or subsection is unavailable, stop and ask. Do not write a header without the policy text present.
-2. **STEP-DIAGNOSE-STATE**: Run the same read-only checks as the STEP-STATE-FILE-PROOF-OF-READ of PROCEDURE LOAD-CONTEXT: canonical header match, chronological order, duplicates, shared-budget size, brevity, the diary mirror, and today's H1 form and date.
+2. **STEP-DIAGNOSE-STATE**: Run the same read-only checks as the STEP-STATE-FILE-PROOF-OF-READ of PROCEDURE LOAD-CONTEXT: canonical header match, chronological order, duplicates, shared-budget size, and brevity. Then, if today's diary exists, read it and check its canonical header, its mirror of the state files, and its H1 form and date; if it does not exist, report it as pending and continue. Load context no longer reads the diary, so repair is where that drift surfaces.
 3. **STEP-REPAIR-STATE**:
     - Check that the state file exists before reading it. If it is missing, stop and report; do not create it.
     - Read the file. Strip a UTF-8 BOM, convert CRLF to LF, and trim trailing whitespace before marker detection. Write UTF-8 without a BOM and with LF endings.
@@ -30,10 +30,10 @@
     - If the markers are partial (START without END, END without START, duplicates, or out of order), stop and ask. Do not guess at the boundary.
     - Recognized legacy headers: the actual HTML-comment forms `<!-- State file (present). ... -->`, `<!-- State file (past). ... -->`, `<!-- State file (future). ... -->`, and `<!-- Daily checkpoint (diary). ... -->`, plus the bare forms that start with `State file (` or `Daily checkpoint (`. Match only the known prefixes; never remove arbitrary content.
     - The existing reorder, trim, and diary-mirror repairs still run.
-    - **Batch archive `progress.md` (`>14` days)**: move completed `progress.md` entries older than 14 days to today's daily checkpoint under `### Archived progress entries (>14 days)` in one chronological batch, removing them from `progress.md` without writing per-item stubs or running per-item identifier diffs.
+    - **Batch archive `progress.md` (`>14` days)**: move completed `progress.md` entries older than 14 days to today's daily checkpoint under `## Archived progress entries (>14 days)` in one chronological batch, removing them from `progress.md` without writing per-item stubs or running per-item identifier diffs. If today's diary does not exist, defer the archive and leave `progress.md` unchanged.
     - **Condense**: when the three files still exceed the 30,720-byte shared budget after batch-archiving `>14`-day `progress.md` entries, or when any item line exceeds 300 characters, condense items longest first. An item line is a non-empty line after the header END marker that is not an ATX heading.
         - Move remaining completed progress entries and resolved context items to the latest checkpoint first.
-        - Append the full original item to today's checkpoint. When today's file is absent, create it with the canonical block and H1 and apply the same H1 date check as the checkpoint.
+        - Append the full original item to today's checkpoint under `## Condensed originals`. When today's file is absent, create it with the canonical block and H1 and apply the same H1 date check as the checkpoint.
         - Write a stub of one fact per line, at most three lines, each at most 300 characters, with a long pointer on its own line (reserving per-item stubs and identifier diffs for live `context.md` condensation).
         - Run the identifier diff: ISO dates, ticket references, code and file paths, URLs, version strings, owners, and named decisions must appear in the stub, unless the stub's pointer names a Project Knowledge file that contains them. Test counts, byte figures, and similar measurements may stay in the diary only.
         - When a stub cannot meet the 300-character cap and the diff, keep the original, write no stub, and report `not condensable` with the blocking identifier.

@@ -4,7 +4,7 @@
 
 ## Context
 
-- Every session pays a fixed baseline before any task starts. It loads the entry file, the common policy, the load-context procedure, the knowledge policy, the three state files, the latest daily checkpoint, the coordination file, the user settings, and every active expertise policy, all in full.
+- Every session pays a fixed baseline before any task starts. It loads the entry file, the common policy, the load-context procedure, the knowledge policy, the three state files, the coordination file, the user settings, and every active expertise policy, all in full. Since v7.23.0 it does not read the latest daily checkpoint.
 - The baseline is about 140 KB, roughly 35K tokens at 4 bytes per token. That is an estimate from byte sizes, not a tokenizer count.
 - The largest items, in order: the common policy (about 46 KB), the progress file (about 27 KB), the load-context procedure (about 24 KB), the knowledge policy (about 14 KB), the entry file (about 13 KB).
 - Users on small subscription plans feel this baseline, and they feel the repair procedures more. One user asked for a slim edition of the protocol.

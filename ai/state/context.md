@@ -14,22 +14,22 @@
 
 ## Current Status
 
-- **Milestone**: v7.22.0 released: 3-round review loop cap, round header, converging reviews, narrowed reference search.
-- **Validation**: validator 8/8; suite 42/42; audit 94/0; markdownlint 0; shellcheck 0; docs checks are link-only (`tests/test-docs-links.sh`).
+- **Milestone**: v7.23.0 ready: boot no longer reads the diary; diary bullets capped at 300 characters (`CK-08`, `CK-09`).
+- **Validation**: validator 8/8; suite 42/42; checker Bash 65/65, PowerShell 7 108/108 on `win11` (PowerShell only; no Bash on the VM); docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 15 open, 0 in-progress, 197 closed; GitHub #14 is closed.
-- **Release**: v7.22.0 is live; announcement, README banner, ADR, and GitHub Release are published.
+- **Issues**: 14 open, 0 in-progress, 198 closed; GitHub #14 is closed.
+- **Release**: v7.22.0 is live; v7.23.0 is built on `feature/bound-diary-read-and-short-sections` and not yet shipped.
 
 ## Active Working Context
 
-- **Objective**: pick the next token ticket (repair knowledge files, diary read) or the small slide-build ticket.
+- **Objective**: ship v7.23.0, then pick the next token ticket (repair knowledge files) or the small slide-build ticket.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
-- **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
-- **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
+- **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); run PowerShell tests only, never Bash or Git Bash on the VM (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
+- **Boot cost**: boot no longer reads the diary (v7.23.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and Bash/PowerShell 7 checkers implemented; `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (32 files); no old-layout fallback present; confirm the migration item is done.
-- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`142` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
+- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`146` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, and `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.

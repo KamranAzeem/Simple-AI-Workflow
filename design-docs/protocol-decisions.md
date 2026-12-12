@@ -148,6 +148,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
 - 2026-12-11: Documentation is checked for links only, not for wording or counts
 - 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
+- 2026-12-12: Load context does not read the diary, and diary sections stay short
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -529,7 +530,7 @@ Change rule: invariant, module-type, syntax, scope, lifecycle, or failure-behavi
 
 ## 2026-11-09: Load-context boot discovery is targeted, bounded, and OS-agnostic
 
-Boot scans only named boot roots under `Boot Scan Exclusions` (16 KB bound), reads the latest daily checkpoint once, states outcomes/constraints before shell commands, and uses standard OS-agnostic tools (`pwsh` 7+ if on Windows).
+Boot scans only named boot roots under `Boot Scan Exclusions` (16 KB bound), states outcomes/constraints before shell commands, and uses standard OS-agnostic tools (`pwsh` 7+ if on Windows). Since 2026-12-12 boot no longer reads the daily checkpoint (see the 2026-12-12 diary entry).
 
 ## 2026-11-09: Knowledge stores use topic files, a 50-file review threshold, evidence deletion, retirement, and a lookup rule
 
@@ -766,3 +767,11 @@ Decision: `ai-policy-code-review.md` `## Loop Cap` stops every review loop and e
 Context: shipped procedures re-reviewed until approval with no cap, and a token investigation found review loops, the v7.16.0 repo-wide search, and sentence-level test pins to be the main cost drivers.
 
 Consequences: a stuck loop costs at most 3 rounds and tells the user why; the limit is visible in each plan and report after compaction; the user can still raise it; a text rule cannot force a weak model to stop.
+
+## 2026-12-12: Load context does not read the diary, and diary sections stay short
+
+Decision: `PROCEDURE LOAD-CONTEXT` reads the three state files and the coordination file and lists the daily checkpoints by filename only; the diary is read on demand, when the state files do not answer the question. `PROCEDURE WRITE-CHECKPOINT` writes short diary bullets of at most 300 characters and never copies the `Current position` block, the `Next steps` list, or the transaction log into the diary; archived progress entries go under `## Archived progress entries (>14 days)` and condensed originals under `## Condensed originals`, each appended as its own section. The checkpoint checker gains `CK-08` (an appended line over 300 characters outside those two sections and waiver lines) and `CK-09` (an appended report heading). `AGENTS.md` and the canonical diary header do not change, and existing diaries stay as they are.
+
+Context: the diary is read in full at every boot, and it grew to 125 KB in a day, mostly from copied report blocks (the next-steps lists alone were 37%). A last-section read would need an `AGENTS.md` exception and a project sync, so boot stops reading the diary instead.
+
+Consequences: boot cost no longer depends on the diary size; history questions need an on-demand diary read; a long diary bullet or a copied report block fails the checker; a project that has not pulled the new procedures keeps its old behavior.
