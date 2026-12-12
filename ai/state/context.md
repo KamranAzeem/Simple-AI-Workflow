@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: PowerShell 7 checkpoint checker and Winston Wolf slide live (no release); v7.21.2 live.
+- **Milestone**: v7.22.0 released: 3-round review loop cap, round header, converging reviews, narrowed reference search.
 - **Validation**: validator 8/8; suite 42/42; audit 94/0; markdownlint 0; shellcheck 0; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 13 open, 0 in-progress, 197 closed; GitHub #14 is closed.
-- **Release**: v7.21.2 is live; announcement, README banner, and ADR are published.
+- **Issues**: 15 open, 0 in-progress, 197 closed; GitHub #14 is closed.
+- **Release**: v7.22.0 is live; announcement, README banner, ADR, and GitHub Release are published.
 
 ## Active Working Context
 
-- **Objective**: ship v7.22.0 (review loop cap), then the repair-knowledge and diary token tickets.
+- **Objective**: pick the next token ticket (repair knowledge files, diary read) or the small slide-build ticket.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: `win11` (`192.168.122.171`, running; read-only `virbr0` SMB + local NTFS clone active); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: the fixed boot baseline is about 140 KB; the common policy stays as is; the progress window is the lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

@@ -98,3 +98,4 @@
 [2026-12-11] Removed documentation test ceremony (link-only doc checks, volatile counts gone), split the lean-workflow ticket, closed remove-documentation-tests-and-count-pins.md, and merged to master (no release). Diary: 2026-12-11.
 [2026-12-11] Investigated the token usage increase (report in ai/artifacts/), filed five follow-up tickets, and paused the loop-cap plan after 3 review rounds; user chose to re-evaluate. Diary: 2026-12-11.
 [2026-12-12] Shipped the review loop cap (3 rounds, stuck report, round header), converging later rounds, and narrowed reference search; closed cap-review-and-fix-loops-in-shipped-procedures.md (v7.22.0). Diary: 2026-12-12.
+[2026-12-12] Released v7.22.0 (tag and GitHub Release) and filed review-all-tests-for-fixed-phrases-and-keep-them-structural.md and build-slides-html-only-on-user-request.md from notes. Diary: 2026-12-12.

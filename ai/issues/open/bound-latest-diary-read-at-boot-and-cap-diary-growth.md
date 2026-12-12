@@ -35,3 +35,19 @@ Related: `ai/issues/open/investigate-token-usage-increase-over-recent-releases.m
 ---
 2026-12-12
 User note (from `ai/notes/notes.md`): the checkpoint copies state-file text into the diary verbatim, which bloats the diary. Load context then reads the latest diary, so a 100 KB diary is dead weight in the context window. Find a way to move entries from the state files to the diary in condensed form without losing their value.
+
+---
+2026-12-12
+Grilling settled (4 rounds). These replace the "Decisions to settle" list above:
+
+- Evidence: in the 125 KB diary of 2026-12-10, the copied "Next steps" lists were 37%, narrative 42%, transaction logs 9%, "Current position" 8%, and archived progress entries 3%. `write-checkpoint.md` already says the checkpoint report is printed in chat only.
+- Q1: the diary never gets "Current position", "Next steps", or "Transaction log"; they stay in chat.
+- Q2: load context reads only the last section (newest `##` heading to the end) of the latest diary.
+- Q3: a checkpoint section holds short bullets, each at most 300 characters, with no bullet count; detail goes to the ticket, the review report, or project knowledge.
+- Q4: no same-day rollover file and no separate archive file. Archived progress entries and condensed originals go under their own `##` headings written before the checkpoint section, so the last section stays the narrative.
+- Q5: archived progress entries stay verbatim (checker CK-01).
+- Q6: existing large diaries stay as they are; the last-section boot read makes them cheap.
+- Q7 and Q8: a new checker rule fails a bullet over 300 characters in the new checkpoint section only; the archive and condensed-original sections are exempt; no waiver lines.
+- Q9: the checker also fails a new section that contains a "Current position", "Next steps", or "Transaction log" heading.
+- Delivery: update `load-context.md`, `write-checkpoint.md`, `repair-state-files.md`, the common policy's diary rules where they apply, the checker spec, the Bash and PowerShell 7 checkers (with a `win11` run and a named failing mutant per `ai-customization.md`), an ADR, and a MINOR release `v7.23.0` with a short announcement.
+- Out of scope: how often checkpoints run (24 in one day on 2026-12-10); with the last-section boot read, frequency affects file size, not boot cost.

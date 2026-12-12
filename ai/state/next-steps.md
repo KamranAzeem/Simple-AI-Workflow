@@ -32,4 +32,5 @@
 - Plan `restore-lean-workflow-and-simplify-docs-rules.md` from a small scope (workflow rules only: plan and review gates, baseline commit, checkpoints). `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`
 - Get the friend's state-file, diary, review-report, and usage numbers to confirm the token cause. `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`
 - Plan `make-repair-knowledge-files-cheaper-and-bounded.md` and `bound-latest-diary-read-at-boot-and-cap-diary-growth.md`. `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`
-- Fold the condensed-diary note from `ai/notes/notes.md` into `bound-latest-diary-read-at-boot-and-cap-diary-growth.md`, then clear the note. `ai/issues/open/bound-latest-diary-read-at-boot-and-cap-diary-growth.md`
+- Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
+- Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`. `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
