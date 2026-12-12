@@ -31,3 +31,7 @@ Acceptance criteria:
 Evidence: `ai/artifacts/2026-12-11_19-15_token-usage-increase-investigation-v7-8-0-to-v7-21-2.md` (local report).
 
 Related: `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`, `ai/knowledge/boot-baseline-token-cost-levers.md`.
+
+---
+2026-12-12
+User note (from `ai/notes/notes.md`): the checkpoint copies state-file text into the diary verbatim, which bloats the diary. Load context then reads the latest diary, so a 100 KB diary is dead weight in the context window. Find a way to move entries from the state files to the diary in condensed form without losing their value.
