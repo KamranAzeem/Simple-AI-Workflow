@@ -26,3 +26,7 @@ Acceptance criteria (to refine):
 - `tests/run-all.sh` passes and runs faster than before.
 
 Related: `ai/issues/closed/cap-review-and-fix-loops-in-shipped-procedures.md`, `ai/issues/closed/remove-documentation-tests-and-count-pins.md`.
+
+---
+2026-12-12
+User direction (this repository only; tests in end-user repositories are not governed here): the workflow's tests and checks stay simple, efficient, and to the point. They must not pin on prose, and they must not be over-engineered. Avoid shell scripts as tests as much as possible. Open question for the discussion: what replaces the 42 shell test scripts (for example PowerShell 7, which already runs on both hosts), and which scripts move first.
