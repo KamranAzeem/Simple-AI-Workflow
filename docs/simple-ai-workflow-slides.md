@@ -662,7 +662,7 @@ Day-to-day operations in practice.
 
 - **`"examine this codebase"` / `"codebase refresh"`**: builds or refreshes fixed-shape `codebase-skeleton-map-<repo>.md` or nested `codebase-maps/<path>.md` maps (with CI/build entrypoints) read-only on disk.
 - **`"update design documents"`**: updates `design-docs/` (`vision`, `prd`, `hld`, `lld`, `adrs`, `delivery-ledger`) with diff review.
-- **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review over full files until `APPROVED`.
+- **`"implement the plan"` and `"peer review"` / `"PR review"`**: builds on a branch and runs strict read-only review, at most 3 rounds per artifact.
 
 <!-- Speaker notes: Screenshot slot: codebase skeleton map, design-docs diff, and peer review report. -->
 
@@ -823,9 +823,9 @@ Design, tests, and review.
 - **Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)**: standalone `refactor`/`upgrade` triggers enforcing goal selection, test baselines, and upgrade-before-refactor order.
 - **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
-- **Review rounds**: 2 to 4 passes are normal because every pass sees the full file set.
+- **Review rounds**: at most 3; later rounds re-check only earlier findings and changed text, then the AI stops and says where it is stuck.
 
-<!-- Speaker notes: The coding baseline is the base layer. Multiple rounds are normal. Each pass sees the full file set. -->
+<!-- Speaker notes: The coding baseline is the base layer. Reviews stop after three rounds and report where they are stuck. -->
 
 ---
 

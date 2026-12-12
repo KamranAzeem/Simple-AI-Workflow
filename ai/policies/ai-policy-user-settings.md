@@ -95,8 +95,9 @@ Non-normative example of the canonical structure:
 - Verify no item is lost, the secrets are redacted, the identity keys are intact, and the tools are verified.
 - Run the independent review and require `APPROVED`.
 - Apply the blocking review gate in `ai-policy-code-review.md`.
-- Fix every finding and re-review.
-- Leave a file unchanged when it cannot pass without content loss.
+- Fix every finding.
+- Re-review under the `## Loop Cap` in `ai-policy-code-review.md`.
+- Leave a file unchanged when it cannot pass without content loss or the loop cap is reached.
 - Replace only an approved file.
 - Restore the backup on failure.
 - Delete the temporary candidate after replacement or abort.

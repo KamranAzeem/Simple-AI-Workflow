@@ -147,6 +147,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
 - 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
 - 2026-12-11: Documentation is checked for links only, not for wording or counts
+- 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -757,3 +758,11 @@ Decision: `tests/test-docs-links.sh` checks local markdown links in `README.md` 
 Context: pins on retired-doc lists, release banners, word bans, live protocol counts, and README size made every doc or trigger change break unrelated tests and slowed documentation work without protecting any end-user behavior.
 
 Consequences: `tests/test-readme-shape.sh` is removed; docs and slide prose carry no volatile counts; the customization and user-settings templates, presets, and the sync and repair fixtures that consume them stay fully tested.
+
+## 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
+
+Decision: `ai-policy-code-review.md` `## Loop Cap` stops every review loop and every fix-then-verify loop after 3 rounds, writes a stuck report (open findings, the pattern behind them, revisit the issue or the approach, one alternative), and waits for the user; unattended runs also write it to the coordination board and never merge while waiting. Plans carry `Max review rounds: 3` and reports carry `Round: N of 3`, and only the user raises the max. Round 1 is complete; rounds 2 and 3 check only earlier findings and changed text. The caller and CI search runs only when a name or path changes, with the built-in search, excluding git-ignored files and dependency folders; the CI provider list is removed. A PR or MR review runs once per request. Plans state decisions, files, and acceptance criteria, not final wording. Policy tests check sections and tokens, not sentences.
+
+Context: shipped procedures re-reviewed until approval with no cap, and a token investigation found review loops, the v7.16.0 repo-wide search, and sentence-level test pins to be the main cost drivers.
+
+Consequences: a stuck loop costs at most 3 rounds and tells the user why; the limit is visible in each plan and report after compaction; the user can still raise it; a text rule cannot force a weak model to stop.

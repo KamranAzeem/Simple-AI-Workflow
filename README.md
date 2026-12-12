@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.21.2 (2026-12-10).** Consolidated `design-docs/protocol-decisions.md` from 230 KB to 51 KB, archived superseded entries and receipts in `design-docs/protocol-decisions-archive.md`, and narrowed the maintainer ADR trigger in `ai/policies/ai-policy-meta.md`. Read the announcement: [docs/announcements/v7.21.2.md](docs/announcements/v7.21.2.md). |
+| **v7.22.0 (2026-12-12).** Reviews and fix-and-test loops stop after 3 rounds with a stuck report, the round limit is written in every plan and review report, and the caller and CI search runs only when a name or path changes. Read the announcement: [docs/announcements/v7.22.0.md](docs/announcements/v7.22.0.md). |
 
 # Simple AI Workflow
 

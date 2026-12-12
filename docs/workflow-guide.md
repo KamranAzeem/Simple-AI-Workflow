@@ -253,23 +253,25 @@ The AI immediately switches to a **Strict Peer Reviewer** role. It does not writ
 2. For a named PR, it first fetches the latest remote refs, resolves the PR's source and target branches, and diffs source against target, not the local working tree. When an authenticated provider CLI (`gh`, `glab`, `az`) is available, it also inspects read-only the PR description against linked ticket acceptance criteria, merge conflicts, live CI check runs, and existing review threads.
 3. It scans the diffed files (PR review) or the files you specify (general review), or the entire repository by default (excluding `ai/`, `tmp/`, and dependency directories).
 4. When the reviewed file is read by an AI (`AGENTS.md`, policy files, handoff templates), it also checks agent readability: hierarchy, completion criteria, leading words, negation, sediment, and sprawl.
-5. It does not stop at the diff: it examines the full file or module the change touches, searches untouched files for caller and consumer blast radius when symbols, paths, or configs change, evaluates CI/CD pipeline impact, verifies the `Testing` dimension and `Security` plus `## Required Compliance` rules (never silently waiving POC projects), checks live or runtime state when tooling allows, and states plainly what it did not check.
+5. It does not stop at the diff: it examines the full file or module the change touches. When a name or path is renamed, moved, or deleted, it searches the old name across the repository (skipping git-ignored files and dependency folders such as `node_modules`), which finds callers, docs, tests, and CI files alike. It verifies the `Testing` dimension and `Security` plus `## Required Compliance` rules (never silently waiving POC projects), checks live or runtime state when tooling allows, and states plainly what it did not check.
 6. It saves a structured report to `ai/code-review-reports/YYYY-MM-DD_HH-MM_review-NN.md`.
 7. The report ends with a clear verdict: **APPROVED** or **CHANGES REQUESTED**.
 
 ### Iterating
 
 - Apply the fixes from the report, then ask for another review.
-- Each round creates a new numbered report. Previous reports are never overwritten.
-- The AI notes which previous issues were resolved at the start of each new report.
+- Each round creates a new numbered report with `Round: N of 3`. Previous reports are never overwritten.
+- Round 1 is complete. Later rounds check only the earlier findings and the text you changed, so the review converges.
 
-### Why multiple review rounds are normal
+### At most three rounds
 
-The AI reviews the **full file set** on every pass, not just the latest diff. This means it can surface issues that were present before your fix, newly introduced issues, and patterns that only become visible after earlier findings are resolved. This is fundamentally different from diff-based automated review tools (like GitHub Copilot PR review), which only see the new diff on each push and therefore require many more rounds to converge. Expect 2–4 rounds for a thorough review; this is the intended workflow, not a sign of poor code quality. This is an expectation, not a cap.
+Every review loop, and every fix-and-test loop inside a procedure, stops after 3 rounds. A plan carries `Max review rounds: 3` at the top, so the limit stays visible even after a long conversation is compacted. Only you can raise it.
+
+If round 3 ends without approval, the AI stops and tells you where it is stuck: the open findings with their severity, the pattern behind them (the same findings coming back, new findings every round, or a step that cannot succeed in this setup), whether to revisit the issue or the approach, and one alternative. In an unattended run it also writes that report to the coordination board and never merges. A PR or MR review runs once per request.
 
 ### Compared to GitHub Copilot PR reviewer
 
-Using GitHub Copilot's pull request reviewer involves a frustrating cycle: push your branch, wait for Copilot to review the diff, copy the review comments out of GitHub, paste them into your local AI chat to understand and fix them, apply the fixes, push again, and repeat. Each push triggers a new diff-only review that cannot see issues outside the changed lines. After many rounds, you still may not have a full-codebase verdict. With this workflow's peer review, the entire loop stays in your local AI chat window: no push required, no copy-pasting between tools, and the AI scans the full file set every time.
+Using GitHub Copilot's pull request reviewer involves a frustrating cycle: push your branch, wait for Copilot to review the diff, copy the review comments out of GitHub, paste them into your local AI chat to understand and fix them, apply the fixes, push again, and repeat. Each push triggers a new diff-only review that cannot see issues outside the changed lines. After many rounds, you still may not have a full-codebase verdict. With this workflow's peer review, the entire loop stays in your local AI chat window: no push required, no copy-pasting between tools, and round 1 reads the full touched files.
 
 ### Exiting reviewer mode
 
@@ -289,7 +291,7 @@ Before running `"PR review"` on a repository with several open pull requests, sa
 - **Not Checked**: what was out of scope or not verified (other files, external consumers, live CI or telemetry, and so on), stated plainly rather than omitted
 - **Verdict**: APPROVED or CHANGES REQUESTED
 
-Every Critical, Major, and Minor finding blocks approval. Suggestion stays optional, and the gate has no cap and no demotion.
+Every Critical, Major, and Minor finding blocks approval. Suggestion stays optional. There is no cap on findings, but there is a cap of 3 rounds.
 
 ## 13. Token Rationing & JIT Context Loading
 

@@ -45,7 +45,7 @@
 - `docs/*` -> authoritative protocol modules under `AGENTS.md`, `ai/policies/`, and `ai/procedures/`.
 - `docs/exercises/azure-companion-architect/*` -> README docs index and `tests/test-azure-exercises.sh`.
 - `design-docs/protocol-decisions.md` -> decisions binding policy and procedure changes.
-- Plan-quality and review surface: `ai/policies/ai-policy-issue-management.md`, `ai/policies/ai-policy-code-review.md` (the uniform Critical, Major, and Minor gate; pipeline impact; caller blast radius; `Testing`; `Accepted Risks / Waivers`), `ai/policies/ai-policy-design-docs.md`, and `The plan template, assertion floor, depth, and clean-tree gate are live.`
+- Plan-quality and review surface: `ai/policies/ai-policy-issue-management.md`, `ai/policies/ai-policy-code-review.md` (the uniform Critical, Major, and Minor gate; the 3-round loop cap with `Round: N of <max>` and a stuck report; reference search only when a name or path changes; `Testing`; `Accepted Risks / Waivers`), `ai/policies/ai-policy-design-docs.md`, and `The plan template, assertion floor, depth, and clean-tree gate are live.`
 - Handoff surface: `ai/policies/ai-policy-handoff.md`, `ai/procedures/create-handoff.md`, `ai/shared/coordination.md`, `ai/shared/handoffs/`, `tests/test-create-handoff.sh`, and `docs/multi-agent-runbook.md`.
 
 ## Why

@@ -92,16 +92,19 @@ Apply these rules to every work item.
 - Keep the HLD, LLD, and plan-local ADR content inside the plan file. A plan that changes `AGENTS.md`, a policy, or a procedure also applies the meta policy's ADR entry rule.
 - Record each design decision as an ADR.
 - Keep the plan concise.
+- State the decisions, the files, and the acceptance criteria in the plan.
+- Leave the final wording to the implementation.
+- Cite the decisions already settled in the ticket instead of reopening them.
 - Set the plan depth by the Pre-Work Gate.
 - Write the failing test first when the project uses TDD.
 - Validate design and architecture decisions with the user during planning.
 - Run independent peer review on every plan automatically.
 - Use the severity definitions in the code-review contract (`## Severity Classifications`).
 - Apply the blocking review gate in `ai-policy-code-review.md` to the plan review.
-- Re-review after each fix.
+- Re-review after each fix under the `## Loop Cap` in `ai-policy-code-review.md`.
 - Announce the plan ready only after an `APPROVED` verdict.
 - Implement only a plan that passed the blocking review gate.
-- Record each review round and verdict in the plan's Peer Review Log.
+- Record each review round as `Round N of <max>` with its verdict in the plan's Peer Review Log.
 
 ### Plan Template
 
@@ -109,6 +112,8 @@ Use this literal template for every plan.
 
 ```markdown
 # Plan: <title>
+
+Max review rounds: 3
 
 ## Goal
 

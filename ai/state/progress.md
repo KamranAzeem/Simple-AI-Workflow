@@ -11,8 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-27] Released v7.12.2; post-merge validator 8/8 and suite 36/36. Diary: 2026-11-27.
-[2026-11-27] Evaluated protected spec paths: layout exists, mechanical gates remain. Diary: 2026-11-27.
 [2026-11-30] Added the repair token-cost note (run outside focus time, use a lower-cost model) to the workflow guide, setup, and README; docs-only, no release. Diary: 2026-11-30.
 [2026-12-01] Kept one workflow edition and identified the progress window as the boot-cost lever; no file changes. Diary: 2026-12-01.
 [2026-12-02] Loaded context via AGENTS.md; pulled GitHub #14 (the `sync-agents-md.ps1` parse defect) and judged it workable, with a second hidden defect in `Get-KeyValue`. Diary: 2026-12-02.
@@ -99,3 +97,4 @@
 [2026-12-11] Created docs/why-structured-ai-workflow.md, updated README.md and 19-doc slide count, closed day-2-maintenance-and-vendor-lock-in-doc-and-slides.md, and filed restore-lean-workflow-and-simplify-docs-rules.md. Diary: 2026-12-11.
 [2026-12-11] Removed documentation test ceremony (link-only doc checks, volatile counts gone), split the lean-workflow ticket, closed remove-documentation-tests-and-count-pins.md, and merged to master (no release). Diary: 2026-12-11.
 [2026-12-11] Investigated the token usage increase (report in ai/artifacts/), filed five follow-up tickets, and paused the loop-cap plan after 3 review rounds; user chose to re-evaluate. Diary: 2026-12-11.
+[2026-12-12] Shipped the review loop cap (3 rounds, stuck report, round header), converging later rounds, and narrowed reference search; closed cap-review-and-fix-loops-in-shipped-procedures.md (v7.22.0). Diary: 2026-12-12.

@@ -175,7 +175,10 @@ URL: <external tracker URL or empty>
 - Add no new claim; report a correction.
 - Run an independent review of the old and new files and require an `APPROVED` verdict.
 - Apply the blocking review gate in `ai-policy-code-review.md`.
-- On `CHANGES REQUESTED`, fix and re-review; if it cannot pass without content loss, leave the old file unchanged and report.
+- Fix every finding on `CHANGES REQUESTED`.
+- Re-review under the `## Loop Cap` in `ai-policy-code-review.md`.
+- Leave the old file unchanged when it cannot pass without content loss or the loop cap is reached.
+- Report each file left unchanged.
 - Require no human approval beyond the trigger; the `repair knowledge files` trigger is the approval.
 - Replace a file only after verification and an `APPROVED` review.
 - Delete the temporary candidate after replacement or abort.

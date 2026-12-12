@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Fixture for ai-policy-code-review.md and PROCEDURE RUN-PEER-REVIEW:
-# CI/pipeline impact, cross-file caller blast radius, Testing dimension,
-# provider CLI PR metadata/checks/threads, security/compliance waivers,
+# section and token checks (never whole sentences), the loop cap and its
+# step pointers, the round header, the absence of a CI provider list,
 # and PATH-isolated mock gh CLI checks.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 POLICY="$ROOT/ai/policies/ai-policy-code-review.md"
 PROC="$ROOT/ai/procedures/run-peer-review.md"
+PROCS="$ROOT/ai/procedures"
 VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -36,25 +37,46 @@ else
 fi
 
 for anchor in \
-    'untouched files' \
-    'callers' \
-    '.github/workflows/' \
-    '.gitlab-ci.yml' \
-    'azure-pipelines.yml' \
-    'Dockerfile' \
-    'test runners' \
+    '## Scope Discipline' \
+    '### Blocking Review Gate' \
+    '## Iteration Protocol' \
+    '## Loop Cap' \
     '## Required Compliance' \
     '**Testing**' \
     '## Accepted Risks / Waivers' \
-    'project context' \
-    'waived rule' \
-    'rationale' \
-    'follow-up/expiry' \
-    'ai/knowledge/'; do
+    '**Artifact**' \
+    'Round**: <N> of <max>'; do
     if grep -qF -- "$anchor" "$POLICY"; then
         pass "policy contains anchor: $anchor"
     else
         fail_case "policy missing anchor: $anchor"
+    fi
+done
+
+# The review policy names no CI provider; the caller search finds CI files by reference.
+for provider in '.github/workflows/' '.gitlab-ci.yml' 'azure-pipelines.yml' 'Dockerfile'; do
+    if grep -qF -- "$provider" "$POLICY"; then
+        fail_case "policy still names a CI provider: $provider"
+    else
+        pass "policy names no CI provider: $provider"
+    fi
+done
+
+# Every looping step points to the loop cap on its own line.
+for pair in \
+    'implement-plan.md:STEP-BUILD' \
+    'implement-plan.md:STEP-REVIEW' \
+    'manage-issues.md:STEP-REVIEW-PLAN' \
+    'create-handoff.md:STEP-REVIEW-HANDOFF' \
+    'repair-knowledge-files.md:STEP-REVIEW-KNOWLEDGE-REPAIR' \
+    'repair-user-settings.md:STEP-REVIEW-SETTINGS-REPAIR' \
+    'run-peer-review.md:STEP-ITERATE-REVIEW'; do
+    file="${pair%%:*}"
+    step="${pair#*:}"
+    if grep -F -- "**$step**" "$PROCS/$file" | grep -qF 'Loop Cap'; then
+        pass "$file $step points to the loop cap"
+    else
+        fail_case "$file $step does not point to the loop cap"
     fi
 done
 
@@ -139,6 +161,8 @@ cat > "$SAMPLE_REPORT" <<'EOF'
 # Peer Review Report
 
 **Date**: 2026-12-08 15:00
+**Artifact**: `src/app.py`
+**Round**: 1 of 3
 **Scope**: `src/app.py`, `.github/workflows/ci.yml`
 **Reviewer**: AI Assistant
 
@@ -176,6 +200,7 @@ None.
 EOF
 
 if ! grep -qE '^\|' "$SAMPLE_REPORT" \
+    && grep -qE '^\*\*Round\*\*: [0-9]+ of [0-9]+$' "$SAMPLE_REPORT" \
     && grep -q '^## Critical$' "$SAMPLE_REPORT" \
     && grep -q '^## Major$' "$SAMPLE_REPORT" \
     && grep -q '^## Minor$' "$SAMPLE_REPORT" \
@@ -192,5 +217,5 @@ if [ "$fail" -ne 0 ]; then
     echo "FAILED: peer-review-policy fixture."
     exit 1
 fi
-echo "PASSED: peer-review-policy fixture (pipeline impact, caller blast radius, testing dimension, provider CLI, waiver tracking)."
+echo "PASSED: peer-review-policy fixture (sections, loop cap and step pointers, round header, no CI provider list, provider CLI, waiver tracking)."
 exit 0
