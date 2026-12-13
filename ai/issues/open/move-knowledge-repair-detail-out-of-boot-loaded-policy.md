@@ -28,3 +28,7 @@ Acceptance criteria:
 Evidence: `ai/artifacts/2026-12-11_19-15_token-usage-increase-investigation-v7-8-0-to-v7-21-2.md` (local report).
 
 Related: `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`.
+
+---
+2026-12-13
+Absorbed by `make-repair-knowledge-files-cheaper-and-bounded.md`, which now moves the repair rules out of `ai-policy-knowledge.md`. Do not plan this ticket separately; close it with that one.

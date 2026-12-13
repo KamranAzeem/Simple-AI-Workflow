@@ -6,7 +6,7 @@ Size: Human-to-decide (AI estimate: L)
 Label:
 URL:
 Blocked by:
-Summary: Restore a lean workflow by removing disproportionate plan/review ceremony for small changes (documentation test ceremony was removed separately, see `ai/issues/closed/remove-documentation-tests-and-count-pins.md`)
+Summary: Restore a lean workflow by removing disproportionate plan/review ceremony for small changes, and cut defects per planning and review round at no extra cost (documentation test ceremony was removed separately, see `ai/issues/closed/remove-documentation-tests-and-count-pins.md`)
 
 Description:
 
@@ -56,3 +56,26 @@ Token evidence from `investigate-token-usage-increase-over-recent-releases.md`: 
 ---
 2026-12-12
 The caller and CI/CD search narrowing moved to `cap-review-and-fix-loops-in-shipped-procedures.md`. This ticket keeps the Critical and Major blocking scope and the proportional plan review.
+
+---
+2026-12-13
+Merged in `reduce-defects-in-planning-and-code-review-without-more-cost.md` (now closed). Added scope: fewer defects per planning and review round, with no extra tokens or time per run.
+
+Problem: one plan took several review rounds. Round 1 found 2 Critical, 20 Major, and 1 Minor finding, and it needed a user restart of the round count to finish. By the author's own analysis (judgment, not a measurement) about half the findings were author misses: edge states never tried (interrupted run, second run, shrinking store, old data), a number labeled measured but taken from the wrong range, sections that contradicted each other, an incomplete reference search, and a customization rule applied without checking that it applied. The rest came from the review loop growing the mechanism, because Minor findings block approval and the reviewer was told to report every finding.
+
+Ideas to evaluate, none decided:
+
+- A short author self-audit before the plan review that replaces work, not adds it: re-measure every number in Evidence, find references by search, list the interrupted, second-run, legacy, and empty cases for each new rule, check that every acceptance criterion can fail and contradicts no delta, re-read the whole plan after the last edit, and state whether each customization rule applies.
+- Grilling: when a new stateful mechanism is proposed, ask the interrupted, second-run, shrink, and legacy questions during the grilling.
+- Check whether any rule in the planning, plan-review, or code-review policies makes the model follow ceremony over judgment, and cut or merge it. The user asks whether the policies hold back model judgment.
+- The Critical and Major blocking scope already listed above is the reviewer standard: block only on data loss, a contradiction, a rule nothing can verify, a missed required update, or a test that would break, and record the rest as notes.
+
+Decision: any new step must replace work, so tokens per run stay the same or fall.
+
+Acceptance criteria added:
+
+- The planning and review policies carry the agreed changes with no net increase in the steps a run performs.
+- For a sample of recent review reports in `ai/code-review-reports/`, record how many findings came from author misses, from review scope growth, and from policy-forced ceremony, and compare findings per round and rounds to approval before and after.
+- Any new check tests structure, not prose.
+
+Related added: `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`, `ai/issues/closed/plan-quality-rules.md`, `ai/issues/closed/plan-quality-follow-up-rules.md`, `ai/issues/closed/plan-review-loop-budget.md`, `ai/policies/ai-policy-thinking-modes.md`.
