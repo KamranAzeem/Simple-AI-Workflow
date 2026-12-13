@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.23.2 (2026-12-13).** Questions to you now explain themselves: plain words, a real example, what each answer changes, and a default that never decides for you. Read the announcement: [docs/announcements/v7.23.2.md](docs/announcements/v7.23.2.md). |
+| **v7.24.0 (2026-12-13).** `"repair knowledge files"` now repairs five files per run, remembers where it stopped, and recovers from an interrupted run. Read the announcement: [docs/announcements/v7.24.0.md](docs/announcements/v7.24.0.md). |
 
 # Simple AI Workflow
 

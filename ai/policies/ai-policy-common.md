@@ -223,7 +223,8 @@ This file contains the universal operating rules for all AI assistants in this r
 - Record filenames, paths, and apparent technical domains in the index.
 - Read a file in full only when a task needs it.
 - Index the configured **Team AI Knowledge Directory** at boot and read a lesson in full only when a task needs it.
-- Treat the knowledge contract as the owner of the store thresholds, the lookup, the retirement, the header, and the repair conservation rules.
+- Treat the knowledge contract as the owner of the store thresholds, the lookup, the retirement, and the header.
+- Treat the knowledge repair contract as the owner of the repair rules.
 
 ## Skills
 

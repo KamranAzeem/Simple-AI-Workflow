@@ -32,3 +32,7 @@ Related: `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`.
 ---
 2026-12-13
 Absorbed by `make-repair-knowledge-files-cheaper-and-bounded.md`, which now moves the repair rules out of `ai-policy-knowledge.md`. Do not plan this ticket separately; close it with that one.
+
+---
+2026-12-13
+Closed with `make-repair-knowledge-files-cheaper-and-bounded.md` in `v7.24.0`. The boot-loaded knowledge policy is now 11,974 bytes (from 17,569), and the repair rules live in `ai-policy-knowledge-repair.md`.

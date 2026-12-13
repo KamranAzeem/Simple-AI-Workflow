@@ -19,16 +19,6 @@ knowledge_count() {
     find "$store" -type f -name '*.md' ! -path '*/tickets/*' ! -path '*/codebase-maps/*' ! -name 'issue-template.md' | wc -l
 }
 
-knowledge_recommendation() {
-    local count
-    count="$(knowledge_count "$1")"
-    if [ "$count" -ge 50 ]; then
-        echo "recommend repair ($count)"
-    else
-        echo "no repair ($count)"
-    fi
-}
-
 make_note() {
     local path="$1" title="$2" body="$3"
     printf '%s\n\n# %s\n\n## Context\n\n%s\n\n## Rule or Fix\n\n- Keep the rule.\n\n## Why\n\n- The rule matters.\n\n## Verify\n\n- Confirm the rule.\n' \
@@ -133,14 +123,6 @@ EOF
 
     make_note "$pk/pr-review-123.md" "PR review finding" "A per-PR finding."
     printf '%s\n\n# Repository Inventory\n\nA generated inventory.\n' "$HEADER" > "$pk/ado-repository-inventory.md"
-
-    for n in 49 50 51; do
-        dir="$root/stores/$n"
-        mkdir -p "$dir"
-        for i in $(seq -w 1 "$n"); do
-            make_note "$dir/lesson-$i.md" "Lesson $i" "Lesson $i."
-        done
-    done
 
     printf '# User Settings\n\n- Knowledge pointer: ai/knowledge/postgresql-operations.md\n' \
         > "$home/.ai/settings/user-settings.md"
@@ -252,10 +234,6 @@ verify() {
     gback="$home/.ai/knowledge-repair-backups/$ART_DATE/user"
 
     count="$(knowledge_count "$pk")"
-    [ "$count" -le 50 ] || fail "store count $count is over 50"
-    [ "$(knowledge_recommendation "$root/stores/49")" = "no repair (49)" ] || fail "49-file store recommends a repair"
-    [ "$(knowledge_recommendation "$root/stores/50")" = "recommend repair (50)" ] || fail "50-file store does not recommend a repair"
-    [ "$(knowledge_recommendation "$root/stores/51")" = "recommend repair (51)" ] || fail "51-file store does not recommend a repair"
 
     for topic in postgresql-grs-and-restore postgresql-migration-service-replication postgresql-parameters-extensions-iac postgresql-autovacuum-and-performance; do
         [ -f "$pk/$topic.md" ] || fail "split topic missing: $topic"
@@ -288,7 +266,7 @@ verify() {
     grep -q 'codebase-maps/' "$REPO/ai/procedures/write-checkpoint.md" || fail "checkpoint procedure missing codebase-maps/ exemption"
     grep -q 'STEP-PRESCAN-KNOWLEDGE-CORPUS' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing STEP-PRESCAN-KNOWLEDGE-CORPUS"
     grep -q 'deep' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing deep qualifier"
-    if grep -nE 'STEP-DRY-RUN-KNOWLEDGE-REPAIR|dry run' "$REPO/ai/policies/ai-policy-knowledge.md" "$REPO/ai/procedures/repair-knowledge-files.md"; then
+    if grep -nE 'STEP-DRY-RUN-KNOWLEDGE-REPAIR|dry run' "$REPO/ai/policies/ai-policy-knowledge.md" "$REPO/ai/policies/ai-policy-knowledge-repair.md" "$REPO/ai/procedures/repair-knowledge-files.md"; then
         fail "retired dry run wording remains in knowledge repair policy or procedure"
     fi
 
@@ -303,7 +281,7 @@ verify() {
     ! grep -q '^> \*\*Knowledge file\.\*\*' "$pk/tickets/t-2.md" || fail "ticket shadow should not require standard knowledge header"
     grep -q '^Tracker-State: Open' "$pk/tickets/t-2.md" || fail "ticket shadow Tracker-State missing"
     grep -q '### Ticket Shadow Shape' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Ticket Shadow Shape missing from ai-policy-knowledge.md"
-    grep -q '### Knowledge Repair Manifest Template' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Knowledge Repair Manifest Template missing from ai-policy-knowledge.md"
+    grep -q '^## Knowledge Repair Manifest Template$' "$REPO/ai/policies/ai-policy-knowledge-repair.md" || fail "Knowledge Repair Manifest Template missing from ai-policy-knowledge-repair.md"
     grep -qE 'Exempt.*tickets/.*Knowledge file' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "tickets/ header exemption missing from ai-policy-knowledge.md"
     [ -f "$art/project/postgresql-operations.md" ] || fail "project backup missing"
     [ -f "$gback/postgresql-restore-and-pitr.md" ] || fail "user backup missing"

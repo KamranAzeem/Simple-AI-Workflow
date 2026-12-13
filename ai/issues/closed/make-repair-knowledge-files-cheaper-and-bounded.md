@@ -79,4 +79,61 @@ Sixth round: failing files first, then filename order; the pre-scan gains an H1 
 Seventh round: the pre-scan check widened from one H1 to the full heading shape, with extra sections still allowed.
 
 2026-12-13
-Plan: `ai/plans/repair-five-knowledge-files-per-run-with-a-separate-repair-policy.md` (review `APPROVED` after the count was restarted on 2026-12-13).
+Plan attached below. The plan review needed a user restart of the round count (APPROVED in round 3 of the restarted count). The implementation review also needed a restart: the first count ended at round 3 with one Critical, and the restarted count was APPROVED in round 2.
+
+2026-12-13
+Delivered in `v7.24.0`: five files per run, `failing`, `full`, and `named` modes, pass memory in the manifests, two-phase manifest recovery, the new `ai-policy-knowledge-repair.md`, and the heading-shape check. The merged-in move ticket `move-knowledge-repair-detail-out-of-boot-loaded-policy.md` closes with this one. Follow-ups filed: `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`, `plans-detailed-enough-for-a-weaker-model-to-implement.md`, and `retire-the-powershell-checkpoint-checker.md`; the planning and review defects scope merged into `restore-lean-workflow-and-simplify-docs-rules.md`.
+
+## Implementation Plan
+
+### Plan: Repair five knowledge files per run, with the repair rules in their own policy
+
+#### Goal
+
+- A `repair knowledge files` run does a fixed amount of work (five files per store) however many files need repair.
+- The boot-loaded `ai-policy-knowledge.md` stops carrying repair rules that only the repair procedure uses.
+
+#### Decisions
+
+- D1: add `ai-policy-knowledge-repair.md` (`Mode: procedure`, `Load in: repair-knowledge-files`, no triggers) with the conservation contract, the manifest template, and the batch rules.
+- D2: remove the contract and manifest template from `ai-policy-knowledge.md`; fix its Scope and References.
+- D3: add `STEP-SELECT-KNOWLEDGE-BATCH` and `STEP-RECOVER-INTERRUPTED-RUN`; write the manifest in two phases (`in progress`, then `complete`).
+- D4: modes `named`, `full` (50 or more countable files, `deep`, or an unfinished pass), and `failing`; the pool, the skip set from the most recent `## Files` outcome, the order (flagged first, then filename order), the pass boundary through `Remaining: none`, and the fence-aware heading-shape check.
+- D5: the cap of five applies per store per run, also to `deep` and to a named target; `both` is two runs; retirements take no slot but keep their manifest row, backup, and review.
+- D6: remove the store-size ceiling and the 49, 50, and 51 file fixture checks; the 50-file threshold stays.
+- D7: one ADR entry; both 2026-12-08 repair entries amended with the mode qualifier.
+- D8: MINOR release `v7.24.0`.
+- D9: no slide edit and no deck rebuild (user direction).
+
+#### Deltas
+
+- New `ai/policies/ai-policy-knowledge-repair.md`; edits to `ai-policy-knowledge.md`, `repair-knowledge-files.md`, `ai-policy-common.md`, and `ai-policy-user-settings.md`.
+- Tests: minimal edits to the repair fixture, `test-issue-policy.sh`, `test-scope-migration.sh`, and (found at build) `test-team-knowledge.sh` and `test-refactoring-and-upgrading-policy.sh`, which pinned module and policy counts. No new script and no new check.
+- Docs: `docs/workflow-guide.md`, `docs/protocol-validation-system.md`, the ADR and its index, the `v7.24.0` announcement, and the README banner.
+- `ai-customization.md`: the Windows rule limits Windows 11 and PowerShell to end-user PowerShell scripts and their tests, and the checkpoint checker's PowerShell mentions were removed (user direction after approval).
+
+#### Acceptance Criteria
+
+- AC1: the boot policy is under 14,500 bytes (now 11,974) and holds neither moved heading.
+- AC2: the new policy loads only through the repair procedure, and the validators and `tests/test-policy-load-paths.sh` pass.
+- AC3: the batch step runs after the pre-scan and before the full read; `validate-protocol.sh` and the peer-review policy test pass.
+- AC4: the manifest template carries the new state (checked by the implementation review).
+- AC5: no store-size ceiling remains in the fixture or the rules.
+- AC6: moved references resolve; the issue-policy and scope-migration tests pass.
+- AC7: docs and ADR are consistent; `markdownlint-cli2` and `tests/test-docs-links.sh` pass.
+- AC8: `bash tests/run-all.sh` (42 scripts) and `bash support-files/validate-protocol.sh` pass.
+- AC9: the implementation review walked the Verification scenarios against the new policy and procedure.
+
+#### Peer Review Log
+
+- Plan: round 1 CHANGES REQUESTED (2 Critical, 20 Major, 1 Minor), round 2 (2 Critical, 12 Major), round 3 (4 Major, 1 Minor); the user restarted the count and approved the two-phase manifest; the restarted rounds 1 to 3 ended APPROVED. After approval the user removed the slide items and the Windows checks and added the customization edit, with no further review round.
+- Implementation: round 1 CHANGES REQUESTED (4 Critical, 18 Major, 5 Minor), round 2 (1 Critical, 3 Major, 1 Minor), round 3 (1 Critical, 1 Minor); the user restarted the count; restarted round 1 CHANGES REQUESTED (1 Major, declined and recorded as a waiver), round 2 APPROVED.
+
+#### Risks and Rollback
+
+- A finished pass followed by a new trigger starts a fresh full pass only while the store has 50 or more files or `deep` is set.
+- Manifests are local and git-ignored, so a fresh clone starts over.
+- No script verifies the batch selection; the implementation review walked the scenarios.
+- `deep` no longer audits the whole store in one pass, and duplicates across batches are found only when both files share a batch.
+- The slide that says the repair skips compliant files stays wrong at 50 or more files.
+- Rollback: revert the squash commit.

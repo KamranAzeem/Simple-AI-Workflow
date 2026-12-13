@@ -20,7 +20,8 @@ Govern the knowledge stores and the knowledge file standards.
 
 - Apply this policy to the **User AI Knowledge Directory** and the **Project AI Knowledge Directory**, and to every knowledge file in either store.
 - Treat the configured team store as a third scope owned by `ai-policy-team-knowledge.md`.
-- This policy owns the user and project protocols, the ticket file scope, the file standards, the lookup, the retirement, the header literal, and the repair conservation contract.
+- This policy owns the user and project protocols, the ticket file scope, the file standards, the lookup, the retirement, and the header literal.
+- The knowledge repair policy owns the repair batch rules, the pass memory, the conservation contract, and the manifest template.
 - The common policy keeps the settings full load and the boot index invariant.
 
 ## User Knowledge Protocol
@@ -157,78 +158,11 @@ URL: <external tracker URL or empty>
 > **Knowledge file.** This file stands on its own. Keep the facts, rules, reasons, and checks that belong to it; remove bookkeeping and duplicates. Run `repair knowledge files` when it passes 15 KB.
 ```
 
-### Knowledge Repair Conservation Contract
-
-- Treat every old file as a set of atomic items: fact, rule or decision, why, caveat, verification step, identifier, and example.
-- Build one manifest in memory before any write.
-- Record one row per old item with old ID, old location, new location, disposition, and a one-line reason.
-- Set the disposition to `kept`, `merged`, `trimmed`, `removed as defined garbage`, `removed as incident evidence`, `preserved ambiguous`, or `aborted unchanged`.
-- Stop a file with an item that has no disposition and leave it unchanged.
-- Audit the old file read-only first.
-- Define garbage as recording or learned dates, commit hashes, branch names, checkpoint and diary references, state-file paths, artifact and backup pointers, cross-file pointers (except a path a checklist step writes or edits), table markup, and duplicates.
-- Preserve every fact, rule, why, caveat, verification, identifier, and example that is not garbage.
-- Preserve an ambiguous content item and report it.
-- Treat a cross-file pointer as never ambiguous: resolve the fact into the file, or abort the file unchanged and report.
-- Merge a duplicate into the survivor with no pointer.
-- Do not keep evidence in an artifact or move a long analysis to an artifact.
-- Convert every table row to a flat bullet; preserve a row that has no home and report it.
-- Add no new claim; report a correction.
-- Run an independent review of the old and new files and require an `APPROVED` verdict.
-- Apply the blocking review gate in `ai-policy-code-review.md`.
-- Fix every finding on `CHANGES REQUESTED`.
-- Re-review under the `## Loop Cap` in `ai-policy-code-review.md`.
-- Leave the old file unchanged when it cannot pass without content loss or the loop cap is reached.
-- Report each file left unchanged.
-- Require no human approval beyond the trigger; the `repair knowledge files` trigger is the approval.
-- Replace a file only after verification and an `APPROVED` review.
-- Delete the temporary candidate after replacement or abort.
-- Copy the full old project file to `ai/artifacts/knowledge-repair-<date>/project/` and the full old user file to `<User AI Directory>/knowledge-repair-backups/<date>/user/` before the first change.
-- Treat `<User AI Directory>/knowledge-repair-backups/` as a documented exception to the four-store rule.
-- Write the manifest to `ai/artifacts/knowledge-repair-<date>/manifest.md` as a single-run conservation receipt with zero delta files.
-- Pre-scan each file in the selected store with read-only metadata and pattern checks before reading full bodies.
-- Treat a non-exempt file as compliant when line 1 matches the canonical header, required sections (`Context`, `Rule or Fix`, `Why`, `Verify`) exist, size is 3,000 to 15,000 bytes, filename has six or fewer hyphenated segments, table lines are absent, and bookkeeping or pointer markers are absent.
-- Treat exempted `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md` maps as compliant under the same checks without requiring the 3,000-byte floor.
-- Skip compliant files in place with no full read, backup copy, candidate rewrite, item manifest row, or peer review, and record `Skipped compliant: <N>` in the single-run manifest.
-- Restrict the full audit, backup, candidate rewrite, and peer review to non-compliant files, merge or split candidates (including `<3,000`-byte files or stores at 50 or more countable files), Done `tickets/` shadows, executed plans, finished artifacts, or explicit `<file-or-topic>` targets.
-- Audit all files in full only when the user passes `deep` after the trigger.
-- Limit dangling-pointer scans across settings, issues, handoffs, and ticket files to filenames renamed, merged, or deleted in the current run.
-- Restore the backup on failure.
-- Never let the 10,000-byte target override completeness.
-- Keep a file over 15,000 bytes after cleanup as one file and report it.
-- Remove a specific commit hash, branch name, checkpoint date or title, diary date or title, or state-file path as session bookkeeping.
-- Keep the substantive evidence in the file; do not point at an artifact.
-- Split a file by task topic only; never by ticket, incident, date, phase, or environment.
-- Merge a file under 3,000 bytes into its nearest topic file, excluding `codebase-maps/**/*.md` and `codebase-skeleton-map-*.md`.
-- Keep each store at the 50-file review threshold, excluding `tickets/`, `codebase-maps/`, and `issue-template.md`; the repair reports a remaining overage.
-- Delete incident evidence under the `removed as incident evidence` disposition once the reusable rule is written.
-- Search the settings, issues, handoffs, and ticket files for pointers to filenames renamed, merged, or deleted in the current run; update project-owned pointers and report a user-space settings pointer.
-- Keep a checklist in one file.
-- Remove a raw secret in both stores.
-- Keep an identifying name in a project file; remove it from a user file.
-- Record the manifest, project backup, and user backup paths in the checkpoint and diary.
-
-### Knowledge Repair Manifest Template
-
-- Designate the fenced block below as a normative literal artifact.
-- Write `ai/artifacts/knowledge-repair-<date>/manifest.md` as a one-run audit receipt in this flat-bullet shape without markdown tables or separate delta files.
-
-```markdown
-# Knowledge Repair Manifest YYYY-MM-DD
-
-- Store: project | user | both
-- Counts: <before> -> <after> files
-- Backups: <project backup path>; <user backup path or none>
-- Skipped compliant: <count or none>
-
-## Items
-
-- `<old-id>` | `<old-location>` -> `<new-location or none>` | <kept|merged|trimmed|removed as defined garbage|removed as incident evidence|preserved ambiguous|aborted unchanged> | <one-line reason>
-```
-
 ## References
 
 - `ai-policy-common.md` (`## Knowledge Invariant`).
 - `ai-policy-team-knowledge.md` (third scope).
+- `ai-policy-knowledge-repair.md` (repair rules).
 - `PROCEDURE LOAD-CONTEXT`, `PROCEDURE WRITE-CHECKPOINT`, and `PROCEDURE REPAIR-KNOWLEDGE-FILES`.
 
 <!-- AI-ASSISTANT: READ-ONLY END -->

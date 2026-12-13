@@ -150,6 +150,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
 - 2026-12-12: Load context does not read the diary, and diary sections stay short
 - 2026-12-13: Questions to the user are written in plain words with an example
+- 2026-12-13: Knowledge repair runs five files per run with its own policy
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -711,11 +712,11 @@ Multi-repo workspaces store nested repo maps at `ai/knowledge/codebase-maps/<rel
 
 ## 2026-12-08: Coordination boards, ticket shadows, repair manifests, freeform directories, and announcements carry explicit shapes
 
-Normative templates govern `## Coordination Board Template` (`ai-policy-handoff.md`), `### Ticket Shadow Shape` and `### Knowledge Repair Manifest Template` (`ai-policy-knowledge.md`), `ai/{notes,pending}/` freeform exemptions (`ai-policy-common.md`), and `### Announcement template` (`release-practices.md`).
+Normative templates govern `## Coordination Board Template` (`ai-policy-handoff.md`), `### Ticket Shadow Shape` (`ai-policy-knowledge.md`) and `## Knowledge Repair Manifest Template` (`ai-policy-knowledge-repair.md`), `ai/{notes,pending}/` freeform exemptions (`ai-policy-common.md`), and `### Announcement template` (`release-practices.md`).
 
 ## 2026-12-08: Knowledge repair pre-scans and skips compliant files, retires dry run, and state repair batch-archives old progress
 
-`repair-knowledge-files.md` pre-scans metadata (`STEP-PRESCAN-KNOWLEDGE-CORPUS`), skips compliant files in place (`dry run` retired), and state repair/checkpoints batch-archive `> 14`-day `progress.md` entries without per-item stubs or diffs.
+`repair-knowledge-files.md` pre-scans metadata (`STEP-PRESCAN-KNOWLEDGE-CORPUS`), skips compliant files in place in `failing` mode (below 50 files, no `deep`, and no unfinished full pass; `dry run` retired), and state repair/checkpoints batch-archive `> 14`-day `progress.md` entries without per-item stubs or diffs.
 
 ## 2026-12-08: Refactoring and upgrading ships as a standalone trigger policy enforcing baseline-first sequential execution
 
@@ -784,3 +785,11 @@ Decision: `ai-policy-common.md` gains `### Questions to the User` under `## Comm
 Context: a review finding about `##` lines inside a code fence reached the user as a bare question with no example or effect, and led to extra engineering. The question came up during a review, and the thinking-modes policy loads only on a trigger, so the rule belongs in the policy that is always loaded.
 
 Consequences: every decision question is longer and carries an example; boot reads about a dozen more bullets; no test changes, because the policy test checks only that `## Grilling` exists; the full form is bounded to decisions with consequences.
+
+## 2026-12-13: Knowledge repair runs five files per run with its own policy
+
+Decision: `repair knowledge files` repairs at most five files per store per run in every mode. Below 50 countable files, with no `deep` and no unfinished full pass, it takes the files the pre-scan flags (`failing` mode). At 50 or more files, or with `deep`, or until an unfinished full pass ends, it reads every file in full, flagged files first and then in filename order (`full` mode). A named target is `named` mode. Manifests under `ai/artifacts/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/` are the only memory between runs: `Mode`, `Status` (`in progress`, `complete`, `restored`), `Remaining`, and a `## Files` section with one outcome per file. A pass ends when `Remaining` is `none`. A later run skips a file whose most recent outcome is `aborted unchanged` or `cannot be split`, and a run that finds an `in progress` manifest restores its files from the backups first. The store keeps no size ceiling. The repair rules (batch rules, pass memory, pre-scan, conservation contract, manifest template) move from `ai-policy-knowledge.md` to `ai-policy-knowledge-repair.md` (`Mode: procedure`, `Load in: repair-knowledge-files`). The pre-scan adds a heading-shape check.
+
+Context: a 58-file store of 15 KB to 30 KB files made one repair read, rewrite, and review every file, and the knowledge policy loaded the repair rules at every boot.
+
+Consequences: a run does a fixed amount of work and a large store needs several runs. `deep` no longer audits the whole store in one pass, and duplicates across batches are found only when both files share a batch. Manifests are local and git-ignored, so a fresh clone starts a new pass. The boot-loaded knowledge policy drops from 17,569 to about 11,900 bytes. The 2026-12-08 pre-scan decision holds in `failing` mode only.

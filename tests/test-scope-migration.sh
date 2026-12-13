@@ -55,6 +55,7 @@ live_files=(
     ai/policies/ai-policy-common.md
     ai/policies/ai-policy-meta.md
     ai/policies/ai-policy-knowledge.md
+    ai/policies/ai-policy-knowledge-repair.md
     ai/policies/ai-policy-team-knowledge.md
     ai/policies/ai-policy-issue-management.md
     ai/policies/ai-policy-user-settings.md

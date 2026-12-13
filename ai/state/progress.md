@@ -102,3 +102,4 @@
 [2026-12-12] Stopped the boot diary read and capped diary bullets at 300 characters (CK-08, CK-09 in both checkers); closed bound-latest-diary-read-at-boot-and-cap-diary-growth.md (v7.23.0). Diary: 2026-12-12.
 [2026-12-12] Told the checkpoint writer to keep fenced code, tables, and commands out of the diary; closed no-fenced-code-in-the-diary.md (v7.23.1) and filed the grilling-questions ticket. Diary: 2026-12-12.
 [2026-12-13] Added the plain-words question rule to the common policy (`### Questions to the User`) and pointed `## Grilling` at it; closed make-grilling-questions-detailed-plain-and-unambiguous.md (v7.23.2). Diary: 2026-12-13.
+[2026-12-13] Repair now handles five knowledge files per run with its own policy `ai-policy-knowledge-repair.md` (v7.24.0); filed 3 follow-up tickets, merged the defects ticket into the lean-workflow ticket, and limited the Windows VM rule to end-user scripts. Diary: 2026-12-13.

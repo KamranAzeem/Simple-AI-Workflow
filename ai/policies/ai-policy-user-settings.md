@@ -107,7 +107,7 @@ Non-normative example of the canonical structure:
 ## References
 
 - `ai-policy-common.md` (`## Author Identity and Attribution`, `## Universal Operational Guardrails`).
-- `ai-policy-knowledge.md` (`### Knowledge Repair Conservation Contract`).
+- `ai-policy-knowledge-repair.md` (`## Knowledge Repair Conservation Contract`).
 - `ai/procedures/repair-user-settings.md`.
 - `docs/user-settings.md`.
 

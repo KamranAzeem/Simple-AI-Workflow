@@ -18,7 +18,7 @@ HANDOFF="$ROOT/ai/procedures/create-handoff.md"
 REPAIR_KNOWLEDGE="$ROOT/ai/procedures/repair-knowledge-files.md"
 REPAIR_SETTINGS="$ROOT/ai/procedures/repair-user-settings.md"
 DESIGN="$ROOT/ai/policies/ai-policy-design-docs.md"
-KNOWLEDGE="$ROOT/ai/policies/ai-policy-knowledge.md"
+KNOWLEDGE_REPAIR="$ROOT/ai/policies/ai-policy-knowledge-repair.md"
 GLOBALSET="$ROOT/ai/policies/ai-policy-user-settings.md"
 CHECKPOINT="$ROOT/ai/procedures/write-checkpoint.md"
 VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
@@ -87,7 +87,7 @@ fi
 present "$CODEREVIEW" "### Blocking Review Gate" "code-review policy owns the blocking gate"
 line "$ISSUE" "Max review rounds: 3" "plan template carries the max review rounds"
 
-for f in "$ISSUE" "$MANAGE" "$IMPLEMENT" "$HANDOFF" "$REPAIR_KNOWLEDGE" "$REPAIR_SETTINGS" "$DESIGN" "$KNOWLEDGE" "$GLOBALSET"; do
+for f in "$ISSUE" "$MANAGE" "$IMPLEMENT" "$HANDOFF" "$REPAIR_KNOWLEDGE" "$REPAIR_SETTINGS" "$DESIGN" "$KNOWLEDGE_REPAIR" "$GLOBALSET"; do
     base="$(basename "$f")"
     present "$f" "blocking review gate" "$base cites the blocking review gate"
     present "$f" "ai-policy-code-review.md" "$base names the code-review policy"
