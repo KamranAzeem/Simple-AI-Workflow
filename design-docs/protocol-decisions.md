@@ -145,7 +145,6 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
 - 2026-12-10: Active protocol decisions stay under 50 KB with an archive and narrow meta ADR trigger
 - 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
-- 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
 - 2026-12-11: Documentation is checked for links only, not for wording or counts
 - 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
 - 2026-12-12: Load context does not read the diary, and diary sections stay short
@@ -157,6 +156,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: A docs-only change has no plan and no review, and its definition lives in the customization file
 - 2026-12-14: The baseline chore commit is dropped, and dirty ai/ paths ride onto the feature branch
 - 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed
+- 2026-12-14: The PowerShell 7 checkpoint checker is retired because development tooling runs on Linux only
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -752,14 +752,6 @@ Context: validators checked static headers and diary titles only, leaving retent
 
 Consequences: artifact regressions and real checkpoint drift are caught deterministically at zero token cost without modifying `support-files/validate-protocol.sh` or end-user policies; transcript-only behavior and further pilots remain deferred pending the 2027-01-10 catch-and-waiver review.
 
-## 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
-
-`tests/test-write-checkpoint-artifacts.ps1` mirrors `tests/test-write-checkpoint-artifacts.sh` under PowerShell 7 using named `-Range`, `-Live`, `-ExpectCheckpoint`, and `-Help` parameters, UTF-8 without BOM I/O, Unicode scalar counting, integer calendar math parity, and `tests/verify-powershell-scripts.ps1` parse and execution coverage without cutting a release.
-
-Context: Windows 11 developer environments using PowerShell 7 lacked a native counterpart to the Bash checkpoint checker, while `.gitattributes` CRLF checkouts also required `\r` stripping in Bash spec and header extraction.
-
-Consequences: Windows 11 and POSIX sessions enforce identical `CK-01` through `CK-07` artifact rules; both scripts remain dev-only until the 2027-01-10 review decides broader rollout.
-
 ## 2026-12-11: Documentation is checked for links only, not for wording or counts
 
 Decision: `tests/test-docs-links.sh` checks local markdown links in `README.md` and `docs/` and the `ADR-INDEX` sync; `tests/test-docs-audit.sh` keeps only the slide tooling fixtures; a docs-only change (prose under `README.md` and `docs/`, excluding `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`) runs `markdownlint-cli2` and the link check instead of the full suite, plus the slide fixture when slides change.
@@ -847,3 +839,11 @@ Decision: this repository's dev tests check structure and behavior only: heading
 Context: a reworded policy sentence broke tests that protected no behavior, the suite spent a large share of its time in one helper fixture, and a count pin failed whenever a procedure or policy was added or retired. The validators, the shape tests, and the implementation review already check policy structure. This applies to this repository only; tests in an end-user project are not governed here.
 
 Consequences: a policy rewrite no longer breaks a test unless it changes a heading, a trigger, a mode, or a step name. Nothing fails on a policy count, so an accidentally deleted policy is caught only when something still names it. A new sentence pin can return in a later change, and no permanent test guards against it; the implementation review is the check. The 2026-12-14 entry on rules for cases that have happened stays as it is, and this entry applies it.
+
+## 2026-12-14: The PowerShell 7 checkpoint checker is retired because development tooling runs on Linux only
+
+Decision: the checkpoint artifact checker has one implementation, the Bash script. The PowerShell 7 copy is deleted, `tests/verify-powershell-scripts.ps1` no longer runs or parses it, and the acceptance spec names only the Bash script (two spec lines are removed and no `CK` rule changes). The validation doc lists the `CK-NN` rules without a range, so it cannot go stale again. The Windows VM and PowerShell stay for the end-user scripts and their tests only. This supersedes the archived entry of 2026-12-10 on the PowerShell checker.
+
+Context: no end user runs the checker, so it was development tooling that needed a second copy of every rule change and a Windows run to prove it. The 2026-12-13 direction is that development work runs on Linux only.
+
+Consequences: a rule change is made once, in the Bash checker, and nothing proves the checker under Windows. The 2027-01-10 review of the checker stays. Released announcements keep their old wording as history.

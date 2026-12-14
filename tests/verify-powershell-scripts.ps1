@@ -69,9 +69,8 @@ function Get-ProfileSnapshot([string]$ProfileRoot) {
 $sync = Join-Path (Join-Path $WorkflowDir 'support-files') 'sync-agents-md.ps1'
 $backup = Join-Path (Join-Path $WorkflowDir 'support-files') 'backup-ai.ps1'
 $probe = Join-Path (Join-Path $WorkflowDir 'support-files') 'path-probe.ps1'
-$checkpointPs1 = Join-Path (Join-Path $WorkflowDir 'tests') 'test-write-checkpoint-artifacts.ps1'
 $agents = Join-Path $WorkflowDir 'AGENTS.md'
-foreach ($path in @($sync, $backup, $probe, $checkpointPs1, $agents)) {
+foreach ($path in @($sync, $backup, $probe, $agents)) {
   if (-not (Test-Path -LiteralPath $path)) { throw "Missing required file: $path" }
 }
 
@@ -415,13 +414,7 @@ try {
   }
 }
 
-Write-Host "=== checkpoint-artifacts ps1 ==="
-$cpOut = & $realPwsh -NoProfile -ExecutionPolicy Bypass -File $checkpointPs1 2>&1
-$cpRc = $LASTEXITCODE
-Write-Host (Read-Output $cpOut)
-Check 'checkpoint-artifacts ps1 exits 0' ($cpRc -eq 0)
-
-foreach ($script in @($sync, $backup, $probe, $checkpointPs1, $PSCommandPath)) {
+foreach ($script in @($sync, $backup, $probe, $PSCommandPath)) {
   $tokens = $null
   $errors = $null
   [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors) | Out-Null

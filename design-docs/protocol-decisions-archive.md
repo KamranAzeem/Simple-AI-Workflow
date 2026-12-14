@@ -892,3 +892,11 @@ Consequences: `write-checkpoint.md` and `repair-user-settings.md` lose the alias
 ## 2026-11-26: A policy change plan carries the protocol ADR entry
 
 Plans changing `AGENTS.md`, policies, or procedures apply the meta policy's ADR entry rule, checked during plan review (`ai-policy-code-review.md`).
+
+## 2026-12-10: Checkpoint artifact checker provides a PowerShell 7 equivalent for Windows 11
+
+`tests/test-write-checkpoint-artifacts.ps1` mirrors `tests/test-write-checkpoint-artifacts.sh` under PowerShell 7 using named `-Range`, `-Live`, `-ExpectCheckpoint`, and `-Help` parameters, UTF-8 without BOM I/O, Unicode scalar counting, integer calendar math parity, and `tests/verify-powershell-scripts.ps1` parse and execution coverage without cutting a release.
+
+Context: Windows 11 developer environments using PowerShell 7 lacked a native counterpart to the Bash checkpoint checker, while `.gitattributes` CRLF checkouts also required `\r` stripping in Bash spec and header extraction.
+
+Consequences: Windows 11 and POSIX sessions enforce identical `CK-01` through `CK-07` artifact rules; both scripts remain dev-only until the 2027-01-10 review decides broader rollout.
