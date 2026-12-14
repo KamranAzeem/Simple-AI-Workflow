@@ -55,3 +55,5 @@ Related: `protocol-procedure-tdd-spec-driven-verification.md`, `design-docs/prot
 
 2026-12-10
 The parent TDD ticket settled the spec location (`design-docs/specs/`) and 6-section template (`spec-template.md`), and delivered the slim pilot (`design-docs/specs/write-checkpoint-artifacts.md` and `tests/test-write-checkpoint-artifacts.sh`). The approval marker and path allow-list gate questions in this ticket remain open.
+
+2026-12-14: Won't fix, on the user's decision. The existing rules cover the worry: `ai-customization.md` already says never to loosen the checkpoint checker or its spec to pass a real failure, a spec edit needs the user's approval, and the Testing dimension of `ai/policies/ai-policy-code-review.md` flags weakened or skipped assertions. No case of the AI weakening a test to get a pass has been shown. A path gate would be heavy, would not reach end-user projects that have no spec folder, and conflicts with the script-free runtime goal. A one-line policy rule was also rejected, because it restates default model behavior and adds no protection. Reopen this ticket if an AI ever edits, deletes, or skips a test or spec to make a failing change pass.

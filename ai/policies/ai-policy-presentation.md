@@ -54,7 +54,7 @@ Apply one presentation standard to every slide deck and its diagrams.
 - Treat the Markdown deck as canonical.
 - Generate the HTML deck from the Markdown.
 - Keep each diagram source beside the generated SVG.
-- Rebuild the deck after a content or diagram change.
+- Rebuild the HTML deck only when the user asks to build, render, audit, or review it.
 
 ## Diagram Pipeline
 
@@ -70,10 +70,11 @@ Apply one presentation standard to every slide deck and its diagrams.
 
 ## Review
 
+- Run the steps in this section only when the user asks to build, render, audit, or review the deck.
 - Run the static guard.
-- Run the build.
+- Rebuild the HTML deck.
 - Run the render.
-- Run the full gate once before the commit.
+- Run the full gate once, with `bash support-files/audit-slides.sh`, after the rebuild.
 - Inspect only the changed or flagged slides.
 - Run one diff-scoped peer review.
 - Do not read every rendered PNG in a full pass.

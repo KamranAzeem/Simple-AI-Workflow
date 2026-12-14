@@ -19,7 +19,6 @@
 - Sync AGENTS.md and the v7.7.0 layout into downstream projects.
 - Migrate the live User AI Directory with a dry run, then the real sync.
 - Plan the young learner policy after folding the locked design into the ticket; Linux first, Windows later. `ai/issues/open/young-learner-programming-teacher-policy.md`
-- Decide next step for protected-spec-paths ticket: reconcile design conflicts, re-scope, or grill. `ai/issues/open/protected-specification-paths-and-spec-change-approval.md`
 - Decide the progress file window: shorten it below 14 days or let the budget trigger trimming again; the boot cost is the reason. Measure boot tokens first.
 - Resolve the slim-edition request using `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
@@ -30,7 +29,6 @@
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
 - Plan `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
-- Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
 - Measure findings per review report and rounds to approval after v7.27.0, and compare them with the recorded before numbers. `ai/issues/closed/narrow-the-review-gate-and-scope-plan-review.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
@@ -42,5 +40,5 @@
 - When planning `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`, first ask whether a weaker-model failure has been shown; the sibling weaker-model ticket closed for lack of one. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
 - Before the next `win11` run, ask the user whether "use the Z: drive" means the share source for the pull or the clone location; the VM knowledge file keeps the clone on `C:`.
 - Not covered by the helper rule, for the user to decide: a user who runs a maintainer tool on macOS (`index-protocol.sh` needs Bash 4); decide only if someone hits it.
-- Check whether `ai/policies/ai-policy-presentation.md` should name this repository's `support-files/build-slide-diagrams.sh` and `docs/slides/` paths, which an end user does not have.
+- Check whether `ai/policies/ai-policy-presentation.md` should name this repository's slide scripts (`build-slide-diagrams.sh` and `audit-slides.sh`) and `docs/slides/` paths, which an end user does not have.
 - The Bash 3.2 run did not exercise the user-store and team-store branches of `sync-agents-md.sh`; add them only if a failure shows up.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Slide audit fixture: diagram manifest and source SVGs, the HTML deck build, and the
+# Slide audit fixture: diagram manifest and source SVGs, and the
 # slide audit judge and browser collector cases. Docs prose is not pinned here.
 # Usage: ./tests/test-docs-audit.sh
 # Exit 0 when every assertion passes, 1 otherwise.
@@ -124,13 +124,6 @@ present "$ROOT/support-files/slides-html.template.html" "diagram-slide" "the tem
 
 present "$PREVIEW" "deck-source" "the HTML embeds the Markdown deck"
 present "$PREVIEW" "section-slide" "the HTML styles the section dividers"
-build_tmp="$(mktemp)"
-if bash "$ROOT/support-files/build-slides-html.sh" "$build_tmp" >/dev/null 2>&1 && cmp -s "$build_tmp" "$PREVIEW"; then
-    pass "the HTML deck matches a fresh build"
-else
-    fail_case "the HTML deck does not match a fresh build"
-fi
-rm -f "$build_tmp"
 
 # --- Static source SVG pre-filter fixtures ---
 static_tmp="$(mktemp -d)"

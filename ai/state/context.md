@@ -14,10 +14,10 @@
 
 ## Current Status
 
-- **Milestone**: the helper-script rule is built on its feature branch (no release); v7.29.0 stays the latest release, and the PowerShell checker retirement and the test cleanup are merged.
+- **Milestone**: the on-request slide rebuild is built on its feature branch (no release); the helper-script rule is merged and pushed; v7.29.0 stays the latest release.
 - **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
-- **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 10 open, 0 in-progress, 214 closed; GitHub #14 is closed.
+- **Stores**: project 16 files (9 standalone under 3 KB), user 33 (28 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
+- **Issues**: 8 open, 0 in-progress, 216 closed; GitHub #14 is closed.
 - **Release**: v7.29.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement ship without a tag.
 
 ## Active Working Context
@@ -26,7 +26,6 @@
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
-- **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (32 files); no old-layout fallback present; confirm the migration item is done.
 - **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`155` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).

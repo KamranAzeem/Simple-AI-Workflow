@@ -158,6 +158,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed
 - 2026-12-14: The PowerShell 7 checkpoint checker is retired because development tooling runs on Linux only
 - 2026-12-14: End-user helper scripts need a Bash and a PowerShell 7 version, and maintainer tools stay Linux only
+- 2026-12-14: The HTML slide deck is rebuilt only when the user asks, and no test compares it with a fresh build
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -856,3 +857,11 @@ Decision: a script that syncs, backs up, or probes a user's projects or director
 Context: the three end-user helpers already had both versions, a full read found no GNU-only option, and a one-time run under Bash 3.2 passed, but nothing stopped a future helper from shipping without a sibling or with a GNU-only flag. A test that searches for GNU flags was rejected because it can pass while macOS still fails, and a permanent container test was rejected because no failure has shown a need.
 
 Consequences: macOS is not tested on real hardware or with macOS tools, and the README says so. A maintainer tool that a user runs on macOS is not covered; the index tool needs Bash 4. A new helper fails the suite until it is listed and has its sibling. This extends the 2026-11-19 entries on the backup scripts and the index helper.
+
+## 2026-12-14: The HTML slide deck is rebuilt only when the user asks, and no test compares it with a fresh build
+
+Decision: the AI edits the Markdown deck and the diagram sources and never rebuilds the HTML deck by itself. It rebuilds when the user asks to build, render, audit, or review the deck, because the render and the audit gate read the built HTML and not the Markdown. `ai-policy-presentation.md` states this in `## Source of Truth` and `## Review`, and the review names its gate (`support-files/audit-slides.sh`). `tests/test-docs-audit.sh` no longer fails when the committed HTML differs from a fresh build; its manifest, static SVG, judge, collector, and builder fixtures stay. This extends the 2026-11-26 and 2026-12-09 slide entries.
+
+Context: a rebuild after every deck or diagram edit, and a test that failed without one, forced the build on every issue closure that touched a slide. The user wants the build to run on request.
+
+Consequences: a committed HTML deck can lag the Markdown until the user asks for a rebuild, and nothing in the suite reports it. A review, render, or audit request always includes a fresh build, so the gate never inspects an old deck by accident. The policy is text for the AI, so no script proves it is followed.

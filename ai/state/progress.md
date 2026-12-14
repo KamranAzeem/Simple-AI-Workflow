@@ -137,3 +137,8 @@
 [2026-12-14] Grilled `cross-platform-helper-scripts-macos-and-powershell-parity.md` in three rounds: the audit found no gap, so the ticket becomes a meta-policy rule, a README split, and a pair test; the plan is next. Diary: 2026-12-14.
 [2026-12-14] Planned the helper-script rule (size S, no release, no Windows run); plan reviews 71 and 72 requested changes and 73 APPROVED; the helper classes are defined by purpose, not by what a script operates on. Diary: 2026-12-14.
 [2026-12-14] Built the helper-script rule (no release): meta-policy section, README split, classification test with three mutants, ADR; audit found no gap, Bash 3.2 run passed; reviews 74 and 75 APPROVED; suite 34/34; ticket closed. Diary: 2026-12-14.
+[2026-12-14] Shipped the helper-script rule: squash-merged, branch deleted, pushed, no tag; the post-merge validator passed and the tree was clean. Diary: 2026-12-14.
+[2026-12-14] Wrote a user knowledge note on the Bash 3.2 container check for macOS compatibility; the user store now holds 33 files. Diary: 2026-12-14.
+[2026-12-14] Explained `protected-specification-paths-and-spec-change-approval.md` and closed it as Won't fix on the user's decision: a one-line rule would only restate default model behavior and no failure was shown. Diary: 2026-12-14.
+[2026-12-14] Grilled and planned `build-slides-html-only-on-user-request.md` (size S, no release); plan reviews 76 requested changes and 77 APPROVED; the review steps now name their gate and drop the bare build bullet. Diary: 2026-12-14.
+[2026-12-14] Built the on-request slide rebuild (no release): policy sections, fresh-build check removed, knowledge and doc lines, ADR; review 78 APPROVED; suite 34/34; ticket closed. Diary: 2026-12-14.
