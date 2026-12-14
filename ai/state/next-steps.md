@@ -36,9 +36,9 @@
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
 - Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`; the user also wants no shell-script tests where possible (repo only). `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
-- Plan `docs-only-changes-skip-plan-and-implementation-review.md` (grilled; decisions in the ticket). `ai/issues/open/docs-only-changes-skip-plan-and-implementation-review.md`
 - Plan `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`. `ai/issues/open/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
+- When planning `plans-detailed-enough-for-a-weaker-model-to-implement.md`, drop its docs-only-plan lines, because a docs-only change now has no plan. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
 - Measure findings per review report and rounds to approval after v7.27.0, and compare them with the recorded before numbers. `ai/issues/closed/narrow-the-review-gate-and-scope-plan-review.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.

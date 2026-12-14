@@ -161,6 +161,31 @@ Max review rounds: 3
 - Record "no map" in the plan's `## Evidence` section when no map exists.
 - Run the closing impact read from `ai-policy-codebase-examination.md` (`## Evidence Read`) on the draft plan before the first plan review or the user's approval.
 
+### Docs-Only Change
+
+- Define a docs-only change as a change that touches only the files that `## Docs-Only Changes` in the **Project Customization File** lists.
+- Leave the work's own records under `ai/` out of that comparison.
+- Call the rules in this section the docs-only rule.
+- Treat every other change as a normal change, including a change in a project with no such section, a change whose ticket names no file, and a change that already has a plan.
+- Classify the change from the files the ticket names.
+- State the result in one line before the build.
+- Stop and write a plan when the work needs a file that the section does not list.
+- Follow the normal path when the user asks for a plan.
+- Check the `Blocked by` entries of the ticket before the build, as `### Plan` does before drafting.
+- Write no plan, hold no plan review, and run no implementation peer review for a docs-only change.
+- Take the acceptance criteria from the ticket.
+- Keep the ticket, the feature branch `feature/<ticket-slug>`, the checks that section lists, the baseline commit, and the checkpoint.
+- Take the baseline path list from the dirty `ai/` paths that git reports at preflight.
+- Commit exactly those paths in the baseline commit.
+- Take the base ref from the trunk and the merge mode from `## Merge Policy`.
+- Run no release step.
+- Treat the implementation request as the approval for the baseline commit, the branch, the commits, the squash merge to the trunk, and the push.
+- Treat the implementation request in the `pr` merge mode as the approval for the push and for opening the pull request or merge request, in place of the squash merge.
+- Ask for approval before any other action, including closing an external ticket.
+- Skip every rule in `### Plan`, `### Plan Template`, and `### Evidence Reads` for a docs-only change.
+- Read each plan word in `### Work-Item Invariants` with the ticket as the plan, the trunk as the base ref, and the baseline path list of this section as the Close Sequence baseline.
+- Skip in `### Work-Item Invariants` the plan attach, the plan appendix, the implementation peer review, the match of the path list against a plan, and every release item.
+
 ### Work-Item Invariants
 
 - The work-item order lives in PROCEDURE MANAGE-ISSUES and PROCEDURE IMPLEMENT-PLAN; do not restate it here.

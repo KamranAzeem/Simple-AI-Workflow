@@ -35,6 +35,11 @@ See <https://github.com/kamranazeem/Simple-AI-Workflow/blob/main/docs/ai-customi
 
 **Merge Mode**: direct
 
+## Docs-Only Changes
+
+- **Files**: prose under `README.md` and `docs/`, excluding `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`.
+- **Checks**: `markdownlint-cli2` and `bash tests/test-docs-links.sh`, plus `bash tests/test-docs-audit.sh` when `docs/simple-ai-workflow-slides.md` or `docs/slides/` changes.
+
 ## Development Workflow
 
 ### Rule: Procedure and policy authoring

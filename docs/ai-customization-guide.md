@@ -177,6 +177,19 @@ Three values are recognized:
 
 Set `pr` when your team requires a pull request even if the remote would accept a direct push. `auto` falls back to `pr` when a direct push is rejected. No CLI is required: without `gh` or `glab`, the AI gives you the create or compare URL.
 
+### Docs-only changes
+
+Use the optional `## Docs-Only Changes` section to give prose-only documentation changes a light path:
+
+```markdown
+## Docs-Only Changes
+
+- **Files**: prose under `README.md` and `docs/`.
+- **Checks**: your markdown linter and your link check.
+```
+
+A change that touches only the listed files runs with the ticket as its spec: no plan, no plan review, and no implementation review. It keeps the ticket, a feature branch, the checks you list, and the checkpoint. Your implementation request approves the branch, the commits, the merge, and the push. A change that touches any other file, or a project with no such section, follows the normal path. Say `"plan it"` at any time to force the normal path.
+
 ---
 
 ## 7. Summary of Naming Conventions

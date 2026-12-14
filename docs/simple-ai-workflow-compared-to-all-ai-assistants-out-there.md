@@ -104,7 +104,7 @@ Here is how the concepts from each tool map to Simple AI Workflow.
 
 ### The same shape every session
 
-Every session runs the same five steps: load the context, plan the work as a ticket, implement the approved plan, review the result, and checkpoint. The AI cannot skip the tickets, the plan, the review gate, or the checkpoint because the procedures say what to do.
+A session on code or protocol files runs the same five steps: load the context, plan the work as a ticket, implement the plan, review the result, and checkpoint. The AI cannot skip the ticket or the checkpoint, and it cannot skip the plan or the review gate for that kind of change, because the procedures say what to do. A docs-only change skips the plan and the review gate.
 
 The result is predictable, reproducible in the same format, and auditable. You can inspect the state files, the tickets, the design documents, the review reports, and the diary.
 

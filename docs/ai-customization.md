@@ -67,6 +67,17 @@ Examples: gdpr, soc2, hipaa, iso-27001, pci-dss, ccpa
 
 <!-- Use pr for team repositories that require a pull request; direct for solo work. -->
 
+<!-- Optional. Remove the comment markers around the section below to give prose-only documentation
+     changes a light path: no plan, no plan review, and no implementation review. The AI treats a
+     change as docs-only only when it touches nothing outside the files listed in the section. -->
+
+<!--
+## Docs-Only Changes
+
+- **Files**: prose under `README.md` and `docs/`.
+- **Checks**: your markdown linter and your link check.
+-->
+
 ---
 
 <!-- 

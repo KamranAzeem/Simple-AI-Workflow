@@ -100,7 +100,7 @@ present "$MANAGE" "- file an idea" "manage-issues declares the idea trigger"
 present "$MANAGE" '# PROCEDURE MANAGE-ISSUES: When the user says "manage issues", "file an issue", "file an idea", "new idea", "I want to work on this idea", "close issue", "list issues", "plan the issue", or "plan issue #N"' "manage-issues H1 names the idea close variants"
 present "$ISSUE" "File an idea with \`IssueType: Idea\`; grill it, then continue the normal steps or close it with a dated \`Won't fix\` note." "plug-in states the idea intake"
 present "$ISSUE" "- Set \`Label\` to empty, \`Insufficient Information\`, or \`Unworkable\`." "plug-in keeps the workability labels"
-present "$COMMON" "the implementation request that triggers PROCEDURE IMPLEMENT-PLAN is that separate approval when the plan's \`## Close Sequence\` names the action, otherwise ask." "common policy states the two-step approval"
+in_section "$COMMON" "### Branch-Gating Requirement" "Close Sequence" "common policy states the two-step approval"
 present "$COMMON" "external system write" "common policy keeps the external-system approval gate"
 if awk '/^## Triggers/{on=1;next} /^## /{on=0} on' "$MANAGE" | grep -qE 'new idea|I want to work on this idea'; then
     printf 'FAIL the idea close variants are in the Triggers block\n'
@@ -129,6 +129,8 @@ done
 line "$ISSUE" "### Plan Template" "issue policy owns the plan template"
 line "$ISSUE" "### Evidence Reads" "issue policy owns the evidence reads"
 in_order "$ISSUE" "evidence reads sit between the plan template and the work-item invariants" "### Plan Template" "### Evidence Reads" "### Work-Item Invariants"
+in_order "$ISSUE" "docs-only change sits between the evidence reads and the work-item invariants" "### Evidence Reads" "### Docs-Only Change" "### Work-Item Invariants"
+present "$IMPLEMENT" "Docs-Only Change" "implement-plan names the docs-only change section"
 in_section "$ISSUE" "### Evidence Reads" "ai-policy-codebase-examination.md" "evidence reads point to the examination policy"
 in_section "$ISSUE" "### Evidence Reads" "Freshness Check" "evidence reads name the freshness check"
 plan_step="$(grep -E '^4\. \*\*STEP-PLAN\*\*' "$MANAGE" || true)"

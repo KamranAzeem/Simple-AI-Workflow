@@ -154,6 +154,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: Grilling and planning read the live files first, and map freshness has two outcomes
 - 2026-12-14: Rules are added only for cases that have happened
 - 2026-12-14: The review gate blocks on Critical and Major findings, and plan review is proportional
+- 2026-12-14: A docs-only change has no plan and no review, and its definition lives in the customization file
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -820,3 +821,11 @@ Decision: `ai-policy-code-review.md` blocks approval only on Critical findings (
 Context: most blocking findings in recent reviews were Major, not Minor, and many were what-if cases that no failure had shown, so small changes ran through several rounds. Making Minor non-blocking alone saves little. The narrow Major list does the work, and it fits the 2026-12-14 rule against remote edge cases.
 
 Consequences: fewer rounds are expected, which is not measured yet and is a follow-up. A reviewer can call a real defect Minor to avoid a block, and the Major case for defects limits that. A plan with no plan review relies on the user's approval and the closing impact read. The docs-only path and the baseline commit stay with their own tickets.
+
+## 2026-12-14: A docs-only change has no plan and no review, and its definition lives in the customization file
+
+Decision: A change that touches only the files listed under `## Docs-Only Changes` in `ai-customization.md` is a docs-only change. It runs with the ticket as its spec, with no plan, no plan review, and no implementation peer review, and it keeps the ticket, a feature branch, the listed checks, the baseline commit, and the checkpoint. The AI classifies the change from the files the ticket names, states the result in one line, and writes a plan when the work needs another file or when the user asks for one. The user's implementation request approves the baseline commit, the branch, the commits, the squash merge, and the push (the push and the pull request in `pr` mode), and no other action. The definition lives only in that customization section, so the shipped issue policy and `PROCEDURE IMPLEMENT-PLAN` carry no repository-specific path or check, and a project with no such section has no light path. The meta policy and the release practices point to the section. The whole-sentence approval pin in the issue-policy test is replaced by a section-token check. This amends the 2026-12-11 entry (the definition moves), the 2026-11-25 plan-quality entry, the 2026-11-24 entry on the implementation request, and the 2026-12-14 entry on plan review.
+
+Context: a typo fix in a doc ran through the same plan, review loops, and baseline as production code, and the docs-only meaning sat as the same sentence in two files. The shipped policy cannot name this repository's checks, because end-user projects have neither them nor the meta policy.
+
+Consequences: a docs-only change gets no review, so a wrong fact in a doc is caught only by the user and by the lint and link checks, and "plan it" restores the normal path. A ticket that names no file, a plan that already exists, or a missing section makes the change a normal change. Slide previews render only the changed slides. The common policy changes by one phrase in its approval line, and the baseline commit stays with its own ticket.

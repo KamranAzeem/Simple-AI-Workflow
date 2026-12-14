@@ -36,9 +36,9 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 - Run `support-files/validate-protocol.sh`.
 - Run `support-files/validate-policy-authoring.sh` on each changed `AGENTS.md`, policy file, or procedure module.
 - Run `support-files/validate-policy-authoring.sh --triggers AGENTS.md $(find ai/policies ai/procedures -name '*.md' -print)` after a trigger change.
-- Run the full dev suite with `bash tests/run-all.sh` before a merge or release, except for a docs-only change, meaning prose under `README.md` and `docs/` that excludes `docs/ai-customization.md`, `docs/user-settings.md`, and `docs/examples/`, which runs `markdownlint-cli2` and `bash tests/test-docs-links.sh` instead, plus `bash tests/test-docs-audit.sh` when it touches `docs/simple-ai-workflow-slides.md` or `docs/slides/`.
+- Run the full dev suite with `bash tests/run-all.sh` before a merge or release, except for a docs-only change, which runs the checks that `## Docs-Only Changes` in `ai-customization.md` lists instead.
 - Present a summary and a proposed commit message.
-- Treat the approved plan and the implement request as the human approval for staging, committing, merging, pushing, opening a pull request, releasing, and the external writes the work names.
+- Treat the approved plan, or the docs-only rule for a docs-only change, and the implement request as the human approval for staging, committing, merging, pushing, opening a pull request, releasing, and the external writes the work names.
 - Add an ADR entry in `design-docs/protocol-decisions.md` only when a change adds, modifies, or removes a protocol rule, contract, procedure behavior, or validator or script interface.
 - Exempt docs-only changes, count updates, and mechanical authoring-standard rewrites that preserve existing rules from adding an ADR entry.
 - Write each ADR entry with terse Decision, Context, and Consequences prose, omitting file lists and count tables.
@@ -47,7 +47,7 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 
 ## Forbidden Actions
 
-- Do not push, create a pull request, merge, or release beyond what the approved plan names without explicit human approval.
+- Do not push, create a pull request, merge, or release beyond what the approved plan or the docs-only rule names without explicit human approval.
 - Do not edit a policy file marked read-only unless the approved plan names it.
 - Do not write a secret or identifying name to a tracked file.
 

@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.27.0 (2026-12-14).** Reviews now block only on Critical and Major findings, and only protocol, large, and architectural plans get a plan review. Read the announcement: [docs/announcements/v7.27.0.md](docs/announcements/v7.27.0.md). |
+| **v7.28.0 (2026-12-14).** Documentation-only changes now skip the plan and the review. Read the announcement: [docs/announcements/v7.28.0.md](docs/announcements/v7.28.0.md). |
 
 # Simple AI Workflow
 
