@@ -115,3 +115,5 @@
 [2026-12-14] Shipped v7.26.0: squash-merged, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree was clean. Diary: 2026-12-14.
 [2026-12-14] Grilled and planned `narrow-the-review-gate-and-scope-plan-review.md` (round 5: five decisions; plan reviews 52 to 55, count restarted once); the closing read stays for every plan. Diary: 2026-12-14.
 [2026-12-14] Built the review gate change for v7.27.0 (blocking only on Critical and Major findings, proportional plan review); implementation review 56 APPROVED; validator 8/8, suite 42/42; ticket closed. Diary: 2026-12-14.
+[2026-12-14] Shipped v7.27.0: squash-merged, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree was clean. Diary: 2026-12-14.
+[2026-12-14] Ran post-compaction recovery and grilled `docs-only-changes-skip-plan-and-implementation-review.md` (four decisions, all recommended); the plan is next. Diary: 2026-12-14.

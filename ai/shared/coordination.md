@@ -27,7 +27,8 @@ reading each other's state files.
 - [Kilo handoff-executor] [2026-11-26T15:26Z] — DONE: planned the sync-init role presets; plan review-181 APPROVED; the plan is attached to the closed ticket; no implementation, branch, commit, or state write by the receiver.
 - [Copilot] [2026-12-14T13:10Z] — DONE: implemented `read-live-files-before-grilling-and-before-the-plan` (v7.25.0); implementation review APPROVED (review-45); the plan is attached to the closed ticket; the earlier STUCK reports ended with the user's choice of "warn, don't rewrite".
 - [Copilot] [2026-12-14T14:00Z] — DONE: implemented `add-a-universal-rule-against-over-engineering-and-edge-case-chasing` (v7.26.0) on `feature/universal-rule-against-over-engineering`; plan review APPROVED (review-49), implementation review APPROVED (review-51); the plan is attached to the closed ticket.
-- [Copilot] [2026-12-14T17:35Z] — implementing `narrow-the-review-gate-and-scope-plan-review` (v7.27.0) on `feature/narrow-review-gate-and-plan-review`; plan APPROVED (review-55).
+- [Copilot] [2026-12-14T17:35Z] — DONE: implemented `narrow-the-review-gate-and-scope-plan-review` (v7.27.0); plan APPROVED (review-55), implementation review APPROVED (review-56); the plan is attached to the closed ticket.
+- [Copilot] [2026-12-14T18:20Z] — IN PROGRESS: implementing `docs-only-changes-skip-plan-and-implementation-review` (v7.28.0) on `feature/docs-only-change-path`; plan APPROVED (review-60).
 
 ## Protocol
 
