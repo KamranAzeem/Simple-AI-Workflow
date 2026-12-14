@@ -17,12 +17,12 @@
 - **Milestone**: v7.28.0 shipped: a docs-only change has no plan and no review, and its definition lives in `ai-customization.md`.
 - **Validation**: validator 8/8; suite 42/42; checker Bash 65/65, PowerShell 7 108/108 on `win11` (not re-run; its retirement is ticketed); docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 15 open, 0 in-progress, 208 closed; GitHub #14 is closed.
+- **Issues**: 14 open, 0 in-progress, 209 closed; GitHub #14 is closed.
 - **Release**: v7.28.0 is live (tag, GitHub Release, announcement, README banner, ADR); `master` is pushed.
 
 ## Active Working Context
 
-- **Objective**: implement the baseline commit ticket (plan approved, reviews 62 and 63), the last child of the lean-workflow split.
+- **Objective**: ship v7.29.0 (the baseline commit is dropped; built and reviewed on its branch), the last child of the lean-workflow split.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.

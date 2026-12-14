@@ -72,7 +72,7 @@ This file contains the universal operating rules for all AI assistants in this r
 - Allow a valid handoff to carry its own trunk-merge authorization under the handoff contract.
 - **No pre-work commits**: make every commit carry the work itself.
 - Never open a work item with a "start work" or placeholder commit.
-- Open the branch before making any change to the files when a work item goes on a branch.
+- Open the branch before making any change to a file outside `ai/` when a work item goes on a branch.
 - Follow the branch prefix and commit format in the Git conventions in Universal Engineering Standards.
 
 ## Agent-to-Agent (A2A) Coordination

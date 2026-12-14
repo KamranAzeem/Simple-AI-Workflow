@@ -82,7 +82,7 @@ Apply these rules to every work item.
 - Name the branch to be created at implementation in the close sequence.
 - Append or post the plan file name to the ticket as a dated entry.
 - Treat the plan as a working artifact, not a design document.
-- Bind every close action to its repo, base ref, branch, merge mode, ticket reference, release, baseline, and evidence in a `## Close Sequence` block.
+- Bind every close action to its repo, base ref, branch, merge mode, ticket reference, release, and evidence in a `## Close Sequence` block.
 - Bind the procedure actions to the plan's repos and branches.
 - Treat a plan whose last action is an approval request as incomplete.
 - Include an `## Evidence` section in every plan.
@@ -174,17 +174,15 @@ Max review rounds: 3
 - Check the `Blocked by` entries of the ticket before the build, as `### Plan` does before drafting.
 - Write no plan, hold no plan review, and run no implementation peer review for a docs-only change.
 - Take the acceptance criteria from the ticket.
-- Keep the ticket, the feature branch `feature/<ticket-slug>`, the checks that section lists, the baseline commit, and the checkpoint.
-- Take the baseline path list from the dirty `ai/` paths that git reports at preflight.
-- Commit exactly those paths in the baseline commit.
+- Keep the ticket, the feature branch `feature/<ticket-slug>`, the checks that section lists, and the checkpoint.
 - Take the base ref from the trunk and the merge mode from `## Merge Policy`.
 - Run no release step.
-- Treat the implementation request as the approval for the baseline commit, the branch, the commits, the squash merge to the trunk, and the push.
+- Treat the implementation request as the approval for the branch, the commits, the squash merge to the trunk, and the push.
 - Treat the implementation request in the `pr` merge mode as the approval for the push and for opening the pull request or merge request, in place of the squash merge.
 - Ask for approval before any other action, including closing an external ticket.
 - Skip every rule in `### Plan`, `### Plan Template`, and `### Evidence Reads` for a docs-only change.
-- Read each plan word in `### Work-Item Invariants` with the ticket as the plan, the trunk as the base ref, and the baseline path list of this section as the Close Sequence baseline.
-- Skip in `### Work-Item Invariants` the plan attach, the plan appendix, the implementation peer review, the match of the path list against a plan, and every release item.
+- Read each plan word in `### Work-Item Invariants` with the ticket as the plan and the trunk as the base ref.
+- Skip in `### Work-Item Invariants` the plan attach, the plan appendix, the implementation peer review, and every release item.
 
 ### Work-Item Invariants
 
@@ -199,12 +197,12 @@ Max review rounds: 3
 - Write the checkpoint on the branch before the commit.
 - Close the ticket with the merged change: move a local ticket to `closed/` in the branch commit, and close an external ticket when the merge lands.
 - When closing or reopening a local ticket with a populated `URL`, synchronize the external issue through the configured host CLI after outbound scrub and explicit approval, or print the manual URL and comment when no authenticated CLI exists.
-- Do not make post-merge commits or post-merge repository changes.
+- Do not make a post-merge commit.
+- Leave a post-merge change under `ai/` uncommitted for the next feature branch to carry.
 - Do not commit a plan-only, start-work, or placeholder change to trunk.
-- Commit the current planning records, including the plan and ticket, as a baseline chore commit before opening the implementation branch; the plan's Close Sequence names the baseline.
-- Permit only that baseline chore commit as the exception to the no-pre-work rule.
-- Treat the implementation request plus the Close Sequence as the explicit approval for the protected-branch baseline commit; `ai-policy-common.md` `- **Protected Branches**` is the approval gate.
-- Verify a clean tree and the baseline path list before opening the implementation branch.
+- Leave a dirty path under `ai/` in place when opening the feature branch, so that the branch carries it.
+- Commit every path under `ai/` that git reports with the work on the feature branch.
+- Stop and ask the user about a dirty path outside `ai/` before opening the feature branch.
 - Put release documentation in the branch; tag the release commit after the merge; publish the GitHub Release after the tag.
 - Treat the work item as complete only when the ticket is closed with the plan attached, the checkpoint is written, the branch is merged and deleted, the trunk is pushed, and the release is tagged and published when the work carries a release.
 - Use the template at `ai/knowledge/issue-template.md`; create it when missing and never overwrite it.

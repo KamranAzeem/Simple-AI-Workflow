@@ -120,3 +120,4 @@
 [2026-12-14] Planned (reviews 57 to 60, count restarted once) and built the docs-only light path for v7.28.0: one definition in `ai-customization.md`, an approval phrase in the common policy, a loosened test pin; review 61 APPROVED; validator 8/8, suite 42/42. Diary: 2026-12-14.
 [2026-12-14] Shipped v7.28.0: squash-merged, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree was clean. Diary: 2026-12-14.
 [2026-12-14] Ran recovery, grilled `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md` (the user ruled `ai/` is no end-user concern, so the text stays neutral), and planned it for v7.29.0; reviews 62 and 63, APPROVED in round 2. Diary: 2026-12-14.
+[2026-12-14] Built v7.29.0: no baseline commit, dirty `ai/` paths ride onto the branch, and the branch-first rule covers files outside `ai/`; review 64 APPROVED; validator 8/8, suite 42/42; ticket closed. Diary: 2026-12-14.

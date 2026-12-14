@@ -155,6 +155,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: Rules are added only for cases that have happened
 - 2026-12-14: The review gate blocks on Critical and Major findings, and plan review is proportional
 - 2026-12-14: A docs-only change has no plan and no review, and its definition lives in the customization file
+- 2026-12-14: The baseline chore commit is dropped, and dirty ai/ paths ride onto the feature branch
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -829,3 +830,11 @@ Decision: A change that touches only the files listed under `## Docs-Only Change
 Context: a typo fix in a doc ran through the same plan, review loops, and baseline as production code, and the docs-only meaning sat as the same sentence in two files. The shipped policy cannot name this repository's checks, because end-user projects have neither them nor the meta policy.
 
 Consequences: a docs-only change gets no review, so a wrong fact in a doc is caught only by the user and by the lint and link checks, and "plan it" restores the normal path. A ticket that names no file, a plan that already exists, or a missing section makes the change a normal change. Slide previews render only the changed slides. The common policy changes by one phrase in its approval line, and the baseline commit stays with its own ticket.
+
+## 2026-12-14: The baseline chore commit is dropped, and dirty ai/ paths ride onto the feature branch
+
+Decision: Implementation no longer commits a baseline chore commit to the trunk, and no policy or procedure names a baseline file list. A dirty path under `ai/` (plans, tickets, state, diary, knowledge, and policy files) stays dirty on the trunk and rides onto the feature branch when it opens, and the branch commit includes every `ai/` path that git reports. The AI stops and asks the user about a dirty path outside `ai/` before it opens the branch. The terminal gate stays (one commit ahead and a clean tree) and holds because the branch commit carries every `ai/` path. A post-merge change under `ai/` stays uncommitted for the next branch, and the rules against a post-merge commit and against a plan-only commit to the trunk stay. The branch-first rule of the common policy now covers files outside `ai/`, so planning under `ai/plans/` no longer conflicts with it. The exemption covers every path under `ai/`, including policy and procedure files, which ride onto the branch like any record. The text names no project setup. This amends the 2026-09-22 entry (the baseline exception goes), the 2026-10-31 entries on the bound close sequence (no baseline field) and on planning, the 2026-11-25 plan-quality entry, and the 2026-12-14 docs-only entry (no baseline commit).
+
+Context: the baseline commit landed the plan and the ticket on the trunk before the branch opened, carried the post-merge state and diary edits because no commit may follow a merge, and needed an exact path list that broke across midnight diary boundaries. It matters only where `ai/` is tracked, as in this repository. An end-user project keeps `ai/` git-ignored or in its own repository, so nothing under `ai/` is dirty there and the rule changes nothing.
+
+Consequences: another ticket's waiting plan or ticket file lands in the next commit and squash merge, an accepted trade-off, and the squash commit shows what rode along. Not covered, for the user to decide: deleting a branch before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files. The older entries that name the baseline commit stay as history, and this entry is the record.

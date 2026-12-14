@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.28.0 (2026-12-14).** Documentation-only changes now skip the plan and the review. Read the announcement: [docs/announcements/v7.28.0.md](docs/announcements/v7.28.0.md). |
+| **v7.29.0 (2026-12-14).** The extra baseline commit before an implementation is gone. Read the announcement: [docs/announcements/v7.29.0.md](docs/announcements/v7.29.0.md). |
 
 # Simple AI Workflow
 

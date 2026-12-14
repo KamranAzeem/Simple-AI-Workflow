@@ -12,7 +12,7 @@ Description:
 
 User note (2026-12-12): tests should not pin fixed words or phrases. Where it makes sense, a test checks only the shape or structure of a file, policy, or procedure. Tests must be short, precise, and efficient, and must not add friction, delay, or token use.
 
-Context: v7.22.0 already replaced the sentence pins in `tests/test-issue-policy.sh` (code-review gate) and `tests/test-peer-review-policy.sh`. The review-gate change (v7.27.0) then removed the plan-template pins from `tests/test-issue-policy.sh` and the "Static policy text may assert exact clauses" sentence from `ai-policy-issue-management.md`. The docs-only change (v7.28.0) replaced the whole-sentence approval pin in `tests/test-issue-policy.sh` with a section-token check. Other tests still pin exact sentences, for example `tests/test-common-prose-shape.sh` and the policy fixtures that use `present` with whole sentences.
+Context: v7.22.0 already replaced the sentence pins in `tests/test-issue-policy.sh` (code-review gate) and `tests/test-peer-review-policy.sh`. The review-gate change (v7.27.0) then removed the plan-template pins from `tests/test-issue-policy.sh` and the "Static policy text may assert exact clauses" sentence from `ai-policy-issue-management.md`. The docs-only change (v7.28.0) replaced the whole-sentence approval pin in `tests/test-issue-policy.sh` with a section-token check. The baseline-commit change (v7.29.0) removed the four baseline sentence pins from the same test. Other tests still pin exact sentences, for example `tests/test-common-prose-shape.sh` and the policy fixtures that use `present` with whole sentences.
 
 To discuss with the user before planning:
 

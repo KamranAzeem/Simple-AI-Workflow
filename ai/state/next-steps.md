@@ -41,5 +41,5 @@
 - Measure findings per review report and rounds to approval after v7.27.0, and compare them with the recorded before numbers. `ai/issues/closed/narrow-the-review-gate-and-scope-plan-review.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.
-- Implement the approved plan `ai/plans/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md` for v7.29.0, with one last baseline commit. `ai/issues/open/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
+- Ship v7.29.0: squash merge to `master`, push, tag, and publish the GitHub Release. `ai/issues/closed/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
 - Not covered by the baseline change: a branch deleted before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files; decide only if either happens.
