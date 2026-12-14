@@ -265,10 +265,6 @@ verify() {
     grep -q 'codebase-maps/' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing codebase-maps/ exemption"
     grep -q 'codebase-maps/' "$REPO/ai/procedures/write-checkpoint.md" || fail "checkpoint procedure missing codebase-maps/ exemption"
     grep -q 'STEP-PRESCAN-KNOWLEDGE-CORPUS' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing STEP-PRESCAN-KNOWLEDGE-CORPUS"
-    grep -q 'deep' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair procedure missing deep qualifier"
-    if grep -nE 'STEP-DRY-RUN-KNOWLEDGE-REPAIR|dry run' "$REPO/ai/policies/ai-policy-knowledge.md" "$REPO/ai/policies/ai-policy-knowledge-repair.md" "$REPO/ai/procedures/repair-knowledge-files.md"; then
-        fail "retired dry run wording remains in knowledge repair policy or procedure"
-    fi
 
     grep -q 'postgresql-operations.md' "$art/pointers.txt" || fail "dangling pointer not reported"
     grep -q 'removed as incident evidence' "$art/manifest.md" || fail "evidence disposition missing"
@@ -282,16 +278,12 @@ verify() {
     grep -q '^Tracker-State: Open' "$pk/tickets/t-2.md" || fail "ticket shadow Tracker-State missing"
     grep -q '### Ticket Shadow Shape' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Ticket Shadow Shape missing from ai-policy-knowledge.md"
     grep -q '^## Knowledge Repair Manifest Template$' "$REPO/ai/policies/ai-policy-knowledge-repair.md" || fail "Knowledge Repair Manifest Template missing from ai-policy-knowledge-repair.md"
-    grep -qE 'Exempt.*tickets/.*Knowledge file' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "tickets/ header exemption missing from ai-policy-knowledge.md"
     [ -f "$art/project/postgresql-operations.md" ] || fail "project backup missing"
     [ -f "$gback/postgresql-restore-and-pitr.md" ] || fail "user backup missing"
     ! find "$art" -name '*candidate*' | grep -q . || fail "candidate left behind"
 
     grep -q '### Knowledge Lookup' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Knowledge Lookup missing"
     grep -q '### Knowledge Retirement' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "Knowledge Retirement missing"
-    grep -q 'six or fewer hyphen-separated segments' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "naming rule missing"
-    grep -q '50 knowledge files per store' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "review threshold missing"
-    grep -q '3,000 bytes' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "merge floor missing"
     grep -q '## Knowledge Invariant' "$REPO/ai/policies/ai-policy-common.md" || fail "common knowledge invariant missing"
     grep -q 'User AI Settings Directory' "$REPO/ai/policies/ai-policy-common.md" || fail "common settings invariant missing"
     grep -q -- '- knowledge file standards' "$REPO/ai/policies/ai-policy-knowledge.md" || fail "knowledge trigger missing"
@@ -299,11 +291,6 @@ verify() {
     grep -q 'ai-policy-knowledge.md' "$REPO/ai/procedures/load-context.md" || fail "load-context does not load the knowledge plug-in"
     grep -q 'ai-policy-knowledge.md' "$REPO/ai/procedures/write-checkpoint.md" || fail "write-checkpoint does not load the knowledge plug-in"
     grep -q 'ai-policy-knowledge.md' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "repair does not load the knowledge plug-in"
-    grep -q 'split only by task topic' "$REPO/ai/procedures/repair-knowledge-files.md" || fail "procedure topic split missing"
-    if grep -nE 'never split a file|never split it|file count (cannot|can.t|must not) increase' \
-        "$REPO/ai/policies/ai-policy-knowledge.md" "$REPO/ai/procedures/repair-knowledge-files.md"; then
-        fail "legacy no-split wording remains"
-    fi
 
     echo "PASS: knowledge repair fixture verified; store files=$count"
 }

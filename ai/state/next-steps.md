@@ -29,17 +29,15 @@
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
-- Get the friend's state-file, diary, review-report, and usage numbers to confirm the token cause. `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`
 - Plan `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
 - Plan `plans-detailed-enough-for-a-weaker-model-to-implement.md`. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
 - Plan `retire-the-powershell-checkpoint-checker.md`. `ai/issues/open/retire-the-powershell-checkpoint-checker.md`
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
-- Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`; the user also wants no shell-script tests where possible (repo only). `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
 - When planning `plans-detailed-enough-for-a-weaker-model-to-implement.md`, drop its docs-only-plan lines, because a docs-only change now has no plan. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
 - Measure findings per review report and rounds to approval after v7.27.0, and compare them with the recorded before numbers. `ai/issues/closed/narrow-the-review-gate-and-scope-plan-review.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.
-- Ship v7.29.0: squash merge to `master`, push, tag, and publish the GitHub Release. `ai/issues/closed/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
 - Not covered by the baseline change: a branch deleted before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files; decide only if either happens.
+- Decide whether the prose anchors in `support-files/validate-protocol.sh` (for example "six or fewer hyphen-separated segments") stay; they are validator checks, outside the test cleanup.

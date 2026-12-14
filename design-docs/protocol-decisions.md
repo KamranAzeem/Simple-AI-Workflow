@@ -156,6 +156,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: The review gate blocks on Critical and Major findings, and plan review is proportional
 - 2026-12-14: A docs-only change has no plan and no review, and its definition lives in the customization file
 - 2026-12-14: The baseline chore commit is dropped, and dirty ai/ paths ride onto the feature branch
+- 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -838,3 +839,11 @@ Decision: Implementation no longer commits a baseline chore commit to the trunk,
 Context: the baseline commit landed the plan and the ticket on the trunk before the branch opened, carried the post-merge state and diary edits because no commit may follow a merge, and needed an exact path list that broke across midnight diary boundaries. It matters only where `ai/` is tracked, as in this repository. An end-user project keeps `ai/` git-ignored or in its own repository, so nothing under `ai/` is dirty there and the rule changes nothing.
 
 Consequences: another ticket's waiting plan or ticket file lands in the next commit and squash merge, an accepted trade-off, and the squash commit shows what rode along. Not covered, for the user to decide: deleting a branch before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files. The older entries that name the baseline commit stay as history, and this entry is the record.
+
+## 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed
+
+Decision: this repository's dev tests check structure and behavior only: headings, section order, tokens inside a named section, trigger and mode declarations, step names, file existence, and real script behavior against fixtures. No test asserts a whole policy sentence, a prose word that no contract names, or a live count such as the number of procedures, triggers, or policies. Nine wording-only policy tests are deleted, the sixteen mixed tests lose those pins, and `tests/test-protocol-index.sh` runs the helper twice: once on the real repository, which must report no errors and no conflicts, and once on a fixture with a duplicate trigger. `support-files/validate-protocol.sh` loses its policy-count floor and keeps the guard-marker check on every policy.
+
+Context: a reworded policy sentence broke tests that protected no behavior, the suite spent a large share of its time in one helper fixture, and a count pin failed whenever a procedure or policy was added or retired. The validators, the shape tests, and the implementation review already check policy structure. This applies to this repository only; tests in an end-user project are not governed here.
+
+Consequences: a policy rewrite no longer breaks a test unless it changes a heading, a trigger, a mode, or a step name. Nothing fails on a policy count, so an accidentally deleted policy is caught only when something still names it. A new sentence pin can return in a later change, and no permanent test guards against it; the implementation review is the check. The 2026-12-14 entry on rules for cases that have happened stays as it is, and this entry applies it.

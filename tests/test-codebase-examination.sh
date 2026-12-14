@@ -52,13 +52,6 @@ if grep -qF -- 'Freshness Check' "$PROC"; then
 else
     fail_case "procedure does not point to the freshness check"
 fi
-for f in "$POLICY" "$PROC"; do
-    if grep -qF -- 'drifted' "$f"; then
-        fail_case "$(basename "$f") still uses the old word drifted"
-    else
-        pass "$(basename "$f") dropped the old word drifted"
-    fi
-done
 
 if bash "$VALIDATOR" "$POLICY" >/dev/null 2>&1; then
     pass "codebase-examination policy passes authoring validation"
@@ -114,8 +107,7 @@ for anchor in \
     'Dockerfile' \
     '15,000' \
     'ai/artifacts/' \
-    'refactor-changelog-' \
-    'stops after Phase 1'; do
+    'refactor-changelog-'; do
     if grep -qF -- "$anchor" "$POLICY"; then
         pass "policy contains anchor: $anchor"
     else
@@ -133,7 +125,7 @@ done
 
 # Validate live project map shape and <= 15,000 byte limit.
 if [ -f "$MAP" ]; then
-    if [ "$(sed -n '1p' "$MAP")" = "> **Knowledge file.** This file stands on its own. Keep the facts, rules, reasons, and checks that belong to it; remove bookkeeping and duplicates. Run \`repair knowledge files\` when it passes 15 KB." ]; then
+    if [ "$(sed -n '1p' "$MAP" | cut -c1-21)" = "> **Knowledge file.**" ]; then
         pass "live map starts with canonical knowledge header"
     else
         fail_case "live map missing canonical knowledge header"

@@ -29,7 +29,8 @@ reading each other's state files.
 - [Copilot] [2026-12-14T14:00Z] — DONE: implemented `add-a-universal-rule-against-over-engineering-and-edge-case-chasing` (v7.26.0) on `feature/universal-rule-against-over-engineering`; plan review APPROVED (review-49), implementation review APPROVED (review-51); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T17:35Z] — DONE: implemented `narrow-the-review-gate-and-scope-plan-review` (v7.27.0); plan APPROVED (review-55), implementation review APPROVED (review-56); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T18:20Z] — DONE: implemented `docs-only-changes-skip-plan-and-implementation-review` (v7.28.0); plan APPROVED (review-59, then review-60 after the count restart), implementation review APPROVED (review-61); the plan is attached to the closed ticket.
-- [Copilot] [2026-12-14T19:20Z] — CLAIMED: implementing `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths` (v7.29.0) on `feature/drop-baseline-chore-commit`; plan APPROVED (review-62, review-63).
+- [Copilot] [2026-12-14T19:20Z] — DONE: implemented `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths` (v7.29.0); plan APPROVED (review-62, review-63), implementation review APPROVED (review-64); the plan is attached to the closed ticket.
+- [Copilot] [2026-12-14T20:05Z] — DONE: implemented `review-all-tests-for-fixed-phrases-and-keep-them-structural` on `feature/test-cleanup-structural-checks` (no release); implementation review APPROVED (review-65, review-66); the plan is attached to the closed ticket.
 
 ## Protocol
 

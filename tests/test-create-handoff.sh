@@ -72,7 +72,6 @@ echo "Incomplete draft is refused."
 absent "$DIR/invalid-handoff-draft.md" "## Objective" "incomplete draft has no Objective"
 absent "$DIR/invalid-handoff-draft.md" "## Scope" "incomplete draft has no Scope"
 absent "$DIR/invalid-handoff-draft.md" "## Report back" "incomplete draft has no Report back"
-present "$POLICY" "Refuse a handoff that lacks any required section" "policy refuses a missing section"
 
 echo "Coordination board template and bootstrap reference."
 present "$POLICY" "## Coordination Board Template" "policy defines Coordination Board Template"

@@ -92,10 +92,9 @@
 
 ## Verify
 
-- `tests/test-tool-selection.sh` pins the precedence section, the nine-bullet ladder, the built-in index-source anchor, the removed old rules, and the validator anchors.
-- `tests/test-protocol-index.sh` pins the optional helper, the dev output, the same-name shadowing pair, the reserved-trigger conflict, the empty-glob message, the first boot, and the canaries.
-- `tests/test-load-context-boot.sh` pins the built-in boot contract, the canaries, and the dev index.
-- `tests/test-config-resolution.sh` pins the optional shell and the report-and-continue path.
+- `tests/test-protocol-index.sh` runs the optional helper on the real repository and on a duplicate-trigger fixture.
+- `tests/test-load-context-boot.sh` checks the boot anchors, the canaries, and the dev index.
+- `tests/test-config-resolution.sh` checks the user-directory and shell-path anchors and the sync behavior for a missing user directory.
 - Run markdownlint, shellcheck, both validators, and the full suite.
 
 ## Caveats

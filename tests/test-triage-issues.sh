@@ -53,14 +53,7 @@ for anchor in \
     'STEP-PRESENT-ISSUE-RECOMMENDATION' \
     'ai/issues/open/' \
     'ai/issues/in-progress/' \
-    'local' \
-    'upstream' \
-    'gh' \
-    'glab' \
-    'az' \
     'codebase-skeleton-map' \
-    '90' \
-    '30' \
     'ai/artifacts/' \
     'plan the issue'; do
     if [ -f "$PROC" ] && grep -qF -- "$anchor" "$PROC"; then

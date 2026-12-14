@@ -48,3 +48,7 @@ Findings (details in the local report `ai/artifacts/2026-12-11_19-15_token-usage
 - Friend's data: 58 knowledge files of 15 KB to 30 KB each, some with garbage. A repair reads about 0.9 MB to 1.7 MB once (estimated 220,000 to 435,000 tokens), before backups, candidates, and review rounds. The checkpoint recommends a repair at 50 files.
 - Still not verified: his state-file and diary sizes, number of repairs and review rounds, assistant and model, and usage figures.
 - Follow-up tickets filed: `cap-review-and-fix-loops-in-shipped-procedures.md`, `make-repair-knowledge-files-cheaper-and-bounded.md`, `bound-latest-diary-read-at-boot-and-cap-diary-growth.md`, `move-knowledge-repair-detail-out-of-boot-loaded-policy.md`, `add-read-only-boot-and-state-size-report.md`. Review scope and plan-review proportion stay in `restore-lean-workflow-and-simplify-docs-rules.md`.
+
+---
+2026-12-14
+Closed by the user's decision. The investigation is done and its report is in `ai/artifacts/`. The friend's usage numbers never came and will not, and they would only confirm causes already addressed. The follow-up tickets for the loop cap, the cheaper repair, the bounded diary read, and the knowledge policy split are closed and shipped (v7.22.0 to v7.24.0), and the review gate change shipped in v7.27.0. `add-read-only-boot-and-state-size-report.md` stays open as its own ticket.

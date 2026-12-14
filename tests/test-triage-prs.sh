@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fixture for ai-policy-triage.md and PROCEDURE TRIAGE-PRS: module shape,
-# trigger uniqueness, thresholds, fixed bulleted report shape, PATH-isolated
+# trigger uniqueness, fixed bulleted report shape, PATH-isolated
 # mock provider CLI behavior, and missing-CLI error path.
 set -euo pipefail
 
@@ -50,18 +50,12 @@ for anchor in \
     '# AI Policy: Triage' \
     '- triage standards' \
     '- Mode: trigger' \
-    '30' \
-    '90' \
-    '50' \
-    '250' \
-    '1,000' \
     'ai/artifacts/' \
     '## Recommended Next' \
     '## Priority Queue' \
     '## Drafts (Not Ready)' \
     '## Flagged Items (Stale, Superseded, Obsolete, Invalid)' \
-    '## Not Checked' \
-    'None.'; do
+    '## Not Checked'; do
     if [ -f "$POLICY" ] && grep -qF -- "$anchor" "$POLICY"; then
         pass "policy contains anchor: $anchor"
     else
@@ -82,9 +76,6 @@ for anchor in \
     'STEP-VERIFY-PR-CODEBASE-AND-DEPS' \
     'STEP-RANK-AND-WRITE-PR-REPORT' \
     'STEP-PRESENT-PR-RECOMMENDATION' \
-    'gh' \
-    'glab' \
-    'az' \
     'codebase-skeleton-map' \
     'ai/artifacts/' \
     'pr review'; do
@@ -204,5 +195,5 @@ if [ "$fail" -ne 0 ]; then
     echo "FAILED: triage-prs fixture."
     exit 1
 fi
-echo "PASSED: triage-prs fixture (policy, procedure, triggers, thresholds, report shape, mock CLI)."
+echo "PASSED: triage-prs fixture (policy, procedure, triggers, report shape, mock CLI)."
 exit 0

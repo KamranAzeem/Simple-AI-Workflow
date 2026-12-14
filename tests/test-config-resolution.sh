@@ -34,15 +34,9 @@ present "$ROOT/AGENTS.md" "User AI Directory" "AGENTS.md has the user directory 
 present "$ROOT/AGENTS.md" "default \`[HOME]/.ai/\`" "AGENTS.md states the user directory default"
 present "$ROOT/docs/ai-customization.md" "User AI Directory" "customization template has the user directory key"
 absent "$ROOT/docs/ai-customization.md" "Default Shell" "customization template omits the default shell key"
-present "$ROOT/ai/procedures/load-context.md" "Then read every settings file" "load-context reads the whole settings directory early"
 present "$ROOT/ai/procedures/load-context.md" "User AI Directory" "load-context resolves the user directory"
 present "$ROOT/ai/procedures/load-context.md" "Default Shell Path" "load-context resolves the shell path"
 present "$ROOT/ai/procedures/load-context.md" "git-bash" "load-context resolves git-bash"
-# shellcheck disable=SC2016
-present "$ROOT/ai/procedures/load-context.md" 'An absent `Default Shell` key keeps the current or default shell' "load-context treats the shell key as optional"
-present "$ROOT/ai/procedures/load-context.md" "reported, and the boot continues with built-ins" "load-context reports and continues"
-present "$ROOT/ai/procedures/load-context.md" "The optional index helper uses its bash shebang" "load-context keeps the optional helper independent"
-absent "$ROOT/ai/procedures/load-context.md" "not one of" "the old unknown-shell stop is gone"
 present "$ROOT/support-files/validate-protocol.sh" "User AI Directory" "validator reads the user directory key"
 # shellcheck disable=SC2016
 present "$ROOT/support-files/validate-protocol.sh" 'USER_DIR="$HOME/.ai"' "validator keeps the default directory"

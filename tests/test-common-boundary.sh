@@ -8,7 +8,6 @@ export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 COMMON="$ROOT/ai/policies/ai-policy-common.md"
-HANDOFF="$ROOT/ai/policies/ai-policy-handoff.md"
 VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -55,28 +54,10 @@ else
 fi
 
 refs="$(awk '/^## References[[:space:]]*$/{f=1;next} f && /^<!-- AI-ASSISTANT: READ-ONLY END -->/{exit} f' "$COMMON")"
-ref_count="$(printf '%s\n' "$refs" | grep -cE '^- ' || true)"
-ref_nonblank="$(printf '%s\n' "$refs" | grep -c . || true)"
-if [ "$ref_count" -eq 2 ] && [ "$ref_nonblank" -eq 2 ]; then
-    pass 'the References section has exactly two bullets'
-else
-    fail_case "the References section has $ref_count bullets and $ref_nonblank non-blank lines"
-fi
 if printf '%s\n' "$refs" | grep -qF 'AGENTS.md'; then
     pass 'References names AGENTS.md'
 else
     fail_case 'References does not name AGENTS.md'
-fi
-if printf '%s\n' "$refs" | grep -qF 'procedure layer'; then
-    pass 'References names the procedure layer'
-else
-    fail_case 'References does not name the procedure layer'
-fi
-
-if grep -qF 'Rely on the always-on pointer' "$HANDOFF"; then
-    fail_case 'the handoff policy still relies on the common pointer'
-else
-    pass 'the handoff policy no longer relies on the common pointer'
 fi
 
 mkdir -p "$WORK/ai/policies"

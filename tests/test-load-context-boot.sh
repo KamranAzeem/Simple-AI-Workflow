@@ -47,29 +47,11 @@ present() {
         fail=1
     fi
 }
-absent() {
-    local file="$1" needle="$2" label="$3"
-    if grep -qF -- "$needle" "$file"; then
-        printf 'FAIL %s\n' "$label"
-        fail=1
-    else
-        printf 'PASS %s\n' "$label"
-    fi
-}
 
 P="$ROOT/ai/procedures/load-context.md"
-for anchor in "index-source=builtin" "[PENDING]" "age-source=commit|mtime" "STEP-STATE-FILE-PROOF-OF-READ" "User Knowledge files" "NOT loaded here" "Author identity" "update design documents" "Boot Scan Exclusions" "16 KB" "STEP-SKILLS-INDEX" "Workflow AI Skills Directory" "STEP-POLICY-LOADING" "path-probe.sh" "User AI Knowledge Directory" "Workflow AI Directory"; do
+for anchor in "index-source=builtin" "[PENDING]" "age-source=commit|mtime" "STEP-STATE-FILE-PROOF-OF-READ" "Boot Scan Exclusions" "16 KB" "STEP-SKILLS-INDEX" "Workflow AI Skills Directory" "STEP-POLICY-LOADING" "path-probe.sh" "User AI Knowledge Directory" "Workflow AI Directory"; do
     present "$P" "$anchor" "procedure anchor: $anchor"
 done
-for old in "index-source=helper" "index-source=fallback" 'bash "<Workflow AI Directory>/support-files/index-protocol.sh"'; do
-    absent "$P" "$old" "old helper boot anchor: $old"
-done
-# shellcheck disable=SC2016
-for old in "Use one command block" "do not run the validator at load context" '`cat`' '`sed`' '`awk`' '`sort`' '`uniq`' '`comm`'; do
-    absent "$P" "$old" "old shell instruction: $old"
-done
-
-# The optional helper is covered by tests/test-protocol-index.sh; the boot contract must not call it.
 
 dev="$(cd "$PROJECT" && bash "$ROOT/support-files/validate-policy-authoring.sh" --index ai/policies/ai-policy-fixture.md 2>&1)"
 dev_rc=$?

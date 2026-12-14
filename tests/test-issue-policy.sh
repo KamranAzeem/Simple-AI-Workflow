@@ -94,14 +94,8 @@ present "$LOADCTX" "ai-policy-issue-management.md" "load-context loads the plug-
 present "$LOADCTX" "### Ticket Fields" "load-context builds the template from the fields"
 present "$MANAGE" "ai-policy-issue-management.md" "manage-issues loads the plug-in"
 present "$IMPLEMENT" "ai-policy-issue-management.md" "implement-plan loads the plug-in"
-present "$ISSUE" "- Set \`IssueType\` to \`Feature\`, \`Defect/Bugfix\`, \`Improvement/Refactor\`, \`Documentation\`, \`Task\`, or \`Idea\`." "plug-in lists the Idea type"
-present "$TEMPLATE" "\`Documentation\`, \`Task\`, \`Idea\`." "template lists the Idea type"
 present "$MANAGE" "- file an idea" "manage-issues declares the idea trigger"
-present "$MANAGE" '# PROCEDURE MANAGE-ISSUES: When the user says "manage issues", "file an issue", "file an idea", "new idea", "I want to work on this idea", "close issue", "list issues", "plan the issue", or "plan issue #N"' "manage-issues H1 names the idea close variants"
-present "$ISSUE" "File an idea with \`IssueType: Idea\`; grill it, then continue the normal steps or close it with a dated \`Won't fix\` note." "plug-in states the idea intake"
-present "$ISSUE" "- Set \`Label\` to empty, \`Insufficient Information\`, or \`Unworkable\`." "plug-in keeps the workability labels"
 in_section "$COMMON" "### Branch-Gating Requirement" "Close Sequence" "common policy states the two-step approval"
-present "$COMMON" "external system write" "common policy keeps the external-system approval gate"
 if awk '/^## Triggers/{on=1;next} /^## /{on=0} on' "$MANAGE" | grep -qE 'new idea|I want to work on this idea'; then
     printf 'FAIL the idea close variants are in the Triggers block\n'
     fail=1
@@ -116,14 +110,6 @@ for f in "$ISSUE" "$MANAGE" "$IMPLEMENT" "$HANDOFF" "$REPAIR_KNOWLEDGE" "$REPAIR
     base="$(basename "$f")"
     present "$f" "blocking review gate" "$base cites the blocking review gate"
     present "$f" "ai-policy-code-review.md" "$base names the code-review policy"
-done
-
-for f in "$ISSUE" "$MANAGE" "$IMPLEMENT" "$HANDOFF"; do
-    base="$(basename "$f")"
-    absent "$f" "Critical and Major finding" "$base drops the Critical and Major list"
-    absent "$f" "Critical or Major finding" "$base drops the Critical or Major list"
-    absent "$f" "Fix every Critical finding." "$base drops the Critical-only rule"
-    absent "$f" "Fix every Major finding." "$base drops the Major-only rule"
 done
 
 line "$ISSUE" "### Plan Template" "issue policy owns the plan template"
@@ -160,14 +146,6 @@ line "$ISSUE" "## Verification" "plan template has the Verification section"
 line "$ISSUE" "## Peer Review Log" "plan template has the Peer Review Log section"
 line "$ISSUE" "## Risks and Rollback" "plan template has the Risks and Rollback section"
 line "$ISSUE" "## Close Sequence" "plan template has the Close Sequence section"
-present "$ISSUE" "Use context plus acceptance criteria for an \`S\` or \`M\` ticket." "issue policy gives S and M the light path"
-present "$ISSUE" "Use an HLD and an LLD with acceptance criteria for an \`L\` or \`XL\` ticket." "issue policy gives L and XL the full set"
-present "$DESIGN" "For small and medium work, use context plus acceptance criteria." "design policy gives small and medium the light path"
-present "$DESIGN" "For large and architectural work, use the full document set." "design policy gives large and architectural the full set"
-present "$DESIGN" "For large or architectural work" "design policy aligns the session-start check"
-absent "$ISSUE" "for an \`M\`, \`L\`, or \`XL\` ticket" "issue policy drops the M/L/XL HLD/LLD rule"
-absent "$DESIGN" "For medium, large, and architectural work" "design policy drops the old proportional depth"
-absent "$DESIGN" "For medium or larger work" "design policy drops the old session-start check"
 for f in "$ISSUE" "$IMPLEMENT" "$COMMON"; do
     base="$(basename "$f")"
     absent "$f" "baseline chore commit" "$base drops the baseline chore commit"
@@ -179,12 +157,6 @@ present "$IMPLEMENT" "Plan Template" "implement-plan checks the plan template"
 present "$IMPLEMENT" "tree is clean" "implement-plan keeps the clean-tree gate"
 present "$CHECKPOINT" "Current position" "checkpoint report names the current position block"
 present "$CHECKPOINT" "Next steps" "checkpoint report names the plain next-steps section"
-present "$CHECKPOINT" "List every open item" "checkpoint report lists every open item"
-present "$CHECKPOINT" "with no cap" "checkpoint report drops the cap"
-present "$CHECKPOINT" "Name the ticket path or slug" "checkpoint report names ticket-backed items"
-present "$CHECKPOINT" "The transaction log remains the delta" "checkpoint report keeps the delta log"
-absent "$CHECKPOINT" 'Print a distinct `[NEXT-STEPS]` section' "checkpoint report drops the bracketed queue"
-absent "$CHECKPOINT" "ten or fewer remain" "checkpoint report drops the ten-item rule"
 absent "$CHECKPOINT" "[NEXT-STEPS]" "checkpoint report drops the next-steps log marker"
 
 report_contract() {
@@ -250,28 +222,15 @@ fi
 # --- v7.17.0 dedup, one-way Blocked by, tracker CLI parity, URL sync, Reporter alignment ---
 present "$ISSUE" "Blocked by" "issue policy defines Blocked by field"
 present "$ISSUE" "Author Identity and Attribution" "issue policy aligns Reporter with Author Identity"
-present "$ISSUE" "pre-existing ticket" "issue policy keeps legacy tickets compatible"
-present "$ISSUE" "duplicate" "issue policy requires duplicate scanning"
-present "$ISSUE" "trunk" "issue policy requires trunk-reality checks"
-present "$ISSUE" "gh" "issue policy names gh CLI"
-present "$ISSUE" "glab" "issue policy names glab CLI"
-present "$ISSUE" "az" "issue policy names az CLI"
 present "$ISSUE" "User AI Settings Directory" "issue policy checks user settings CLIs"
 present "$ISSUE" "## Risks and Rollback" "issue policy records overridden blocker risks"
-present "$ISSUE" "populated \`URL\`" "issue policy defines URL local-shadow sync"
 
-present "$MANAGE" "duplicate" "manage-issues checks for duplicates"
 present "$MANAGE" "Blocked by" "manage-issues verifies Blocked by items"
-present "$MANAGE" "gh" "manage-issues names gh CLI"
-present "$MANAGE" "glab" "manage-issues names glab CLI"
-present "$MANAGE" "az" "manage-issues names az CLI"
 present "$MANAGE" "## Risks and Rollback" "manage-issues records overridden blocker risks"
-present "$MANAGE" "URL" "manage-issues handles local-shadow URL sync"
 
 present "$TEMPLATE" "Blocked by:" "issue template includes Blocked by field"
 absent "$TEMPLATE" "Blocks:" "issue template omits Blocks field"
 present "$TEMPLATE" "Reporter: <human user name>" "issue template uses human Reporter placeholder"
-absent "$TEMPLATE" "AI assistant name" "issue template drops AI assistant name placeholder"
 
 if bash "$VALIDATOR" "$ISSUE" "$MANAGE" >/dev/null 2>&1; then
     printf 'PASS %s\n' "issue policy and manage-issues pass authoring validation"

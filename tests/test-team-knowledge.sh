@@ -11,7 +11,6 @@ export LC_ALL=C
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 POLICY="$ROOT/ai/policies/ai-policy-team-knowledge.md"
 PROC="$ROOT/ai/procedures/knowledge-publish.md"
-VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
 MAIN_VALIDATOR="$ROOT/support-files/validate-protocol.sh"
 LOAD_CONTEXT="$ROOT/ai/procedures/load-context.md"
 FIXTURE="$ROOT/tests/team-alpha"
@@ -56,13 +55,7 @@ if [ -f "$POLICY" ]; then
     present "$POLICY" "- Mode: procedure" "team policy is procedure-loaded"
     present "$POLICY" "- Load in: knowledge-publish" "team policy names the publish procedure"
     present "$POLICY" "## Team Knowledge Protocol" "team policy protocol section"
-    present "$POLICY" "project knowledge, then team knowledge, then user knowledge" "team policy states precedence"
     present "$POLICY" "Class A" "team policy states the destination class"
-    present "$POLICY" "10 KB" "team policy states the soft target"
-    present "$POLICY" "15 KB" "team policy states the split review"
-    present "$POLICY" "100-file" "team policy states the store threshold"
-    present "$POLICY" "16 KB" "team policy states the boot bound"
-    present "$POLICY" "knowledge/" "team policy uses the knowledge path"
 else
     fail_case "team policy exists"
 fi
@@ -81,9 +74,6 @@ if [ -f "$PROC" ]; then
     for step in STEP-LOAD-TEAM-POLICY STEP-RESOLVE-PUBLISH-SCOPE STEP-CLASSIFY-AND-SCRUB STEP-DEDUPE STEP-WRITE-LESSON STEP-OPEN-PR STEP-REPORT-PUBLISH; do
         present "$PROC" "$step" "publish step $step"
     done
-    present "$PROC" "never merge" "publish procedure never merges"
-    present "$PROC" "do not apply the local sensitive-names list" "publish procedure keeps the local names list out"
-    present "$PROC" "knowledge/" "publish procedure uses the knowledge path"
 else
     fail_case "publish procedure exists"
 fi
@@ -92,15 +82,10 @@ fi
 present "$ROOT/AGENTS.md" "Team AI Directory" "AGENTS.md has the team directory anchor"
 present "$ROOT/AGENTS.md" "Team AI Knowledge Directory" "AGENTS.md has the derived team knowledge anchor"
 present "$ROOT/AGENTS.md" "Team AI Knowledge Repository" "AGENTS.md has the team repository anchor"
-present "$ROOT/AGENTS.md" "STEP-TEAM-KNOWLEDGE-INDEX loads" "AGENTS.md amends the Policy Loading Set"
 present "$ROOT/ai/policies/ai-policy-common.md" "Team AI Knowledge Directory" "common policy names the team store"
-present "$ROOT/ai/policies/ai-policy-common.md" "Index the configured" "common policy indexes the configured team store"
 present "$LOAD_CONTEXT" "STEP-TEAM-KNOWLEDGE-INDEX" "load context has the team index step"
 present "$LOAD_CONTEXT" "ITEM TEAM-KNOWLEDGE-INDEX" "load context has the team index proof item"
-present "$LOAD_CONTEXT" "filenames" "load context indexes filenames only"
-present "$LOAD_CONTEXT" "missing or unreadable" "load context documents the degradation"
 present "$LOAD_CONTEXT" "Team AI Knowledge Directory" "load context reads the team key"
-present "$LOAD_CONTEXT" "active team knowledge root" "load context indexes the active team knowledge root"
 
 if [ -f "$LOAD_CONTEXT" ]; then
     knowledge_line="$(grep -n 'STEP-KNOWLEDGE-INDEXING' "$LOAD_CONTEXT" | head -1 | cut -d: -f1)"
@@ -110,31 +95,6 @@ if [ -f "$LOAD_CONTEXT" ]; then
     else
         fail_case "team index runs after the knowledge index"
     fi
-fi
-
-if [ "$(wc -l < "$ROOT/AGENTS.md")" -le 160 ]; then
-    pass "AGENTS.md stays under 160 lines"
-else
-    fail_case "AGENTS.md stays under 160 lines"
-fi
-
-# --- trigger namespace and module counts ---
-index_out="$(bash "$VALIDATOR" --index "$ROOT"/ai/policies/ai-policy-*.md "$ROOT"/ai/procedures/*.md 2>&1)"
-index_rc=$?
-summary="$(printf '%s\n' "$index_out" | grep '^summary|' | tail -1)"
-if [ "$index_rc" -eq 0 ] && [ -n "$summary" ]; then
-    pass "index oracle accepts the module set"
-    for field in "procedures=19" "triggers=70" "conflicts=0" "errors=0"; do
-        if printf '%s\n' "$summary" | grep -qF "$field"; then
-            pass "index reports $field"
-        else
-            fail_case "index reports $field"
-            printf '%s\n' "$summary"
-        fi
-    done
-else
-    fail_case "index oracle accepts the module set"
-    printf '%s\n' "$index_out"
 fi
 
 # --- fixture store ---
@@ -173,7 +133,6 @@ fi
 # --- docs and validator ---
 present "$ROOT/docs/ai-customization.md" "Team AI Directory" "customization template has the team root key"
 present "$ROOT/docs/ai-customization.md" "Team AI Knowledge Repository" "customization template has the team repository key"
-present "$MAIN_VALIDATOR" "POLICY_FLOOR=28" "validator policy floor is 28"
 present "$MAIN_VALIDATOR" "Team AI Directory" "validator checks the team root key"
 present "$MAIN_VALIDATOR" "Team AI Knowledge Repository" "validator checks the team repository key"
 present "$MAIN_VALIDATOR" '"knowledge"' "validator checks the user knowledge path"

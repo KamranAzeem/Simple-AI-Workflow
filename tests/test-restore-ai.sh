@@ -41,9 +41,7 @@ for anchor in \
     'STEP-SELECT-AND-INSPECT-ARCHIVE' \
     'STEP-CONFIRM-RESTORE' \
     'STEP-UNPACK-AND-VERIFY' \
-    'older than 24 hours' \
-    'missing-only' \
-    'ZipFile'; do
+    'missing-only'; do
     if grep -qF -- "$anchor" "$PROC"; then
         pass "procedure contains anchor: $anchor"
     else

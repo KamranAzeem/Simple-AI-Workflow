@@ -90,12 +90,9 @@ present ai/procedures/repair-user-settings.md "- repair user settings" "new sett
 absent ai/procedures/repair-user-settings.md "- repair global settings" "legacy settings trigger removed"
 present ai/procedures/write-checkpoint.md "- update user knowledge" "new knowledge trigger"
 absent ai/procedures/write-checkpoint.md "- update global knowledge" "legacy knowledge trigger removed"
-absent ai/procedures/repair-user-settings.md "removed in v7.8.0" "procedure drops the stale alias removal note"
 
 # --- index scope token ---
 present support-files/validate-policy-authoring.sh "scope=workflow" "authoring validator reports workflow scope"
-present support-files/index-protocol.sh "scope[n] = \"project\"" "index helper expects workflow scope"
-present support-files/index-protocol-contract.md "scope\` is \`workflow\` or \`project\`" "index contract names workflow scope"
 
 # --- migration detection is marked ---
 if grep -qF "LEGACY-GLOBAL" ai/procedures/load-context.md; then

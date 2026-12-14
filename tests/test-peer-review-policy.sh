@@ -82,17 +82,7 @@ done
 
 for anchor in \
     '# PROCEDURE RUN-PEER-REVIEW:' \
-    'gh' \
-    'glab' \
-    'az' \
     'User AI Settings Directory' \
-    'CI check runs' \
-    'merge conflicts' \
-    'review threads' \
-    'acceptance criteria' \
-    'caller' \
-    'pipeline' \
-    'Testing' \
     '## Required Compliance' \
     '## Accepted Risks / Waivers' \
     '## Not Checked'; do
