@@ -59,9 +59,9 @@ A smaller window only means **smaller batches and more passes**, never a hard wa
    - **Nested multi-repo / architect workspace** (multiple nested `.git` repositories): one top-level workspace overview at `ai/knowledge/codebase-skeleton-map-<workspace>.md` plus one per-repo map mirrored by relative path at `ai/knowledge/codebase-maps/<relative-repo-path>.md` (for example `codebase-maps/docs.md`, `codebase-maps/infrastructure/docs.md`, `codebase-maps/infrastructure/container-images/postgres.md`). This avoids leaf-name collisions and keeps `codebase-maps/` exempt from the 50-file lesson count, six-segment path flattening, and `<3,000`-byte merge rule. Zero separate delta files are stored.
 2. Start the file with the canonical `> **Knowledge file.**` header, record `- **Last examined**: YYYY-MM-DD` under `## Context`, and keep the total size within `15,000` bytes under `## Rule or Fix` (`### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), `## Why`, `## Verify`, and `## Caveats` (no commit hashes or changelogs).
 3. Include package manifests, build/lint/test commands, and CI/CD definitions (`.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Makefile`, `Dockerfile`, or `None.`) under `### Build, Test, and CI Entrypoints`.
-4. Check staleness by comparing `Last examined` against recent `git log`, live top-level directories, and CI/build files (not calendar age alone). On `"codebase refresh"` (or `"codebase refresh <repo-or-path>"` in a multi-repo workspace), update the target map in place from recent changes without re-reading untouched modules. On `"examine this codebase"` or `"codebase examination"`, offer incremental refresh if a map exists or run a fresh read-only examination that overwrites that same file.
+4. Check whether the map is still current before a grilling or a plan reads it. The check is advisory and has two outcomes: fresh or changed. A map is changed when `Last examined` is unreadable, when a commit since that date touches a mapped path, or when the top-level paths or the build and CI files differ from the map. Without git history, newer mapped files count as a change. Calendar age alone never counts. A changed map is never rewritten by the check: the assistant tells you the map may be out of date and asks whether to rebuild it. `"codebase refresh"` (or `"codebase refresh <repo-or-path>"` in a multi-repo workspace), `"refresh codebase map"`, `"examine this codebase"`, and `"codebase examination"` all rebuild the map with a fresh examination that overwrites the map file.
 5. Keep read-only mapping and refresh decoupled from refactoring: stop cleanly after Phase 1 and report findings unless you explicitly ask for code changes. If an oversized Level 1 signature dump exceeds `15,000` bytes, store it under `ai/artifacts/` instead of `ai/knowledge/`.
-6. Build these maps with the assistant's built-in search, glob, and read tools plus read-only `git` queries.
+6. Build these maps with the assistant's built-in search, glob, read, and write tools plus read-only `git` queries.
 
 ### Phase 2: Plan (decide before touching)
 
@@ -77,7 +77,16 @@ A smaller window only means **smaller batches and more passes**, never a hard wa
 ### Phase 4: Reconcile (close the loop)
 
 1. Do a reduce pass: using `ai/artifacts/refactor-changelog-<repo>.md` and `### Dependencies`, find dangling references, broken imports, and unupdated dependents, and fix them.
-2. Refresh `ai/knowledge/codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md`) in place so `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, and `### Dependencies` reflect the new reality before declaring the work complete.
+2. Rebuild `ai/knowledge/codebase-skeleton-map-<repo>.md` (or `codebase-map-<repo>.md`) with a fresh Phase 1 build so `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, and `### Dependencies` reflect the new reality before declaring the work complete.
+
+### Reading the map before grilling and planning
+
+The map is an index. It tells the assistant where to look; every fact comes from the live files, read in full.
+
+1. Before the first grilling question, the assistant reads each file the ticket names and each live file a reference search finds for the same names, paths, keys, and triggers. Each question then cites the file and the fact it rests on. For a rule that keeps a record between runs, it also asks what happens when a run is interrupted, when the rule runs a second time, when the source shrinks, and when the record is old, empty, or absent.
+2. It runs the freshness check on an existing map first. When the outcome is changed, it tells you the map may be out of date and asks whether to rebuild it with `"codebase refresh"`. It keeps using the old map as an index while you decide, and it never rewrites the map on its own.
+3. When planning a ticket, a missing map is built only for an `M`, `L`, or `XL` ticket that changes code, infrastructure, or protocol files, and the assistant asks once before it creates the file. Otherwise it continues without a map and writes "no map" in the plan's evidence section.
+4. Before the first plan review, a closing impact read re-reads every existing file the plan changes, checks that each new file does not exist yet, lists contradictions and missed required updates, and asks you only about those. The assistant then re-reads the whole plan after every later edit.
 
 ---
 
@@ -108,7 +117,7 @@ Large refactors are risky, so this module leans on guardrails the workflow alrea
 
 ## 6. How to Activate
 
-Say `"codebase examination"` or `"examine this codebase"` for a fresh examination (or to check an existing map for drift), or say `"codebase refresh"` or `"refresh codebase map"` to update an existing `ai/knowledge/codebase-skeleton-map-<repo>.md` file in place from recent changes. The policy is loaded on demand (see the `examine-codebase` procedure module in the clone's `ai/procedures/` store): it is not loaded in full at boot time; the shared index records its metadata only.
+Say `"codebase examination"` or `"examine this codebase"` for a fresh examination (an existing map reports one of two outcomes, fresh or changed), or say `"codebase refresh"` or `"refresh codebase map"` to rebuild an existing `ai/knowledge/codebase-skeleton-map-<repo>.md` file from scratch, overwriting that one file. The policy is loaded on demand (see the `examine-codebase` procedure module in the clone's `ai/procedures/` store): it is not loaded in full at boot time; the shared index records its metadata only.
 
 ---
 
@@ -117,7 +126,7 @@ Say `"codebase examination"` or `"examine this codebase"` for a fresh examinatio
 1. **Map**: Build the fixed-shape repo map at `ai/knowledge/codebase-skeleton-map-legacy-shop.md` (with `Last examined` and `### Build, Test, and CI Entrypoints`). Store oversized Level 1 signatures for the data-access modules in `ai/artifacts/`.
 2. **Plan**: From the map, identify the 18 files that issue `mysqli_*` calls. Write the migration plan to `ai/plans/`. Pause for approval.
 3. **Perform**: Migrate in batches of ~5 files. After each batch, append to `ai/artifacts/refactor-changelog-legacy-shop.md`. Commit per batch on the feature branch.
-4. **Reconcile**: Use the changelog + `### Dependencies` to catch callers that passed a `mysqli` connection handle into a shared helper; update them. Refresh `ai/knowledge/codebase-skeleton-map-legacy-shop.md` in place.
+4. **Reconcile**: Use the changelog + `### Dependencies` to catch callers that passed a `mysqli` connection handle into a shared helper; update them. Refresh `ai/knowledge/codebase-skeleton-map-legacy-shop.md` with a fresh build.
 5. **Review**: Run peer review; merge after APPROVED.
 
 At no point is the whole application in context: only the repo map plus the current batch.

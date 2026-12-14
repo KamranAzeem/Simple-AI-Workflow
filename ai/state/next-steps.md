@@ -36,8 +36,8 @@
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
 - Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`; the user also wants no shell-script tests where possible (repo only). `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
-- Implement the approved plan `ai/plans/read-live-files-before-grilling-and-before-the-plan.md` (v7.25.0); the user says "implement the plan". `ai/issues/open/read-live-files-before-grilling-and-before-the-plan.md`
 - Plan `narrow-the-review-gate-and-scope-plan-review.md` after it. `ai/issues/open/narrow-the-review-gate-and-scope-plan-review.md`
 - Plan `docs-only-changes-skip-plan-and-implementation-review.md`. `ai/issues/open/docs-only-changes-skip-plan-and-implementation-review.md`
 - Plan `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`. `ai/issues/open/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
+- Tell reviewers to skip remote what-if cases that a plan lists as non-goals; fold it into `narrow-the-review-gate-and-scope-plan-review.md`.

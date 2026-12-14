@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.24.0 released: `repair knowledge files` repairs five files per run, remembers progress in its manifests, recovers an interrupted run, and has its own policy.
+- **Milestone**: v7.25.0 built, review APPROVED, ticket closed: grilling and planning read the live files first, and the codebase map reports fresh or changed and never rewrites itself.
 - **Validation**: validator 8/8; suite 42/42; checker Bash 65/65, PowerShell 7 108/108 on `win11` (not re-run; its retirement is ticketed); docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 18 open, 0 in-progress, 204 closed; GitHub #14 is closed.
-- **Release**: v7.24.0 is live (tag, GitHub Release, announcement, README banner, ADR); `master` is pushed and clean.
+- **Issues**: 17 open, 0 in-progress, 205 closed; GitHub #14 is closed.
+- **Release**: v7.24.0 is the last published release; v7.25.0 follows the merge.
 
 ## Active Working Context
 
-- **Objective**: implement the approved plan `read-live-files-before-grilling-and-before-the-plan.md` (v7.25.0, first of four children of the closed lean-workflow ticket); waiting for "implement the plan".
+- **Objective**: ship v7.25.0 (the evidence-read change), then plan the three siblings in order: the review gate, the docs-only path, and the baseline commit.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
@@ -35,4 +35,5 @@
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
 - **Young learner design**: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types; decisions in the 2026-11-26 diary.
 - **Skills**: 1 workflow package (`kanban-board`), 0 project packages, 0 user packages; team skills only when configured.
-- **Codebase map**: refreshed 2026-12-14; the two-outcome freshness rule (fresh or changed) is settled in the evidence-read ticket and not yet adopted.
+- **Codebase map**: refreshed 2026-12-14; the freshness check has two outcomes, warns on a change, and never rewrites; only `codebase refresh` or `examine this codebase` rebuilds it.
+- **User preference**: no unnecessary rules, over-engineering, ceremony, or edge-case handling.

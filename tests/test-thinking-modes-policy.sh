@@ -35,6 +35,16 @@ absent() {
     fi
 }
 
+in_section() {
+    local file="$1" heading="$2" text="$3" label="$4"
+    if awk -v h="$heading" 'BEGIN { n = match(h, /[^#]/) - 1 } $0 == h { on = 1; next } on && /^#+ / { match($0, /^#+/); if (RLENGTH <= n) on = 0 } on' "$file" | grep -qF -- "$text"; then
+        printf 'PASS %s\n' "$label"
+    else
+        printf 'FAIL %s\n' "$label"
+        fail=1
+    fi
+}
+
 present "$COMMON" "## Thinking Modes" "common has the thinking-modes invariant"
 absent "$COMMON" "## Grilling" "common no longer holds the grilling mode"
 absent "$COMMON" "## Brainstorming" "common no longer holds the brainstorming mode"
@@ -45,6 +55,8 @@ present "$MODES" "- brainstorm" "plug-in declares the brainstorming trigger"
 present "$MODES" "- Mode: trigger" "plug-in declares the trigger mode"
 present "$MODES" "## Grilling" "plug-in holds the grilling mode"
 present "$MODES" "## Brainstorming" "plug-in holds the brainstorming mode"
+in_section "$MODES" "## Grilling" "ai-policy-codebase-examination.md" "grilling loads the examination policy"
+in_section "$MODES" "## Grilling" "Evidence Read" "grilling runs the evidence read"
 present "$MANAGE" "ai-policy-thinking-modes.md" "manage-issues loads the plug-in"
 present "$IMPLEMENT" "ai-policy-thinking-modes.md" "implement-plan loads the plug-in"
 

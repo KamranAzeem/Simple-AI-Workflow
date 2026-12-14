@@ -41,11 +41,23 @@ Govern the convergent grilling and divergent brainstorming modes.
 
 - Trigger convergent grilling with `grill me on this` or `grill this <plan|design|idea>`, or run it inside Pre-Work Gate item 3.
 - Apply `## Interactive Mode Guard` and `## Contradiction Resolution` throughout every round.
-- Adopt an interviewer role and challenge every assumption rather than acting as a yes-man.
-- Propose one recommended answer for each question before asking it so the user reacts instead of inventing one.
-- Map the idea as a design tree and work in rounds that ask only decisions whose prerequisites are settled.
+- Adopt an interviewer role.
+- Challenge every assumption and never act as a yes-man.
+- Load `ai-policy-codebase-examination.md` before round 1.
+- Run the evidence read that `ai-policy-codebase-examination.md` defines (`## Evidence Read`) before round 1.
+- Run the freshness check (`## Freshness Check`) before round 1 when a map exists.
+- Read an existing map as an index after the freshness check.
+- Cite in each question the file and the fact it rests on, or the user's proposal when no file applies.
+- Propose one recommended answer for each question before asking it.
+- Map the idea as a design tree.
+- Work in rounds that ask only decisions whose prerequisites are settled.
 - Never place two dependent questions in the same round.
 - Reopen any branch invalidated by an answer before asking the next frontier.
+- Ask the state questions for every new stateful mechanism, meaning a rule that keeps a record between runs.
+- For such a mechanism, ask what happens when a run is interrupted before the record is complete.
+- For such a mechanism, ask what happens when the rule runs a second time with the record present.
+- For such a mechanism, ask what happens when the source the record describes shrinks.
+- For such a mechanism, ask what happens when the record is legacy, empty, or absent.
 - Number each question with a short title so the user can answer by number.
 - Put one recommended answer on its own line in each question.
 - Write the question body as `### Questions to the User` in `ai-policy-common.md` requires.
@@ -68,6 +80,7 @@ Govern the convergent grilling and divergent brainstorming modes.
 ## References
 
 - `ai-policy-common.md` (`## Thinking Modes`).
+- `ai-policy-codebase-examination.md` (`## Evidence Read`, `## Freshness Check`).
 - `PROCEDURE MANAGE-ISSUES` and `PROCEDURE IMPLEMENT-PLAN`.
 
 <!-- AI-ASSISTANT: READ-ONLY END -->

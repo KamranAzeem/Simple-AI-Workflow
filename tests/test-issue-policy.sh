@@ -46,6 +46,31 @@ absent() {
     fi
 }
 
+in_section() {
+    local file="$1" heading="$2" text="$3" label="$4"
+    if awk -v h="$heading" 'BEGIN { n = match(h, /[^#]/) - 1 } $0 == h { on = 1; next } on && /^#+ / { match($0, /^#+/); if (RLENGTH <= n) on = 0 } on' "$file" | grep -qF -- "$text"; then
+        printf 'PASS %s\n' "$label"
+    else
+        printf 'FAIL %s\n' "$label"
+        fail=1
+    fi
+}
+
+in_order() {
+    local file="$1" label="$2" prev=0 cur heading
+    shift 2
+    for heading in "$@"; do
+        cur="$(grep -nxF -m1 -- "$heading" "$file" | cut -d: -f1)"
+        if [ -z "$cur" ] || [ "$cur" -le "$prev" ]; then
+            printf 'FAIL %s\n' "$label"
+            fail=1
+            return
+        fi
+        prev="$cur"
+    done
+    printf 'PASS %s\n' "$label"
+}
+
 line() {
     local file="$1" text="$2" label="$3"
     if grep -qxF -- "$text" "$file" 2>/dev/null; then
@@ -102,6 +127,26 @@ for f in "$ISSUE" "$MANAGE" "$IMPLEMENT" "$HANDOFF"; do
 done
 
 line "$ISSUE" "### Plan Template" "issue policy owns the plan template"
+line "$ISSUE" "### Evidence Reads" "issue policy owns the evidence reads"
+in_order "$ISSUE" "evidence reads sit between the plan template and the work-item invariants" "### Plan Template" "### Evidence Reads" "### Work-Item Invariants"
+in_section "$ISSUE" "### Evidence Reads" "ai-policy-codebase-examination.md" "evidence reads point to the examination policy"
+in_section "$ISSUE" "### Evidence Reads" "Freshness Check" "evidence reads name the freshness check"
+plan_step="$(grep -E '^4\. \*\*STEP-PLAN\*\*' "$MANAGE" || true)"
+for token in "Evidence Reads" "ai-policy-codebase-examination.md"; do
+    if printf '%s\n' "$plan_step" | grep -qF -- "$token"; then
+        printf 'PASS STEP-PLAN names: %s\n' "$token"
+    else
+        printf 'FAIL STEP-PLAN names: %s\n' "$token"
+        fail=1
+    fi
+done
+manage_steps="$(grep -o 'STEP-[A-Z-]*' "$MANAGE" | sort -u | tr '\n' ' ')"
+if [ "$manage_steps" = "STEP-PLAN STEP-POST-TICKET STEP-REVIEW-PLAN STEP-SCRUB-OUTBOUND STEP-STOP STEP-TICKET " ]; then
+    printf 'PASS manage-issues keeps its six steps\n'
+else
+    printf 'FAIL manage-issues keeps its six steps\n'
+    fail=1
+fi
 line "$ISSUE" "## Goal" "plan template has the Goal section"
 line "$ISSUE" "## Evidence" "plan template has the Evidence section"
 line "$ISSUE" "## Depth" "plan template has the Depth section"

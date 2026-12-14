@@ -109,3 +109,4 @@
 [2026-12-14] Ran a fresh codebase examination: overwrote `codebase-skeleton-map-simple-ai-workflow.md` (`Last examined: 2026-12-14`, 10,768 bytes, volatile counts dropped). Diary: 2026-12-14.
 [2026-12-14] Grilled `restore-lean-workflow-and-simplify-docs-rules.md` (4 rounds, 14 questions), split it into four child tickets (evidence read first, review gate, docs-only path, baseline commit), and closed the parent. Diary: 2026-12-14.
 [2026-12-14] Planned the evidence-read ticket (v7.25.0): 5 review rounds (20, 13, 5, 1, 0 findings; count restarted twice by the user), plan APPROVED, no implementation. Diary: 2026-12-14.
+[2026-12-14] Built the evidence-read change (v7.25.0): live-file reads before grilling, a closing read before plan review, and a fresh-or-changed map check that warns and never rewrites; review APPROVED (reports 34 to 45). Diary: 2026-12-14.

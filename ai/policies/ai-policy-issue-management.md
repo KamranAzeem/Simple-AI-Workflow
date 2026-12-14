@@ -140,6 +140,17 @@ Max review rounds: 3
 
 Each acceptance criterion has at least one behavioral assertion. More are allowed and the number is not capped. A behavioral assertion is an executable check that fails when the rule is absent or wrong, not a snapshot of AI prose. Static policy text may assert exact clauses; AI-generated plans and reviews assert structure and decisions.
 
+### Evidence Reads
+
+- Run the freshness check from `ai-policy-codebase-examination.md` (`## Freshness Check`) on an existing map before planning reads it.
+- Read an existing map for every plan, including a plan for an `S` ticket.
+- Build a missing map only when the ticket is `M`, `L`, or `XL` and changes code, infrastructure, or protocol files (`AGENTS.md`, a policy, or a procedure).
+- Use the AI estimate as the size when `Size` is `Human-to-decide`.
+- Ask once before the build.
+- Build no map for an `S` ticket, for a declined build, and for ad hoc grilling with no ticket.
+- Record "no map" in the plan's `## Evidence` section when no map exists.
+- Run the closing impact read from `ai-policy-codebase-examination.md` (`## Evidence Read`) on the draft plan before the first plan review.
+
 ### Work-Item Invariants
 
 - The work-item order lives in PROCEDURE MANAGE-ISSUES and PROCEDURE IMPLEMENT-PLAN; do not restate it here.

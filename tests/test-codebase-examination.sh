@@ -20,6 +20,46 @@ fail=0
 pass() { printf 'PASS %s\n' "$1"; }
 fail_case() { printf 'FAIL %s\n' "$1"; fail=1; }
 
+in_section() {
+    local file="$1" heading="$2" text="$3" label="$4"
+    if awk -v h="$heading" 'BEGIN { n = match(h, /[^#]/) - 1 } $0 == h { on = 1; next } on && /^#+ / { match($0, /^#+/); if (RLENGTH <= n) on = 0 } on' "$file" | grep -qF -- "$text"; then
+        pass "$label"
+    else
+        fail_case "$label"
+    fi
+}
+
+in_order() {
+    local file="$1" label="$2" prev=0 cur heading
+    shift 2
+    for heading in "$@"; do
+        cur="$(grep -nxF -m1 -- "$heading" "$file" | cut -d: -f1 || true)"
+        if [ -z "$cur" ] || [ "$cur" -le "$prev" ]; then
+            fail_case "$label"
+            return
+        fi
+        prev="$cur"
+    done
+    pass "$label"
+}
+
+in_order "$POLICY" "policy orders Mandatory Workflow, Evidence Read, Freshness Check, Safety Net" \
+    '## Mandatory Workflow' '## Evidence Read' '## Freshness Check' '## Safety Net (reuse existing guardrails, do not reinvent)'
+in_section "$POLICY" "## Freshness Check" "Boot Scan Exclusions" "freshness check names the boot exclusions"
+in_section "$POLICY" "## Evidence Read" "Boot Scan Exclusions" "evidence read names the boot exclusions"
+if grep -qF -- 'Freshness Check' "$PROC"; then
+    pass "procedure points to the freshness check"
+else
+    fail_case "procedure does not point to the freshness check"
+fi
+for f in "$POLICY" "$PROC"; do
+    if grep -qF -- 'drifted' "$f"; then
+        fail_case "$(basename "$f") still uses the old word drifted"
+    else
+        pass "$(basename "$f") dropped the old word drifted"
+    fi
+done
+
 if bash "$VALIDATOR" "$POLICY" >/dev/null 2>&1; then
     pass "codebase-examination policy passes authoring validation"
 else

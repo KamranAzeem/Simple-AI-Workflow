@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.24.0 (2026-12-13).** `"repair knowledge files"` now repairs five files per run, remembers where it stopped, and recovers from an interrupted run. Read the announcement: [docs/announcements/v7.24.0.md](docs/announcements/v7.24.0.md). |
+| **v7.25.0 (2026-12-14).** Grilling and planning now read the live files before the first question and before plan review, and the codebase map reports fresh or changed. Read the announcement: [docs/announcements/v7.25.0.md](docs/announcements/v7.25.0.md). |
 
 # Simple AI Workflow
 

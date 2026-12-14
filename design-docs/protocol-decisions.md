@@ -151,6 +151,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-12: Load context does not read the diary, and diary sections stay short
 - 2026-12-13: Questions to the user are written in plain words with an example
 - 2026-12-13: Knowledge repair runs five files per run with its own policy
+- 2026-12-14: Grilling and planning read the live files first, and map freshness has two outcomes
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -793,3 +794,11 @@ Decision: `repair knowledge files` repairs at most five files per store per run 
 Context: a 58-file store of 15 KB to 30 KB files made one repair read, rewrite, and review every file, and the knowledge policy loaded the repair rules at every boot.
 
 Consequences: a run does a fixed amount of work and a large store needs several runs. `deep` no longer audits the whole store in one pass, and duplicates across batches are found only when both files share a batch. Manifests are local and git-ignored, so a fresh clone starts a new pass. The boot-loaded knowledge policy drops from 17,569 to about 11,900 bytes. The 2026-12-08 pre-scan decision holds in `failing` mode only.
+
+## 2026-12-14: Grilling and planning read the live files first, and map freshness has two outcomes
+
+Decision: Grilling runs an evidence read before round 1: it reads in full the files the topic names and the live files a reference search finds for the same names, paths, keys, and triggers, and each question cites its fact. For a new stateful mechanism, grilling asks the interrupted, second-run, shrinking, and legacy or empty cases. Every plan gets a closing impact read on the draft before plan review, and the whole plan is re-read after each later edit. The codebase map is an index only. Its freshness has two advisory outcomes, fresh or changed, decided by `Last examined`, later commits in mapped paths, and the top-level and build paths. A changed map is reported to the user with an offer to rebuild it, and it is never rewritten by the check. `codebase refresh` and `examine this codebase` rebuild the map with a fresh examination that overwrites the map file, and there is no incremental refresh. A missing map is built only for an `M`, `L`, or `XL` ticket that changes code, infrastructure, or protocol files, after one question. `ai-policy-codebase-examination.md` owns the mechanics (`## Evidence Read`, `## Freshness Check`), `ai-policy-thinking-modes.md` owns the grilling behaviors, and `ai-policy-issue-management.md` owns the plan-time use (`### Evidence Reads`). Tests check headings, order, and tokens inside their section, not the words of a rule. This amends the 2026-12-08 decision on recent-change staleness.
+
+Context: plans kept hitting conflicts and missed facts after grilling, so one plan review had 2 Critical and 21 Major findings, and a mechanism rule had edge cases found only in review rounds. A full examination before every grilling was rejected: it has no topic filter, a summary loses the exact lines, it goes stale in a long session, and it does not fit a large codebase.
+
+Consequences: grilling and planning start with more file reads and, as expected, need fewer review rounds, which is not measured yet. A stale map can hide a change, which weakens the index and never supplies a wrong fact, and the AI helps the user decide on a rebuild instead of the rules covering every edge case. The user rebuilds a changed map with `codebase refresh`, and the check never edits a knowledge file. Map reads for filing and triage are unchanged. No boot-loaded file changes.
