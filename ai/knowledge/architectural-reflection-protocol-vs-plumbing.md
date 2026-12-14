@@ -9,6 +9,8 @@ A policy-driven bootstrap turns AI chat into governance as code. The protocol is
 ## Rule or Fix
 
 - Keep the protocol as plain markdown files.
+- Judge each rule, ticket, and example of the shared protocol from an end user's need on any type of project, not from this repository's own habits or costs.
+- Draw each example in a question from an end-user project, such as an API service, not from the protocol files.
 - Load only the policies the project needs.
 - Keep policy files short and mandatory.
 - Keep lessons in the knowledge stores.
@@ -18,6 +20,7 @@ A policy-driven bootstrap turns AI chat into governance as code. The protocol is
 ## Why
 
 - Plain files stay transparent and portable.
+- The policies and plan standards ship to every end-user project, and the product promise is that any model tier works safely, so a rule argued only from this repository's cost can fail the people it serves.
 - A small loaded set saves startup tokens.
 - The token ROI is high: the rules force safety, compliance, and architectural correctness by design.
 - A separate knowledge store keeps the rules short.
@@ -31,6 +34,7 @@ A policy-driven bootstrap turns AI chat into governance as code. The protocol is
 - Confirm the active policy set matches the project.
 - Confirm the knowledge files are indexed, not loaded in full at boot.
 - Confirm an inquiry stops before implementation.
+- Confirm a grilling question names the end-user case first and this repository only as evidence.
 
 ## Caveats
 

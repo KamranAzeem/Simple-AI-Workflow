@@ -157,6 +157,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: The baseline chore commit is dropped, and dirty ai/ paths ride onto the feature branch
 - 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed
 - 2026-12-14: The PowerShell 7 checkpoint checker is retired because development tooling runs on Linux only
+- 2026-12-14: End-user helper scripts need a Bash and a PowerShell 7 version, and maintainer tools stay Linux only
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -847,3 +848,11 @@ Decision: the checkpoint artifact checker has one implementation, the Bash scrip
 Context: no end user runs the checker, so it was development tooling that needed a second copy of every rule change and a Windows run to prove it. The 2026-12-13 direction is that development work runs on Linux only.
 
 Consequences: a rule change is made once, in the Bash checker, and nothing proves the checker under Windows. The 2027-01-10 review of the checker stays. Released announcements keep their old wording as history.
+
+## 2026-12-14: End-user helper scripts need a Bash and a PowerShell 7 version, and maintainer tools stay Linux only
+
+Decision: a script that syncs, backs up, or probes a user's projects or directories is an end-user helper. It has a Bash script that runs on Bash 3.2 and uses only the command options that both the GNU and the macOS tools document, with a guarded fallback or a clear error for a tool that only GNU ships, and a PowerShell 7 script with the same base name. A script that develops, validates, or publishes the protocol (the validators, the index tool, and the slide tools) is a maintainer tool and stays Linux only. A script the docs call a developer or maintainer tool is a maintainer tool. The meta policy owns the rule in `## Helper Script Authoring`; the common policy does not change. `support-files/README.md` lists every Bash script under "End-user helpers" or "Maintainer tools", and one structural test fails on an unlisted script or an end-user Bash script with no PowerShell sibling.
+
+Context: the three end-user helpers already had both versions, a full read found no GNU-only option, and a one-time run under Bash 3.2 passed, but nothing stopped a future helper from shipping without a sibling or with a GNU-only flag. A test that searches for GNU flags was rejected because it can pass while macOS still fails, and a permanent container test was rejected because no failure has shown a need.
+
+Consequences: macOS is not tested on real hardware or with macOS tools, and the README says so. A maintainer tool that a user runs on macOS is not covered; the index tool needs Bash 4. A new helper fails the suite until it is listed and has its sibling. This extends the 2026-11-19 entries on the backup scripts and the index helper.

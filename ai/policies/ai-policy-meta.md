@@ -200,6 +200,18 @@ This section defines how to write and edit `AGENTS.md`, policy files, and proced
 - `support-files/validate-protocol.sh`.
 - `support-files/validate-policy-authoring.sh`.
 
+## Helper Script Authoring
+
+- Define an end-user helper as a `support-files/` script that syncs, backs up, or probes a user's project or the user's own directories.
+- Define a maintainer tool as a `support-files/` script that develops, validates, or publishes the protocol, meaning a validator, the index tool, or a slide tool.
+- Classify a script that the docs call a developer tool or a maintainer tool as a maintainer tool.
+- Run a maintainer tool on Linux only.
+- Give every end-user helper a `.sh` script and a `.ps1` script with the same base name.
+- Write each end-user `.sh` script to run on Bash 3.2, the Bash version that macOS ships.
+- Use in an end-user `.sh` script only the command options that both the GNU and the macOS (BSD) versions of the tool document.
+- Guard a tool that only GNU ships with a fallback that macOS supports, or stop with a clear error message when no fallback exists.
+- List every `support-files/` `.sh` script under "End-user helpers" or "Maintainer tools" in `support-files/README.md`.
+
 ## References
 
 - `AGENTS.md`

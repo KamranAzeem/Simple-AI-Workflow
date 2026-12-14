@@ -25,18 +25,22 @@
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Review checkpoint-artifact checker on 2027-01-10: count Diary catches vs waivers; keep, expand, or retire with user approval (no expansion if zero catches).
-- Plan `cross-platform-helper-scripts-macos-and-powershell-parity.md`. `ai/issues/open/cross-platform-helper-scripts-macos-and-powershell-parity.md`
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
 - Plan `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
-- Plan `plans-detailed-enough-for-a-weaker-model-to-implement.md`. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
-- When planning `plans-detailed-enough-for-a-weaker-model-to-implement.md`, drop its docs-only-plan lines, because a docs-only change now has no plan. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
 - Measure findings per review report and rounds to approval after v7.27.0, and compare them with the recorded before numbers. `ai/issues/closed/narrow-the-review-gate-and-scope-plan-review.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.
 - Not covered by the baseline change: a branch deleted before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files; decide only if either happens.
 - Parked by the user (ignore for now): decide whether the prose anchors in `support-files/validate-protocol.sh` (for example "six or fewer hyphen-separated segments") stay; they are validator checks, outside the test cleanup.
+- Plan `trim-the-protocol-decision-store-to-its-size-target.md` (74 KB against a 50 KB target). `ai/issues/open/trim-the-protocol-decision-store-to-its-size-target.md`
+- Remove the duplicate `AGENTS.md` and `ai-customization.md` bullets at the top of the directory list in `ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md` (two-line edit).
+- When planning `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`, first ask whether a weaker-model failure has been shown; the sibling weaker-model ticket closed for lack of one. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
+- Before the next `win11` run, ask the user whether "use the Z: drive" means the share source for the pull or the clone location; the VM knowledge file keeps the clone on `C:`.
+- Not covered by the helper rule, for the user to decide: a user who runs a maintainer tool on macOS (`index-protocol.sh` needs Bash 4); decide only if someone hits it.
+- Check whether `ai/policies/ai-policy-presentation.md` should name this repository's `support-files/build-slide-diagrams.sh` and `docs/slides/` paths, which an end user does not have.
+- The Bash 3.2 run did not exercise the user-store and team-store branches of `sync-agents-md.sh`; add them only if a failure shows up.

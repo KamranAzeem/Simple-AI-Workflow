@@ -14,22 +14,22 @@
 
 ## Current Status
 
-- **Milestone**: the PowerShell checker retirement is built on its feature branch (no release); v7.29.0 stays the latest release, and the test cleanup is merged.
-- **Validation**: validator 8/8; suite 33/33 in 47 s; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
+- **Milestone**: the helper-script rule is built on its feature branch (no release); v7.29.0 stays the latest release, and the PowerShell checker retirement and the test cleanup are merged.
+- **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 11 open, 0 in-progress, 212 closed; GitHub #14 is closed.
+- **Issues**: 10 open, 0 in-progress, 214 closed; GitHub #14 is closed.
 - **Release**: v7.29.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement ship without a tag.
 
 ## Active Working Context
 
-- **Objective**: pick the next ticket from `next-steps.md`; the lean-workflow split (v7.25.0 to v7.29.0), the test cleanup, and the PowerShell checker retirement are finished.
+- **Objective**: pick the next ticket from `next-steps.md`; the lean-workflow split, the test cleanup, the PowerShell checker retirement, and the helper-script rule are finished.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
-- **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`).
+- **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Protected spec paths evaluation**: layout delivered (`/tests/`, `/design-docs/specs/`); gates/markers missing; conflicts with TDD/design-docs policies identified.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (32 files); no old-layout fallback present; confirm the migration item is done.
-- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`154` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
+- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`155` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, and `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
@@ -37,4 +37,5 @@
 - **Skills**: 1 workflow package (`kanban-board`), 0 project packages, 0 user packages; team skills only when configured.
 - **Codebase map**: refreshed 2026-12-14; the freshness check has two outcomes, warns on a change, and never rewrites; only `codebase refresh` or `examine this codebase` rebuilds it.
 - **User preference**: no unnecessary rules, over-engineering, ceremony, or edge-case handling; now a universal rule in the common policy (process and protocol only; code, tests, and security stay outside).
+- **End-user lens**: judge every rule, ticket, and example from an end user's need on any project type, not this repository's habits; details in `ai/knowledge/architectural-reflection-protocol-vs-plumbing.md`.
 - **Test rule (this repository only)**: tests stay simple and structural; no prose pins, no live-count pins, few shell scripts; `POLICY_FLOOR` is removed; the ADR is `2026-12-14: Tests check structure and behavior...`.

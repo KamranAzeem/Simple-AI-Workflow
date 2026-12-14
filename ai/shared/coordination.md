@@ -31,7 +31,8 @@ reading each other's state files.
 - [Copilot] [2026-12-14T18:20Z] — DONE: implemented `docs-only-changes-skip-plan-and-implementation-review` (v7.28.0); plan APPROVED (review-59, then review-60 after the count restart), implementation review APPROVED (review-61); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T19:20Z] — DONE: implemented `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths` (v7.29.0); plan APPROVED (review-62, review-63), implementation review APPROVED (review-64); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T20:05Z] — DONE: implemented `review-all-tests-for-fixed-phrases-and-keep-them-structural` on `feature/test-cleanup-structural-checks` (no release); implementation review APPROVED (review-65, review-66); the plan is attached to the closed ticket.
-- [Copilot] [2026-12-14T21:05Z] — DONE: implemented `retire-the-powershell-checkpoint-checker` on `feature/retire-powershell-checkpoint-checker` (no release); plan APPROVED (review-69 after 67 and 68), implementation review APPROVED (review-70); the plan is attached to the closed ticket.
+- [Copilot] [2026-12-14T22:20Z] — DONE: implemented `retire-the-powershell-checkpoint-checker` on `feature/retire-powershell-checkpoint-checker` (no release); plan APPROVED (review-69 after 67 and 68), implementation review APPROVED (review-70); the plan is attached to the closed ticket.
+- [Copilot] [2026-12-14T22:20Z] — DONE: implemented `cross-platform-helper-scripts-macos-and-powershell-parity` on `feature/cross-platform-helper-scripts-rule` (no release); plan APPROVED (review-73 after 71 and 72), implementation review APPROVED (review-75 after 74); the plan is attached to the closed ticket.
 
 ## Protocol
 

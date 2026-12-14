@@ -54,6 +54,7 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - A boundary fixture at `tests/test-common-boundary.sh` checks the common title, the no-policy-name rule outside the canonical header blocks, the References pointer to `AGENTS.md`, and the old-title rejection.
 - An issue-policy fixture at `tests/test-issue-policy.sh` checks the common issue invariant, both triggers, the trigger mode, the template rule and its conditional load, and the two procedure loads.
 - A checkpoint-artifacts fixture at `tests/test-write-checkpoint-artifacts.sh` verifies `design-docs/specs/write-checkpoint-artifacts.md` (the `CK-NN` rules: progress retention, chronological order, the 14-day window, no ticked or struck-through backlog items, the 300-character limit on state-file items and on each appended diary line, diary append-only headings, no backticked commit hashes, and no copied report heading) with controls, mutants, waivers, spec-ID consistency, and `--range` / `--live` git checks.
+- A helper-classification fixture at `tests/test-support-files-helper-classification.sh` reads the "End-user helpers" and "Maintainer tools" headings of `support-files/README.md`, fails on a script under neither heading or an end-user Bash script with no PowerShell sibling, and proves each check with a mutant.
 - The validator's own `v6.3` label is the script's label, not the workflow release.
 
 ## Verification Criteria

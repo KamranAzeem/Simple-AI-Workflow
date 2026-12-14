@@ -2,6 +2,24 @@
 
 Optional helper scripts that sync `AGENTS.md`, back up project AI state, and check the protocol. None of them is required; the AI boot works without them.
 
+## End-user helpers
+
+Scripts for your own projects and directories. Each has a Bash script for Linux, macOS, and Git Bash and a PowerShell 7 script for Windows.
+
+- `sync-agents-md.sh` and `sync-agents-md.ps1`: copy `AGENTS.md` into your projects and keep each `ai-customization.md` current.
+- `backup-ai.sh` and `backup-ai.ps1`: archive the AI state of every project under a path.
+- `path-probe.sh` and `path-probe.ps1`: check, within a time limit, that a directory is reachable. Load context and restore use it.
+
+The Bash scripts target Bash 3.2 (the macOS default) and command options that both the GNU and the macOS versions of each tool support. They are tested on Linux, and not on macOS hardware.
+
+## Maintainer tools
+
+Scripts that develop, validate, or publish the protocol. They run on Linux only.
+
+- `validate-protocol.sh` and `validate-policy-authoring.sh`: check the protocol files and policy authoring rules.
+- `index-protocol.sh`: the optional protocol index tool.
+- `audit-slides.sh`, `build-slide-diagrams.sh`, `build-slides-html.sh`, and `render-slides-preview.sh`: build and check the slide deck.
+
 ## Sync AGENTS.md scripts
 
 Optional helper scripts that propagate the canonical `AGENTS.md` into your project directories, and make sure each project has a correctly configured `ai-customization.md` at its project root. They also migrate the old `ai/ai-customization.md` location when they find one.

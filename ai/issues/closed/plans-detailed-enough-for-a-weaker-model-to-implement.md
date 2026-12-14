@@ -31,3 +31,7 @@ Acceptance criteria:
 Evidence: the user's note of 2026-12-13, and the plan for `make-repair-knowledge-files-cheaper-and-bounded.md`, which left four gaps for a weaker model: the layout of the new policy, the procedure step list, the fixture edits, and the doc paragraphs.
 
 Related: `ai/issues/closed/restore-lean-workflow-and-simplify-docs-rules.md` (split on 2026-12-14; see its four child tickets), `ai/policies/ai-policy-issue-management.md`.
+
+---
+2026-12-14
+Won't fix, on the user's decision after a grilling round. The ticket records no case where a weaker model implemented a plan and got it wrong; the four gaps were found by reading the repair plan, and the idea came up in passing. A longer plan means a longer plan review, and review loops are a known cost driver. A user who hands a plan to a cheaper model can ask for a more detailed plan in the request, so no protocol rule is needed. Reopen with a real failure as evidence if a weaker model gets a plan wrong. The sibling ticket `knowledge-file-header-says-what-to-write-and-what-not-to-write.md` has the same premise and should face the same question when it is planned.
