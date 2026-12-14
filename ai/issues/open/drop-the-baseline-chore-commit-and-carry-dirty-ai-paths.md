@@ -32,3 +32,14 @@ Acceptance criteria:
 - `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
 
 Related: `ai/policies/ai-policy-issue-management.md`, `ai/policies/ai-policy-common.md`, `ai/procedures/implement-plan.md`, `ai/procedures/write-checkpoint.md`.
+
+Decisions (grilling 2026-12-14, round 5):
+
+- An end-user project has `ai/` git-ignored, or in its own repository, so `ai/` is no concern there. The baseline commit only ever mattered in this repository, which tracks `ai/` except `secrets/`, `artifacts/`, and `code-review-reports/`.
+- The shipped policy text stays neutral. It names no setup and adds no rule about `ai/` beyond what git reports: a dirty path under `ai/` never blocks the branch, and the branch commit includes every path git reports under `ai/`. With `ai/` ignored, the rule changes nothing.
+- No report line about the carried paths. The squash commit shows them.
+- This ticket's own run still takes one last baseline commit, because the current text requires it until this change ships.
+
+---
+2026-12-14
+Plan written: `ai/plans/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md` (size S, protocol-rule change, MINOR release `v7.29.0`). It carries the settled decisions and adds no new one. Plan review is required because the change edits a policy and a procedure.
