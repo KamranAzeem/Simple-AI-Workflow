@@ -51,7 +51,7 @@
 [2026-12-08] Shipped `v7.16.0` on trunk, published the GitHub Release, verified `8/8` validator, `81/0` slides, and `39/39` tests, and reviewed the `v7.16.0` grilling choices with the user. Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.16.1` on trunk, published the GitHub Release, verified `8/8` validator, `39/39` tests, and clean tree, and summarized the 12 issues filed over 2026-12-06 to 2026-12-08. Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.17.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `39/39` tests, and clean working tree. Diary: 2026-12-08.
-[2026-12-08] Grilled/planned `codebase-examination-map-refresh-and-ci-entrypoints.md` (`review-19` `APPROVED`), added `codebase refresh`, fixed-shape maps, `tests/test-codebase-examination.sh` (`40/40`), `v7.18.0`, and closed (`review-20` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Added `codebase refresh` and fixed-shape maps (`codebase-examination-map-refresh-and-ci-entrypoints.md`, `review-19`, `review-20`, `v7.18.0`, `40/40`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.18.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, and `40/40` tests. Diary: 2026-12-08.
 [2026-12-08] Filed/planned (`review-21` `APPROVED`) and implemented `codebase-maps-nested-multirepo-support.md`: `ai/knowledge/codebase-maps/` layout, knowledge exemptions, triage lookup, `v7.18.1`, and closed (`review-22` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Shipped `v7.18.1` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
@@ -60,7 +60,7 @@
 [2026-12-08] Shipped `v7.19.0` on trunk, published the GitHub Release, and verified post-merge `8/8` validator, `81/0` slides, `40/40` tests, and clean tree. Diary: 2026-12-08.
 [2026-12-08] Planned (`review-31`) and implemented `retire-ceremonial-prose-assertions-in-doc-tests.md`: removed doc heading/prose pins across 8 tests, added `docs/` link check, updated validation doc (`40/40`, `review-32` `APPROVED`). Diary: 2026-12-08.
 [2026-12-08] Verified doc-test cleanup on trunk (`40/40`, `8/8`), confirmed zero live-project migrations for today's releases, and ran `repair knowledge files` (`0` repairs) plus `codebase refresh` (`0` drift). Diary: 2026-12-08.
-[2026-12-08] Grilled/planned (`review-34` `APPROVED`) and implemented `refactoring-and-upgrading-policy.md`: added `ai-policy-refactoring-and-upgrading.md` (`Mode: trigger`), `41/41` suite, `v7.20.0` prepared, and closed (`review-35` `APPROVED`). Diary: 2026-12-08.
+[2026-12-08] Added `ai-policy-refactoring-and-upgrading.md` (`Mode: trigger`, `refactoring-and-upgrading-policy.md`, `review-34`, `review-35`, `v7.20.0`, `41/41`). Diary: 2026-12-08.
 [2026-12-08] Shipped v7.20.0 on trunk, published the GitHub Release, verified 8/8 validator and 41/41 suite, and filed `slide-deck-ordering-and-flow-improvements.md`. Diary: 2026-12-08.
 [2026-12-09] Loaded context via AGENTS.md (clone up to date, index 28/19/70) and showed the 2026-12-08 issue triage report. Diary: 2026-12-09.
 [2026-12-09] Drafted the four-window compaction diagram with the user, prototyped it in D2 (40-unit labels, straight arrows), and filed `readable-slide-deck-type-scale-and-diagrams.md`. Diary: 2026-12-09.
@@ -68,20 +68,19 @@
 [2026-12-09] Implementation reviews 06 to 08 requested changes (borders, legend, check strength); review-09 APPROVED; closed the ticket with the plan attached and updated the follow-up readability ticket. Diary: 2026-12-09.
 [2026-12-09] Squash-merged the slide-deck change to trunk (`6d9abb1`, docs-only, no release), pushed, and reran the check script on master: 36/36, audit 80/0, clean tree. Diary: 2026-12-09.
 [2026-12-09] Planned the readability foundation (`readable-slide-deck-foundation-type-scale-and-gate.md`), split the 27 diagram redraws into 6 batch tickets under the epic; plan review-15 APPROVED. Diary: 2026-12-09.
-[2026-12-09] Implemented the readability foundation (`v7.21.0` prepared): 2.4rem scale, 91-slide deck, rendered-size gate in `audit-slides.sh`, presentation policy, ADR, 35 test cases, 39/39 checks, review-20 APPROVED; closed foundation ticket. Diary: 2026-12-09.
+[2026-12-09] Implemented the readability foundation (`v7.21.0` prepared, 2.4rem scale, gate in `audit-slides.sh`, review-20 APPROVED); closed ticket. Diary: 2026-12-09.
 [2026-12-09] Shipped v7.21.0 on trunk, published the GitHub Release, and verified 39/39 checks, 8/8 validator, and 91/0 slides. Diary: 2026-12-09.
 [2026-12-10] Reconciled the issue triage report, grilled Batch 1 (no speaker notes; split `context-window` and `out-of-band`), and wrote/approved `ai/plans/readable-slide-diagrams-batch-1-assistant-and-memory.md` (`review-01` APPROVED). Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 1 D2 diagrams (6 sources, split slides, no-speaker-notes rule in visual system), passed `audit-slides.sh` (`93/0`), `41/41` suite, and `review-02` APPROVED, and closed ticket. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 2 D2 diagrams (`project-brain`, `is-isnot`, `ai-ladder`, `root-files`, `architect-peer`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 21`), `41/41` suite, and `review-04` APPROVED, and closed ticket. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 3 D2 diagrams (`architect-solution`, `daily-loop`, `three-roots`, `two-scopes`, `compliance`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 15`), `41/41` suite, and `review-06` APPROVED; closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped Batch 3 diagrams and `(with grilling / brainstorming)` updates (docs-only, no release); verified `93/0` slides (`legacy-exempt 15`) and `8/8` validator. Diary: 2026-12-10.
-[2026-12-10] Implemented Batch 4 D2 diagrams (`knowledge-skills`, `skills-layers`, `quality-loop`, `six-jobs`, `straight-vs-zigzag`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 7`), `41/41` suite, and `review-08` APPROVED; closed ticket. Diary: 2026-12-10.
-[2026-12-10] Shipped Batch 4 slide diagrams (`knowledge-skills`, `skills-layers`, `quality-loop`, `six-jobs`, `straight-vs-zigzag`) docs-only; verified `93/0` slides (`legacy-exempt 7`), `8/8` validator, `test-docs-audit.sh`, and `test-team-knowledge.sh`. Diary: 2026-12-10.
+[2026-12-10] Implemented and shipped Batch 4 D2 slide diagrams (`knowledge-skills`, `skills-layers`, `quality-loop`, `six-jobs`, `straight-vs-zigzag`), docs-only; `audit-slides.sh`, `test-docs-audit.sh`, `test-team-knowledge.sh` passed; `review-08` APPROVED. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 5 D2 diagrams (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`), passed `audit-slides.sh` (`93/0`, `legacy-exempt 2`), `41/41` suite, and `review-10` APPROVED; closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped Batch 5 slide diagrams (`moe-routing`, `git-safety`, `before-after`, `team-gate`, `team-publish`) docs-only; verified `93/0` slides (`legacy-exempt 2`), `8/8` validator, and `test-docs-audit.sh`. Diary: 2026-12-10.
 [2026-12-10] Implemented Batch 6 D2 diagrams (`road-trip`, `first-loop`), removed legacy gate exemption, prepared `v7.21.1`, passed `41/41` suite, `8/8` validator, and `review-12` APPROVED; closed Batch 6 and epic. Diary: 2026-12-10.
 [2026-12-10] Shipped v7.21.1 on trunk, published the GitHub Release, and verified post-merge audit (93/0, 0 legacy), policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
-[2026-12-10] Audited `design-docs/`, consolidated `protocol-decisions.md` (230 KB -> 51 KB, 141 entries), archived 138 entries, narrowed `ai-policy-meta.md` ADR rule, prepared `v7.21.2` (`41/41` suite, `review-15` APPROVED), and closed ticket. Diary: 2026-12-10.
+[2026-12-10] Consolidated `protocol-decisions.md` (230 KB -> 51 KB), archived 138 entries, narrowed `ai-policy-meta.md` ADR rule, prepared `v7.21.2` (`review-15` APPROVED); closed ticket. Diary: 2026-12-10.
 [2026-12-10] Shipped v7.21.2 on trunk, published the GitHub Release, and verified post-merge policy authoring, validator 8/8, docs audit, and README shape. Diary: 2026-12-10.
 [2026-12-10] Grilled `protocol-procedure-tdd-spec-driven-verification.md` (nine decisions: script-only `tests/` checkers, pilots `WRITE-CHECKPOINT` and `MANAGE-ISSUES`, live replay smoke deferred) and reviewed its ceremony and cost. Diary: 2026-12-10.
 [2026-12-10] Chose the slim trim for the TDD verification ticket (one pilot, git-transition check, dev-only red-first rule, stop rule). Diary: 2026-12-10.
@@ -93,7 +92,7 @@
 [2026-12-10] Added Winston Wolf two-image introduction slide (`.two-image-slide` layout, 94 slides, `audit-slides.sh` 94/0, visual PNG check, `tests/run-all.sh` 42/42, `review-39` APPROVED, no release) and closed ticket. Diary: 2026-12-10.
 [2026-12-10] Delivered Winston Wolf slide (docs-only, no release); workspace ready for next open ticket. Diary: 2026-12-10.
 [2026-12-10] Ran post-compaction recovery, repaired state files (29,869/30,720 bytes), grilled multitool slide, and dropped the plan after 5 review rounds while keeping ticket open. Diary: 2026-12-10.
-[2026-12-11] Grilled day-2-maintenance-and-vendor-lock-in-doc-and-slides.md (2 rounds: doc-only, no slides, no ai/artifacts staging, standalone docs/why-structured-ai-workflow.md, 7-row Day-1/Day-2 table, README links); archived 43 >14-day progress entries. Diary: 2026-12-11.
+[2026-12-11] Grilled `day-2-maintenance-and-vendor-lock-in-doc-and-slides.md` (2 rounds; standalone `docs/why-structured-ai-workflow.md`); archived 43 progress entries. Diary: 2026-12-11.
 [2026-12-11] Created docs/why-structured-ai-workflow.md, updated README.md and 19-doc slide count, closed day-2-maintenance-and-vendor-lock-in-doc-and-slides.md, and filed restore-lean-workflow-and-simplify-docs-rules.md. Diary: 2026-12-11.
 [2026-12-11] Removed documentation test ceremony (link-only doc checks, volatile counts gone), split the lean-workflow ticket, closed remove-documentation-tests-and-count-pins.md, and merged to master (no release). Diary: 2026-12-11.
 [2026-12-11] Investigated the token usage increase (report in ai/artifacts/), filed five follow-up tickets, and paused the loop-cap plan after 3 review rounds; user chose to re-evaluate. Diary: 2026-12-11.
@@ -102,7 +101,7 @@
 [2026-12-12] Stopped the boot diary read and capped diary bullets at 300 characters (CK-08, CK-09 in both checkers); closed bound-latest-diary-read-at-boot-and-cap-diary-growth.md (v7.23.0). Diary: 2026-12-12.
 [2026-12-12] Told the checkpoint writer to keep fenced code, tables, and commands out of the diary; closed no-fenced-code-in-the-diary.md (v7.23.1) and filed the grilling-questions ticket. Diary: 2026-12-12.
 [2026-12-13] Added the plain-words question rule to the common policy (`### Questions to the User`) and pointed `## Grilling` at it; closed make-grilling-questions-detailed-plain-and-unambiguous.md (v7.23.2). Diary: 2026-12-13.
-[2026-12-13] Repair now handles five knowledge files per run with its own policy `ai-policy-knowledge-repair.md` (v7.24.0); filed 3 follow-up tickets, merged the defects ticket into the lean-workflow ticket, and limited the Windows VM rule to end-user scripts. Diary: 2026-12-13.
+[2026-12-13] Five-file repair with `ai-policy-knowledge-repair.md` (v7.24.0); filed 3 tickets, merged the defects ticket into the lean-workflow ticket; Windows VM rule limited to end-user scripts. Diary: 2026-12-13.
 [2026-12-13] Shipped v7.24.0: squash-merged, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree is clean. Diary: 2026-12-13.
 [2026-12-14] Loaded context, listed the open issues from the last four days with a priority order, and started grilling `restore-lean-workflow-and-simplify-docs-rules.md`; the round 1 form was cancelled. Diary: 2026-12-14.
 [2026-12-14] Analyzed a full codebase examination before grilling; recorded the verdict (targeted evidence read, state questions, closing impact read) and the map freshness design in the lean-workflow ticket. Diary: 2026-12-14.
@@ -110,3 +109,5 @@
 [2026-12-14] Grilled `restore-lean-workflow-and-simplify-docs-rules.md` (4 rounds, 14 questions), split it into four child tickets (evidence read first, review gate, docs-only path, baseline commit), and closed the parent. Diary: 2026-12-14.
 [2026-12-14] Planned the evidence-read ticket (v7.25.0): 5 review rounds (20, 13, 5, 1, 0 findings; count restarted twice by the user), plan APPROVED, no implementation. Diary: 2026-12-14.
 [2026-12-14] Built the evidence-read change (v7.25.0): live-file reads before grilling, a closing read before plan review, and a fresh-or-changed map check that warns and never rewrites; review APPROVED (reports 34 to 45). Diary: 2026-12-14.
+[2026-12-14] Shipped v7.25.0 (merge, tag, GitHub Release, post-merge validator), withdrew a Copilot Memory entry that broke the `ai/`-only rule, and filed the universal over-engineering rule idea. Diary: 2026-12-14.
+[2026-12-14] Grilled `add-a-universal-rule-against-over-engineering-and-edge-case-chasing.md` (2 rounds, 6 decisions) and recorded them in the ticket; the plan is next. Diary: 2026-12-14.
