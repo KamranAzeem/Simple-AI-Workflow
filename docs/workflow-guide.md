@@ -284,15 +284,15 @@ Before running `"PR review"` on a repository with several open pull requests, sa
 
 ### Report structure
 
-- **Critical**: blocks commit (security, data loss, broken functionality, broken core build or release gates)
-- **Major**: fix before commit (policy violations, logic errors, broken callers, broken CI configs or selectors)
-- **Minor**: fix before approval.
+- **Critical**: blocks commit (a security vulnerability or a data loss risk)
+- **Major**: blocks approval (a contradiction, a rule nothing can verify, a missed required update, a test that would break, or a defect that makes the change fail its purpose, such as a logic error, a broken caller, or a broken build or release gate)
+- **Minor**: a note that does not block approval (style, naming, minor duplication, and anything that fits no Critical or Major case)
 - **Suggestions**: optional improvements
 - **Accepted Risks / Waivers**: explicit user-approved POC/test exemptions or production security/compliance waivers (project context, waived rule, rationale, date, follow-up/expiry), or `None.`
 - **Not Checked**: what was out of scope or not verified (other files, external consumers, live CI or telemetry, and so on), stated plainly rather than omitted
 - **Verdict**: APPROVED or CHANGES REQUESTED
 
-Every Critical, Major, and Minor finding blocks approval. Suggestion stays optional. There is no cap on findings, but there is a cap of 3 rounds.
+Critical and Major findings block approval when they sit in the changed lines or the ticket scope. A security or compliance finding blocks anywhere in a file the review reads, until you fix it or waive it. Minor findings, suggestions, and findings outside those scopes are notes you may fix, and no ticket is filed for them. There is no cap on findings, but there is a cap of 3 rounds.
 
 ## 13. Token Rationing & JIT Context Loading
 
@@ -388,7 +388,7 @@ When building software, designing a system, or setting up infrastructure, the AI
 notes → vision → PRD → HLD → LLD → ADRs → delivery ledger
 ```
 
-Before the AI creates the next document, it runs a gap analysis and peer review on the current ones and resolves every finding. One document at a time; never skip from notes or vision straight to code.
+Before the AI creates the next document, it runs a gap analysis and peer review on the current ones and resolves every blocking finding. One document at a time; never skip from notes or vision straight to code.
 
 | Document | Purpose |
 |---|---|
@@ -416,7 +416,7 @@ At the start of each session, the AI checks for these documents and prompts you 
 
 ## 16. Issue Management and Delivery (`ai/issues/`)
 
-Two procedures own the work. The `manage-issues` procedure module in the clone's `ai/procedures/` files, lists, closes, or reopens a ticket, and writes and reviews a plan on request. The `implement-plan` module delivers an approved plan. Each request ends at its own step: a ticket-only request does not cascade into planning, and a plan request does not open a branch.
+Two procedures own the work. The `manage-issues` procedure module in the clone's `ai/procedures/` files, lists, closes, or reopens a ticket, and writes a plan on request, and reviews it when it needs a review. The `implement-plan` module delivers an approved plan. Each request ends at its own step: a ticket-only request does not cascade into planning, and a plan request does not open a branch.
 
 Tickets live under `open/`, `in-progress/`, and `closed/`. A local ticket's directory is its status; an external ticket's state is its status. Create a ticket with `"file an issue"` using `ai/knowledge/issue-template.md` (which sets `Reporter` to your human identity and includes one-way `Blocked by:` prerequisites). Tickets may also live in an external tracker you have connected via a configured CLI (`gh`, `glab`, `az`), and before filing or planning the AI scans open/in-progress/upstream issues plus recent trunk commits for duplicate or already-resolved work. If a local ticket has a populated `URL:` field, closing or reopening it synchronizes the upstream ticket via your configured CLI after outbound scrub and approval (or prints the URL and comment if unauthenticated).
 
@@ -424,7 +424,7 @@ An idea is a ticket with `IssueType: Idea`. File it with `"file an idea"`, grill
 
 Before running `"brainstorm"` or `"grill me"`, make sure your assistant is in interactive mode rather than Autopilot or Allow-All execution so questions reach you instead of being auto-skipped. Brainstorming runs in structured rounds (problem framing, option dimensions, assumption check, clustering, and shortlist confirmation) without rejecting raw ideas, and both modes pause to show conflicting answers side by side and re-ask until resolved. Before the first grilling question, the assistant reads the live files the topic names and cites the file behind each question; see the codebase examination guide.
 
-The plan carries an `## Evidence` section and a close block. If a ticket lists unresolved `Blocked by:` prerequisites, planning stops by default and recommends planning the unblocked prerequisite first unless you explicitly override it. Small and medium tickets need context and acceptance criteria; large and architectural work needs an HLD, an LLD, acceptance criteria, and ADRs. Use the plan template in the issue policy; each acceptance criterion has at least one behavioral assertion. Plan review runs automatically, and a plan is ready only after `APPROVED`.
+The plan carries an `## Evidence` section and a close block. If a ticket lists unresolved `Blocked by:` prerequisites, planning stops by default and recommends planning the unblocked prerequisite first unless you explicitly override it. Small and medium tickets need context and acceptance criteria; large and architectural work needs an HLD, an LLD, acceptance criteria, and ADRs. Use the plan template in the issue policy; each acceptance criterion says how it is proved: an existing or new structural check, or the implementation review, for protocol text, and an executable check for a script, a validator, or a test. Plan review runs automatically for a protocol change (`AGENTS.md`, a policy, or a procedure), for an `L` or `XL` ticket, and for an architectural change (a boundary between components, a public interface, a data model, or infrastructure). Any other plan is not reviewed, and the assistant asks you to approve it before it is implemented. A reviewed plan is ready only after `APPROVED`.
 
 The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request. Set `## Merge Policy` `**Merge Mode**: direct` for a solo repository, or `pr` for a team repository that requires a pull request. `auto` behaves as `direct` and falls back to a pull request when a direct push is rejected. No CLI is required: with no `gh` or `glab`, the AI pushes the branch and gives you the create or compare URL.
 
@@ -502,7 +502,7 @@ The Investigation Contract in `ai/policies/ai-policy-common.md` governs how the 
 
 ## 19. Codebase Examination
 
-Say `"codebase examination"` or `"examine this codebase"` for a fresh read-only examination (an existing map reports one of two outcomes, fresh or changed), or say `"codebase refresh"` (`"codebase refresh <repo-or-path>"` in multi-repo workspaces) to rebuild existing maps from scratch without storing delta files. Single-repo projects use `ai/knowledge/codebase-skeleton-map-<repo>.md`; nested multi-repo or architect workspaces keep one workspace overview plus per-repo maps at `ai/knowledge/codebase-maps/<relative-repo-path>.md` (exempt from the 50-file lesson count and `<3,000`-byte merge rule). Each map uses a fixed shape within 15 KB (`> **Knowledge file.**` header, `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), and read-only mapping stops after Phase 1 unless you explicitly direct refactoring (putting refactor changelogs in `ai/artifacts/`). Grilling and planning use the map as an index: they read the live files before the first question, warn you when a map looks out of date, and re-read every file a plan changes before the plan review. See the [codebase examination guide](codebase-examination-guide.md).
+Say `"codebase examination"` or `"examine this codebase"` for a fresh read-only examination (an existing map reports one of two outcomes, fresh or changed), or say `"codebase refresh"` (`"codebase refresh <repo-or-path>"` in multi-repo workspaces) to rebuild existing maps from scratch without storing delta files. Single-repo projects use `ai/knowledge/codebase-skeleton-map-<repo>.md`; nested multi-repo or architect workspaces keep one workspace overview plus per-repo maps at `ai/knowledge/codebase-maps/<relative-repo-path>.md` (exempt from the 50-file lesson count and `<3,000`-byte merge rule). Each map uses a fixed shape within 15 KB (`> **Knowledge file.**` header, `Last examined`, `### Directory Map`, `### Build, Test, and CI Entrypoints`, `### Dependencies`), and read-only mapping stops after Phase 1 unless you explicitly direct refactoring (putting refactor changelogs in `ai/artifacts/`). Grilling and planning use the map as an index: they read the live files before the first question, warn you when a map looks out of date, and re-read every file a plan changes before the plan review or the user's approval. See the [codebase examination guide](codebase-examination-guide.md).
 
 ## 20. Author Identity and Git Config
 

@@ -144,7 +144,7 @@ Govern the batch rules, the pass memory, the conservation contract, and the mani
 - Require an `APPROVED` verdict.
 - Limit the review to the old and new pair of every batch file, the retirement rows, the pointer updates, the manifest, and the rename search.
 - Apply the blocking review gate in `ai-policy-code-review.md`.
-- Fix every finding on `CHANGES REQUESTED`.
+- Fix every blocking finding on `CHANGES REQUESTED`.
 - Re-review under the `## Loop Cap` in `ai-policy-code-review.md`.
 - Leave the old file unchanged when it cannot pass without content loss or the loop cap is reached.
 - Report each file left unchanged.

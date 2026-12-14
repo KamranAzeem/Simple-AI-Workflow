@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.26.0 (2026-12-14).** The assistant no longer adds a rule, step, or check for a case that has never happened. Read the announcement: [docs/announcements/v7.26.0.md](docs/announcements/v7.26.0.md). |
+| **v7.27.0 (2026-12-14).** Reviews now block only on Critical and Major findings, and only protocol, large, and architectural plans get a plan review. Read the announcement: [docs/announcements/v7.27.0.md](docs/announcements/v7.27.0.md). |
 
 # Simple AI Workflow
 

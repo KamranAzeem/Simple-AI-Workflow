@@ -86,7 +86,7 @@ The map is an index. It tells the assistant where to look; every fact comes from
 1. Before the first grilling question, the assistant reads each file the ticket names and each live file a reference search finds for the same names, paths, keys, and triggers. Each question then cites the file and the fact it rests on. For a rule that keeps a record between runs, it also asks what happens when a run is interrupted, when the rule runs a second time, when the source shrinks, and when the record is old, empty, or absent.
 2. It runs the freshness check on an existing map first. When the outcome is changed, it tells you the map may be out of date and asks whether to rebuild it with `"codebase refresh"`. It keeps using the old map as an index while you decide, and it never rewrites the map on its own.
 3. When planning a ticket, a missing map is built only for an `M`, `L`, or `XL` ticket that changes code, infrastructure, or protocol files, and the assistant asks once before it creates the file. Otherwise it continues without a map and writes "no map" in the plan's evidence section.
-4. Before the first plan review, a closing impact read re-reads every existing file the plan changes, checks that each new file does not exist yet, lists contradictions and missed required updates, and asks you only about those. The assistant then re-reads the whole plan after every later edit.
+4. Before the first plan review or the user's approval, a closing impact read re-reads every existing file the plan changes, checks that each new file does not exist yet, lists contradictions and missed required updates, and asks you only about those. The assistant then re-reads the whole plan after every later edit.
 
 ---
 

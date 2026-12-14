@@ -98,12 +98,19 @@ Apply these rules to every work item.
 - Set the plan depth by the Pre-Work Gate.
 - Write the failing test first when the project uses TDD.
 - Validate design and architecture decisions with the user during planning.
-- Run independent peer review on every plan automatically.
+- Run independent peer review on a plan automatically when it changes `AGENTS.md`, a policy, or a procedure, when the ticket is `L` or `XL`, or when the change is architectural.
+- Define an architectural change as a change to a boundary between components, a public interface, a data model, or infrastructure.
+- Ask the user to confirm the architectural call.
+- Resolve the size as `### Evidence Reads` states.
+- Run no plan review for any other plan.
+- Record `plan review not required` with the reason in the Peer Review Log.
+- Ask the user to approve an unreviewed plan.
+- Record the approval in the Peer Review Log.
 - Use the severity definitions in the code-review contract (`## Severity Classifications`).
 - Apply the blocking review gate in `ai-policy-code-review.md` to the plan review.
 - Re-review after each fix under the `## Loop Cap` in `ai-policy-code-review.md`.
-- Announce the plan ready only after an `APPROVED` verdict.
-- Implement only a plan that passed the blocking review gate.
+- Announce a reviewed plan ready only after an `APPROVED` verdict.
+- Implement only a plan that passed the blocking review gate or that the user approved.
 - Record each review round as `Round N of <max>` with its verdict in the plan's Peer Review Log.
 
 ### Plan Template
@@ -138,7 +145,10 @@ Max review rounds: 3
 ## Close Sequence
 ```
 
-Each acceptance criterion has at least one behavioral assertion. More are allowed and the number is not capped. A behavioral assertion is an executable check that fails when the rule is absent or wrong, not a snapshot of AI prose. Static policy text may assert exact clauses; AI-generated plans and reviews assert structure and decisions.
+- Name in each acceptance criterion how it is proved.
+- Prove a criterion on text in `AGENTS.md`, a policy, or a procedure with an existing structural check, a new structural check, or the implementation review.
+- Prove a criterion on a script, a validator, or a test with an executable check that fails when the behavior is absent or wrong.
+- Define a structural check as a check of a heading, its order, or a token inside its section.
 
 ### Evidence Reads
 
@@ -149,7 +159,7 @@ Each acceptance criterion has at least one behavioral assertion. More are allowe
 - Ask once before the build.
 - Build no map for an `S` ticket, for a declined build, and for ad hoc grilling with no ticket.
 - Record "no map" in the plan's `## Evidence` section when no map exists.
-- Run the closing impact read from `ai-policy-codebase-examination.md` (`## Evidence Read`) on the draft plan before the first plan review.
+- Run the closing impact read from `ai-policy-codebase-examination.md` (`## Evidence Read`) on the draft plan before the first plan review or the user's approval.
 
 ### Work-Item Invariants
 

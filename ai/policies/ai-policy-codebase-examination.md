@@ -111,7 +111,7 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 - Run the reference search whether or not a map exists.
 - Use the map only as an index that says where to look, and take every fact from the live files read in full.
 - Run the evidence read before round 1 of a grilling.
-- Run the closing impact read on the draft plan after its decisions are written and before the first review of every plan, whether or not a grilling happened.
+- Run the closing impact read on the draft plan after its decisions are written and before the first review or the user's approval of every plan, whether or not a grilling happened.
 - Define the closing impact read as the evidence read applied to every existing file that the plan's `## Deltas` change.
 - Check for each file the plan creates that the file does not exist yet.
 - Read the nearest existing sibling of each file the plan creates for its format, and the previous release's announcement for a new announcement.

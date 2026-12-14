@@ -153,6 +153,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-13: Knowledge repair runs five files per run with its own policy
 - 2026-12-14: Grilling and planning read the live files first, and map freshness has two outcomes
 - 2026-12-14: Rules are added only for cases that have happened
+- 2026-12-14: The review gate blocks on Critical and Major findings, and plan review is proportional
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -811,3 +812,11 @@ Decision: `ai-policy-common.md` gains three bullets after the YAGNI bullet in `#
 Context: while the evidence-read change was built, its map refresh rules went through about 25 review reports, and each safety rule added to them gave the next review a new edge case to find. The user ended the loop by choosing the smallest design and asked that the protocol and its end-users carry no unnecessary rules, over-engineering, ceremony, or edge-case handling. The common policy had only the one-line YAGNI rule for functionality. The rule lives in the common policy because it applies to every end-user, and AI state stays under `ai/`, never in an external memory tool.
 
 Consequences: the AI states a limit and asks the user instead of writing a rule for a case nobody has met. A reviewer can still flag an unhandled edge case in code until the review-gate ticket ships. The boot-loaded common policy grows by three short bullets and the meta policy by one. The rule is text for the AI, so no script proves it is followed.
+
+## 2026-12-14: The review gate blocks on Critical and Major findings, and plan review is proportional
+
+Decision: `ai-policy-code-review.md` blocks approval only on Critical findings (a security vulnerability or a data loss risk) and Major findings (a contradiction, a rule nothing can verify, a missed required update, a test that would break, or a defect that makes the change fail its purpose) that sit in the changed lines or the ticket scope. A security or compliance finding blocks anywhere in a file the review reads, until it is fixed or waived. A Minor finding, a Suggestion, and a finding outside both scopes is a note the author may fix, and no ticket is filed for it. Every caller of the gate inherits this. Plan review runs for a protocol change, an `L` or `XL` ticket, and an architectural change (a boundary between components, a public interface, a data model, or infrastructure). Any other plan is not reviewed and waits for the user's approval, which `PROCEDURE IMPLEMENT-PLAN` accepts in place of an `APPROVED` review. The closing impact read still runs for every plan. An acceptance criterion on protocol text is proved by a structural check or the implementation review, and an executable check stays required for a script, a validator, or a test. This amends the 2026-11-25 entries on the uniform blocking gate and the plan-quality rules, and the 2026-10-28 entry on automatic plan review.
+
+Context: most blocking findings in recent reviews were Major, not Minor, and many were what-if cases that no failure had shown, so small changes ran through several rounds. Making Minor non-blocking alone saves little. The narrow Major list does the work, and it fits the 2026-12-14 rule against remote edge cases.
+
+Consequences: fewer rounds are expected, which is not measured yet and is a follow-up. A reviewer can call a real defect Minor to avoid a block, and the Major case for defects limits that. A plan with no plan review relies on the user's approval and the closing impact read. The docs-only path and the baseline commit stay with their own tickets.
