@@ -206,6 +206,7 @@ The common policy (`ai/policies/ai-policy-common.md`) includes a dedicated **Uni
 - **SOLID Principles**: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion: non-negotiable for maintainable OO code.
 - **DRY (Don't Repeat Yourself)**: Every piece of knowledge has a single, authoritative representation. Extract duplication into shared abstractions, but avoid over-abstracting before patterns emerge.
 - **YAGNI (You Ain't Gonna Need It)**: Do not add functionality until it is actually needed.
+- **No remote edge cases**: Do not add a rule, step, or check to a process or protocol for a case that no failure, ticket, or user request has shown. State in one line what the process does not cover and let the user decide. Code, tests, and every security, data-loss, or compliance case stay outside this rule.
 - **Twelve-Factor App**: Codebase, dependencies, config, backing services, build/release/run, processes, port binding, concurrency, disposability, dev/prod parity, logs, admin processes.
 - **Trunk-Based Development**: Short-lived feature branches merged to `main`/`master` frequently (at least daily).
 - **Semantic Versioning**: MAJOR.MINOR.PATCH for all published packages and APIs.

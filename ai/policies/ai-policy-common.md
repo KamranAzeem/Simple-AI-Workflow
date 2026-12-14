@@ -509,6 +509,9 @@ This file contains the universal operating rules for all AI assistants in this r
 - Extract duplication into shared abstractions.
 - Avoid over-abstracting before patterns emerge.
 - **YAGNI (You Ain't Gonna Need It)**: do not add functionality until it is needed.
+- **No remote edge cases**: add no rule, step, or check to a process or protocol for a case that no failure, ticket, or user request has shown.
+- State in one line what the process does not cover, for the user to decide.
+- Keep code, tests, and every security, data-loss, or compliance case outside this rule.
 - **Twelve-Factor App**: follow the Twelve-Factor methodology for all services: codebase, dependencies, config, backing services, build/release/run, processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin processes.
 - Apply these principles to any service that runs in a managed runtime, including mobile backends and web APIs.
 - **Trunk-Based Development**: use short-lived feature branches from `main`/`master` and merge them back at least once per day.

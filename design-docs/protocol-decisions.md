@@ -152,6 +152,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-13: Questions to the user are written in plain words with an example
 - 2026-12-13: Knowledge repair runs five files per run with its own policy
 - 2026-12-14: Grilling and planning read the live files first, and map freshness has two outcomes
+- 2026-12-14: Rules are added only for cases that have happened
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -802,3 +803,11 @@ Decision: Grilling runs an evidence read before round 1: it reads in full the fi
 Context: plans kept hitting conflicts and missed facts after grilling, so one plan review had 2 Critical and 21 Major findings, and a mechanism rule had edge cases found only in review rounds. A full examination before every grilling was rejected: it has no topic filter, a summary loses the exact lines, it goes stale in a long session, and it does not fit a large codebase.
 
 Consequences: grilling and planning start with more file reads and, as expected, need fewer review rounds, which is not measured yet. A stale map can hide a change, which weakens the index and never supplies a wrong fact, and the AI helps the user decide on a rebuild instead of the rules covering every edge case. The user rebuilds a changed map with `codebase refresh`, and the check never edits a knowledge file. Map reads for filing and triage are unchanged. No boot-loaded file changes.
+
+## 2026-12-14: Rules are added only for cases that have happened
+
+Decision: `ai-policy-common.md` gains three bullets after the YAGNI bullet in `## Universal Engineering Standards`: add no rule, step, or check to a process or protocol for a remote edge case, meaning a case that no failure, ticket, or user request has shown; state in one line what the process does not cover and let the user decide; and keep code, tests, and every security, data-loss, or compliance case outside the rule. `ai-policy-meta.md` `### Enforcement` gains one bullet that tells protocol authors to remove a rule that guards a remote edge case. This amends no existing rule: the state questions in grilling stay as questions, and the reviewer wording about unhandled edge cases is left to the review-gate ticket.
+
+Context: while the evidence-read change was built, its map refresh rules went through about 25 review reports, and each safety rule added to them gave the next review a new edge case to find. The user ended the loop by choosing the smallest design and asked that the protocol and its end-users carry no unnecessary rules, over-engineering, ceremony, or edge-case handling. The common policy had only the one-line YAGNI rule for functionality. The rule lives in the common policy because it applies to every end-user, and AI state stays under `ai/`, never in an external memory tool.
+
+Consequences: the AI states a limit and asks the user instead of writing a rule for a case nobody has met. A reviewer can still flag an unhandled edge case in code until the review-gate ticket ships. The boot-loaded common policy grows by three short bullets and the meta policy by one. The rule is text for the AI, so no script proves it is followed.

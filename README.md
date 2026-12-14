@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.25.0 (2026-12-14).** Grilling and planning now read the live files before the first question and before plan review, and the codebase map reports fresh or changed. Read the announcement: [docs/announcements/v7.25.0.md](docs/announcements/v7.25.0.md). |
+| **v7.26.0 (2026-12-14).** The assistant no longer adds a rule, step, or check for a case that has never happened. Read the announcement: [docs/announcements/v7.26.0.md](docs/announcements/v7.26.0.md). |
 
 # Simple AI Workflow
 

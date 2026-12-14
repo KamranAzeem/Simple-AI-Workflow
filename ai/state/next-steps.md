@@ -41,6 +41,5 @@
 - Plan `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`. `ai/issues/open/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
 - Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.
 - Tell reviewers to skip remote what-if cases that a plan lists as non-goals; fold it into `narrow-the-review-gate-and-scope-plan-review.md`.
-- Plan the grilled universal over-engineering rule (common and meta policies); decisions are in the ticket. `ai/issues/open/add-a-universal-rule-against-over-engineering-and-edge-case-chasing.md`
 - Ask the user to delete the downvoted Copilot Memory entry in the Copilot Memory settings (only the user can).
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.

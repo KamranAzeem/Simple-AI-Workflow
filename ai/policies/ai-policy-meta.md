@@ -188,6 +188,7 @@ This section defines how to write and edit `AGENTS.md`, policy files, and proced
 - Migrate a non-compliant policy only when the policy is touched.
 - Rewrite every touched policy section to this standard.
 - Do not rewrite the whole policy corpus in one pass.
+- Remove a rule that guards a remote edge case, as the common policy rule on remote edge cases defines it.
 - Derive a fixture's repository count from the live tree.
 - Re-run `support-files/validate-protocol.sh` after an operation that can remove untracked directories, such as a stash round-trip.
 
