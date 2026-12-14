@@ -30,4 +30,4 @@ Acceptance criteria:
 
 Evidence: the user's note of 2026-12-13, and the plan for `make-repair-knowledge-files-cheaper-and-bounded.md`, which left four gaps for a weaker model: the layout of the new policy, the procedure step list, the fixture edits, and the doc paragraphs.
 
-Related: `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md` (which also holds the merged defects-per-round scope), `ai/policies/ai-policy-issue-management.md`.
+Related: `ai/issues/closed/restore-lean-workflow-and-simplify-docs-rules.md` (split on 2026-12-14; see its four child tickets), `ai/policies/ai-policy-issue-management.md`.

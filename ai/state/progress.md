@@ -103,3 +103,9 @@
 [2026-12-12] Told the checkpoint writer to keep fenced code, tables, and commands out of the diary; closed no-fenced-code-in-the-diary.md (v7.23.1) and filed the grilling-questions ticket. Diary: 2026-12-12.
 [2026-12-13] Added the plain-words question rule to the common policy (`### Questions to the User`) and pointed `## Grilling` at it; closed make-grilling-questions-detailed-plain-and-unambiguous.md (v7.23.2). Diary: 2026-12-13.
 [2026-12-13] Repair now handles five knowledge files per run with its own policy `ai-policy-knowledge-repair.md` (v7.24.0); filed 3 follow-up tickets, merged the defects ticket into the lean-workflow ticket, and limited the Windows VM rule to end-user scripts. Diary: 2026-12-13.
+[2026-12-13] Shipped v7.24.0: squash-merged, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree is clean. Diary: 2026-12-13.
+[2026-12-14] Loaded context, listed the open issues from the last four days with a priority order, and started grilling `restore-lean-workflow-and-simplify-docs-rules.md`; the round 1 form was cancelled. Diary: 2026-12-14.
+[2026-12-14] Analyzed a full codebase examination before grilling; recorded the verdict (targeted evidence read, state questions, closing impact read) and the map freshness design in the lean-workflow ticket. Diary: 2026-12-14.
+[2026-12-14] Ran a fresh codebase examination: overwrote `codebase-skeleton-map-simple-ai-workflow.md` (`Last examined: 2026-12-14`, 10,768 bytes, volatile counts dropped). Diary: 2026-12-14.
+[2026-12-14] Grilled `restore-lean-workflow-and-simplify-docs-rules.md` (4 rounds, 14 questions), split it into four child tickets (evidence read first, review gate, docs-only path, baseline commit), and closed the parent. Diary: 2026-12-14.
+[2026-12-14] Planned the evidence-read ticket (v7.25.0): 5 review rounds (20, 13, 5, 1, 0 findings; count restarted twice by the user), plan APPROVED, no implementation. Diary: 2026-12-14.

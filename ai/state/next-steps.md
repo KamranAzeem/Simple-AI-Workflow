@@ -29,7 +29,6 @@
 - Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
-- Plan `restore-lean-workflow-and-simplify-docs-rules.md` from a small scope (workflow rules only: plan and review gates, baseline commit, checkpoints, and fewer defects per planning and review round). `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`
 - Get the friend's state-file, diary, review-report, and usage numbers to confirm the token cause. `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`
 - Plan `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
 - Plan `plans-detailed-enough-for-a-weaker-model-to-implement.md`. `ai/issues/open/plans-detailed-enough-for-a-weaker-model-to-implement.md`
@@ -37,3 +36,8 @@
 - Fix the repair line on the slide deck that says compliant files are skipped, when the deck is next rebuilt (it is wrong at 50 or more files).
 - Plan `build-slides-html-only-on-user-request.md` (small: one policy line, one test check, one knowledge line). `ai/issues/open/build-slides-html-only-on-user-request.md`
 - Discuss and plan `review-all-tests-for-fixed-phrases-and-keep-them-structural.md`; the user also wants no shell-script tests where possible (repo only). `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md`
+- Implement the approved plan `ai/plans/read-live-files-before-grilling-and-before-the-plan.md` (v7.25.0); the user says "implement the plan". `ai/issues/open/read-live-files-before-grilling-and-before-the-plan.md`
+- Plan `narrow-the-review-gate-and-scope-plan-review.md` after it. `ai/issues/open/narrow-the-review-gate-and-scope-plan-review.md`
+- Plan `docs-only-changes-skip-plan-and-implementation-review.md`. `ai/issues/open/docs-only-changes-skip-plan-and-implementation-review.md`
+- Plan `drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`. `ai/issues/open/drop-the-baseline-chore-commit-and-carry-dirty-ai-paths.md`
+- Consider dropping volatile counts from the codebase map shape in `ai/policies/ai-policy-codebase-examination.md`; the counts went stale in four days.

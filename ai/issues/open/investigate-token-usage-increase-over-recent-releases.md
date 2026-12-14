@@ -37,7 +37,7 @@ Acceptance criteria:
 - Each proposed fix is listed as a candidate ticket with its estimated saving; no fix is implemented here.
 - `git status` shows no change outside `ai/artifacts/` and this ticket.
 
-Related: `ai/knowledge/boot-baseline-token-cost-levers.md`, `ai/issues/closed/reduce-repair-state-and-knowledge-time-and-token-cost.md`, `ai/issues/closed/token-saving-strategies-slide.md`, `ai/issues/open/restore-lean-workflow-and-simplify-docs-rules.md`.
+Related: `ai/knowledge/boot-baseline-token-cost-levers.md`, `ai/issues/closed/reduce-repair-state-and-knowledge-time-and-token-cost.md`, `ai/issues/closed/token-saving-strategies-slide.md`, `ai/issues/closed/restore-lean-workflow-and-simplify-docs-rules.md` (split on 2026-12-14).
 
 ---
 2026-12-11
