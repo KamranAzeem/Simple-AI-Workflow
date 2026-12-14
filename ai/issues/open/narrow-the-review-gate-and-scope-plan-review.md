@@ -24,6 +24,16 @@ Decisions (settled in grilling):
 - Acceptance criteria on policy or procedure text are proved by an existing structural check, a new structural check, or the implementation review. A behavioral assertion stays required only when the change touches a script, a validator, or a test. This removes "Static policy text may assert exact clauses" from `ai-policy-issue-management.md`; `ai/issues/open/review-all-tests-for-fixed-phrases-and-keep-them-structural.md` also targets that sentence, so whichever ships first removes it and the other drops that item.
 - The 3-round loop cap, the stuck report, and the reference search only on a changed name or path stay as shipped.
 
+Decisions settled in grilling, round 5 (2026-12-14):
+
+- Major also covers a defect that makes the change fail its purpose, such as a logic error, a broken caller, or a broken build or release gate. A broken core build or release gate moves from Critical to Major, and "broken core functionality" leaves the Critical definition.
+- A plan that gets no plan review (S or M, not a protocol change, not architectural) is not implementable until the user approves it. The AI says at the end of planning that the plan is ready and unreviewed and asks for the approval; the approval is recorded in the plan's Peer Review Log, and `implement-plan.md` accepts either an APPROVED plan review or that recorded approval.
+- Architectural means a change to a boundary between components, a public interface, a data model, or infrastructure. The AI proposes the call and the user confirms it. A plan review runs for L and XL, for protocol changes, and for architectural changes. The AI estimate is the size when `Size` is `Human-to-decide`.
+- Security and compliance findings block even in untouched lines of a file the review reads, until fixed or waived by the user. Every other finding outside the changed lines and the ticket scope is a non-blocking note.
+- Every caller of the gate inherits the narrower gate: repair knowledge files, repair user settings, create handoff, design docs, refactoring, issue management, and the plan and implementation reviews. The code-review policy stays the only owner.
+- Evidence (judgment from a parse of review reports since 2026-12-07): 170 reports, 31 Critical, 418 Major, 60 Minor findings, and 10 reports with Minor findings only. Making Minor non-blocking saves little; the narrow Major list does the work. The "after" numbers can only be measured after the change has been used for a while.
+- Plan deltas to carry: the plan-template paragraph, the sentence pins in `tests/test-issue-policy.sh`, `manage-issues.md` `STEP-PLAN` and `STEP-REVIEW-PLAN`, `implement-plan.md` `STEP-PREFLIGHT`, `docs/workflow-guide.md` sections 12 and 16, an ADR that amends the 2026-11-25 and 2026-10-28 decisions, and a note in `review-all-tests-for-fixed-phrases-and-keep-them-structural.md` that this ticket removed the "Static policy text may assert exact clauses" sentence.
+
 Acceptance criteria:
 
 - `ai-policy-code-review.md` defines the four severities with the named Critical and Major cases and states which findings block.
@@ -33,3 +43,7 @@ Acceptance criteria:
 - `support-files/validate-protocol.sh`, `support-files/validate-policy-authoring.sh`, `markdownlint-cli2`, and `tests/run-all.sh` pass.
 
 Related: `ai/policies/ai-policy-code-review.md`, `ai/policies/ai-policy-issue-management.md`, `ai/procedures/run-peer-review.md`, `ai/procedures/implement-plan.md`, `tests/test-issue-policy.sh`, `tests/test-peer-review-policy.sh`.
+
+---
+2026-12-14
+Plan written: `ai/plans/narrow-the-review-gate-and-scope-plan-review.md` (size M, protocol-rule change, MINOR release `v7.27.0`). It carries the round 5 decisions and one more from planning: the closing impact read still runs for every plan, reviewed or not.

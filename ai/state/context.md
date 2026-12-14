@@ -14,11 +14,11 @@
 
 ## Current Status
 
-- **Milestone**: v7.26.0 built and review-approved on its branch: the common policy has three bullets against remote edge cases, and the meta policy has one removal bullet; merge and release follow.
+- **Milestone**: v7.26.0 shipped: the common policy has three bullets against remote edge cases, and the meta policy has one removal bullet.
 - **Validation**: validator 8/8; suite 42/42; checker Bash 65/65, PowerShell 7 108/108 on `win11` (not re-run; its retirement is ticketed); docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 32 (27 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
 - **Issues**: 17 open, 0 in-progress, 206 closed; GitHub #14 is closed.
-- **Release**: v7.25.0 is the last published release; v7.26.0 (announcement, README banner, ADR) is written and waits for the merge, tag, and GitHub Release.
+- **Release**: v7.26.0 is live (tag, GitHub Release, announcement, README banner, ADR); `master` is pushed.
 
 ## Active Working Context
 
