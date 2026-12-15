@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.29.0 (2026-12-14).** The extra baseline commit before an implementation is gone. Read the announcement: [docs/announcements/v7.29.0.md](docs/announcements/v7.29.0.md). |
+| **v7.30.0 (2026-12-15).** Load context now shows which release your workflow clone runs. Read the announcement: [docs/announcements/v7.30.0.md](docs/announcements/v7.30.0.md). |
 
 # Simple AI Workflow
 

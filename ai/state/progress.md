@@ -11,7 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-11-30] Added the repair token-cost note (run outside focus time, use a lower-cost model) to the workflow guide, setup, and README; docs-only, no release. Diary: 2026-11-30.
 [2026-12-01] Kept one workflow edition and identified the progress window as the boot-cost lever; no file changes. Diary: 2026-12-01.
 [2026-12-02] Loaded context via AGENTS.md; pulled GitHub #14 (the `sync-agents-md.ps1` parse defect) and judged it workable, with a second hidden defect in `Get-KeyValue`. Diary: 2026-12-02.
 [2026-12-02] Paused the #14 plan after reviews 215-219 left two Majors; no implementation. Diary: 2026-12-02.
@@ -142,3 +141,7 @@
 [2026-12-14] Explained `protected-specification-paths-and-spec-change-approval.md` and closed it as Won't fix on the user's decision: a one-line rule would only restate default model behavior and no failure was shown. Diary: 2026-12-14.
 [2026-12-14] Grilled and planned `build-slides-html-only-on-user-request.md` (size S, no release); plan reviews 76 requested changes and 77 APPROVED; the review steps now name their gate and drop the bare build bullet. Diary: 2026-12-14.
 [2026-12-14] Built the on-request slide rebuild (no release): policy sections, fresh-build check removed, knowledge and doc lines, ADR; review 78 APPROVED; suite 34/34; ticket closed. Diary: 2026-12-14.
+[2026-12-14] Shipped the on-request slide rebuild: squash-merged, branch deleted, pushed, no tag; the post-merge validator passed and the tree was clean. Diary: 2026-12-14.
+[2026-12-15] Wrote a user knowledge note on multi-line edit mistakes, after four edits dropped content on 2026-12-14; the user store now holds 34 files. Diary: 2026-12-15.
+[2026-12-15] Investigated a friend's high token use on the pre-v7.22.0 version from his repos and screenshots; review loops, whole-file reads, and boot size drove it; saved a report in `ai/artifacts/`. Diary: 2026-12-15.
+[2026-12-15] Pulled GitHub #15, planned it (reviews 79 to 81) and built it (review 82): load context prints the workflow release; v7.30.0 is merged, tagged, and released; filed the P1 full-read limit ticket. Diary: 2026-12-15.

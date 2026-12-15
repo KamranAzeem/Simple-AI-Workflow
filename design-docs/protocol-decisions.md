@@ -159,6 +159,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: The PowerShell 7 checkpoint checker is retired because development tooling runs on Linux only
 - 2026-12-14: End-user helper scripts need a Bash and a PowerShell 7 version, and maintainer tools stay Linux only
 - 2026-12-14: The HTML slide deck is rebuilt only when the user asks, and no test compares it with a fresh build
+- 2026-12-15: Load context reports the workflow release
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -865,3 +866,11 @@ Decision: the AI edits the Markdown deck and the diagram sources and never rebui
 Context: a rebuild after every deck or diagram edit, and a test that failed without one, forced the build on every issue closure that touched a slide. The user wants the build to run on request.
 
 Consequences: a committed HTML deck can lag the Markdown until the user asks for a rebuild, and nothing in the suite reports it. A review, render, or audit request always includes a fresh build, so the gate never inspects an old deck by accident. The policy is text for the AI, so no script proves it is followed.
+
+## 2026-12-15: Load context reports the workflow release
+
+Decision: `STEP-WORKFLOW-VERSION-CHECK` reads the local release with `git describe --tags --long --always --abbrev=7` and prints it in `ITEM WORKFLOW-VERSION` where the outcome lines printed the local short hash, for example `up to date (v7.29.0-4-g80b0257)`. The remote side stays a short hash. `describe` joins the read-only operations the step permits, and its output is the one captured value the step may print. An untagged clone prints the short hash only and is not skipped; a failed read takes the skip path with `revision unreadable`. This extends the 2026-11-07 entry.
+
+Context: a short hash does not tell a user, or the person helping that user, which release the clone runs, so a report such as high token use could not be matched to the fixes that a release carries. The ticket's proposal said to skip without a tag while its acceptance criteria said to print the hash, and the acceptance criteria won.
+
+Consequences: no new network call is added, and the line is longer. A fork with its own tags prints its own tag. The remote release is not shown, because reading it would need a fetch. The step is text for the AI, so no script proves the printed value.

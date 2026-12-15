@@ -22,19 +22,20 @@
     - Confirm `git` is available, the path is the repository top level, and the clone is not shallow; otherwise take the skip path below.
     - Compare the clone's resolved `git -C "$WORKFLOW_AI_DIRECTORY" rev-parse --show-toplevel` with the anchor after stripping one trailing slash.
     - Read the local head with `git -C "$WORKFLOW_AI_DIRECTORY" rev-parse HEAD`.
+    - Read the local release with `git -C "$WORKFLOW_AI_DIRECTORY" describe --tags --long --always --abbrev=7` as `<local release>`: `<tag>-<N>-g<short sha>` when a tag is reachable, and the short sha alone when the clone has no tag; an untagged clone is not a skip. A failed read takes the skip path with `revision unreadable`.
     - Read the remote head with `git -C "$WORKFLOW_AI_DIRECTORY" -c credential.helper= ls-remote origin HEAD`.
     - Set `GIT_TERMINAL_PROMPT=0` and `GIT_NO_LAZY_FETCH=1` for the remote call and the local checks.
     - Cap the remote call at about three seconds with the OS-native mechanism.
     - Capture stderr only to choose one fixed reason string; never emit it.
-    - Permit only read operations in the clone: `rev-parse`, `ls-remote`, `cat-file -e`, `merge-base --is-ancestor`, and `log -1 --format=%ct` for the age source; write nothing.
-    - Never print the remote URL, a credential, or captured output.
+    - Permit only read operations in the clone: `rev-parse`, `ls-remote`, `cat-file -e`, `merge-base --is-ancestor`, `describe --tags --long --always --abbrev=7` for the local release, and `log -1 --format=%ct` for the age source; write nothing.
+    - Never print the remote URL, a credential, or captured output, except the `<local release>` value.
     - Compare the full 40-character SHAs and shorten them to seven characters only for display.
     - Classify in this order:
-        - Equal SHAs: `up to date (<short local sha>)`.
-        - Remote SHA absent from the local object store (`git cat-file -e` fails): `updates available (local <short>, remote <short>). Run: git -C "<path>" pull`.
-        - Remote SHA is an ancestor of local `HEAD` (`git merge-base --is-ancestor <remote-sha> HEAD` exits 0): `local is ahead of remote (local <short>, remote <short>). The workflow clone must not be modified.`
-        - Local `HEAD` is an ancestor of the remote SHA (`git merge-base --is-ancestor HEAD <remote-sha>` exits 0): `updates available (local <short>, remote <short>). Run: git -C "<path>" pull`.
-        - Both ancestry checks exit 1: `local and remote have diverged (local <short>, remote <short>). The workflow clone must not be modified.`
+        - Equal SHAs: `up to date (<local release>)`.
+        - Remote SHA absent from the local object store (`git cat-file -e` fails): `updates available (local <local release>, remote <short>). Run: git -C "<path>" pull`.
+        - Remote SHA is an ancestor of local `HEAD` (`git merge-base --is-ancestor <remote-sha> HEAD` exits 0): `local is ahead of remote (local <local release>, remote <short>). The workflow clone must not be modified.`
+        - Local `HEAD` is an ancestor of the remote SHA (`git merge-base --is-ancestor HEAD <remote-sha>` exits 0): `updates available (local <local release>, remote <short>). Run: git -C "<path>" pull`.
+        - Both ancestry checks exit 1: `local and remote have diverged (local <local release>, remote <short>). The workflow clone must not be modified.`
     - A `merge-base` exit above 1 takes the skip path below.
     - Take the skip path on any of these conditions: no `git`; not a git work tree; the path is not the repository top level; a shallow clone; no `origin`; an empty remote head; a failed or timed-out call; required authentication; an unreadable revision.
     - Report `version check skipped: <reason>` with exactly one of these reason strings: `git unavailable`, `path is not a git work tree`, `path is not the repository root`, `clone is shallow`, `no origin remote`, `remote HEAD is empty`, `remote unreachable or timed out`, `authentication required`, `revision unreadable`.

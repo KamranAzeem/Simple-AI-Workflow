@@ -14,11 +14,11 @@
 
 ## Current Status
 
-- **Milestone**: the on-request slide rebuild is built on its feature branch (no release); the helper-script rule is merged and pushed; v7.29.0 stays the latest release.
+- **Milestone**: v7.30.0 is shipped (load context prints the workflow release); the P1 full-read limit ticket is filed and waits for a plan.
 - **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
-- **Stores**: project 16 files (9 standalone under 3 KB), user 33 (28 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 8 open, 0 in-progress, 216 closed; GitHub #14 is closed.
-- **Release**: v7.29.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement ship without a tag.
+- **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
+- **Issues**: 9 open, 0 in-progress, 217 closed; GitHub #14 and #15 are closed.
+- **Release**: v7.30.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement shipped without a tag.
 
 ## Active Working Context
 
@@ -27,9 +27,10 @@
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
-- **Live user store**: active store `~/.ai/knowledge/` (32 files); no old-layout fallback present; confirm the migration item is done.
+- **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.
 - **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`155` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
-- **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, and `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`.
+- **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`, and the 2026-12-15 friend token-use report.
+- **Friend token investigation**: his heavy day ran on the pre-v7.22.0 version (27 reviews, no round cap, Minor findings blocked); the fixes since 11 Dec cover part of it; open decisions are in `next-steps.md`; his repos are cloned in ignored `tmp/`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
 - **Young learner design**: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types; decisions in the 2026-11-26 diary.

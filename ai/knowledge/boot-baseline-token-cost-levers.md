@@ -21,6 +21,8 @@
   - Offer a minimal role preset and a short on-a-budget page in the docs.
 - Advise users to run `repair state files` and `repair knowledge files` outside focus time and on a lower-cost model.
 - Ask a requester what slim means before answering: fewer features, fewer tokens, or faster boot. Each has a different fix, and only the first one removes features.
+- Look beyond the baseline when a user reports a cost spike. In one real case the baseline was the smaller cost; review rounds, whole-file reads of 70 to 90 KB source files, and a 115 KB product doc re-read per ticket dominated.
+- Count a user's review reports first: the number of rounds, and which severities blocked approval.
 
 ## Why
 
@@ -37,3 +39,4 @@
 ## Caveats
 
 - The byte figures are a snapshot and drift as the files change.
+- Pulling a newer clone does not change a session that is already running, because the rules load when the session loads context. Judge a user's work by the version each session loaded.
