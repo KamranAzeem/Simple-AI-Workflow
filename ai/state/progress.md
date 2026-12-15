@@ -145,3 +145,5 @@
 [2026-12-15] Wrote a user knowledge note on multi-line edit mistakes, after four edits dropped content on 2026-12-14; the user store now holds 34 files. Diary: 2026-12-15.
 [2026-12-15] Investigated a friend's high token use on the pre-v7.22.0 version from his repos and screenshots; review loops, whole-file reads, and boot size drove it; saved a report in `ai/artifacts/`. Diary: 2026-12-15.
 [2026-12-15] Pulled GitHub #15, planned it (reviews 79 to 81) and built it (review 82): load context prints the workflow release; v7.30.0 is merged, tagged, and released; filed the P1 full-read limit ticket. Diary: 2026-12-15.
+[2026-12-15] Grilled the P1 full-read ticket in two passes and planned it (reviews 83 to 85, approved in round 3): protocol and store files stay full, other files follow a 15 KB rule; not built. Diary: 2026-12-15.
+[2026-12-15] Built the full-read limit for v7.31.0 (`AGENTS.md` bullets, three policies, doc lines, ADR, announcement, banner); review 86 APPROVED in round 1; validator 8/8, suite 34/34; ticket closed; merge, tag, and release await the release-draft approval. Diary: 2026-12-15.

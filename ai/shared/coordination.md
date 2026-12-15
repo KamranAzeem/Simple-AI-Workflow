@@ -34,6 +34,7 @@ reading each other's state files.
 - [Copilot] [2026-12-14T22:20Z] — DONE: implemented `retire-the-powershell-checkpoint-checker` on `feature/retire-powershell-checkpoint-checker` (no release); plan APPROVED (review-69 after 67 and 68), implementation review APPROVED (review-70); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T22:20Z] — DONE: implemented `cross-platform-helper-scripts-macos-and-powershell-parity` on `feature/cross-platform-helper-scripts-rule` (no release); plan APPROVED (review-73 after 71 and 72), implementation review APPROVED (review-75 after 74); the plan is attached to the closed ticket.
 - [Copilot] [2026-12-14T23:00Z] — DONE: implemented `build-slides-html-only-on-user-request` on `feature/rebuild-slide-html-only-on-request` (no release); plan APPROVED (review-77 after 76), implementation review APPROVED (review-78); the plan is attached to the closed ticket.
+- [Copilot] [2026-12-15T23:00Z] — DONE (merge pending): built `restrict-full-file-reads-to-files-under-15-kb-and-read-only-relevant-areas-of-larger-files` (v7.31.0) on `feature/limit-full-reads-to-protocol-files-and-small-files`; plan APPROVED (reviews 83 to 85), implementation review APPROVED (review-86); the plan is attached to the closed ticket; merge, tag, and release wait for the release-draft approval.
 
 ## Protocol
 

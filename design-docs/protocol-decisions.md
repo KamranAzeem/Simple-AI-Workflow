@@ -160,6 +160,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: End-user helper scripts need a Bash and a PowerShell 7 version, and maintainer tools stay Linux only
 - 2026-12-14: The HTML slide deck is rebuilt only when the user asks, and no test compares it with a fresh build
 - 2026-12-15: Load context reports the workflow release
+- 2026-12-15: Full file reads cover protocol files and work files under 15 KB
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -874,3 +875,11 @@ Decision: `STEP-WORKFLOW-VERSION-CHECK` reads the local release with `git descri
 Context: a short hash does not tell a user, or the person helping that user, which release the clone runs, so a report such as high token use could not be matched to the fixes that a release carries. The ticket's proposal said to skip without a tag while its acceptance criteria said to print the hash, and the acceptance criteria won.
 
 Consequences: no new network call is added, and the line is longer. A fork with its own tags prints its own tag. The remote release is not shown, because reading it would need a fetch. The step is text for the AI, so no script proves the printed value.
+
+## 2026-12-15: Full file reads cover protocol files and work files under 15 KB
+
+Decision: the three `AGENTS.md` bullets Full File Reads, No Sliced Evidence, and Auditable Reads are rewritten in place. The AI reads in full at any size the protocol files (`AGENTS.md`, policies, procedures, skills), the customization file, user settings, the three state files, the coordination file, handoffs, knowledge files in the project, user, and team stores, review reports, notes, and any file a procedure step names for a full read. It reads any other file in full when the file is under 15,000 bytes, except log-like bulk data. For a file of 15,000 bytes or more, and for log-like bulk data, it reads the parts the task needs, by any method, until every needed fact is found, states the line ranges read, and concludes nothing from text it did not read. The size comes from the harness's file-info tool or the active shell's own size command, and the rule names no command. The ban on cutting command output that must be checked in full stays. The review, codebase-examination, and handoff policies, the examination guide, the workflow guide, and the slide Markdown drop their "in full" wording for work files. This amends the 2026-08-25 entry "Full file reads are an unconditional mandate". The common policy pointer lines, the boot step that measures state-file sizes, and the tests do not change.
+
+Context: a user's reviewers read source files of 70 to 90 KB and a 115 KB product document in full, and a reviewer that reads ten such files spends over 100k tokens before it writes anything. The protocol and store files must stay whole, because the AI cannot follow a rule it has not read.
+
+Consequences: a partial read can miss a fact outside the parts read, and the stated line ranges and the no-conclusion rule limit that; nothing proves the rule is followed. A project reaches the change only through the sync of `AGENTS.md`, so the announcement says to run it. The committed HTML slide deck keeps the old "full files" phrase until the user asks for a rebuild, which the 2026-12-14 on-request rebuild entry accepts.

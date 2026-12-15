@@ -41,7 +41,7 @@ The context window is a **working surface**, not storage. Durable understanding 
   - For one target area at a time: class, function, route, or resource signatures with implementation bodies stripped out.
   - Loaded when the plan points to that area; dropped once that area's work is done.
 
-- **Level 2: Full File Contents** (transient)
+- **Level 2: File Contents** (transient)
   - Only the handful of files being actively read or edited. Read, act, write back, then drop from context.
 
 ### Graceful degradation across window sizes
@@ -81,7 +81,7 @@ A smaller window only means **smaller batches and more passes**, never a hard wa
 
 ### Reading the map before grilling and planning
 
-The map is an index. It tells the assistant where to look; every fact comes from the live files, read in full.
+The map is an index. It tells the assistant where to look; every fact comes from the live files.
 
 1. Before the first grilling question, the assistant reads each file the ticket names and each live file a reference search finds for the same names, paths, keys, and triggers. Each question then cites the file and the fact it rests on. For a rule that keeps a record between runs, it also asks what happens when a run is interrupted, when the rule runs a second time, when the source shrinks, and when the record is old, empty, or absent.
 2. It runs the freshness check on an existing map first. When the outcome is changed, it tells you the map may be out of date and asks whether to rebuild it with `"codebase refresh"`. It keeps using the old map as an index while you decide, and it never rewrites the map on its own.

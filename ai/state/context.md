@@ -14,10 +14,10 @@
 
 ## Current Status
 
-- **Milestone**: v7.30.0 is shipped (load context prints the workflow release); the P1 full-read limit ticket is filed and waits for a plan.
+- **Milestone**: v7.30.0 is shipped; v7.31.0 (full-read limit) is built and reviewed on `feature/limit-full-reads-to-protocol-files-and-small-files`, waiting for the release-draft approval before merge, tag, and release.
 - **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 9 open, 0 in-progress, 217 closed; GitHub #14 and #15 are closed.
+- **Issues**: 8 open, 0 in-progress, 218 closed; GitHub #14 and #15 are closed.
 - **Release**: v7.30.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement shipped without a tag.
 
 ## Active Working Context
@@ -39,3 +39,4 @@
 - **User preference**: no unnecessary rules, over-engineering, ceremony, or edge-case handling; now a universal rule in the common policy (process and protocol only; code, tests, and security stay outside).
 - **End-user lens**: judge every rule, ticket, and example from an end user's need on any project type, not this repository's habits; details in `ai/knowledge/architectural-reflection-protocol-vs-plumbing.md`.
 - **Test rule (this repository only)**: tests stay simple and structural; no prose pins, no live-count pins, few shell scripts; `POLICY_FLOOR` is removed; the ADR is `2026-12-14: Tests check structure and behavior...`.
+- **Full-read rule (v7.31.0, unmerged)**: protocol, state, settings, knowledge, review, handoff, and notes files stay full at any size; other files are full under 15,000 bytes and read by relevant parts above; ADR `2026-12-15: Full file reads cover protocol files and work files under 15 KB`.

@@ -821,7 +821,7 @@ Design, tests, and review.
 
 - **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: ranks open PRs and issues read-only by security and dependencies into `ai/artifacts/`.
 - **Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)**: standalone `refactor`/`upgrade` triggers enforcing goal selection, test baselines, and upgrade-before-refactor order.
-- **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
+- **run-peer-review**: scans the diff and the files it touches, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
 - **Review rounds**: at most 3; later rounds re-check only earlier findings and changed text, then the AI stops and says where it is stuck.
 

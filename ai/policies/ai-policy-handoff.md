@@ -29,7 +29,7 @@ Write the handoff with these sections in this order.
 
 1. **Objective**: State the task, the created date, the author session, the receiver, and the claim instruction.
 2. **Authorization**: State what the claim approves and what still needs a question.
-3. **Read first**: List the files to read in full, in order.
+3. **Read first**: List the files to read, in order.
 4. **Scope**: State the work in scope and the work out of scope, including the three state files, the author's parallel files, and other sessions' files.
 5. **Starting facts**: Label each fact as measured on a date, and tell the receiver to verify it.
 6. **Steps**: State the work in order.

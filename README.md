@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.30.0 (2026-12-15).** Load context now shows which release your workflow clone runs. Read the announcement: [docs/announcements/v7.30.0.md](docs/announcements/v7.30.0.md). |
+| **v7.31.0 (2026-12-15).** The AI now reads large work files in parts instead of in full. Read the announcement: [docs/announcements/v7.31.0.md](docs/announcements/v7.31.0.md). |
 
 # Simple AI Workflow
 

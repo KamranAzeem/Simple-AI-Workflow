@@ -42,8 +42,11 @@
 - Not covered by the helper rule, for the user to decide: a user who runs a maintainer tool on macOS (`index-protocol.sh` needs Bash 4); decide only if someone hits it.
 - Check whether `ai/policies/ai-policy-presentation.md` should name this repository's slide scripts (`build-slide-diagrams.sh` and `audit-slides.sh`) and `docs/slides/` paths, which an end user does not have.
 - The Bash 3.2 run did not exercise the user-store and team-store branches of `sync-agents-md.sh`; add them only if a failure shows up.
-- Plan the P1 ticket `ai/issues/open/restrict-full-file-reads-to-files-under-15-kb-and-read-only-relevant-areas-of-larger-files.md` (urgent): a 15 KB full-read limit, with the exemptions and the review scope still to settle. `ai/artifacts/2026-12-15_22-12_friend-token-use-investigation-report.md`
+- Approve or edit the v7.31.0 release drafts (`docs/announcements/v7.31.0.md`, the README banner, the Release body in the session drafts file), then squash-merge `feature/limit-full-reads-to-protocol-files-and-small-files`, tag, push, and publish the GitHub Release.
 - Decide whether the knowledge lookup caps or ranks matches when many filenames share a project prefix (34 files, 279 KB in a friend's store), and whether repair pass memory reads only the newest manifests.
 - Decide whether a review report name takes its time from the system clock; a friend's reports carry invented times.
 - Decide whether to check for AI co-author trailers; 21 commits in a friend's repos carry one despite the common policy rule.
 - Ask the friend for his clone release (`git describe --tags`), the first usage entry of one helper transcript, and the credit-purchase time; if helpers load the full context, decide a bounded-task helper rule.
+- Decide whether the boot step that measures state-file sizes with `wc -c` on POSIX (`ai/procedures/load-context.md`) needs shell-neutral wording for end users on other systems; outside the full-read ticket.
+- Ask whether to run `codebase refresh`: the map reports changed since 2026-12-14.
+- Rebuild the HTML slide deck when you next ask for it; after the full-read change it still says "full files" (an accepted lag).

@@ -34,7 +34,7 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 - Keep the active context window as a transient working surface and store durable navigation maps in **Project AI Knowledge Directory**.
 - **Level 0: Repo Map**: Maintain one compact navigation map per repository on disk within the `15,000`-byte knowledge ceiling.
 - **Level 1: Module Signature Maps**: Extract class, function, route, or resource signatures without bodies for one target area on demand, and route oversized Level 1 dumps over `15,000` bytes to `ai/artifacts/`.
-- **Level 2: Full File Contents**: Read only the active working files, act, and drop them from context once finished.
+- **Level 2: File Contents**: Read only the active working files, act, and drop them from context once finished.
 - Scale batch size to the available context window instead of dropping files or skipping verification.
 - Estimate working text in tokens (`4` characters per token) before loading large artifacts into context.
 
@@ -104,12 +104,12 @@ Defines the examiner role and the map, plan, perform, and reconcile workflow for
 
 ## Evidence Read
 
-- Define the evidence read as reading in full every file the ticket or topic names, plus every live file that a reference search finds for the same names, paths, keys, and triggers.
+- Define the evidence read as reading every file the ticket or topic names under the `AGENTS.md` Full File Reads rule, plus every live file that a reference search finds for the same names, paths, keys, and triggers.
 - Define the reference search as a built-in search for the names, paths, keys, and triggers of the topic across the live files.
 - Exclude from the reference search every path that the `Boot Scan Exclusions` rule in `AGENTS.md` excludes, except `ai/plans/`, and keep `ai/plans/` included even when git ignores it.
 - Exclude `.git`, `node_modules`, `vendor`, `dist`, `build`, and git-ignored files outside `ai/` from the reference search.
 - Run the reference search whether or not a map exists.
-- Use the map only as an index that says where to look, and take every fact from the live files read in full.
+- Use the map only as an index that says where to look, and take every fact from the live files.
 - Run the evidence read before round 1 of a grilling.
 - Run the closing impact read on the draft plan after its decisions are written and before the first review or the user's approval of every plan, whether or not a grilling happened.
 - Define the closing impact read as the evidence read applied to every existing file that the plan's `## Deltas` change.
