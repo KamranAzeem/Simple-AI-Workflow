@@ -11,7 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-12-01] Kept one workflow edition and identified the progress window as the boot-cost lever; no file changes. Diary: 2026-12-01.
 [2026-12-02] Loaded context via AGENTS.md; pulled GitHub #14 (the `sync-agents-md.ps1` parse defect) and judged it workable, with a second hidden defect in `Get-KeyValue`. Diary: 2026-12-02.
 [2026-12-02] Paused the #14 plan after reviews 215-219 left two Majors; no implementation. Diary: 2026-12-02.
 [2026-12-02] Superseded the #14 plan: run real `win11` evidence first, using WinRM because OpenSSH Server is unavailable. Diary: 2026-12-02.
@@ -147,3 +146,7 @@
 [2026-12-15] Pulled GitHub #15, planned it (reviews 79 to 81) and built it (review 82): load context prints the workflow release; v7.30.0 is merged, tagged, and released; filed the P1 full-read limit ticket. Diary: 2026-12-15.
 [2026-12-15] Grilled the P1 full-read ticket in two passes and planned it (reviews 83 to 85, approved in round 3): protocol and store files stay full, other files follow a 15 KB rule; not built. Diary: 2026-12-15.
 [2026-12-15] Built the full-read limit for v7.31.0 (`AGENTS.md` bullets, three policies, doc lines, ADR, announcement, banner); review 86 APPROVED in round 1; validator 8/8, suite 34/34; ticket closed; merge, tag, and release await the release-draft approval. Diary: 2026-12-15.
+[2026-12-16] Shipped v7.31.0 (squash merge, tag, push, GitHub Release; post-merge validator passed) and filed `narrow-the-coordination-board-to-handoffs-and-give-it-a-fixed-shape.md` after the AI wrote a solo entry to the board. Diary: 2026-12-16.
+[2026-12-16] Grilled the coordination board ticket in three rounds: the handoff policy becomes a trigger plug-in that alone owns a verbatim-header board of live claims; v7.31.1; not planned. Diary: 2026-12-16.
+[2026-12-16] Planned the coordination board ticket (size M, v7.31.1): plan review 87 requested changes (4 Major), review 88 APPROVED in round 2; not built. Diary: 2026-12-16.
+[2026-12-16] Built v7.31.1 on its branch: the handoff policy is a trigger plug-in that owns a fixed-shape board; review 89 APPROVED; validator 8/8, suite 34/34; ticket closed; merge and release await the drafts approval. Diary: 2026-12-16.

@@ -46,16 +46,16 @@ To have the AI generate and save a handoff for you:
 ### How to Execute a Handoff Task
 
 To tell the AI to start working on a handoff:
-> *"Claim and execute [filename] from the handoffs directory."*
+> *"Claim and execute the handoff at ai/shared/handoffs/[filename].md"*
 
 The AI will:
 
-1. Load `ai-policy-handoff.md` and verify the handoff is valid.
-2. Record ownership in `ai/shared/coordination.md`.
+1. Load `ai-policy-handoff.md` (the phrase triggers it) and verify the handoff is valid.
+2. Add a `CLAIMED` line for the handoff to the coordination board (`ai/shared/coordination.md`).
 3. Work on a feature branch and run every verification step.
 4. Merge the branch when the conditional autonomy conditions pass; the receiver does not write the three state files.
-5. Append a `## Completion` note to the handoff and clear the claim.
-6. Leave the handoff for the original orchestrator, which records it at the next checkpoint and then deletes it.
+5. Append a `## Completion` note to the handoff and rewrite its board line to `DONE`.
+6. Leave the handoff for the original orchestrator, which records it at the next checkpoint and then deletes the handoff and its board line.
 
 ## 4. Working with Git
 
@@ -76,11 +76,11 @@ For a recommended Git setup (identity, CRLF handling, and a readable `git lg` al
 
 Multiple assistants can work on one project through the shared `ai/` directory.
 
-- Announce the task on the coordination board (`ai/shared/coordination.md`) before starting it, using the coordination board template in `ai-policy-handoff.md` (which `bootstrap` initializes when missing).
-- Claim a handoff, validate it against the handoff policy, execute it on a feature branch, verify it, then append a `## Completion` note and clear the claim.
+- Use the coordination board (`ai/shared/coordination.md`) only when you work on a handoff: add a `CLAIMED` line when you claim it. A solo session, a sub-agent, and a reviewer never write to the board. `bootstrap` creates the board from the template in `ai-policy-handoff.md` when it is missing.
+- Claim a handoff, validate it against the handoff policy, execute it on a feature branch, verify it, then append a `## Completion` note and rewrite your board line to `DONE`.
 - Treat every tracking-file update as a fresh read followed by an immediate write.
 - If an agent detects an unauthorized change, pause and ask the human.
-- A receiver merges only when the handoff is valid, the creation review is APPROVED, every verification step passes, and the board is updated. The receiver does not write the three state files; the original orchestrator records the state at the next checkpoint and deletes the handoff.
+- A receiver merges only when the handoff is valid, the creation review is APPROVED, every verification step passes, and its `CLAIMED` line is on the board. The receiver does not write the three state files; the original orchestrator records the state at the next checkpoint and deletes the handoff.
 - The human can check `ai/state/progress.md`, `ai/state/next-steps.md`, and `ai/shared/coordination.md`.
 - See the [multi-agent runbook](multi-agent-runbook.md) for a three-assistant walkthrough.
 
@@ -268,7 +268,7 @@ The AI immediately switches to a **Strict Peer Reviewer** role. It does not writ
 
 Every review loop, and every fix-and-test loop inside a procedure, stops after 3 rounds. A plan carries `Max review rounds: 3` at the top, so the limit stays visible even after a long conversation is compacted. Only you can raise it.
 
-If round 3 ends without approval, the AI stops and tells you where it is stuck: the open findings with their severity, the pattern behind them (the same findings coming back, new findings every round, or a step that cannot succeed in this setup), whether to revisit the issue or the approach, and one alternative. In an unattended run it also writes that report to the coordination board and never merges. A PR or MR review runs once per request.
+If round 3 ends without approval, the AI stops and tells you where it is stuck: the open findings with their severity, the pattern behind them (the same findings coming back, new findings every round, or a step that cannot succeed in this setup), whether to revisit the issue or the approach, and one alternative. In an unattended run it never merges while it waits. A PR or MR review runs once per request.
 
 ### Compared to GitHub Copilot PR reviewer
 

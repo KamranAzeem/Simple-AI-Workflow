@@ -80,9 +80,6 @@ This file contains the universal operating rules for all AI assistants in this r
 1. **Atomic Update Protocol**: use a fresh `read` followed by an immediate `write` for all AI tracking files.
 2. **Operational Synthesis & Proof-of-Load**: complete bootstrap only after you synthesize the requirements and provide a Proof-of-Load summary as defined in the load-context procedure module.
     - List the active traits, indexed User Knowledge and Project Knowledge files, and pending tasks in the summary.
-3. **Task Claiming**: record ownership in the **Project Coordination File** using the coordination board template in the handoff contract before you start a task.
-4. **Valid Handoff Definition & Refusal Mandate**: follow the handoff contract for a Valid Handoff.
-    - Refuse a handoff until the contract is loaded and the definition is met.
 
 ## Operational Restart and Checkpoint Contract
 
@@ -269,11 +266,6 @@ This file contains the universal operating rules for all AI assistants in this r
 - Store AI state only under the project root `ai/` directory, tracked or not.
 - Never store a checkpoint in a secondary repository.
 - Commit the checkpoint on the project root repo's branch when `ai/` is tracked.
-- **Awareness versus Authorship**: read the **Project Coordination File** to learn what other agents are doing.
-- Do not gain that awareness by writing the state files.
-- Treat awareness as a board read and the canonical narrative as the orchestrator's write.
-- **Reporting Channel**: have every non-orchestrator agent report its work through the coordination board, the handoff file, and role-scoped Project Knowledge files (single-writer per role).
-- Reconcile those reports into the state files at checkpoint as described in the write-checkpoint procedure module.
 - **Checkpoint Direction**: serialize the orchestrator's fresh in-memory context into the state files, from memory to disk.
 - Treat the pre-write read as a reconcile that preserves the append-only history in `progress.md` and detects drift.
 - Never let the pre-write read overwrite fresh work with a stale disk copy.

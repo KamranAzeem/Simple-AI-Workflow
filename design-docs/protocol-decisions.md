@@ -161,6 +161,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-14: The HTML slide deck is rebuilt only when the user asks, and no test compares it with a fresh build
 - 2026-12-15: Load context reports the workflow release
 - 2026-12-15: Full file reads cover protocol files and work files under 15 KB
+- 2026-12-16: The handoff policy is a trigger plug-in that owns a fixed-shape coordination board
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -883,3 +884,11 @@ Decision: the three `AGENTS.md` bullets Full File Reads, No Sliced Evidence, and
 Context: a user's reviewers read source files of 70 to 90 KB and a 115 KB product document in full, and a reviewer that reads ten such files spends over 100k tokens before it writes anything. The protocol and store files must stay whole, because the AI cannot follow a rule it has not read.
 
 Consequences: a partial read can miss a fact outside the parts read, and the stated line ranges and the no-conclusion rule limit that; nothing proves the rule is followed. A project reaches the change only through the sync of `AGENTS.md`, so the announcement says to run it. The committed HTML slide deck keeps the old "full files" phrase until the user asks for a rebuild, which the 2026-12-14 on-request rebuild entry accepts.
+
+## 2026-12-16: The handoff policy is a trigger plug-in that owns a fixed-shape coordination board
+
+Decision: only an AI session that works on a handoff reads or writes the coordination board. A sub-agent the main session starts is part of that session, a reviewer never uses the board, and a solo or parallel session with no handoff has no board line. `ai-policy-handoff.md` becomes `Mode: trigger` with the triggers `handoff standards` and `claim and execute the handoff`, and the receiver no longer types `load ai-policy-handoff.md`. `PROCEDURE CREATE-HANDOFF` and `PROCEDURE BOOTSTRAP-PROJECT` still load it explicitly. The common and meta policies lose all board and handoff text except the sentence in `## Feature Development and Branch-Gating` that lets a valid handoff carry its own trunk-merge authorization. The board is a verbatim header block (what to write, what never to write, who writes, how to restore) followed by one `## Active Handoffs` list of live claims: `- [AGENT-NAME] [YYYY-MM-DDTHH:MMZ] - CLAIMED: <handoff path>`, rewritten by the receiver to `DONE: <output paths>`, and deleted by the orchestrator at checkpoint. A handoff session checks the exact header before it writes, stops and tells the user on a mismatch, and restores the board only when the user asks, keeping each live claim. The review loop stuck report goes to chat, and also to the repair report in a repair procedure, never to the board. This amends the 2026-12-08 entry on board shapes, the 2026-11-13 entry on handoffs, and the 2026-12-12 entry "Review and fix-and-verify loops stop after 3 rounds" (the board destination goes).
+
+Context: the rules in the common and meta policies read as general, so a solo session wrote a completion line to the board during one release, and the live board held a dozen such lines. The board is a handoff channel, and the handoff policy is the one place that owns it.
+
+Consequences: a solo session loads no board rule and writes nothing there. The header check is policy text only, so a weak model can skip it, and no validator or sync step checks it. A project keeps its old board until the user asks for a replacement, and a handoff session that finds one stops and says so. An old `DONE` line whose handoff still waits for a checkpoint is not a live claim and is not restored. `AGENTS.md` and the four state-file headers do not change, so users only pull.

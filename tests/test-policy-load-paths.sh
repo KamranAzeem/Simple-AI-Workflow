@@ -213,6 +213,7 @@ assert_mode ai-policy-cloud.md trigger
 assert_mode ai-policy-code-review.md procedure
 assert_mode ai-policy-web-frontend.md expertise
 assert_mode ai-policy-team-knowledge.md procedure
+assert_mode ai-policy-handoff.md trigger
 
 if grep -qx -- '- Load in: knowledge-publish' "$ROOT/ai/policies/ai-policy-team-knowledge.md"; then
     pass 'team policy names the knowledge-publish procedure'

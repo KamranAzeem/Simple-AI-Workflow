@@ -48,15 +48,7 @@ Create index.html with minimalistic inline CSS: header, main content, footer. No
 
 **Expected outcome**: `index.html` created with clean, minimalistic design.
 
-### Step 1.4: Update Coordination Board
-
-```text
-Update ai/shared/coordination.md to record that Agent A (Gemini) has completed the project foundation (index.html, CSS, git init). List remaining tasks for Agent B.
-```
-
-**Expected outcome**: `coordination.md` reflects current state and next steps.
-
-### Step 1.5: Create Handoff for Agent B
+### Step 1.4: Create Handoff for Agent B
 
 ```text
 create handoff
@@ -66,7 +58,7 @@ Give the task, the receiver, the parallel work, the destination, and the authori
 
 **Expected outcome**: The reviewed handoff is at `ai/shared/handoffs/agent-b-create-pages.md`.
 
-### Step 1.6: Checkpoint
+### Step 1.5: Checkpoint
 
 ```text
 checkpoint
@@ -91,17 +83,16 @@ load context using AGENTS.md protocol
 ### Step 2.2: Claim and Execute Handoff
 
 ```text
-load ai-policy-handoff.md
 claim and execute the handoff at ai/shared/handoffs/agent-b-create-pages.md
 ```
 
 **Expected outcome**: Agent B:
 
-1. Loads the handoff policy and records ownership in `coordination.md`
+1. Loads the handoff policy and adds a `CLAIMED` line to `coordination.md`
 2. Creates `about.html` and `contact.html` matching the existing style
 3. Adds navigation links between all three pages
 4. Runs verification steps
-5. Appends a `## Completion` note and clears the claim; the original orchestrator records and deletes the handoff at the next checkpoint
+5. Appends a `## Completion` note and rewrites its board line to `DONE`; the original orchestrator records and deletes the handoff and its board line at the next checkpoint
 
 ### Step 2.3: Create Handoff for Agent C
 
@@ -138,25 +129,24 @@ load context using AGENTS.md protocol
 ### Step 3.2: Claim and Execute Review
 
 ```text
-load ai-policy-handoff.md
 claim and execute the handoff at ai/shared/handoffs/agent-c-review.md
 ```
 
 **Expected outcome**: Agent C:
 
-1. Loads the handoff policy and records ownership in `coordination.md`
+1. Loads the handoff policy and adds a `CLAIMED` line to `coordination.md`
 2. Reviews all three pages
 3. Fixes any issues found
 4. Runs verification steps
-5. Appends a `## Completion` note and clears the claim; the original orchestrator records and deletes the handoff at the next checkpoint
+5. Appends a `## Completion` note and rewrites its board line to `DONE`; the original orchestrator records and deletes the handoff and its board line at the next checkpoint
 
 ### Step 3.3: Finalize
 
 ```text
-Update ai/shared/coordination.md to mark all tasks complete. Create a final checkpoint.
+checkpoint
 ```
 
-**Expected outcome**: Project state finalized. All tasks marked complete.
+**Expected outcome**: Project state finalized. The orchestrator records both handoffs, deletes them and their board lines, and the board shows `- None.`.
 
 ---
 
@@ -164,6 +154,6 @@ Update ai/shared/coordination.md to mark all tasks complete. Create a final chec
 
 - **Shared context** (`ai/`) enables seamless handoffs between different AI assistants
 - **Handoffs** provide clear task boundaries with verification criteria
-- **Coordination.md** acts as a task board, preventing duplicate work
+- **The coordination board** (`coordination.md`) lists live handoff claims, preventing duplicate work
 - **Checkpoints** preserve state so any assistant can resume where another left off
 - **No special tooling needed**: just AGENTS.md, `ai/`, and standard AI chat interfaces

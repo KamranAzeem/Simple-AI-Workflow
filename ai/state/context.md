@@ -14,23 +14,23 @@
 
 ## Current Status
 
-- **Milestone**: v7.30.0 is shipped; v7.31.0 (full-read limit) is built and reviewed on `feature/limit-full-reads-to-protocol-files-and-small-files`, waiting for the release-draft approval before merge, tag, and release.
+- **Milestone**: v7.31.0 is the latest release (tag, GitHub Release, announcement, README banner, ADR); v7.31.1 (handoff-only coordination board) is built on `feature/narrow-the-coordination-board-to-handoffs`, awaiting the owner's approval of the drafts before merge, tag, and release.
 - **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 8 open, 0 in-progress, 218 closed; GitHub #14 and #15 are closed.
-- **Release**: v7.30.0 is the latest (tag, GitHub Release, announcement, README banner, ADR); the test cleanup and the checker retirement shipped without a tag.
+- **Issues**: 8 open, 0 in-progress, 219 closed; GitHub #14 and #15 are closed.
+- **Release**: v7.31.0 is the latest; the test cleanup and the checker retirement shipped without a tag.
 
 ## Active Working Context
 
-- **Objective**: pick the next ticket from `next-steps.md`; the lean-workflow split, the test cleanup, the PowerShell checker retirement, and the helper-script rule are finished.
+- **Objective**: finish v7.31.1 (merge, tag, Release after the owner approves the drafts), then pick the next ticket from `next-steps.md`.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.
-- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`155` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
+- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`159` active ADRs), `protocol-decisions-archive.md`, and `specs/` (`write-checkpoint-artifacts.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`, and the 2026-12-15 friend token-use report.
-- **Friend token investigation**: his heavy day ran on the pre-v7.22.0 version (27 reviews, no round cap, Minor findings blocked); the fixes since 11 Dec cover part of it; open decisions are in `next-steps.md`; his repos are cloned in ignored `tmp/`.
+- **Friend token investigation**: his heavy day ran on the pre-v7.22.0 version (27 reviews, no round cap, Minor findings blocked); the fixes since 11 Dec, including the v7.31.0 full-read limit, cover part of it; open decisions are in `next-steps.md`; his repos are cloned in ignored `tmp/`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.
 - **Plan review**: a policy or procedure change carries the protocol ADR entry; a missing entry is Major.
 - **Young learner design**: distribution policy plus lesson skill, dialect-first, Python-target transpiler, explicit types; decisions in the 2026-11-26 diary.
@@ -39,4 +39,5 @@
 - **User preference**: no unnecessary rules, over-engineering, ceremony, or edge-case handling; now a universal rule in the common policy (process and protocol only; code, tests, and security stay outside).
 - **End-user lens**: judge every rule, ticket, and example from an end user's need on any project type, not this repository's habits; details in `ai/knowledge/architectural-reflection-protocol-vs-plumbing.md`.
 - **Test rule (this repository only)**: tests stay simple and structural; no prose pins, no live-count pins, few shell scripts; `POLICY_FLOOR` is removed; the ADR is `2026-12-14: Tests check structure and behavior...`.
-- **Full-read rule (v7.31.0, unmerged)**: protocol, state, settings, knowledge, review, handoff, and notes files stay full at any size; other files are full under 15,000 bytes and read by relevant parts above; ADR `2026-12-15: Full file reads cover protocol files and work files under 15 KB`.
+- **Full-read rule (v7.31.0)**: protocol, state, settings, knowledge, review, handoff, and notes files stay full at any size; other files are full under 15,000 bytes and read by relevant parts above; ADR `2026-12-15: Full file reads cover protocol files and work files under 15 KB`.
+- **Coordination board (v7.31.1, built)**: the handoff policy is a trigger plug-in (`handoff standards`, `claim and execute the handoff`) that alone owns the board; this repository's board is the empty template; the ADR `2026-12-16` records it.

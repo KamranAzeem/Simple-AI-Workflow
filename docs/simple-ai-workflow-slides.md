@@ -883,7 +883,7 @@ Scrub, handoffs, and multiple assistants.
 
 ## Appendix: Delivery, 3 of 3
 
-- **Coordination board**: announce, claim, complete, and clear.
+- **Coordination board**: live handoff claims only, claimed and marked done by the receiver.
 - **Multiple assistants**: turn by turn, with the state as the handoff.
 - **Parallel handoffs**: only when the handoff is solid and completely independent.
 - **Team merge mode**: a pull request and one reviewer; the AI never merges.
@@ -941,7 +941,7 @@ Optional shared memory.
 - **knowledge-publish**: writes a lesson on a branch and opens a PR; the AI never merges.
 - **Team skills**: a shared `skills/` root with the same package shape and one-reviewer merge.
 - **Handoff policy**: parallel work with a solid, independent handoff.
-- **Coordination board**: announce, claim, complete, and clear.
+- **Coordination board**: live handoff claims only, claimed and marked done by the receiver.
 - **Trust boundary**: repository access and one reviewer; the protocol does not verify review at boot.
 - **Precedence**: project, then team, then user, then workflow.
 

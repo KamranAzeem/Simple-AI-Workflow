@@ -73,22 +73,44 @@ absent "$DIR/invalid-handoff-draft.md" "## Objective" "incomplete draft has no O
 absent "$DIR/invalid-handoff-draft.md" "## Scope" "incomplete draft has no Scope"
 absent "$DIR/invalid-handoff-draft.md" "## Report back" "incomplete draft has no Report back"
 
-echo "Coordination board template and bootstrap reference."
+echo "Coordination board template, section, and bootstrap reference."
+board_block="$(awk '/^## Coordination Board Template$/{f=1;next} f && /^```markdown$/{b=1;next} b && /^```$/{exit} b{print}' "$POLICY")"
+block_has() {
+    if printf '%s\n' "$board_block" | grep -qF -- "$1"; then
+        echo "PASS: $2"
+    else
+        echo "FAIL: $2"
+        FAIL=1
+    fi
+}
 present "$POLICY" "## Coordination Board Template" "policy defines Coordination Board Template"
-present "$POLICY" "# Agent Coordination Board" "template includes Agent Coordination Board H1"
-present "$POLICY" "## Ownership Model" "template includes Ownership Model"
-present "$POLICY" "## Active Tasks" "template includes Active Tasks"
-present "$POLICY" "## Protocol" "template includes Protocol"
-present "$POLICY" "[AGENT-NAME] [YYYY-MM-DDTHH:MMZ] -" "template uses hyphenated entry format"
+if grep -q '^## Coordination Board$' "$POLICY"; then
+    echo "PASS: policy has the Coordination Board section"
+else
+    echo "FAIL: policy has the Coordination Board section"
+    FAIL=1
+fi
+block_has "# Agent Coordination Board" "template block includes Agent Coordination Board H1"
+block_has "COORDINATION-BOARD-HEADER: START" "template block has the header START marker"
+block_has "COORDINATION-BOARD-HEADER: END" "template block has the header END marker"
+block_has "## Active Handoffs" "template block includes Active Handoffs"
+block_has "CLAIMED:" "template block has the CLAIMED line format"
+block_has "[AGENT-NAME] [YYYY-MM-DDTHH:MMZ] -" "template block uses the hyphenated entry format"
 present "$ROOT/ai/procedures/bootstrap-project.md" "ai-policy-handoff.md" "bootstrap loads ai-policy-handoff.md"
 present "$ROOT/ai/procedures/bootstrap-project.md" "Coordination Board Template" "bootstrap references Coordination Board Template"
-board_block="$(awk '/^## Coordination Board Template$/{f=1;next} f && /^```markdown$/{b=1;next} b && /^```$/{exit} b{print}' "$POLICY")"
 if [ -n "$board_block" ] && ! printf '%s\n' "$board_block" | grep -qF '—' && ! printf '%s\n' "$board_block" | grep -qE '^\|'; then
     echo "PASS: coordination board template block has no em dashes or tables"
 else
     echo "FAIL: coordination board template block is missing or contains em dashes or tables"
     FAIL=1
 fi
+
+echo "Policy loading and receiver start phrases."
+present "$POLICY" "- handoff standards" "policy trigger handoff standards"
+present "$POLICY" "- claim and execute the handoff" "policy trigger claim and execute the handoff"
+present "$POLICY" "- Mode: trigger" "policy loads on a trigger"
+present "$PROCEDURE" "claim and execute the handoff at" "procedure reports the claim start phrase"
+absent "$PROCEDURE" "load ai-policy-handoff.md" "procedure no longer tells the receiver to load the policy"
 
 echo "Trigger namespace and procedure shape."
 if bash "$VALIDATOR" --triggers "$PROCEDURE" "$POLICY" >"$WORK/triggers.log" 2>&1; then

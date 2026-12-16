@@ -60,7 +60,6 @@ Govern AI behavior when maintaining this repository and the protocol itself.
 
 ## Reporting and Logging
 
-- Report completed work on the coordination board.
 - Write the state files only through PROCEDURE WRITE-CHECKPOINT.
 - Apply the common policy's State File Ownership Protocol.
 - Run a backup only on the explicit `"backup ai"` trigger.

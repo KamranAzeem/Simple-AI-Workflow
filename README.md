@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.31.0 (2026-12-15).** The AI now reads large work files in parts instead of in full. Read the announcement: [docs/announcements/v7.31.0.md](docs/announcements/v7.31.0.md). |
+| **v7.31.1 (2026-12-16).** The coordination board is now only for handoffs and has one fixed shape. Read the announcement: [docs/announcements/v7.31.1.md](docs/announcements/v7.31.1.md). |
 
 # Simple AI Workflow
 

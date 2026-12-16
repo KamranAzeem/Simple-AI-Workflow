@@ -168,8 +168,7 @@ Make round 1 complete: report every finding it can find. When fixes are applied 
 - State in the stuck report the pattern behind them: repeating findings, new findings each round, or a step that cannot succeed in this setup.
 - State in the stuck report whether to revisit the issue or the approach.
 - Give one alternative in the stuck report.
-- Write the stuck report also to the **Project Coordination File** in an unattended run (autopilot, Allow-All, or a handoff receiver).
-- Write the stuck report to the repair report instead of the coordination file in a repair procedure.
+- Write the stuck report to the repair report in a repair procedure, in addition to chat.
 - Never merge while waiting at the cap.
 - Wait for the user's direction.
 - Restart the count only on the user's explicit instruction.

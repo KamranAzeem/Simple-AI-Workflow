@@ -36,7 +36,7 @@ Measured on 2026-11-13: the project uses a static site generator. Verify this yo
 
 ## Report back
 
-Send the final message, append a `## Completion` note, and clear the claim.
+Send the final message, append a `## Completion` note, and rewrite the board line to `DONE`.
 
 ## Review
 
