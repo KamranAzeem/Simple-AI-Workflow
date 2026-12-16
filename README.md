@@ -89,21 +89,26 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 ### Setup
 
 - Bootstrap, `sync --init --role`, `ai-customization.md`, and git identity setup give the assistant your rules and identity from the very first turn.
+- `load context` also prints the release of your workflow clone, for example `up to date (v7.31.1-0-gb985fd0)`, and tells you when a pull is available. It never pulls for you.
+- The helper scripts run on Linux, macOS (Bash 3.2), and Windows (PowerShell 7); see [setup](docs/setup.md).
 - Read [setup](docs/setup.md) and the [customization guide](docs/ai-customization-guide.md) to tailor a project.
 
 ### Daily loop
 
 - Every task follows the same order: load context, brainstorm or grill, plan the issue, implement the plan, run peer review, and checkpoint.
+- `grill me` and `brainstorm` ask numbered questions in plain words, with an example and one recommended answer, and stop to ask you to switch to interactive mode when an autopilot session would auto-decline them.
 - Checkpointing often saves your progress, diary, and lessons before the session grows too long. See the [workflow guide](docs/workflow-guide.md).
 
 ### Memory
 
 - Three state files (`ai/state/`), project and user knowledge (`knowledge/`), handoffs, and daily checkpoints carry your context cleanly from one session to the next.
 - Knowledge files follow one flat shape; see [knowledge standards](docs/workflow-guide.md#23-knowledge-file-standards-and-repair).
+- The AI reads the protocol, state, settings, knowledge, and review files in full, and any other file in full only under 15,000 bytes; larger files are read in parts. See [token rationing](docs/workflow-guide.md#13-token-rationing--jit-context-loading).
 
 ### Quality
 
 - Codebase examination and map refresh (fixed-shape `codebase-skeleton-map-<repo>.md` with CI/build entrypoints), design docs, test-first development, upgrade-before-refactor guardrails (`ai-policy-refactoring-and-upgrading.md`), strict peer review (checking caller blast radius, CI/CD pipelines, testing, PR checks, and explicit waivers), and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
+- A review blocks only on Critical and Major findings, and every review loop stops after 3 rounds with a report of where it is stuck. A plan is reviewed only for a protocol change, a large ticket (`L` or `XL`), or an architectural change; you approve any other plan yourself.
 - Commands: `"peer review"`, `"codebase examination"`, `"codebase refresh"`, `"update design documents"`, `"grill me"`, `"brainstorm"`, `"refactor"`, `"upgrade"`.
 
 ### Triage
@@ -114,11 +119,14 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 ### Delivery
 
 - Track work in local files or your external tracker, choose `direct` or `pr` merge mode, keep main/master branch-gated, and scrub outbound text before anything leaves the project.
-- Commands: `"file an issue: <summary>"`, `"list issues"`, `"close issue <file or #N>"`.
+- Before it files or plans a ticket, the AI checks open tickets, upstream issues, and recent trunk history for duplicates and work that already landed. A ticket with an unresolved `Blocked by:` prerequisite is not planned unless you override it.
+- A change that touches only the docs files you list under `## Docs-Only Changes` in `ai-customization.md` needs no plan and no review; see the [customization guide](docs/ai-customization-guide.md#docs-only-changes).
+- Hand work to a second assistant with a reviewed handoff. Only a session that works on a handoff uses the coordination board.
+- Commands: `"file an issue: <summary>"`, `"list issues"`, `"close issue <file or #N>"`, `"create handoff"`, `"claim and execute the handoff at <path>"`.
 
 ### Maintenance
 
-- Keep your stores healthy over months of work: repair state or knowledge files (run repairs outside focus time on a lower-cost model), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
+- Keep your stores healthy over months of work: repair state or knowledge files (a knowledge repair handles five files per run; run repairs outside focus time on a lower-cost model), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
 - Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"restore ai"`, `"run post-compaction recovery procedure"`.
 
 Compaction replaces a long session with a summary, and the rules can drop out of the window. Recovery loads them back from disk.

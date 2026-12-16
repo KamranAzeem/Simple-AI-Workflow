@@ -48,5 +48,6 @@
 - Ask the friend for his clone release (`git describe --tags`), the first usage entry of one helper transcript, and the credit-purchase time; if helpers load the full context, decide a bounded-task helper rule.
 - Decide whether the boot step that measures state-file sizes with `wc -c` on POSIX (`ai/procedures/load-context.md`) needs shell-neutral wording for end users on other systems; outside the full-read ticket.
 - Ask whether to run `codebase refresh`: the map reports changed since 2026-12-14.
-- Rebuild the HTML slide deck when you next ask for it; after the full-read change it still says "full files" (an accepted lag).
-- Finish v7.31.1: get the owner's approval of the announcement, banner, and Release drafts, then squash-merge, tag, push, and publish the Release. `docs/announcements/v7.31.1.md`
+- Rebuild the HTML slide deck when you next ask for it; after the full-read change it still says "full files", and after v7.31.1 it still has the old board line (an accepted lag).
+- Plan the slide update when the owner asks for slide edits. `ai/issues/open/update-the-slide-deck-with-the-features-delivered-from-v7-12-to-v7-31-1.md`
+- Decide whether `ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md` needs the new board shape; it only names the board file and the handoff surface, so `codebase refresh` is optional.

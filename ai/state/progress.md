@@ -150,3 +150,5 @@
 [2026-12-16] Grilled the coordination board ticket in three rounds: the handoff policy becomes a trigger plug-in that alone owns a verbatim-header board of live claims; v7.31.1; not planned. Diary: 2026-12-16.
 [2026-12-16] Planned the coordination board ticket (size M, v7.31.1): plan review 87 requested changes (4 Major), review 88 APPROVED in round 2; not built. Diary: 2026-12-16.
 [2026-12-16] Built v7.31.1 on its branch: the handoff policy is a trigger plug-in that owns a fixed-shape board; review 89 APPROVED; validator 8/8, suite 34/34; ticket closed; merge and release await the drafts approval. Diary: 2026-12-16.
+[2026-12-16] Shipped v7.31.1 after the owner approved the drafts: squash-merged, branch deleted, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree was clean. Diary: 2026-12-16.
+[2026-12-16] Read the v7.12.0 to v7.31.1 announcements against `README.md` and `docs/`, updated six doc files (docs-only, no release), and filed the slide-deck ticket; ticket closed. Diary: 2026-12-16.

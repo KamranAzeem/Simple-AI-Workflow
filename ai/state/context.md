@@ -14,15 +14,15 @@
 
 ## Current Status
 
-- **Milestone**: v7.31.0 is the latest release (tag, GitHub Release, announcement, README banner, ADR); v7.31.1 (handoff-only coordination board) is built on `feature/narrow-the-coordination-board-to-handoffs`, awaiting the owner's approval of the drafts before merge, tag, and release.
+- **Milestone**: v7.31.1 is shipped (tag, GitHub Release, announcement, README banner, ADR); the coordination board is handoff-only with a fixed shape, and downstream projects only pull (`AGENTS.md` did not change).
 - **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 8 open, 0 in-progress, 219 closed; GitHub #14 and #15 are closed.
-- **Release**: v7.31.0 is the latest; the test cleanup and the checker retirement shipped without a tag.
+- **Issues**: 9 open, 0 in-progress, 220 closed; GitHub #14 and #15 are closed.
+- **Release**: v7.31.1 is the latest; the test cleanup and the checker retirement shipped without a tag.
 
 ## Active Working Context
 
-- **Objective**: finish v7.31.1 (merge, tag, Release after the owner approves the drafts), then pick the next ticket from `next-steps.md`.
+- **Objective**: pick the next ticket from `next-steps.md`; v7.31.1 and the docs update for v7.12 to v7.31.1 are finished.
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
@@ -40,4 +40,4 @@
 - **End-user lens**: judge every rule, ticket, and example from an end user's need on any project type, not this repository's habits; details in `ai/knowledge/architectural-reflection-protocol-vs-plumbing.md`.
 - **Test rule (this repository only)**: tests stay simple and structural; no prose pins, no live-count pins, few shell scripts; `POLICY_FLOOR` is removed; the ADR is `2026-12-14: Tests check structure and behavior...`.
 - **Full-read rule (v7.31.0)**: protocol, state, settings, knowledge, review, handoff, and notes files stay full at any size; other files are full under 15,000 bytes and read by relevant parts above; ADR `2026-12-15: Full file reads cover protocol files and work files under 15 KB`.
-- **Coordination board (v7.31.1, built)**: the handoff policy is a trigger plug-in (`handoff standards`, `claim and execute the handoff`) that alone owns the board; this repository's board is the empty template; the ADR `2026-12-16` records it.
+- **Coordination board (v7.31.1, shipped)**: the handoff policy is a trigger plug-in (`handoff standards`, `claim and execute the handoff`) that alone owns the board; this repository's board is the empty template; the ADR `2026-12-16` records it.

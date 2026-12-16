@@ -7,8 +7,8 @@ A custom policy is a markdown file under your project's `ai/policies/` directory
 - Project policy: `<project root>/ai/policies/ai-policy-<name>.md`.
 - Do not add policies to the workflow clone; the clone holds the protocol's own policies.
 - The one-way boundary: a custom policy may reference the common policy, and the common policy never names a policy file.
-- A project policy keeps the legacy boot load, with or without `## Loading`. The declaration describes how a global policy loads.
-- A global policy without `## Loading` keeps its current load.
+- A project policy keeps the legacy boot load, with or without `## Loading`. The declaration describes how a workflow policy loads.
+- A workflow policy without `## Loading` keeps its current load.
 
 ## Structure
 
@@ -54,7 +54,7 @@ Place one `## Loading` section after `## Triggers`, or after the purpose when th
 - A non-trigger mode forbids `## Triggers`. To add one to a policy that already has triggers, delete the triggers first.
 - The four modes are `boot`, `trigger`, `procedure`, and `expertise`.
 - A procedure may load a policy explicitly; the declaration states the self-declared path, not an exclusive one.
-- The declaration describes the global paths: Active Expertise, a trigger phrase, boot, or an explicit procedure load.
+- The declaration describes the workflow paths: Active Expertise, a trigger phrase, boot, or an explicit procedure load.
 - The validator checks the form. A project policy keeps the legacy boot load.
 
 ## Validate

@@ -7,6 +7,14 @@ File-manipulation tools on Windows require absolute paths (`C:\path\to\file`).
 - Git Bash POSIX: `/c/Users/` → `C:\Users\`
 - WSL POSIX: `/mnt/c/Users/` → `C:\Users\`
 
+## Platforms
+
+The helper scripts in `support-files/` (sync, backup, and the path probe) come in two versions with the same name.
+
+- **Linux, macOS, and Git Bash**: the `.sh` script. It targets Bash 3.2, the version macOS ships, and uses only command options that both the GNU and the macOS tools support. It is tested on Linux, not on macOS hardware.
+- **Windows**: the `.ps1` script under PowerShell 7 (`pwsh`). The sync script and the path probe were also verified on Windows PowerShell 5.1; `backup-ai.ps1` needs PowerShell 7.
+- The validators and slide tools are maintainer tools and run on Linux only. You do not need them to use the workflow.
+
 ## Manual setup
 
 - Manually create your **User AI Directory** structure. The default is `[HOME]/.ai/`, resolved from `User AI Directory` in `ai-customization.md`.
@@ -58,11 +66,12 @@ The target directory may contain other files and subdirectories. Init refuses wh
 
 1. Run a checkpoint in the project and close the assistant.
 2. In the clone, run `git pull`.
-3. Run the sync script from the clone:
+3. Check the release announcement in `docs/announcements/`. A release that changes `AGENTS.md` says to run the sync; a release that does not says that pulling is enough, because the policies and procedures load from the clone.
+4. When the announcement asks for it, run the sync script from the clone:
    - Linux or Git Bash: `./support-files/sync-agents-md.sh --source ./AGENTS.md --target-path ~/Projects`
    - Windows PowerShell: `.\support-files\sync-agents-md.ps1 -Source '.\AGENTS.md' -TargetPath 'C:\Users\<you>\Projects'`
-4. Reopen the project and run `"load context using AGENTS.md protocol"`.
-5. Run `"repair knowledge files"` once in each project; add `global` for the global store. The repair can use a lot of tokens: run it outside your focus time and on a lower-cost model.
+5. Reopen the project and run `"load context using AGENTS.md protocol"`. The proof of load prints the release of your clone, for example `up to date (v7.31.1-0-gb985fd0)`, and tells you when a pull is available.
+6. After an upgrade that changed the knowledge rules, run `"repair knowledge files"` once in each project; add `user` for your user knowledge or `both` for both stores. A run repairs at most five files, so run it again until it reports `pass complete`. The repair can use a lot of tokens: run it outside your focus time and on a lower-cost model.
 
 The sync script updates `AGENTS.md`, checks or creates `ai-customization.md`, adds `## Merge Policy` when it is missing, and migrates the state layout. Sync does not create `AGENTS.md` for a new project; use `--init` for that. The sync script does not copy skills.
 

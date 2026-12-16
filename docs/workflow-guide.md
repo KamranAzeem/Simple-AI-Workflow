@@ -26,8 +26,8 @@ Lessons learned, architectural patterns, and reusable snippets that apply across
 - **Location**: `<User AI Directory>/knowledge/` (default `~/.ai/knowledge/`; the user directory is configurable in `ai-customization.md`)
 - **Status**: Personal persistent memory that follows you into every project.
 - **Usage**: Indexed at initialization (index-at-boot, load-on-demand) under the same Token Rationing model as **Project Knowledge**; see **[Section 13: Token Rationing & JIT Context Loading](#13-token-rationing--jit-context-loading)**.
-- **Policy**: AI assistants use this to ensure consistency and reuse best practices from your previous work. Use descriptive filenames so each file is easy to identify; the filename is also the lookup key for index-only Global and Project Knowledge. See **[Use Verbose File Names for Knowledge and Notes](../README.md)**.
-- **Format**: Same standard as project knowledge; see Section 23. Global knowledge removes identifying names, and raw secrets are banned.
+- **Policy**: AI assistants use this to ensure consistency and reuse best practices from your previous work. Use descriptive filenames so each file is easy to identify; the filename is also the lookup key for index-only User and Project Knowledge. See **[Use Verbose File Names for Knowledge and Notes](../README.md)**.
+- **Format**: Same standard as project knowledge; see Section 23. User knowledge removes identifying names, and raw secrets are banned.
 
 ## 3. Task Handoffs (`ai/shared/handoffs/`)
 
@@ -37,7 +37,7 @@ Used for transferring specific tasks and context between AI assistants or sessio
 
 Say `create handoff` and give the task, the receiver, the parallel work, the destination, and the authorization. The `CREATE-HANDOFF` procedure loads `ai-policy-handoff.md`, drafts the handoff under `ai/artifacts/handoffs/<handoff-slug>/`, runs a peer review, and writes the final handoff only after APPROVED.
 
-The handoff policy owns the template: Objective, Authorization, Read first, Scope, Starting facts, Steps, Binding rules, Shared output paths, Report back, Review, and Verification. The final file is `ai/shared/handoffs/<handoff-slug>.md`.
+The handoff policy owns the template: Objective, Authorization, Read first, Scope, Starting facts, Steps, Binding rules, Shared output paths, Report back, Review, and Verification. The final file is `ai/shared/handoffs/<handoff-slug>.md`. The policy loads for a session when you say `handoff standards` or `claim and execute the handoff`, so a session that never touches a handoff never loads its rules.
 
 **Instruction to AI**:
 To have the AI generate and save a handoff for you:
@@ -113,6 +113,12 @@ For all **Inquiries**, the AI is mandated to:
 
 For feature and architectural work, the AI reaches a shared design concept with you before it creates files or writes code. It walks the design tree branch by branch and asks questions until you agree on what is being built. Small, low-risk changes skip this and keep a light pass.
 
+### How the AI asks you questions
+
+When you must decide something with consequences (a design choice, a behavior, a scope, a trade-off, or a review finding), the AI writes the question in plain words, with one real example, what each answer changes, the default it proposes, one decision, and one recommended answer. A routine confirmation such as "proceed?" stays one line. A default never decides for you: if you say nothing, the AI waits. When a review finding needs your decision, the AI rewrites it as a question and does not paste the finding text.
+
+`"grill me"` adds a few rules of its own. It works in rounds that ask only the decisions whose prerequisites are settled, so two dependent questions never share a round. Each question has a number and a short title, with the recommended answer on its own line, so you can answer by number. The AI resolves facts itself by reading files and running read-only checks, and it never settles a decision for you. Both `"grill me"` and `"brainstorm"` stop and ask you to switch to interactive mode when Autopilot or Allow-All mode would auto-decline the questions, and they show two conflicting answers side by side and ask again until you resolve them.
+
 ## 6. Idiot-Proof Protocol (Low-IQ Compatibility)
 
 ### Structural Guardrails
@@ -125,7 +131,7 @@ Models with lower instruction-following capability (e.g., smaller or "lite" mode
 - **PWD-Only Scope**: The AI is restricted to loading `AGENTS.md` and scanning the `ai/` directory from the current working directory only: prevents cross-project context leakage and ensures each project maintains its own isolated AI state.
 - **Recursive Discovery**: AI uses the built-in glob and listing on the **User AI Directory** to find the settings, knowledge, skills, and backups subdirectories.
 - **Proof-of-Load Summary**: The AI must explicitly list all Settings files fully loaded and Knowledge files indexed, providing empirical evidence of a successful bootstrap.
-- **Update Check**: The AI compares your workflow clone with its remote at load time and tells you when a pull is available. It never pulls for you.
+- **Update Check**: The AI compares your workflow clone with its remote at load time and tells you when a pull is available. It prints the release of your clone from its tags, for example `up to date (v7.31.1-0-gb985fd0)` (release v7.31.1 plus 0 commits), so anyone who helps you can tell which release you run. A clone with no tags prints the short commit hash. It never pulls for you.
 
 ### Benefits
 
@@ -151,7 +157,7 @@ The summary keeps the task. The standing rules, policies, and loaded knowledge c
 
 1. You notice the compaction. Look for the "Compacted conversation" label, or a session that opens with a machine-generated summary you did not write.
 2. You type the phrase.
-3. The AI re-reads the thin `AGENTS.md`. It reads every procedure module in the clone's `ai/procedures/`. It reads the **Project Customization File** and all Global Settings files. It also reads the policy files (the common policy plus the ones your customization file names). Finally, it indexes Global and Project Knowledge.
+3. The AI re-reads the thin `AGENTS.md`. It reads every procedure module in the clone's `ai/procedures/`. It reads the **Project Customization File** and all user settings files. It also reads the policy files (the common policy plus the ones your customization file names). Finally, it indexes User and Project Knowledge.
 4. It reads the coordination board in full. It builds a filename-only index of the rest of the shared directory (project knowledge, handoffs). Full text loads later, on demand.
 5. It announces `[Reloading key files into context...]` as the first line. It confirms in a line or two what it loaded.
 
@@ -313,16 +319,27 @@ Note: always use the full phrase `"load context using AGENTS.md protocol"`. A ba
 ### Benefits
 
 - **Robustness first**: operational rules (policies) are always in context. The AI never acts on a rule it has not read. Lessons in the knowledge bases are indexed and read on demand.
-- **Token Efficiency where it counts**: knowledge files (Global and Project) are not loaded speculatively. The boot context stays lean.
-- **On-Demand Depth**: when a task needs a specific Global or Project Knowledge file, it loads in full at that point.
+- **Token Efficiency where it counts**: knowledge files (User and Project) are not loaded speculatively. The boot context stays lean.
+- **On-Demand Depth**: when a task needs a specific User or Project Knowledge file, it loads in full at that point.
 
 ### The MoE analogy
 
 A Mixture-of-Experts model routes each token to a few experts. Total parameters stay resident. Active parameters per token stay low. It saves compute per token, not prompt tokens, and it costs memory and routing. The protocol uses the same routing idea for context. The boot set is the common policy plus the Active Expertise, while knowledge and skills are indexed and opened on demand. A trigger loads a workflow policy's body. Then a skill description match loads a skill body. The protocol's routing saves context tokens, not per-token compute. The router here is you, a trigger, or the Active Expertise, not a learned gate. A wrong route can miss a rule, so the common policy stays always on.
 
+### Reading files: in full or in parts
+
+Reading a whole file costs tokens, so the protocol sets one size rule for the files the AI reads while it works:
+
+- **Always in full, at any size**: the protocol files (`AGENTS.md`, policies, procedures, skills), your customization file, user settings, the three state files, the coordination file, handoffs, knowledge files in the project, user, and team stores, review reports, and notes. The AI cannot follow a rule it has not read.
+- **In full under 15,000 bytes**: every other file, such as source code, docs, configs, and artifacts.
+- **In parts at 15,000 bytes or more**: the AI reads the parts the task needs, by search or by line range, until it has every fact the task needs. It tells you which lines it read and concludes nothing from text it did not read. It learns a file's size from the assistant's file-info tool or the shell, not from a guess.
+- **Logs and bulk data** (logs, dumps, large JSON or CSV): searched, never read whole.
+
+Command output that must be checked in full is never cut with `head`, `tail`, or a line limit. A reviewer applies the same rule: it reads the files a diff touches in full when they are small and by the relevant parts when they are large.
+
 ### Boot-time staleness check
 
-A metadata-only check flags Global and Project Knowledge files whose domain matches your active expertise and whose age exceeds 90 days. It reads no file content. Tracked files use their last-commit date; untracked files use their modified time. Flagged files appear in the load report. The AI verifies one against current state when a task loads it.
+A metadata-only check flags User and Project Knowledge files whose domain matches your active expertise and whose age exceeds 90 days. It reads no file content. Tracked files use their last-commit date; untracked files use their modified time. Flagged files appear in the load report. The AI verifies one against current state when a task loads it.
 
 The checkpoint also does a quick, report-only check for a missing header, a table, or a file over 15 KB. It doesn't read the whole file. The full cleanup is `"repair knowledge files"`; see section 23.
 
@@ -430,6 +447,8 @@ A docs-only change is a change that touches only the files listed under `## Docs
 
 The implementation request is the approval for the branch, the commits, the push, and the close sequence named in the plan's `## Close Sequence`, including the trunk merge, tag, release, and external writes. The branch approval alone covers only commits and pushes on the branch. Ask for a separate approval only when the plan does not name the action or the request is not an implementation request. Set `## Merge Policy` `**Merge Mode**: direct` for a solo repository, or `pr` for a team repository that requires a pull request. `auto` behaves as `direct` and falls back to a pull request when a direct push is rejected. No CLI is required: with no `gh` or `glab`, the AI pushes the branch and gives you the create or compare URL. A docs-only change has no plan, so the paragraph above describes its approval.
 
+When the branch opens, the plan, the ticket, the state files, and any other changed file under `ai/` stay as they are and ride onto the feature branch, and the branch commit carries them. There is no separate "baseline" commit on the trunk, and the AI never commits to the trunk after a merge or commits a plan alone. If a file outside `ai/` has uncommitted changes when you ask for the implementation, the assistant stops and asks you what to do with it. If `ai/` is git-ignored in your project, none of this changes for you.
+
 For `direct`, the AI squash-merges the branch to the trunk, deletes the branch, and pushes. For `pr`, it pushes the branch, opens the pull request or gives you the URL, waits for the team to merge, then pulls the trunk. The release tag follows the merge.
 
 A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local and upstream issues read-only before planning (see [Section 26](#26-pr-and-open-issue-triage)).
@@ -536,15 +555,15 @@ After that, the file follows one shape: Context, Rule or Fix, Why, Verify, and C
 
 Name the file for the task it answers: a tool or domain, then the task, with six or fewer hyphenated segments. For example, `postgresql-grs-and-restore` names the PostgreSQL GRS and restore task. Keep out ticket IDs, dates, and incident names. Use 10 KB as a soft target; never let it override completeness. A file that passes 15 KB gets an automatic cleanup during repair. Completeness means every reusable rule, fix, reason, check, identifier, and example, not every observation. Delete incident narrative, rehearsal logs, timelines, and per-ticket evidence once the reusable rule is written. Use flat bullets, not tables. Leave out commit hashes, branch names, checkpoint and diary references, and state-file paths. That is bookkeeping, not knowledge.
 
-Split a file only by task topic. Do not split by ticket, incident, date, phase, or environment. Merge a file under 3 KB into its nearest topic file. A checklist stays one file. A file that is still over 15 KB after cleanup splits by topic or, if it cannot, stays one file and is reported. One lesson lives in one place: the global store for a cross-project lesson, the project store for its application, no duplicate. A per-PR or per-ticket review finding goes into one topic rules file. A generated inventory or deliverable is not a knowledge file.
+Split a file only by task topic. Do not split by ticket, incident, date, phase, or environment. Merge a file under 3 KB into its nearest topic file. A checklist stays one file. A file that is still over 15 KB after cleanup splits by topic or, if it cannot, stays one file and is reported. One lesson lives in one place: the user store for a cross-project lesson, the project store for its application, no duplicate. A per-PR or per-ticket review finding goes into one topic rules file. A generated inventory or deliverable is not a knowledge file.
 
 Use 50 files per store as a review threshold. The checkpoint reports the count. At 50 or more, run a repair; it then reads every file in full, five per run, so run it again until it reports that the pass is complete. The repair merges, deduplicates, deletes evidence, and retires, and the file count may rise when it splits a file by topic. It finds duplicates only among files read in the same batch, and filename order keeps related files together. A new topic is never blocked.
 
 Every file stands on its own. Keep the facts, rules, reasons, and checks it needs. Do not point at another knowledge file, code file, doc, policy, artifact, backup, or state file. A domain command, a system path, or a path a checklist step writes or edits is content, not a pointer.
 
-A project knowledge file may keep identifying names. A global knowledge file removes them. Raw secrets are banned in both. An identifying name means a person, client, employer, or customer. A technology vendor or product name is content and stays.
+A project knowledge file may keep identifying names. A user knowledge file removes them. Raw secrets are banned in both. An identifying name means a person, client, employer, or customer. A technology vendor or product name is content and stays.
 
-At task start, match the task to the indexed filenames of both stores. Read every matching file in full before you act. Search the global store with the built-in search when it can reach the path. Otherwise use the runner's listing and search forms with absolute paths (ladder bullet 9), skipping hidden, tmp, and archive entries.
+At task start, match the task to the indexed filenames of both stores. Read every matching file in full before you act. Search the user store with the built-in search when it can reach the path. Otherwise use the runner's listing and search forms with absolute paths (ladder bullet 9), skipping hidden, tmp, and archive entries.
 
 The checkpoint checks the header before it writes. It also flags a missing header, a table, and a file over 15 KB. It flags the per-store count, a closed ticket file, an executed plan, and finished artifact evidence. It never edits anything. The repair deletes; the checkpoint reports. `issue-template.md` and design docs in the old fallback location are exempt. Customer ticket shadows under `ai/knowledge/tickets/*.md` follow the `Ticket Shadow Shape` (`Tracker-State`, `URL`, `Context`, `Decisions and Outcomes`, `Blockers`, `References`, `Closing Conditions`) and are exempt from standard lesson headers, while `ai/notes/` and `ai/pending/` remain intentionally freeform. Each repair run writes a flat-bullet `Knowledge Repair Manifest` (`ai/artifacts/knowledge-repair-<date>_<time>/manifest.md`) that records its mode, status, how many files are still waiting, and the outcome of each file. Later runs read these manifests to know which files were already audited.
 
@@ -559,7 +578,7 @@ Heads up: the repair takes a while on a real knowledge base. Let it finish. It m
 > 1. **Run it outside your focus time.** Do it at the end of the day or in a quiet period, so it does not take your working time or your quota.
 > 2. **Switch to a lower-cost model.** Repair is a cleanup job and does not need your strongest model. Switch back when it finishes.
 
-Run it once after you upgrade. Add `global` if you keep global knowledge. The checkpoint flags the problems in the meantime, but it does not edit your files.
+Run it once after you upgrade. Add `user` for your user knowledge, or `both` for the project store and then the user store. The checkpoint flags the problems in the meantime, but it does not edit your files.
 
 ### Team knowledge
 
@@ -579,10 +598,11 @@ Skills can be part of any workflow, but they are not the workflow. A project tha
 
 ### The roots
 
-- **Global**: `ai/skills/` in the workflow clone. These skills travel with the workflow.
-- **Project**: `ai/skills/` at your project root. These are local to the project.
+- **Workflow**: `ai/skills/` in the workflow clone. These skills travel with the workflow.
+- **User**: `<User AI Directory>/skills/` (default `~/.ai/skills/`). These are your own skills, shared by every project you work on.
 - **Team**: `<Team AI Directory>/skills/` when the team store is configured. These skills are shared and reviewed by the team.
-- A project skill replaces a team skill. A team skill replaces a global skill. The AI reports the override.
+- **Project**: `ai/skills/` at your project root. These are local to the project.
+- The order is project, then team, then user, then workflow: a skill in an earlier root replaces a skill with the same name in a later one. The AI reports the override.
 
 ### The package shape
 
@@ -606,7 +626,7 @@ Use this when ...
 
 ### Example: the Kanban board skill
 
-The global skills root ships `kanban-board` as a working example. It reads the `open/`, `in-progress/`, and `closed/` directories under `ai/issues/`. It prints a three-column table: Open, In progress, Closed. It is read-only and never moves or edits a ticket. The package ships in the workflow clone at `ai/skills/kanban-board/SKILL.md`. Load it with `"use skill kanban-board"`, or say "issue board", "Kanban view", or "status table".
+The workflow skills root ships `kanban-board` as a working example. It reads the `open/`, `in-progress/`, and `closed/` directories under `ai/issues/`. It prints a three-column table: Open, In progress, Closed. It is read-only and never moves or edits a ticket. The package ships in the workflow clone at `ai/skills/kanban-board/SKILL.md`. Load it with `"use skill kanban-board"`, or say "issue board", "Kanban view", or "status table".
 
 ### Boot index and activation
 
@@ -629,7 +649,7 @@ The team skills root is optional. Set `Team AI Directory` in `ai-customization.m
 - The checkpoint records the skills count and package names in the context. It compares them next time and reports a new package. It never edits a skill.
 - `"repair knowledge files"` never edits a skill package.
 - Markdown lint covers `SKILL.md`.
-- The sync script does not copy skills. Global skills come from the clone. Project skills stay in the project.
+- The sync script does not copy skills. Workflow skills come from the clone, user skills come from your user directory, and project skills stay in the project.
 - Hash-based change detection is not part of this version.
 
 ## 25. Common Instructions
@@ -642,8 +662,10 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Start of every session | `"load context using AGENTS.md protocol"` |
 | End of a task, to save progress | `"checkpoint"` |
 | Create a ticket for a task or bug | `"file an issue: <summary>"` |
+| Park an idea to grill later | `"file an idea: <summary>"` |
 | Analyze and plan a ticket (with grilling / brainstorming) | `"plan the issue <ticket file or #N>"` |
 | Implement an approved plan | `"implement the plan"` |
+| Implement a ticket by number | `"implement issue #N"` |
 | Close or list tickets | `"close issue <ticket file or #N>"`, `"list issues"` |
 | Back up the `ai/` directory | `"backup ai"` |
 | Restore missing AI files from the latest backup | `"restore ai"` |
@@ -657,6 +679,10 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Pressure-test a decision or plan | `"grill me"` |
 | Widen the options before deciding | `"brainstorm"` |
 | Review a file, directory, repo, or PR | `"perform a code review on <topic>"` |
+| Map a codebase, or rebuild its map | `"examine this codebase"`, `"codebase refresh"` |
+| Upgrade a dependency or refactor | `"upgrade"`, `"refactor"` |
+| Write a handoff for another assistant | `"create handoff"` |
+| Take over a handoff in a second session | `"claim and execute the handoff at <path>"` |
 | Triage open pull requests before reviewing | `"triage prs"` |
 | Triage open local and upstream issues before planning | `"triage issues"` |
 | Apply the fixes from a review report | `"apply fixes for problems identified in code review report"` |

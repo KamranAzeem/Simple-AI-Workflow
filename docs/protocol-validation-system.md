@@ -38,7 +38,18 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - A skills fixture at `tests/test-skills-index.sh`: the three roots, the package shape and frontmatter, the one-level rule, hidden and symlink skip, the project-over-team, team-over-user, and user-over-workflow overrides, the cross-type collision report, the 200-character description, the no-body rule, and the 16 KB bound.
 - A docs links fixture at `tests/test-docs-links.sh`: local markdown link resolution across `README.md` and `docs/`, `ADR-INDEX` sync, archive presence, and duplicate checks. No doc prose, heading, count, or banner pins are enforced.
 - A slide audit fixture at `tests/test-docs-audit.sh`: the diagram manifest and static source rule, the rendered-size gate judge cases, and the offline browser collector cases.
-- Knowledge-rule anchors and a legacy-phrase guard across the knowledge policy, the repair module, the workflow guide, the README, and the slides, plus a rebuilt knowledge-repair fixture at `tests/test-knowledge-repair-fixture.sh`: the topic split, the 3,000-byte merge, the template and ticket exclusions, evidence deletion, deduplication, the pointer report, and retirement.
+- A knowledge repair fixture at `tests/test-knowledge-repair-fixture.sh` (`tests/run-all.sh` runs it with `--all`): it prepares a store, simulates a repair, and verifies the result: the topic split, the 3,000-byte merge, the template and ticket exclusions, evidence deletion, deduplication, the pointer report, and retirement.
+- A state-file budget fixture at `tests/test-state-file-budget.sh`: the shared 30,720-byte budget and the `not condensable` and batch-archive stops in the common policy, the validator, load context, checkpoint, and state repair.
+- A scope fixture at `tests/test-scope-migration.sh`: the v7.7.0 scope vocabulary, the live file renames, and a guard against unmarked old scope words.
+- A configuration fixture at `tests/test-config-resolution.sh`: the configurable **User AI Directory** and `Default Shell` resolution.
+- A team knowledge fixture at `tests/test-team-knowledge.sh`: the module shapes, the wiring, the fixture layout, and the documented offline degradation of the optional team store.
+- A user-settings repair fixture at `tests/test-user-settings-repair-fixture.sh`: the `repair user settings` procedure and policy.
+- A peer-review fixture at `tests/test-peer-review-policy.sh`: section and token checks on the code-review policy and procedure (never whole sentences), the 3-round loop cap and its round header, the absence of a CI provider list, and PATH-isolated mock `gh` checks.
+- A codebase-examination fixture at `tests/test-codebase-examination.sh`: the examination policy and procedure, the `codebase refresh` triggers, the fixed-shape per-repo maps and their CI and build entrypoints, the read-only stop after the first phase, and `ai/artifacts/` routing.
+- A customization-preset fixture at `tests/test-customization-presets.sh`: the eight role presets, their guide section, the trait catalog, and placeholder safety.
+- An exercise fixture at `tests/test-azure-exercises.sh`: the Azure companion-architect exercise pack.
+- Script fixtures for the end-user helpers, beside the sync fixture above: `tests/test-sync-init.sh` (`--init`: success, refusals, packaging errors, dry run, idempotence, rollback, and Bash and PowerShell parity), `tests/test-backup-ai.sh` (discovery markers, archives, restore, safety, dry run, failure isolation, and exit codes), and `tests/test-path-probe.sh` (the bounded path probe).
+- A Windows verifier at `tests/verify-powershell-scripts.ps1`: run it under PowerShell 7 on Windows to exercise `sync-agents-md.ps1`, `backup-ai.ps1`, and `path-probe.ps1` (dry runs, real runs, old-layout migration, the Merge Policy insertion, the secrets exclusion, the archive ACL, and the probe exit codes). It is not part of `tests/run-all.sh`.
 - The reference test at `tests/test-protocol-references.sh` reads `ai/procedures/*.md` for procedure and step definitions and the order-conformance check.
 - A sync-script fixture at `tests/test-sync-agents-md.sh` covers the customization, exclusion, and failure paths.
 - A restore fixture at `tests/test-restore-ai.sh` validates `ai/procedures/restore-ai.md`, checks trigger uniqueness, and exercises newest-archive selection, stale-age checks, traversal rejection, and missing-files-only extraction.
@@ -56,6 +67,15 @@ The validation script [`support-files/validate-protocol.sh`](../support-files/va
 - A checkpoint-artifacts fixture at `tests/test-write-checkpoint-artifacts.sh` verifies `design-docs/specs/write-checkpoint-artifacts.md` (the `CK-NN` rules: progress retention, chronological order, the 14-day window, no ticked or struck-through backlog items, the 300-character limit on state-file items and on each appended diary line, diary append-only headings, no backticked commit hashes, and no copied report heading) with controls, mutants, waivers, spec-ID consistency, and `--range` / `--live` git checks.
 - A helper-classification fixture at `tests/test-support-files-helper-classification.sh` reads the "End-user helpers" and "Maintainer tools" headings of `support-files/README.md`, fails on a script under neither heading or an end-user Bash script with no PowerShell sibling, and proves each check with a mutant.
 - The validator's own `v6.3` label is the script's label, not the workflow release.
+
+## Maintainer rules
+
+These rules apply when you maintain the protocol itself, in Protocol Developer Mode (the working directory is the workflow clone). They are not part of an end-user project.
+
+- **Decision entry**: a change that adds, modifies, or removes a protocol rule, contract, procedure behavior, or validator or script interface carries an entry in `design-docs/protocol-decisions.md`, with a matching `ADR-INDEX` line. A docs-only change, a count update, or a rewrite that keeps every rule needs none. A plan that changes `AGENTS.md`, a policy, or a procedure is reviewed for the entry, and a missing entry is a Major finding.
+- **Decision store size**: the active entries stay in `design-docs/protocol-decisions.md` (soft target 50 KB). Superseded, retired, and receipt entries move to `design-docs/protocol-decisions-archive.md`, because the AI reads the active file in full before it edits a protocol file. `tests/test-docs-links.sh` checks the index and the archive.
+- **Test style**: tests check structure and behavior (headings, section order, tokens inside a named section, triggers and modes, step names, file existence, and script behavior against fixtures), never a whole policy sentence or a live count such as the number of policies.
+- **Platforms**: development tooling (validators, tests, and slide tools) runs on Linux only. Only the end-user PowerShell scripts and their tests are checked on Windows.
 
 ## Verification Criteria
 

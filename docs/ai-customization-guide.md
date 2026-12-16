@@ -35,11 +35,21 @@ Use the `## Active Expertise` section to load domain-specific policies from the 
 - api-backend
 ```
 
-**How it works**: The AI assistant will look for a matching file in the global directory using two patterns (`ai-policy-<name>.md` first, then `<name>.md`) and load all matched files as additive layers.
+**How it works**: The AI assistant will look for a matching file in the **Workflow AI Policies Directory** (`ai/policies/` in your workflow clone) using two patterns (`ai-policy-<name>.md` first, then `<name>.md`) and load all matched files as additive layers.
 
 ### On-demand policy triggers
 
-A policy may declare its own trigger phrases in a `## Triggers` section. Say one of its phrases, such as `"cloud standards"`, and the AI loads that policy for the session without an Active Expertise entry. The policy phrases include `cloud standards`, `data standards`, `database standards`, `backend standards`, `outbound content scrub`, `knowledge file standards`, `issue standards`, `ticket standards`, `grill me`, and `brainstorm`.
+A policy may declare its own trigger phrases in a `## Triggers` section. Say one of its phrases, such as `"cloud standards"`, and the AI loads that policy for the session without an Active Expertise entry. The policy phrases are:
+
+- `cloud standards`, `data standards`, `database standards`, and `backend standards`
+- `issue standards` and `ticket standards`
+- `triage standards`
+- `knowledge file standards`
+- `outbound content scrub`
+- `presentation standards`
+- `handoff standards` and `claim and execute the handoff`
+- `refactor`, `refactoring`, `upgrade`, and `upgrading`
+- `grill me` and `brainstorm`
 
 - The trigger list is rebuilt at load context, post-compaction recovery, and checkpoint re-affirmation; it is never written to disk.
 - A policy loaded only by a trigger is session-scoped. It does not survive a compaction; say the phrase again.
@@ -103,7 +113,7 @@ See [Presets by Role](#11-presets-by-role) for ready-made files that pair one tr
 
 ## 3. Enabling Compliance (Regulatory Standards)
 
-Use the `## Required Compliance` section to load compliance modules from the global repository without copying them in the project directory.
+Use the `## Required Compliance` section to list the regulatory standards the AI applies to your work. Nothing is copied into the project directory.
 
 **Example:**
 
@@ -221,8 +231,8 @@ A change that touches only the listed files runs with the ticket as its spec: no
 
 Skills are separate from policies and do not appear under `## Active Expertise`. They load on demand.
 
-- Global skills live in the workflow clone's `ai/skills/`; project skills live in your project root's `ai/skills/`; team skills live in `<Team AI Knowledge Directory>/skills/` when the team store is configured.
-- A project skill replaces a team skill, and a team skill replaces a global one.
+- Workflow skills live in the workflow clone's `ai/skills/`; user skills live in `<User AI Directory>/skills/`; team skills live in `<Team AI Directory>/skills/` when the team store is configured; project skills live in your project root's `ai/skills/`.
+- The order is project, then team, then user, then workflow: a skill in an earlier root replaces a skill of the same name in a later one.
 - Each skill is `ai/skills/<name>/SKILL.md` with `name` and a one-line `description` of at most 200 characters.
 - Say `"use skill <name>"` to activate one, or let a single best description match load it for the task.
 - A skill cannot override the protocol, a policy, or your customization file.
@@ -311,4 +321,4 @@ See [the full-stack example](examples/full-stack-web-mobile-ai-customization.md)
 
 1. **Start Small**: Don't load every policy at once. Only activate what you need for the current focus.
 2. **Explicit Traits**: Be specific with your traits. Instead of just "Teacher," say "Teacher: Focus on explaining Bicep syntax."
-3. **No Project Copies**: Never copy the `ai-policy-*.md` files into your project. Referencing them by name keeps your project clean and ensures you always use the latest global standards.
+3. **No Project Copies**: Never copy the `ai-policy-*.md` files into your project. Referencing them by name keeps your project clean and ensures you always use the latest standards from your workflow clone.
