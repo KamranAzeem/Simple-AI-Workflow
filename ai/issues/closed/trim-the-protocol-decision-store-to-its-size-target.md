@@ -30,3 +30,10 @@ Acceptance criteria:
 - `bash tests/test-docs-links.sh` and `bash support-files/validate-protocol.sh` pass.
 
 Related: `design-docs/protocol-decisions.md`, `design-docs/protocol-decisions-archive.md`, `ai/policies/ai-policy-meta.md`.
+
+## Implementation Plan
+
+- Plan review not required (size `M`, no change to `AGENTS.md`, policies, or procedures).
+- Strategy agreed with user (1 grilling round, 3 decisions): move the 51 `2026-05`–`2026-09` entries unchanged to `design-docs/protocol-decisions-archive.md` (dropping their `ADR-INDEX` lines), copy the 21 long `2026-12` entries verbatim to the archive with `(full original)` headings, replace the active copies with terse 1–2 sentence summaries, keep 50 KB a soft target (no test pin), and ship without a release tag.
+- Result: `design-docs/protocol-decisions.md` dropped from `87,198` bytes (`161` entries) to `45,136` bytes (`110` entries). `design-docs/protocol-decisions-archive.md` holds `220` entries (`148` prior + `51` moved + `21` full originals).
+- Verification: `tests/test-docs-links.sh` passed (index sync, zero duplicates) and `support-files/validate-protocol.sh` passed 8/8.

@@ -35,7 +35,6 @@
 - Ask the user to confirm the v7.25.0 announcement and Release wording on the map, which differs from the approved draft.
 - Not covered by the baseline change: a branch deleted before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files; decide only if either happens.
 - Parked by the user (ignore for now): decide whether the prose anchors in `support-files/validate-protocol.sh` (for example "six or fewer hyphen-separated segments") stay; they are validator checks, outside the test cleanup.
-- Plan `trim-the-protocol-decision-store-to-its-size-target.md` (74 KB against a 50 KB target). `ai/issues/open/trim-the-protocol-decision-store-to-its-size-target.md`
 - Remove the duplicate `AGENTS.md` and `ai-customization.md` bullets at the top of the directory list in `ai/knowledge/codebase-skeleton-map-simple-ai-workflow.md` (two-line edit).
 - When planning `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`, first ask whether a weaker-model failure has been shown; the sibling weaker-model ticket closed for lack of one. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`
 - Before the next `win11` run, ask the user whether "use the Z: drive" means the share source for the pull or the clone location; the VM knowledge file keeps the clone on `C:`.

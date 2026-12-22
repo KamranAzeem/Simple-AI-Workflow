@@ -130,3 +130,4 @@
 [2026-12-16] Shipped the docs update: squash-merged, branch deleted, pushed, no tag; the post-merge validator and link test passed and the tree was clean. Diary: 2026-12-16.
 [2026-12-22] Triaged all 14 open issues (5 GitHub, 9 local) and shipped v7.32.0 (#17): common-policy plan pointer, 4 new triggers, external ticket header key, manual CLI fallback, and recovery trigger listing (`AGENTS.md` unchanged; validator 8/8, suite 34/34, review APPROVED). Diary: 2026-12-22.
 [2026-12-22] Shipped v7.33.0 (#19): moved repair outputs under **User AI Backups Directory**, extended `AGENTS.md` line 103, updated sync scripts to notify only, verified on Linux (34/34) and `win11`, reviews APPROVED. Diary: 2026-12-22.
+[2026-12-22] Trimmed `design-docs/protocol-decisions.md` from 87,198 to 45,136 bytes (110 active ADRs; 51 entries moved unchanged + 21 full originals archived); closed ticket without a release tag. Diary: 2026-12-22.
