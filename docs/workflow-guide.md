@@ -232,6 +232,10 @@ Vibe coding is not acceptable. It accepts code because the code looks plausible,
 
 Trigger `"refactor"`, `"refactoring"`, `"upgrade"`, or `"upgrading"` for codebase, dependency, framework, or language-version changes. The policy runs standalone without editing `ai-customization.md`: identify the goal first (rejecting unrequested rewrites), establish a passing test baseline, complete upgrades and pass the baseline before refactoring, guard legacy global-state coupling with characterization tests, apply one behavior-preserving change per step, and load `ai-policy-codebase-examination.md` when the codebase exceeds the active context window.
 
+### Documentation standards (`ai-policy-documentation.md`)
+
+Trigger `"documentation standards"`, `"workload documentation"`, `"write a how-to"`, `"write a tutorial"`, `"write a runbook"`, `"reference documentation"`, or `"write an explanation"` to load the standalone policy with zero boot cost. Before drafting, the AI classifies the request under Diátaxis (`tutorial`, `how-to`, `reference`, `explanation`) and picks either the **workload document** level (overview naming the primary reader, five Well-Architected pillars with `Requirement`, `Design decision`, `Evidence`, and `Gap or risk`, and an operations and change guide) or the **short guide** level (`Goal`, `Prerequisites`, `Steps`, `Verify`, `Undo`, `Known problems`, no pillars). Unverified claims state `not verified` and log a gap with an owner. Design documents remain in `ai-policy-design-docs.md` and knowledge articles remain in `ai-policy-knowledge.md`.
+
 ## 11. AI Customization & Curated Traits
 
 The `ai-customization.md` file at the project root is the **"Single Dial"** for tailoring the AI to your project. It supports three configuration sections:

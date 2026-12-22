@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.35.0 (2026-12-22).** Added standalone on-demand housekeeping (`run housekeeping`, `run full cleanup`) to analyze and clean working files under `ai/` by usefulness and age. Read the announcement: [docs/announcements/v7.35.0.md](docs/announcements/v7.35.0.md). |
+| **v7.36.0 (2026-12-22).** Added standalone trigger-loaded documentation policy (`ai-policy-documentation.md`) with Diátaxis classification, Well-Architected workload documents, and short how-to/runbook guides. Read the announcement: [docs/announcements/v7.36.0.md](docs/announcements/v7.36.0.md). |
 
 # Simple AI Workflow
 
@@ -107,7 +107,7 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 
 ### Quality
 
-- Codebase examination and map refresh (fixed-shape `codebase-skeleton-map-<repo>.md` with CI/build entrypoints), design docs, test-first development, upgrade-before-refactor guardrails (`ai-policy-refactoring-and-upgrading.md`), strict peer review (checking caller blast radius, CI/CD pipelines, testing, PR checks, and explicit waivers), and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
+- Codebase examination and map refresh (fixed-shape `codebase-skeleton-map-<repo>.md` with CI/build entrypoints), design docs, documentation standards (`ai-policy-documentation.md`, triggers include `documentation standards`, `workload documentation`, `write a how-to`, `write a tutorial`, `write a runbook`, `reference documentation`, `write an explanation`), test-first development, upgrade-before-refactor guardrails (`ai-policy-refactoring-and-upgrading.md`), strict peer review (checking caller blast radius, CI/CD pipelines, testing, PR checks, and explicit waivers), and on-demand `SKILL.md` packages ([skills](docs/workflow-guide.md#24-skills)) keep quality consistent without bloating your context window.
 - A review blocks only on Critical and Major findings, and every review loop stops after 3 rounds with a report of where it is stuck. A plan is reviewed only for a protocol change, a large ticket (`L` or `XL`), or an architectural change; you approve any other plan yourself.
 - Commands: `"peer review"`, `"codebase examination"`, `"codebase refresh"`, `"update design documents"`, `"grill me"`, `"brainstorm"`, `"refactor"`, `"upgrade"`.
 

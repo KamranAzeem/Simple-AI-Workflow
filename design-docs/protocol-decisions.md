@@ -116,6 +116,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-22: Remove ai/pending and ai/secrets from mandatory layout with strict ignore-only handling for ai/secrets
 - 2026-12-22: Standalone on-demand housekeeping policy and procedure analyze ai/ by usefulness and age
 - 2026-12-22: Issue management does not open a branch for non-implementation ticket changes
+- 2026-12-22: Standalone trigger-loaded documentation policy classifies requests and structures workload docs and short guides
 <!-- ADR-INDEX:END -->
 
 ## 2026-10-06: User Knowledge returns to just-in-time indexing
@@ -598,3 +599,11 @@ Decision: Open a feature branch only for implementation changes. Close any local
 Context: Issue management previously required a branch for local closes and reopens even when no implementation existed, adding unnecessary branch ceremony and conflicting with gitignored `ai/` workflows.
 
 Consequences: Local triage, abandonment, and reopen operations stay lightweight and match create and plan operations, while protected-branch gating stays intact for tracked repositories.
+
+## 2026-12-22: Standalone trigger-loaded documentation policy classifies requests and structures workload docs and short guides
+
+Decision: Add a standalone trigger-loaded documentation policy (`Mode: trigger`, seven triggers covering standards, workload documentation, how-tos, tutorials, runbooks, reference docs, and explanations). Classify each request under Diátaxis (`tutorial`, `how-to`, `reference`, `explanation`) before writing. Use an overview, five Well-Architected pillars (each with requirement, design decision, verifiable evidence or `not verified`, and gap with owner), and an operations guide for complete workload documents; use a fixed six-part shape without pillars for short guides. Reject arc42 and leave the design-docs and knowledge policies unchanged.
+
+Context: Assistants previously improvised layouts for workload docs and how-tos with unowned evidence gaps while the design-docs policy covered only planned solutions.
+
+Consequences: Zero boot cost, repeatable workload and operational documentation, and downstream updates by pull only.
