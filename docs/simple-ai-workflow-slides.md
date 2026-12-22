@@ -30,11 +30,9 @@ This session is about the design of the workflow, why to use it, and how to use 
 
 ---
 
-## Quality is directly proportional to discipline
+## Quality ∝ Discipline
 
-![Quality rises directly with discipline](slides/diagrams/quality-discipline.svg)
-
-<!-- Speaker notes: The core idea behind the whole workflow in one sentence. The quality loop and "No vibe coding" later in the deck are how you practice this discipline every day. -->
+<!-- Speaker notes: The core idea behind the whole workflow in one statement. -->
 
 ---
 
@@ -344,7 +342,7 @@ my-webapp/
 
 ## What happens inside the loop
 
-![Inside the issue, plan, and implement loop](slides/diagrams/inside-the-loop.svg)
+![Inside the issue, plan, and implement loop](slides/assets/inside-the-loop.png)
 
 <!-- Speaker notes: Codebase examination feeds the map and surfaces gaps as tickets. Grilling and brainstorming fill gaps before planning. Planning writes the plan (HLD, LLD, acceptance criteria, risks) and runs up to 3 review rounds before approval unlocks implementation and closing the issue. -->
 

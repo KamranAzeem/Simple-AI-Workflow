@@ -17,13 +17,13 @@
 - **Milestone**: v7.36.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); standalone trigger-loaded documentation policy with Diátaxis classification, Well-Architected workload docs, and short guides (`AGENTS.md` unchanged; downstream projects only pull).
 - **Validation**: validator 8/8; suite 18/18; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 2 open local, 0 in-progress, 230 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
+- **Issues**: 3 open local, 0 in-progress, 231 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
 - **Release**: v7.36.0 is the latest; downstream projects only pull (`AGENTS.md` did not change).
 
 ## Active Working Context
 
 - **Objective**: pick the next ticket from `next-steps.md`; v7.31.1 and the docs update for v7.12 to v7.31.1 are finished.
-- **Slide deck**: 97 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate (0 issues), 31 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
+- **Slide deck**: 97 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate (0 issues), 29 D2 diagrams plus `inside-the-loop.png`, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.
