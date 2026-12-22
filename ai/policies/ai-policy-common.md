@@ -256,6 +256,10 @@ This file contains the universal operating rules for all AI assistants in this r
 - Treat one unit of work as one ticket in the local tracker, or in the user's external tracker when one is connected.
 - Treat the ticket as the work item.
 - Let the issue contract own the storage, the fields, the content, the plan, the delivery invariants, and the issue template rule.
+- Dispatch every planning request through `PROCEDURE MANAGE-ISSUES` regardless of its wording.
+- Load the issue contract before writing any plan under `ai/plans/`.
+- Use the `Plan Template` and `Close Sequence` defined in the issue contract for every plan.
+- Run plan review after drafting when the issue contract requires it.
 
 ## State File Ownership Protocol
 

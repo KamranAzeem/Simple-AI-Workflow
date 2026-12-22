@@ -162,6 +162,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-15: Load context reports the workflow release
 - 2026-12-15: Full file reads cover protocol files and work files under 15 KB
 - 2026-12-16: The handoff policy is a trigger plug-in that owns a fixed-shape coordination board
+- 2026-12-22: Planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -892,3 +893,11 @@ Decision: only an AI session that works on a handoff reads or writes the coordin
 Context: the rules in the common and meta policies read as general, so a solo session wrote a completion line to the board during one release, and the live board held a dozen such lines. The board is a handoff channel, and the handoff policy is the one place that owns it.
 
 Consequences: a solo session loads no board rule and writes nothing there. The header check is policy text only, so a weak model can skip it, and no validator or sync step checks it. A project keeps its old board until the user asks for a replacement, and a handoff session that finds one stops and says so. An old `DONE` line whose handoff still waits for a checkpoint is not a live claim and is not restored. `AGENTS.md` and the four state-file headers do not change, so users only pull.
+
+## 2026-12-22: Planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies
+
+Decision: `ai-policy-common.md` `## Issue Invariant` dispatches every planning request through `PROCEDURE MANAGE-ISSUES`, requires loading the issue contract before writing any plan under `ai/plans/`, names `Plan Template` and `Close Sequence`, and runs plan review after drafting, without naming any `ai-policy-*.md` file. `ai/procedures/manage-issues.md` adds `plan the ticket`, `plan this work`, `create a plan`, and `plan ticket #N` to `## Triggers`. External ticket keys such as `PROJECT-123` are recorded directly in the plan header without creating a local stub ticket, resolving `Blocked by`, `Size`, and `Severity` via the configured host CLI or asking the user when unavailable, and falling back to scrubbed text plus the ticket URL for manual posting when no authenticated CLI exists. Every plan delivery reply names the governing procedure, policy, and review status. `ai/procedures/post-compaction-recovery.md` lists each unloaded `Mode: trigger` policy with its trigger phrases in step 6 and `STEP-RELOAD-REPORT` without auto-loading it. `AGENTS.md` and `support-files/validate-protocol.sh` stay unchanged.
+
+Context: After context compaction, a planning request without the literal `plan the issue` trigger for an external Jira ticket wrote a free-form plan under `ai/plans/` because `ai-policy-issue-management.md` is trigger-loaded, `ai-policy-common.md` lacked a pointer to the plan contract, and post-compaction recovery did not list unloaded trigger policies.
+
+Consequences: Downstream projects receive the fix by pulling alone because `AGENTS.md` did not change. End users still run no shell scripts or validators. Planning requests without a literal trigger rely on the always-loaded `ai-policy-common.md` pointer and the broader trigger set.

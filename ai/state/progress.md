@@ -11,31 +11,6 @@
 
 <!-- STATE-FILE-HEADER: progress.md END -->
 
-[2026-12-02] Loaded context via AGENTS.md; pulled GitHub #14 (the `sync-agents-md.ps1` parse defect) and judged it workable, with a second hidden defect in `Get-KeyValue`. Diary: 2026-12-02.
-[2026-12-02] Paused the #14 plan after reviews 215-219 left two Majors; no implementation. Diary: 2026-12-02.
-[2026-12-02] Superseded the #14 plan: run real `win11` evidence first, using WinRM because OpenSSH Server is unavailable. Diary: 2026-12-02.
-[2026-12-02] Added the `win11` WinRM verification rule to `ai-customization.md`; validation passed. Diary: 2026-12-02.
-[2026-12-03] Authenticated WinRM and verified the manual Git Bash install. Diary: 2026-12-03.
-[2026-12-03] Ran the #14 VM baseline over WinRM, re-planned it from live evidence, and obtained APPROVED after four review rounds. Diary: 2026-12-03.
-[2026-12-03] Implemented and verified the #14 PowerShell sync fix on `win11`; all VM checks and the Fedora 36-script suite passed. Diary: 2026-12-03.
-[2026-12-03] Released v7.12.3 and registered the `win11`/WinRM/PowerShell/Git Bash capabilities in User Settings and Project Knowledge without persisting credentials. Diary: 2026-12-03.
-[2026-12-04] Cleaned `user-settings.md` and `ai-customization.md`, separated local/cross-project lessons to User Knowledge, ran `repair knowledge files` (`both`), and ran `repair state files`. Diary: 2026-12-04.
-[2026-12-04] Cleared obsolete artifacts from `ai/artifacts/`, confirmed 0 design docs in `ai/knowledge/`, ran `update design docs` (no deltas; protocol docs deferred), and published the docs/store repairs. Diary: 2026-12-04.
-[2026-12-04] Fixed Git Bash symlink fixtures in `tests/test-sync-init.sh` and prepared v7.12.4; verified on Linux and win11; review-222 APPROVED. Diary: 2026-12-04.
-[2026-12-04] Released v7.12.4 and published the GitHub Release; the Git Bash symlink fixture fix is live. Diary: 2026-12-04.
-[2026-12-04] Fixed PowerShell path-probe.ps1 exit status and PS 5.1 timeout and prepared v7.12.5; verified on win11 and Linux; review-225 APPROVED. Diary: 2026-12-04.
-[2026-12-04] Released v7.12.5 and published the GitHub Release; the PowerShell path-probe fix is live. Diary: 2026-12-04.
-[2026-12-04] Fixed team-store backup overwrites in both sync scripts and prepared v7.12.6; verified on Linux and win11; review-228 APPROVED. Diary: 2026-12-04.
-[2026-12-04] Released v7.12.6 and published the GitHub Release; all three Windows/Git Bash follow-up defects are live. Diary: 2026-12-04.
-[2026-12-04] Evaluated all 5 open issues read-only: validator-modals largely superseded; protocol-TDD partially shipped; 3 remain unstarted/blocked. Diary: 2026-12-04.
-[2026-12-06] Loaded context via AGENTS.md, processed `ai/notes/notes.md`, filed `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md`, and cleared `notes.md`. Diary: 2026-12-06.
-[2026-12-06] Retired `tests/test-slides.sh` on a maintenance branch, moved four mechanical slide checks into `tests/test-docs-audit.sh`, updated deck/docs/visual-system, and squash-merged. Diary: 2026-12-06.
-[2026-12-06] Grilled `ai/issues/open/readme-and-slide-deck-pain-solution-restructure.md` across five rounds and locked the README, slide-deck, test, and docs-only merge decisions. Diary: 2026-12-06.
-[2026-12-07] Restructured README and slide deck around Pain, Solution, and How-to-Use, moved `v7.7.0` table to child docs, slimmed doc tests, and closed ticket (`review-233` `APPROVED`). Diary: 2026-12-07.
-[2026-12-07] Verified post-merge README and slide-deck restructure on trunk: protocol validator 8/8, 75-slide audit 0 overflow, and 35-script suite passed. Diary: 2026-12-07.
-[2026-12-07] Added backup pain and solution slides (77 slides, 0 overflow), filed `ai/issues/open/restore-ai-backup-procedure.md`, and verified post-merge on trunk (`review-234` `APPROVED`). Diary: 2026-12-07.
-[2026-12-07] Implemented `PROCEDURE RESTORE-AI`, rewrote `README.md` in user voice, added `tests/test-restore-ai.sh` and ADR, verified on Linux and `win11`, prepared `v7.13.0`, and closed ticket (`review-238` `APPROVED`). Diary: 2026-12-07.
-[2026-12-07] Shipped `v7.13.0` on trunk, published the GitHub Release, and recorded the `win11` keep-running, ARP lookup, and WinRM chunked-upload lesson in User Knowledge. Diary: 2026-12-07.
 [2026-12-08] Processed `ai/notes/notes.md`, filed `pr-triage-procedure-and-policy.md` and `issue-triage-procedure.md`, cleared `notes.md`, and grilled all triage decisions. Diary: 2026-12-08.
 [2026-12-08] Evaluated peer review, issue management, and codebase examination for non-ceremonial gaps (pipeline/blast-radius/testing, dedup/deps/tracker CLI, map refresh/CI entrypoints). Diary: 2026-12-08.
 [2026-12-08] Implemented `ai-policy-triage.md` and `PROCEDURE TRIAGE-PRS` (`v7.14.0` prepared), updated validator/tests/docs/slides/ADR, and closed `pr-triage-procedure-and-policy.md` (`review-03` `APPROVED`). Diary: 2026-12-08.
@@ -152,3 +127,5 @@
 [2026-12-16] Built v7.31.1 on its branch: the handoff policy is a trigger plug-in that owns a fixed-shape board; review 89 APPROVED; validator 8/8, suite 34/34; ticket closed; merge and release await the drafts approval. Diary: 2026-12-16.
 [2026-12-16] Shipped v7.31.1 after the owner approved the drafts: squash-merged, branch deleted, pushed, tagged, and published the GitHub Release; the post-merge validator passed and the tree was clean. Diary: 2026-12-16.
 [2026-12-16] Read the v7.12.0 to v7.31.1 announcements against `README.md` and `docs/`, updated six doc files (docs-only, no release), and filed the slide-deck ticket; ticket closed. Diary: 2026-12-16.
+[2026-12-16] Shipped the docs update: squash-merged, branch deleted, pushed, no tag; the post-merge validator and link test passed and the tree was clean. Diary: 2026-12-16.
+[2026-12-22] Triaged all 14 open issues (5 GitHub, 9 local) and shipped v7.32.0 (#17): common-policy plan pointer, 4 new triggers, external ticket header key, manual CLI fallback, and recovery trigger listing (`AGENTS.md` unchanged; validator 8/8, suite 34/34, review APPROVED). Diary: 2026-12-22.

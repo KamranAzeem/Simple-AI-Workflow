@@ -21,6 +21,7 @@ DESIGN="$ROOT/ai/policies/ai-policy-design-docs.md"
 KNOWLEDGE_REPAIR="$ROOT/ai/policies/ai-policy-knowledge-repair.md"
 GLOBALSET="$ROOT/ai/policies/ai-policy-user-settings.md"
 CHECKPOINT="$ROOT/ai/procedures/write-checkpoint.md"
+RECOVERY="$ROOT/ai/procedures/post-compaction-recovery.md"
 VALIDATOR="$ROOT/support-files/validate-policy-authoring.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -82,6 +83,10 @@ line() {
 }
 
 present "$COMMON" "## Issue Invariant" "common has the issue invariant"
+in_section "$COMMON" "## Issue Invariant" "PROCEDURE MANAGE-ISSUES" "common Issue Invariant routes to manage-issues"
+in_section "$COMMON" "## Issue Invariant" "Plan Template" "common Issue Invariant names Plan Template"
+in_section "$COMMON" "## Issue Invariant" "Close Sequence" "common Issue Invariant names Close Sequence"
+in_section "$COMMON" "## Issue Invariant" "ai/plans/" "common Issue Invariant guards ai/plans/"
 absent "$COMMON" "### Work-Item Invariants" "common no longer holds the work-item rules"
 present "$ISSUE" "- issue standards" "plug-in declares the issue trigger"
 present "$ISSUE" "- ticket standards" "plug-in declares the ticket trigger"
@@ -95,6 +100,19 @@ present "$LOADCTX" "### Ticket Fields" "load-context builds the template from th
 present "$MANAGE" "ai-policy-issue-management.md" "manage-issues loads the plug-in"
 present "$IMPLEMENT" "ai-policy-issue-management.md" "implement-plan loads the plug-in"
 present "$MANAGE" "- file an idea" "manage-issues declares the idea trigger"
+present "$MANAGE" "- plan the ticket" "manage-issues declares plan the ticket trigger"
+present "$MANAGE" "- plan this work" "manage-issues declares plan this work trigger"
+present "$MANAGE" "- create a plan" "manage-issues declares create a plan trigger"
+present "$MANAGE" "- plan ticket #N" "manage-issues declares plan ticket #N trigger"
+in_section "$ISSUE" "### Plan" "PROJECT-123" "issue policy documents external ticket keys in plan header"
+in_section "$ISSUE" "### Plan" "local stub ticket" "issue policy avoids requiring local stub tickets"
+in_section "$ISSUE" "### Plan" "post it manually" "issue policy provides manual fallback without host CLI"
+in_section "$ISSUE" "### Plan" "ai-policy-issue-management.md" "issue policy includes pre-write load guard"
+in_section "$ISSUE" "### Plan" "plan review not required" "issue policy requires review status on plan delivery"
+present "$MANAGE" "PROJECT-123" "manage-issues accepts external ticket keys"
+present "$MANAGE" "post it manually" "manage-issues provides manual fallback without host CLI"
+present "$RECOVERY" "Mode: trigger" "post-compaction-recovery lists unloaded trigger-mode policies"
+present "$RECOVERY" "do not auto-load" "post-compaction-recovery does not auto-load trigger policies"
 in_section "$COMMON" "### Branch-Gating Requirement" "Close Sequence" "common policy states the two-step approval"
 if awk '/^## Triggers/{on=1;next} /^## /{on=0} on' "$MANAGE" | grep -qE 'new idea|I want to work on this idea'; then
     printf 'FAIL the idea close variants are in the Triggers block\n'

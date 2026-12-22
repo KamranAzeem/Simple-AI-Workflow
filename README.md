@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.31.1 (2026-12-16).** The coordination board is now only for handoffs and has one fixed shape. Read the announcement: [docs/announcements/v7.31.1.md](docs/announcements/v7.31.1.md). |
+| **v7.32.0 (2026-12-22).** Planning requests now route through the plan contract, external ticket keys work directly, and post-compaction recovery lists unloaded trigger policies. Read the announcement: [docs/announcements/v7.32.0.md](docs/announcements/v7.32.0.md). |
 
 # Simple AI Workflow
 

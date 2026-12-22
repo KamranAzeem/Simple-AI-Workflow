@@ -75,6 +75,10 @@ Apply these rules to every work item.
 ### Plan
 
 - Create the plan under `ai/plans/` while the ticket stays in `open/`.
+- Verify that `ai-policy-issue-management.md` is loaded before writing any file under `ai/plans/`, and load it first when absent.
+- Accept an external ticket key such as `PROJECT-123` directly in the plan header without creating a local stub ticket.
+- Resolve `Blocked by`, `Size`, and `Severity` for an external ticket through the configured host CLI, or ask the user when no authenticated CLI exists.
+- Post the dated plan entry to an external ticket after `STEP-SCRUB-OUTBOUND` and explicit approval; when no authenticated CLI exists, show the scrubbed text and ticket URL and wait for the user to post it manually.
 - Verify every `Blocked by` entry against `ai/issues/open/`, `ai/issues/in-progress/`, and authenticated upstream trackers before drafting a plan.
 - Stop and refuse planning by default when any `Blocked by` item is unresolved, list the open blockers, and recommend planning an unblocked prerequisite first.
 - Proceed with planning on an open blocker only when the user explicitly overrides the block, and record the blocker risk under `## Risks and Rollback`.
@@ -110,6 +114,8 @@ Apply these rules to every work item.
 - Apply the blocking review gate in `ai-policy-code-review.md` to the plan review.
 - Re-review after each fix under the `## Loop Cap` in `ai-policy-code-review.md`.
 - Announce a reviewed plan ready only after an `APPROVED` verdict.
+- Name the governing procedure and policy plus the review status (`APPROVED`, `Round N of <max>`, or `plan review not required` with the reason) whenever delivering a plan.
+- Describe an unreviewed plan explicitly as unreviewed.
 - Implement only a plan that passed the blocking review gate or that the user approved.
 - Record each review round as `Round N of <max>` with its verdict in the plan's Peer Review Log.
 
