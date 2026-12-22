@@ -89,8 +89,9 @@ Non-normative example of the canonical structure:
 - Merge a file under 3,000 bytes into its nearest topic.
 - Split only a file over 8,000 bytes, and by topic only.
 - Leave a compact file byte-for-byte unchanged; a second run is a no-op.
-- Back up before the first write: the manifest and project copies in `ai/artifacts/settings-repair-<date>/`, the user copy in `<User AI Directory>/settings-repair-backups/<date>/`.
-- Treat `<User AI Directory>/settings-repair-backups/` as a documented exception to the four-store rule.
+- Back up before the first write to `<User AI Backups Directory>/user-store/settings-repair-<YYYY-MM-DD>_<HH-MM-SS>/` with `manifest.md`, `user/`, and `candidates/`.
+- Never write repair manifests, backups, or temporary candidates under project `ai/artifacts/`.
+- Use only `user-store/` inside **User AI Backups Directory** under the repair-procedure exception in `AGENTS.md`.
 - Stop a dry run after the manifest report.
 - Verify no item is lost, the secrets are redacted, the identity keys are intact, and the tools are verified.
 - Run the independent review and require `APPROVED`.
@@ -101,7 +102,7 @@ Non-normative example of the canonical structure:
 - Replace only an approved file.
 - Restore the backup on failure.
 - Delete the temporary candidate after replacement or abort.
-- Never touch the knowledge stores, the state files, or the project tree; the artifacts and the report are the only project writes.
+- Never touch the knowledge stores, the state files, or the project tree.
 - Report the manifest and backup paths, the counts, and any unresolved item.
 
 ## References

@@ -677,7 +677,12 @@ migrate_user_store() {
     move_file_unique "$user_dir/settings/global-user-settings.md" "$user_dir/settings" "user-settings.md" "user settings" || return 1  # LEGACY-GLOBAL
   fi
   echo "  User settings and backups stay in place."
-  echo "  Exempt repair directories: $user_dir/knowledge-repair-backups/ and $user_dir/settings-repair-backups/"
+  if [ -d "$user_dir/knowledge-repair-backups" ]; then
+    echo "  Notice: legacy repair backup directory exists and was left untouched (you may delete it manually): $user_dir/knowledge-repair-backups"
+  fi
+  if [ -d "$user_dir/settings-repair-backups" ]; then
+    echo "  Notice: legacy repair backup directory exists and was left untouched (you may delete it manually): $user_dir/settings-repair-backups"
+  fi
   return 0
 }
 

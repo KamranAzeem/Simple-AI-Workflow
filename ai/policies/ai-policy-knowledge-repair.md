@@ -64,7 +64,7 @@ Govern the batch rules, the pass memory, the conservation contract, and the mani
 
 ## Pass Memory
 
-- Treat the manifests of the store under `ai/artifacts/knowledge-repair-*/` as the only memory between runs.
+- Treat the manifests of the store under `<User AI Backups Directory>/<project-prefix>/knowledge-repair-*/` (for the project store) or `<User AI Backups Directory>/user-store/knowledge-repair-*/` (for the user store) as the only memory between runs.
 - Ignore a manifest that has no `Mode` line, because it predates this policy.
 - Count only a manifest with `Status: complete` as pass memory or skip-set evidence.
 - List each file that a run creates with the outcome `repaired`.
@@ -80,12 +80,14 @@ Govern the batch rules, the pass memory, the conservation contract, and the mani
 
 - Build the manifest in memory for the retirements and the batch before any write.
 - Record every split, merge, and rename destination in the in-memory manifest once the candidates exist.
-- Name the run folder `ai/artifacts/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/`.
-- Name the user backup folder `<User AI Directory>/knowledge-repair-backups/<YYYY-MM-DD>_<HH-MM-SS>/user/`.
-- Never overwrite an existing run folder or user backup folder; stop and report instead.
+- Name the project run folder `<User AI Backups Directory>/<project-prefix>/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/`, using the same `<project-prefix>` that `PROCEDURE CREATE-BACKUP` builds.
+- Name the user run folder `<User AI Backups Directory>/user-store/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/`.
+- Store `manifest.md`, backup copies (`project/` or `user/`), and temporary candidate files (`candidates/`) inside that run folder.
+- Never write repair manifests, backups, or temporary candidates under project `ai/artifacts/`.
+- Never overwrite an existing run folder; stop and report instead.
 - Copy the backups of the batch files and the retirement candidates before the first candidate is written.
 - Copy the backup of each pointer file that the pointer scan finds before the first change to it.
-- Write the candidates to a temporary path.
+- Write the candidates to `candidates/` inside the run folder.
 - Review the candidates before any change to a real file.
 - Write the manifest with `Status: in progress` before the first change to a real file.
 - List every file the run will change, delete, or update in that manifest with the outcome `planned`.
@@ -94,13 +96,13 @@ Govern the batch rules, the pass memory, the conservation contract, and the mani
 - Delete each batch source file that a merge, split, or rename replaces and that no final output reuses as its path, after its new files are installed.
 - Write the final manifest with the real outcomes and `Status: complete` under a temporary name.
 - Rename the temporary manifest to `manifest.md`.
-- Find any manifest of the store with `Status: in progress` at the start of a run.
+- Find any manifest of the store with `Status: in progress` under `<User AI Backups Directory>/<project-prefix>/knowledge-repair-*/` (project store) or `<User AI Backups Directory>/user-store/knowledge-repair-*/` (user store) at the start of a run.
 - Restore every `planned` file from that manifest's backup folders.
 - Remove every `planned new` file that manifest lists.
 - Rewrite that manifest with `Status: restored`.
 - Report the restore before selecting a batch.
 - Never count a manifest with `Status: restored` as pass memory or skip-set evidence.
-- Treat `<User AI Directory>/knowledge-repair-backups/` as a documented exception to the four-store rule.
+- Use only the store's own `<project-prefix>/` or `user-store/` folder inside **User AI Backups Directory** under the repair-procedure exception in `AGENTS.md`.
 
 ## Pre-Scan
 
@@ -152,8 +154,8 @@ Govern the batch rules, the pass memory, the conservation contract, and the mani
 - Ask no question before a run.
 - Replace a file only after verification and an `APPROVED` review.
 - Delete the temporary candidate after replacement or abort.
-- Copy the full old project file to `ai/artifacts/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/project/` before the first change to it.
-- Copy the full old user file to the user backup folder before the first change to it.
+- Copy the full old project file to `<User AI Backups Directory>/<project-prefix>/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/project/` before the first change to it.
+- Copy the full old user file to `<User AI Backups Directory>/user-store/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/user/` before the first change to it.
 - Restore the backup on failure.
 - Never let the 10,000-byte target override completeness.
 - Keep a file as one file when a topic split is not possible after cleanup.

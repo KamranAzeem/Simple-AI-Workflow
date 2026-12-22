@@ -163,6 +163,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-15: Full file reads cover protocol files and work files under 15 KB
 - 2026-12-16: The handoff policy is a trigger plug-in that owns a fixed-shape coordination board
 - 2026-12-22: Planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies
+- 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
 <!-- ADR-INDEX:END -->
 
 ## 2026-05-21: Knowledge loading is a dedicated load-context step
@@ -901,3 +902,11 @@ Decision: `ai-policy-common.md` `## Issue Invariant` dispatches every planning r
 Context: After context compaction, a planning request without the literal `plan the issue` trigger for an external Jira ticket wrote a free-form plan under `ai/plans/` because `ai-policy-issue-management.md` is trigger-loaded, `ai-policy-common.md` lacked a pointer to the plan contract, and post-compaction recovery did not list unloaded trigger policies.
 
 Consequences: Downstream projects receive the fix by pulling alone because `AGENTS.md` did not change. End users still run no shell scripts or validators. Planning requests without a literal trigger rely on the always-loaded `ai-policy-common.md` pointer and the broader trigger set.
+
+## 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
+
+Decision: `PROCEDURE REPAIR-KNOWLEDGE-FILES` and `PROCEDURE REPAIR-USER-SETTINGS` store every manifest, backup copy, and temporary candidate under **User AI Backups Directory** (`<project-prefix>/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/` for project knowledge, `user-store/knowledge-repair-<YYYY-MM-DD>_<HH-MM-SS>/` for user knowledge, and `user-store/settings-repair-<YYYY-MM-DD>_<HH-MM-SS>/` for user settings). Nothing from repair runs is written under project `ai/artifacts/`. `knowledge-repair-backups/` and `settings-repair-backups/` are retired as write targets and removed as exceptions from `ai-policy-knowledge-repair.md`, `ai-policy-user-settings.md`, and `bootstrap-project.md`. `AGENTS.md` **Backup Directory Exclusion** is extended in place (no extra lines) to allow repair and backup procedures to access their own folders inside **User AI Backups Directory**. `PROCEDURE MIGRATE-DESIGN-DOCS` keeps its move-only behavior and states the same root if it ever writes backups. Old manifests stay untouched with no legacy-read logic; `sync-agents-md.sh` and `sync-agents-md.ps1` only print a notice when old repair backup directories exist and never modify them.
+
+Context: Repair runs previously split output between project `ai/artifacts/` and two sibling directories under `<User AI Directory>`, cluttering project directories and duplicating backup roots.
+
+Consequences: Project `ai/artifacts/` stays free of repair clutter and one backups root governs all backups. Repair manifests no longer travel with the project, so a fresh clone starts a fresh `full` pass. Existing projects run `sync-agents-md` to get the updated `AGENTS.md` exception line.

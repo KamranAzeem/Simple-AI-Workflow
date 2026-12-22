@@ -5,7 +5,7 @@
 - migrate design docs
 - migrate design documents
 
-**Boundaries**: moves existing design documents only, from the fallback location into `design-docs/` beside the code. It never edits content and never updates project knowledge. It is the only cross-location mover.
+**Boundaries**: moves existing design documents only, from the fallback location into `design-docs/` beside the code. It never edits content and never updates project knowledge. It is the only cross-location mover. If it ever writes backups, manifests, or temporary files, it must place them under `<User AI Backups Directory>/<project-prefix>/`.
 
 1. **STEP-LOAD-MIGRATION-POLICY**: Load `ai-policy-design-docs.md` from the **Workflow AI Policies Directory** in full.
 2. **STEP-FIND-UNMIGRATED-DOCS**: Search the active **Project AI Knowledge Directory**, including subdirectories, for the doc-type vocabulary.

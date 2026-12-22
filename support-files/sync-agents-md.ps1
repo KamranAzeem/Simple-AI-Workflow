@@ -659,7 +659,14 @@ function Migrate-UserStore {
     Move-FileUnique -Src $oldSettings -DestDir (Join-Path -Path $userDir -ChildPath "settings") -Name "user-settings.md" -Label "user settings"  # LEGACY-GLOBAL
   }
   Write-Action "  User settings and backups stay in place."
-  Write-Action "  Exempt repair directories: $userDir/knowledge-repair-backups/ and $userDir/settings-repair-backups/"
+  $legacyKnowledgeBackups = Join-Path -Path $userDir -ChildPath "knowledge-repair-backups"
+  $legacySettingsBackups = Join-Path -Path $userDir -ChildPath "settings-repair-backups"
+  if (Test-Path -LiteralPath $legacyKnowledgeBackups -PathType Container) {
+    Write-Action "  Notice: legacy repair backup directory exists and was left untouched (you may delete it manually): $legacyKnowledgeBackups"
+  }
+  if (Test-Path -LiteralPath $legacySettingsBackups -PathType Container) {
+    Write-Action "  Notice: legacy repair backup directory exists and was left untouched (you may delete it manually): $legacySettingsBackups"
+  }
 }
 
 function Migrate-TeamStore {

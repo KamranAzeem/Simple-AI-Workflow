@@ -316,6 +316,30 @@ if ($linkCreated) {
   Write-Host 'SKIP: init symlink case (platform cannot create symlinks)'
 }
 
+Write-Host "=== sync legacy repair backup notice ==="
+$legacyProj = Join-Path $TestRoot 'legacy-notice-proj'
+New-Item -ItemType Directory -Force -Path $legacyProj | Out-Null
+Set-Content -Path (Join-Path $legacyProj 'AGENTS.md') -Value '# Old project AGENTS.md'
+Set-Content -Path (Join-Path $legacyProj 'ai-customization.md') -Value @"
+# AI Customization
+
+## AI Workflow Configuration
+
+**Workflow AI Directory**: $WorkflowDir
+**User AI Directory**: $(Join-Path $isolatedProfile '.ai')
+"@
+$outAbsent = Read-Output (& $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -Source $agents -TargetPath $legacyProj -WhatIf 2>&1)
+Check 'sync omits legacy backup notice when absent' (-not ($outAbsent -match 'legacy repair backup directory exists'))
+$legK = Join-Path (Join-Path $isolatedProfile '.ai') 'knowledge-repair-backups\old'
+$legS = Join-Path (Join-Path $isolatedProfile '.ai') 'settings-repair-backups\old'
+New-Item -ItemType Directory -Force -Path $legK, $legS | Out-Null
+Set-Content -Path (Join-Path $legK 'note.txt') -Value 'keep-k'
+Set-Content -Path (Join-Path $legS 'note.txt') -Value 'keep-s'
+$outPresent = Read-Output (& $pwsh -NoProfile -ExecutionPolicy Bypass -File $sync -Source $agents -TargetPath $legacyProj -WhatIf 2>&1)
+Check 'sync prints legacy knowledge backup notice when present' ($outPresent -match 'knowledge-repair-backups')
+Check 'sync prints legacy settings backup notice when present' ($outPresent -match 'settings-repair-backups')
+Check 'sync leaves legacy backup files untouched' ((Test-Path -LiteralPath (Join-Path $legK 'note.txt')) -and (Test-Path -LiteralPath (Join-Path $legS 'note.txt')))
+
 Write-Host "=== backup -WhatIf ==="
 $backOut = & $pwsh -NoProfile -ExecutionPolicy Bypass -File $backup -TargetPath $projects -BackupDir $backups -WhatIf 2>&1
 $backRc = $LASTEXITCODE

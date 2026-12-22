@@ -131,15 +131,16 @@ EOF
 }
 
 simulate() {
-    local root project home pk gk art gback target f before after skipped
+    local root project home pk gk art gback uart target f before after skipped
     root="$1"
     project="$root/project"
     home="$root/home"
     pk="$project/ai/knowledge"
     gk="$home/.ai/knowledge"
-    art="$project/ai/artifacts/knowledge-repair-$ART_DATE"
-    gback="$home/.ai/knowledge-repair-backups/$ART_DATE/user"
-    mkdir -p "$art/project" "$gback"
+    art="$home/.ai/backups/$(basename "$root")_project/knowledge-repair-$ART_DATE"
+    gback="$home/.ai/backups/user-store/knowledge-repair-$ART_DATE/user"
+    uart="$home/.ai/backups/user-store/knowledge-repair-$ART_DATE"
+    mkdir -p "$art/project" "$art/candidates" "$gback" "$uart/candidates"
     # Stage only repair candidates in the backup; compliant files are skipped in place.
     skipped=0
     while IFS= read -r f; do
@@ -197,7 +198,23 @@ simulate() {
     printf '\n## Why\n\n- The merged lessons belong to one topic.\n\n## Verify\n\n- Confirm the merged rules.\n' >> "$target"
 
     printf 'dangling pointer: ai/knowledge/postgresql-operations.md (settings)\n' > "$art/pointers.txt"
+    rmdir "$art/candidates" "$uart/candidates"
     after="$(knowledge_count "$pk")"
+
+    {
+        printf '# Knowledge Repair Manifest %s\n\n' "$ART_DATE"
+        printf -- '- Store: user\n'
+        printf -- '- Mode: failing\n'
+        printf -- '- Status: complete\n'
+        printf -- '- Counts: 1 -> 1 files\n'
+        printf -- '- Backups: %s\n' "$gback/"
+        printf -- '- Skipped compliant: 0\n'
+        printf -- '- Remaining: none\n\n'
+        printf '## Files\n\n'
+        printf -- '- `%s/postgresql-restore-and-pitr.md` | kept\n\n' "$gk"
+        printf '## Items\n\n'
+        printf -- '- `postgresql-restore-and-pitr` | `%s/postgresql-restore-and-pitr.md` -> `%s/postgresql-restore-and-pitr.md` | kept | user store copy kept\n' "$gk" "$gk"
+    } > "$uart/manifest.md"
 
     {
         printf '# Knowledge Repair Manifest %s\n\n' "$ART_DATE"
@@ -224,14 +241,22 @@ simulate() {
 }
 
 verify() {
-    local root project home pk gk art gback count
+    local root project home pk gk art gback uart count
     root="$1"
     project="$root/project"
     home="$root/home"
     pk="$project/ai/knowledge"
     gk="$home/.ai/knowledge"
-    art="$project/ai/artifacts/knowledge-repair-$ART_DATE"
-    gback="$home/.ai/knowledge-repair-backups/$ART_DATE/user"
+    art="$home/.ai/backups/$(basename "$root")_project/knowledge-repair-$ART_DATE"
+    gback="$home/.ai/backups/user-store/knowledge-repair-$ART_DATE/user"
+    uart="$home/.ai/backups/user-store/knowledge-repair-$ART_DATE"
+
+    [ -z "$(find "$project/ai/artifacts" -maxdepth 1 -name 'knowledge-repair-*' -print)" ] || fail "repair run folder written under ai/artifacts"
+    [ ! -e "$home/.ai/knowledge-repair-backups" ] || fail "legacy knowledge-repair-backups directory created"
+    [ ! -e "$home/.ai/settings-repair-backups" ] || fail "legacy settings-repair-backups directory created"
+    [ -f "$uart/manifest.md" ] || fail "user-store manifest missing"
+    grep -q '^- Store: user$' "$uart/manifest.md" || fail "user-store manifest Store field wrong"
+    ! find "$uart" -name '*candidate*' | grep -q . || fail "user-store candidate left behind"
 
     count="$(knowledge_count "$pk")"
 

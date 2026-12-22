@@ -100,7 +100,7 @@ The following short forms are recognized as equivalents to their canonical direc
 - **Policy Loading Set**: During context loading and post-compaction recovery, load only `ai-policy-common.md` plus the policies named under `## Active Expertise`, except that STEP-POLICY-LOADING also loads every project policy from the **Project AI Policies Directory**. STEP-TEAM-KNOWLEDGE-INDEX loads `ai-policy-team-knowledge.md` only when the **Team AI Directory** is configured and readable. Do not load every workflow policy as body text; the workflow policy directory is the distribution tree.
 - **Session Resume (Compacted Context)**: When a session starts from a compacted summary or is compacted mid-session, the user runs **PROCEDURE POST-COMPACTION-RECOVERY** manually; no harness hook fires it today. Run it before answering when the user asks. Signals: "Compacted conversation", a `<conversation-summary>` block, or a machine-generated multi-section summary you did not write.
 - **Archive File Exclusion**: Every shell listing in this protocol excludes compressed and archive files. With `find`, use `! -name '*.tar*' ! -name '*.zip'`; with `ls`, filter with `grep -v '\.tar\|\.zip'`; with `Get-ChildItem`, filter the same names.
-- **Backup Directory Exclusion**: Never scan, list, read, or reference files inside the **User AI Backups Directory** (`~/.ai/backups/`). Backups are user-space artifacts and are not part of the active project state.
+- **Backup Directory Exclusion**: Never scan, list, read, or reference files inside the **User AI Backups Directory** (`~/.ai/backups/`), except when the repair or backup procedures access their own folders. Backups are user-space artifacts and are not part of the active project state.
 
 ### Boot Scan Exclusions
 

@@ -106,6 +106,42 @@ else
     fail_case "sync marks legacy detection"
 fi
 
+# --- legacy repair backup notice (present vs absent, untouched) ---
+TMP_SYNC="$(mktemp -d)"
+trap 'rm -rf "$TMP_SYNC"' EXIT
+mkdir -p "$TMP_SYNC/home/.ai" "$TMP_SYNC/proj"
+printf '# Old project AGENTS.md\n' > "$TMP_SYNC/proj/AGENTS.md"
+cat > "$TMP_SYNC/proj/ai-customization.md" <<EOF
+# AI Customization
+
+## AI Workflow Configuration
+
+**Workflow AI Directory**: $ROOT/
+**User AI Directory**: $TMP_SYNC/home/.ai/
+EOF
+
+out_absent="$(HOME="$TMP_SYNC/home" bash "$ROOT/support-files/sync-agents-md.sh" --source "$ROOT/AGENTS.md" --target-path "$TMP_SYNC/proj" --dry-run 2>&1)"
+if printf '%s\n' "$out_absent" | grep -qF "legacy repair backup directory exists"; then
+    fail_case "sync printed legacy backup notice when absent"
+else
+    pass "sync omits legacy backup notice when absent"
+fi
+
+mkdir -p "$TMP_SYNC/home/.ai/knowledge-repair-backups/old" "$TMP_SYNC/home/.ai/settings-repair-backups/old"
+printf 'keep-k\n' > "$TMP_SYNC/home/.ai/knowledge-repair-backups/old/note.txt"
+printf 'keep-s\n' > "$TMP_SYNC/home/.ai/settings-repair-backups/old/note.txt"
+out_present="$(HOME="$TMP_SYNC/home" bash "$ROOT/support-files/sync-agents-md.sh" --source "$ROOT/AGENTS.md" --target-path "$TMP_SYNC/proj" --dry-run 2>&1)"
+if printf '%s\n' "$out_present" | grep -qF "knowledge-repair-backups" && printf '%s\n' "$out_present" | grep -qF "settings-repair-backups"; then
+    pass "sync prints legacy backup notice when present"
+else
+    fail_case "sync missing legacy backup notice when present"
+fi
+if [ -f "$TMP_SYNC/home/.ai/knowledge-repair-backups/old/note.txt" ] && [ -f "$TMP_SYNC/home/.ai/settings-repair-backups/old/note.txt" ]; then
+    pass "sync leaves legacy repair backup files untouched"
+else
+    fail_case "sync modified legacy repair backup files"
+fi
+
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: scope migration fixture."
     exit 1

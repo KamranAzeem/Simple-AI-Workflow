@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.32.0 (2026-12-22).** Planning requests now route through the plan contract, external ticket keys work directly, and post-compaction recovery lists unloaded trigger policies. Read the announcement: [docs/announcements/v7.32.0.md](docs/announcements/v7.32.0.md). |
+| **v7.33.0 (2026-12-22).** Repair manifests, candidates, and backups now live under the user backups directory instead of project `ai/artifacts/`. Read the announcement: [docs/announcements/v7.33.0.md](docs/announcements/v7.33.0.md). |
 
 # Simple AI Workflow
 

@@ -14,11 +14,11 @@
 
 ## Current Status
 
-- **Milestone**: v7.32.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies (`AGENTS.md` did not change).
-- **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` 85 PASS on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
+- **Milestone**: v7.33.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); repair manifests, candidates, and backups now live under **User AI Backups Directory** (`AGENTS.md` line 103 updated, so downstream projects run `sync-agents-md`).
+- **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 9 open local, 0 in-progress, 220 closed; GitHub #16, #18, #19, and #20 are open, and #14, #15, and #17 are closed.
-- **Release**: v7.32.0 is the latest; downstream projects only pull (`AGENTS.md` did not change).
+- **Issues**: 9 open local, 0 in-progress, 220 closed; GitHub #16, #18, and #20 are open, and #14, #15, #17, and #19 are closed.
+- **Release**: v7.33.0 is the latest; downstream projects pull and run `sync-agents-md` (`AGENTS.md` line 103 changed).
 
 ## Active Working Context
 
