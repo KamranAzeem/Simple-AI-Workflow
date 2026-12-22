@@ -31,3 +31,7 @@ Related: `ai/issues/open/make-repair-knowledge-files-cheaper-and-bounded.md`, `a
 ---
 2026-12-13
 Filed from the grilling of the repair ticket, where the user asked for a header that tells a weaker model what to write and what not to write. Kept out of that ticket because a header change makes every existing file fail the header check.
+
+---
+2026-12-22
+Won't fix: no observed weaker-model failure justifies changing the canonical header and invalidating every existing knowledge file across user and project stores.

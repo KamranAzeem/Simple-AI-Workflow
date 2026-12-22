@@ -17,7 +17,6 @@ The Bash scripts target Bash 3.2 (the macOS default) and command options that bo
 Scripts that develop, validate, or publish the protocol. They run on Linux only.
 
 - `validate-protocol.sh` and `validate-policy-authoring.sh`: check the protocol files and policy authoring rules.
-- `index-protocol.sh`: the optional protocol index tool.
 - `audit-slides.sh`, `build-slide-diagrams.sh`, `build-slides-html.sh`, and `render-slides-preview.sh`: build and check the slide deck.
 
 ## Sync AGENTS.md scripts
@@ -180,10 +179,3 @@ Summary: 2 projects would be archived; archives in /home/me/.ai/backups
 
 - `backup-ai.ps1` needs `pwsh` 7 or later and the `tar.exe` that Windows ships.
 - The interactive Windows backup writes `.zip`; these scripts write `.tar.gz` on every platform, so one restore command works everywhere.
-
-## Optional protocol index tool
-
-- The boot builds the index with the assistant's built-in reader, glob, and search. It does not run a script and reports `index-source=builtin`.
-- `index-protocol.sh` is an optional maintainer tool for exact duplicate and overlap checks and release verification. It calls `validate-policy-authoring.sh --index`, sets `effective` and `conflict`, and writes no file. The sync scripts do not copy it; it ships with the workflow clone.
-- Process creation is slow on Windows Git Bash, which is why the boot does not call the helper. A manual run uses `timeout 20 bash support-files/index-protocol.sh`.
-- `index-protocol-contract.md` records the line format and the optional-helper behavior.

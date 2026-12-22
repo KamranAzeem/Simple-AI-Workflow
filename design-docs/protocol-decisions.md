@@ -56,7 +56,6 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-11-19: The user directory and the default shell are configurable
 - 2026-11-19: The user settings get a repair procedure
 - 2026-11-19: The tool ladder forbids a runtime for file operations
-- 2026-11-19: The boot builds its own index and the helper is optional
 - 2026-11-19: Out-of-band backup scripts complement the native backup
 - 2026-11-20: State files share one 30 KB budget and live items are condensed
 - 2026-11-20: Backup scripts stream progress, prune heavy trees, and gate permission checks by platform
@@ -93,7 +92,6 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-09: Slide deck readability is enforced by a rendered-size gate
 - 2026-12-10: All slide diagrams are source-backed and the legacy gate exemption is removed
 - 2026-12-10: Active protocol decisions stay under 50 KB with an archive and narrow meta ADR trigger
-- 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
 - 2026-12-11: Documentation is checked for links only, not for wording or counts
 - 2026-12-12: Review and fix-and-verify loops stop after 3 rounds, and the reference search replaces the CI provider list
 - 2026-12-12: Load context does not read the diary, and diary sections stay short
@@ -117,6 +115,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-22: Standalone on-demand housekeeping policy and procedure analyze ai/ by usefulness and age
 - 2026-12-22: Issue management does not open a branch for non-implementation ticket changes
 - 2026-12-22: Standalone trigger-loaded documentation policy classifies requests and structures workload docs and short guides
+- 2026-12-22: Retire low-value markdown-grep tests, the checkpoint checker, and the optional protocol-index helper
 <!-- ADR-INDEX:END -->
 
 ## 2026-10-06: User Knowledge returns to just-in-time indexing
@@ -348,10 +347,6 @@ Outbound content scrub, knowledge standards, issue management, design docs (`ai-
 
 `## Tool Selection` unconditionally forbids Python or other runtimes for searching, creating, appending to, or editing files; built-in tools run first.
 
-## 2026-11-19: The boot builds its own index and the helper is optional
-
-Boot builds `STEP-PROTOCOL-INDEX` inline via built-in reader, glob, and search (`index-source=builtin`); `support-files/index-protocol.sh` and `validate-policy-authoring.sh --index` are dev/release tools only.
-
 ## 2026-11-19: Out-of-band backup scripts complement the native backup
 
 `support-files/backup-ai.{sh,ps1}` provide unattended multi-project backups alongside interactive `PROCEDURE CREATE-BACKUP`, archiving `ai/` (secrets opt-out via `--exclude-secrets`) and `ai-customization.md` to `$HOME/.ai/backups/`.
@@ -496,10 +491,6 @@ All `29` slide diagrams compile from D2 sources (`status=source` in `manifest.ts
 
 Active decisions stay in `design-docs/protocol-decisions.md` (`<= 50 KB` soft target, synced with `ADR-INDEX`); retired, superseded, and receipt entries move to `design-docs/protocol-decisions-archive.md`. `ai-policy-meta.md` requires an ADR entry only for changes to protocol rules, contracts, procedure behavior, or script interfaces. Full original in archive.
 
-## 2026-12-10: Checkpoint artifacts use an LLM-free acceptance spec and git-range checker
-
-`PROCEDURE WRITE-CHECKPOINT` artifacts are checked mechanically against `design-docs/specs/write-checkpoint-artifacts.md` by `tests/test-write-checkpoint-artifacts.sh` (dev-only; 2027-01-10 review). Full original in archive.
-
 ## 2026-12-11: Documentation is checked for links only, not for wording or counts
 
 `tests/test-docs-links.sh` checks local links in `README.md`/`docs/` and `ADR-INDEX` sync; `tests/test-docs-audit.sh` keeps slide tooling fixtures only; docs-only changes run `markdownlint-cli2` and link checks. Full original in archive.
@@ -607,3 +598,11 @@ Decision: Add a standalone trigger-loaded documentation policy (`Mode: trigger`,
 Context: Assistants previously improvised layouts for workload docs and how-tos with unowned evidence gaps while the design-docs policy covered only planned solutions.
 
 Consequences: Zero boot cost, repeatable workload and operational documentation, and downstream updates by pull only.
+
+## 2026-12-22: Retire low-value markdown-grep tests, the checkpoint checker, and the optional protocol-index helper
+
+Decision: Retire the mechanical checkpoint-artifact checker and its spec, the optional protocol-index wrapper helper and its contract, and per-policy markdown-grep fixture tests. Keep end-user script behavior tests, the internal path probe, link and slide checks, core boundary and shape checks, and both validators.
+
+Context: Those checks added disproportionate maintenance overhead for content already governed by the structural validators and peer review, and boot already uses the built-in index.
+
+Consequences: A leaner maintainer suite with zero loss of executable script, validator, or protocol-boundary coverage.

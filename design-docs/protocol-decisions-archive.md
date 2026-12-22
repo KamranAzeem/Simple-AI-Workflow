@@ -1201,6 +1201,10 @@ Context: the baseline commit landed the plan and the ticket on the trunk before 
 
 Consequences: another ticket's waiting plan or ticket file lands in the next commit and squash merge, an accepted trade-off, and the squash commit shows what rode along. Not covered, for the user to decide: deleting a branch before its merge loses the `ai/` records it carries, and a trunk pull can conflict with dirty `ai/` files. The older entries that name the baseline commit stay as history, and this entry is the record.
 
+## 2026-11-19: The boot builds its own index and the helper is optional
+
+Boot builds `STEP-PROTOCOL-INDEX` inline via built-in reader, glob, and search (`index-source=builtin`); `support-files/index-protocol.sh` and `validate-policy-authoring.sh --index` are dev/release tools only. (Archived on 2026-12-22 when `support-files/index-protocol.sh` was retired.)
+
 ## 2026-12-14: Tests check structure and behavior, never prose or live counts, and the policy floor is removed (full original)
 
 Decision: this repository's dev tests check structure and behavior only: headings, section order, tokens inside a named section, trigger and mode declarations, step names, file existence, and real script behavior against fixtures. No test asserts a whole policy sentence, a prose word that no contract names, or a live count such as the number of procedures, triggers, or policies. Nine wording-only policy tests are deleted, the sixteen mixed tests lose those pins, and `tests/test-protocol-index.sh` runs the helper twice: once on the real repository, which must report no errors and no conflicts, and once on a fixture with a duplicate trigger. `support-files/validate-protocol.sh` loses its policy-count floor and keeps the guard-marker check on every policy.

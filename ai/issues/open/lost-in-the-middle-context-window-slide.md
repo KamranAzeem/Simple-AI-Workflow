@@ -6,26 +6,21 @@ Size: Human-to-decide (AI estimate: S)
 Label:
 URL:
 Blocked by:
-Summary: Add a dedicated "lost in the middle" slide explaining 50% context-window degradation and early compaction
+Summary: Add one or two bullets to the compaction slide explaining 50% context-window degradation
 
 Description:
 
-Goal: add a dedicated slide (with a D2 diagram) to `docs/simple-ai-workflow-slides.md` highlighting the "lost in the middle" degradation that hits AI assistants as context fills toward ~50% of the context window, and why compacting early plus reloading rules resets work into a lean (~5%) context window.
+Goal: add one or two short bullets to (or alongside) the existing compaction slide in `docs/simple-ai-workflow-slides.md` highlighting that when the context window is about `50%` full, the AI assistant has too much to process and cross-reference and the sharpness of its intelligence decreases. Frame this as one of the reasons to run context compaction early and reload rules via `post-compaction-recovery`.
 
-User's proposed analogy (captured from `ai/notes/notes.md`):
+No new slide, no analogy, and no new D2 diagram are needed.
 
-- A traveler sets out from City A toward City B across a desert.
-- At departure (0%) and early travel (~25% context used), City A is still visible behind them and supplies/provisions are plentiful.
-- Near the middle of the desert (~50% context used), neither City A nor City B is visible, orientation is lost, provisions dwindle, and tiredness/thirst triggers hallucinations and mirages that lead them further off course.
-- Argument: instead of pushing through the middle of the desert, compact the conversation as context approaches ~50%, reload rules via `post-compaction-recovery`, and continue from a fresh ~5% context window.
+Acceptance criteria:
 
-Planning prompt to address during grilling/planning:
+- Existing compaction slide in `docs/simple-ai-workflow-slides.md` carries one or two concise bullets explaining the `~50%` context-window degradation reason for compacting early.
+- Passes `markdownlint-cli2` and `tests/test-docs-links.sh` (plus `support-files/audit-slides.sh` when the HTML deck is next rebuilt on request).
 
-- Review and improve the desert/City A -> City B analogy (or propose an even clearer visual metaphor alongside it) for a `2.4rem` slide and a `<= 300`-character D2 diagram (`ai/knowledge/slide-deck-visual-system.md`), placed cleanly near `compaction.svg` (`Context window at the start, before compaction, after compaction, and after recovery`).
+Related: `docs/simple-ai-workflow-slides.md`, `docs/slides/diagrams/src/compaction.d2`, `ai/policies/ai-policy-presentation.md`.
 
-Acceptance criteria (to refine during planning):
-
-- New slide and D2 diagram source (`docs/slides/diagrams/src/`) + `manifest.tsv` entry added to `docs/simple-ai-workflow-slides.md` and rebuilt into `docs/slides/simple-ai-workflow-slides.html`.
-- Passes `support-files/audit-slides.sh` (`>= 36.48` canvas px label floor, `0` overflow, `0` overlap), visual PNG inspection at `1920x1080`, `markdownlint-cli2`, `tests/test-docs-audit.sh`, and `tests/run-all.sh`.
-
-Related: `docs/simple-ai-workflow-slides.md`, `docs/slides/diagrams/src/compaction.d2`, `ai/knowledge/slide-deck-visual-system.md`, `ai/policies/ai-policy-presentation.md`.
+---
+2026-12-22
+Owner dropped the desert analogy and dedicated new slide/diagram. Keep it to one or two bullets on the existing compaction slide stating that around 50% context fill the AI has too much to process and cross-reference, reducing sharpness.

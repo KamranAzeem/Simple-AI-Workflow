@@ -48,7 +48,6 @@
     - Normalize a phrase to lowercase with non-alphanumerics as spaces, collapse and trim, and drop a trailing `#N`. A duplicate is the same normalized phrase across the effective set or between an effective module and a reserved trigger of a shadowed workflow module. An overlap is a whole-word containment across the same pairs. The pair between a shadowed workflow module and its same-name replacement is exempt. A different-name project policy that uses a reserved trigger is a duplicate, and both lines name each other.
     - In Protocol Developer Mode, index the distribution tree metadata as usual; the mode limits body loading, not indexing.
     - Rebuild before dispatch when a module file changed in the session. Report counts by type and scope, the trigger count, the conflict count, and errors by class in ITEM PROTOCOL-INDEX; include `index-source=builtin`.
-    - The optional `support-files/index-protocol.sh` helper is a maintainer and release-check tool. It is not used at boot.
 3. **STEP-WORKFLOW-ACCESS**: Read `ai-policy-common.md` from the **Workflow AI Policies Directory** with the built-in reader.
 4. **STEP-STRUCTURAL-AUDIT (Existence-First)**: Silently verify the existence of the mandatory directories:
     - **Project Artifacts Directory**, **Project Code Review Reports Directory**, **Project Compliance Policies Directory**, **Project Daily Checkpoints Directory**, **Project Handoffs Directory**, **Project Issues Directory**, **Project AI Knowledge Directory**

@@ -15,9 +15,9 @@
 ## Current Status
 
 - **Milestone**: v7.36.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); standalone trigger-loaded documentation policy with Diátaxis classification, Well-Architected workload docs, and short guides (`AGENTS.md` unchanged; downstream projects only pull).
-- **Validation**: validator 8/8; suite 36/36; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
+- **Validation**: validator 8/8; suite 18/18; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 6 open local, 0 in-progress, 224 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
+- **Issues**: 4 open local, 0 in-progress, 228 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
 - **Release**: v7.36.0 is the latest; downstream projects only pull (`AGENTS.md` did not change).
 
 ## Active Working Context
@@ -26,9 +26,8 @@
 - **Slide deck**: 94 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 29 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; the user does not want slide edits for now.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
-- **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.
-- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`114` active ADRs, `50,362` bytes), `protocol-decisions-archive.md` (`220` entries), and `specs/` (`write-checkpoint-artifacts.md`).
+- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`113` active ADRs, `50,455` bytes), `protocol-decisions-archive.md` (`221` entries), and `specs/` (`policy-loading-contract.md`, `spec-template.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`, and the 2026-12-15 friend token-use report.
 - **Friend token investigation**: his heavy day ran on the pre-v7.22.0 version (27 reviews, no round cap, Minor findings blocked); the fixes since 11 Dec, including the v7.31.0 full-read limit, cover part of it; open decisions are in `next-steps.md`; his repos are cloned in ignored `tmp/`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.

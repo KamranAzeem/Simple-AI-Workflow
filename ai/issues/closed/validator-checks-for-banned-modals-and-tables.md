@@ -33,3 +33,7 @@ The authoring standard bans soft modals (`should`, `prefer`, `consider`, `try`) 
 
 - Follow-up to the authoring-standard grilling on 2026-10-18.
 - The authoring standard keeps the main validator to structure checks only in this change.
+
+---
+2026-12-22
+Won't fix: closed to avoid adding another maintainer linter script. Per-policy structural tests and peer review already catch banned modals and tables in changed files.

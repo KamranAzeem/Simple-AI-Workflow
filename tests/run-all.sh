@@ -14,14 +14,8 @@ for t in "$ROOT"/tests/test-*.sh; do
     name="$(basename "$t")"
     count=$((count + 1))
     printf '==> %s\n' "$name"
-    # The knowledge fixture runs its full scenario only with --all.
-    if [ "$name" = "test-knowledge-repair-fixture.sh" ]; then
-        run_ok=0
-        bash "$t" --all || run_ok=$?
-    else
-        run_ok=0
-        bash "$t" || run_ok=$?
-    fi
+    run_ok=0
+    bash "$t" || run_ok=$?
     if [ "$run_ok" -eq 0 ]; then
         printf 'PASS %s\n' "$name"
     else

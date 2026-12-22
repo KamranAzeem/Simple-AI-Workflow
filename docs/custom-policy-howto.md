@@ -63,4 +63,4 @@ Place one `## Loading` section after `## Triggers`, or after the purpose when th
 - Trigger collisions: `bash support-files/validate-policy-authoring.sh --triggers AGENTS.md $(find ai/policies ai/procedures -name '*.md' -print)`.
 - Module index: `bash support-files/validate-policy-authoring.sh --index <file>` prints the declared mode and the scope.
 
-These are developer tools. The boot builds the index with built-in tools and reports `index-source=builtin`; `support-files/index-protocol.sh` is an optional maintainer helper, and the `--index` mode is the exact release-check oracle.
+These are developer tools. The boot builds the index with built-in tools and reports `index-source=builtin`; the `--index` mode of `support-files/validate-policy-authoring.sh` is the exact release-check oracle.
