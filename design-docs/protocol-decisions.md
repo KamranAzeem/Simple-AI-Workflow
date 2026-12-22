@@ -115,6 +115,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
 - 2026-12-22: Remove ai/pending and ai/secrets from mandatory layout with strict ignore-only handling for ai/secrets
 - 2026-12-22: Standalone on-demand housekeeping policy and procedure analyze ai/ by usefulness and age
+- 2026-12-22: Issue management does not open a branch for non-implementation ticket changes
 <!-- ADR-INDEX:END -->
 
 ## 2026-10-06: User Knowledge returns to just-in-time indexing
@@ -589,3 +590,11 @@ Decision: Add `ai/policies/ai-policy-housekeeping.md` (`Mode: trigger`, `houseke
 Context: Boot scans exclude working directories under `ai/` (`artifacts/`, `plans/`, `notes/`, `code-review-reports/`), so stale, consumed, superseded, wrong, or scratch files accumulate without an owner.
 
 Consequences: Adds zero boot cost, leaves `AGENTS.md` and `validate-protocol.sh` unchanged (downstream projects only pull), and keeps checkpoints cheap. Housekeeping runs consume substantial tokens and time on large `ai/` trees.
+
+## 2026-12-22: Issue management does not open a branch for non-implementation ticket changes
+
+Decision: Open a feature branch only for implementation changes. Close any local ticket with no implementation change by appending a dated disposition note and moving it to `closed/` without a branch, and reopen local tickets to `open/` without a branch. When `ai/` is tracked in git, leave non-implementation moves uncommitted on the current branch for the next feature branch to carry unless the user explicitly approves committing directly on trunk. Tickets closed with a merged implementation change still close in the branch commit.
+
+Context: Issue management previously required a branch for local closes and reopens even when no implementation existed, adding unnecessary branch ceremony and conflicting with gitignored `ai/` workflows.
+
+Consequences: Local triage, abandonment, and reopen operations stay lightweight and match create and plan operations, while protected-branch gating stays intact for tracked repositories.

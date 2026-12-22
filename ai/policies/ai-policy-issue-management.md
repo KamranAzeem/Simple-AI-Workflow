@@ -67,7 +67,7 @@ Apply these rules to every work item.
 - File a ticket immediately when the AI finds work worth tracking.
 - Analyze the ticket for gaps before starting work.
 - Fill every gap through brainstorming or grilling.
-- File an idea with `IssueType: Idea`; grill it, then continue the normal steps or close it with a dated `Won't fix` note.
+- File an idea with `IssueType: Idea`; grill it, then continue the normal steps or close it without a branch using a dated `Won't fix` note per `### Work-Item Invariants`.
 - Tell the user whether the ticket is workable when an external tracker has no label mechanism.
 - Set `Label: Insufficient Information` or `Label: Unworkable` when the ticket is not workable.
 - Refuse to work an unworkable ticket.
@@ -201,7 +201,10 @@ Max review rounds: 3
 - Apply the blocking review gate in `ai-policy-code-review.md` to the implementation peer review before the commit.
 - Attach the plan to the ticket before deleting the plan file.
 - Write the checkpoint on the branch before the commit.
-- Close the ticket with the merged change: move a local ticket to `closed/` in the branch commit, and close an external ticket when the merge lands.
+- Close a local ticket that accompanies a merged implementation change in the branch commit, and close an external ticket when the merge lands.
+- Close any local ticket with no implementation change by appending a dated disposition note and moving it to `closed/` without opening a branch.
+- Reopen a local ticket by moving it to `open/` without opening a branch.
+- When `ai/` is tracked in git, leave non-implementation local ticket moves uncommitted on the current branch for the next feature branch to carry unless the user explicitly approves committing directly on trunk.
 - When closing or reopening a local ticket with a populated `URL`, synchronize the external issue through the configured host CLI after outbound scrub and explicit approval, or print the manual URL and comment when no authenticated CLI exists.
 - Do not make a post-merge commit.
 - Leave a post-merge change under `ai/` uncommitted for the next feature branch to carry.

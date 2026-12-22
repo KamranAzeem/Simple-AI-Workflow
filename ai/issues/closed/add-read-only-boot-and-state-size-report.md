@@ -29,3 +29,7 @@ Acceptance criteria:
 Evidence: `ai/artifacts/2026-12-11_19-15_token-usage-increase-investigation-v7-8-0-to-v7-21-2.md` (local report).
 
 Related: `ai/issues/open/cross-platform-helper-scripts-macos-and-powershell-parity.md`, `ai/issues/open/investigate-token-usage-increase-over-recent-releases.md`.
+
+---
+2026-12-22
+Won't fix: closed to avoid adding and maintaining a cross-platform helper that mostly duplicates boot and checkpoint size/count reporting (`load-context.md`, `write-checkpoint.md`) for an approximate `bytes / 4` estimate. The motivating investigation is already closed.

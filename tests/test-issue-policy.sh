@@ -170,6 +170,19 @@ for f in "$ISSUE" "$IMPLEMENT" "$COMMON"; do
     present "$f" "outside \`ai/\`" "$base names the dirty-path rule"
 done
 in_section "$ISSUE" "### Work-Item Invariants" "outside \`ai/\`" "issue policy holds the dirty-path rule in the work-item invariants"
+in_section "$ISSUE" "### Work-Item Invariants" "no implementation change" "issue policy allows closing non-implemented local tickets without a branch"
+in_section "$ISSUE" "### Work-Item Invariants" "without opening a branch" "issue policy drops branch requirement for non-implemented moves"
+in_section "$ISSUE" "### Ticket Content" "### Work-Item Invariants" "issue policy links idea close to work-item invariants"
+post_step="$(grep -E '^3\. \*\*STEP-POST-TICKET\*\*' "$MANAGE" || true)"
+for token in "no implementation change" "without opening a branch"; do
+    if printf '%s\n' "$post_step" | grep -qF -- "$token"; then
+        printf 'PASS STEP-POST-TICKET names: %s\n' "$token"
+    else
+        printf 'FAIL STEP-POST-TICKET names: %s\n' "$token"
+        fail=1
+    fi
+done
+absent "$MANAGE" "on a new branch" "manage-issues no longer requires a new branch for reopen"
 present "$MANAGE" "Plan Template" "manage-issues cites the plan template"
 present "$IMPLEMENT" "Plan Template" "implement-plan checks the plan template"
 present "$IMPLEMENT" "tree is clean" "implement-plan keeps the clean-tree gate"
