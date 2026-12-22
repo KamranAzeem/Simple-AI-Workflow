@@ -105,7 +105,10 @@
     if (/^##\s+Appendix/m.test(part)) section.classList.add('appendix');
     if (/^##\s+Part \d/m.test(part)) section.classList.add('section-slide');
     const nonSvgImgs = section.querySelectorAll('img:not([src$=".svg"])');
+    const bodyTextEls = Array.from(section.querySelectorAll('p, ul, ol, blockquote')).filter((el) => el.textContent.trim().length > 0);
     if (section.querySelector('img[src$=".svg"]') && !section.querySelector('ul, ol')) {
+      section.classList.add('diagram-slide');
+    } else if (index > 0 && nonSvgImgs.length === 1 && bodyTextEls.length === 0) {
       section.classList.add('diagram-slide');
     } else if (index > 0 && nonSvgImgs.length >= 2 && !section.querySelector('ul, ol')) {
       section.classList.add('two-image-slide');
