@@ -1,0 +1,68 @@
+vars: {
+  d2-config: {
+    pad: 10
+    layout-engine: elk
+  }
+}
+classes: {
+  box: {
+    width: 300
+    height: 150
+    style: {fill: "#FFFFFF"; stroke: "#0090C1"; stroke-width: 5; border-radius: 14; font-color: "#2B3A42"; font-size: 40; bold: true}
+  }
+  highlight: {
+    width: 310
+    height: 150
+    style: {fill: "#E6F5FA"; stroke: "#0090C1"; stroke-width: 6; border-radius: 14; font-color: "#007AA3"; font-size: 40; bold: true}
+  }
+  doc: {
+    width: 310
+    height: 150
+    style: {fill: "#F4F9FB"; stroke: "#007AA3"; stroke-width: 5; stroke-dash: 6; border-radius: 6; font-color: "#2B3A42"; font-size: 40; bold: true}
+  }
+  gate: {
+    width: 300
+    height: 150
+    style: {fill: "#0090C1"; stroke: "#007AA3"; stroke-width: 6; border-radius: 14; font-color: "#FFFFFF"; font-size: 40; bold: true}
+  }
+  spacer: {
+    width: 300
+    height: 150
+    style: {opacity: 0}
+  }
+}
+flow: "" {
+  grid-columns: 4
+  horizontal-gap: 48
+  vertical-gap: 64
+  style: {stroke: "#FFFFFF"; fill: "#FFFFFF"}
+  close: "Close\nissue" {class: highlight}
+  ticket: "New idea /\nticket" {class: box}
+  exam: "Codebase\nexam" {class: box}
+  map: "Codebase\nmap" {class: doc}
+  impl: "Implement\n(deliver)" {class: highlight}
+  approved: "Plan\napproved?" {class: gate}
+  grill: "Grilling /\nQ&A" {class: box}
+  sp1: " " {class: spacer}
+  planDoc: "PLAN: HLD\nLLD, AC, Risks" {class: doc}
+  plan: "Planning\n(writes plan)" {class: box}
+  review: "Up to 3x\nreview" {class: highlight}
+  sp2: " " {class: spacer}
+  exam -> map: {style: {stroke: "#007AA3"; stroke-width: 4; stroke-dash: 6}}
+  exam -> ticket: "Gaps" {style: {stroke: "#0090C1"; stroke-width: 5; font-size: 40; font-color: "#007AA3"}}
+  ticket -> approved: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  approved -> grill: "NO" {style: {stroke: "#007AA3"; stroke-width: 5; font-size: 40; font-color: "#007AA3"}}
+  grill -> plan: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  plan -> review: {style: {stroke: "#007AA3"; stroke-width: 5}}
+  review -> plan: {style: {stroke: "#007AA3"; stroke-width: 4; stroke-dash: 6}}
+  plan -> planDoc: {style: {stroke: "#007AA3"; stroke-width: 4; stroke-dash: 6}}
+  planDoc -> impl: {style: {stroke: "#007AA3"; stroke-width: 4; stroke-dash: 6}}
+  plan -> approved: {style: {stroke: "#0090C1"; stroke-width: 5}}
+  approved -> impl: "YES" {style: {stroke: "#0090C1"; stroke-width: 5; font-size: 40; font-color: "#007AA3"}}
+  impl -> close: {style: {stroke: "#0090C1"; stroke-width: 5}}
+}
+takeaway: "Every step ends with a checkable artifact." {
+  near: bottom-center
+  shape: text
+  style: {font-size: 40; bold: true; font-color: "#007AA3"}
+}

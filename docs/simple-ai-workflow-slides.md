@@ -30,6 +30,14 @@ This session is about the design of the workflow, why to use it, and how to use 
 
 ---
 
+## Quality is directly proportional to discipline
+
+![Quality rises directly with discipline](slides/diagrams/quality-discipline.svg)
+
+<!-- Speaker notes: The core idea behind the whole workflow in one sentence. The quality loop and "No vibe coding" later in the deck are how you practice this discipline every day. -->
+
+---
+
 ![I am Winston Wolf. I solve problems.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif)
 
 ![Do as I say, when I say it.](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif)
@@ -331,6 +339,14 @@ my-webapp/
 ![The daily loop](slides/diagrams/daily-loop.svg)
 
 <!-- Speaker notes: The loop is a fixed few steps, in the same order. Load context: read the rules, the state, and the index. Plan the issue: file the ticket, grill it, write the plan, review it. Implement the plan: branch, test first, build, review. Review: an objective peer review of the full file set. Checkpoint: the state, the diary, and the knowledge. The loop is the product. Each step has a clear exit. -->
+
+---
+
+## What happens inside the loop
+
+![Inside the issue, plan, and implement loop](slides/diagrams/inside-the-loop.svg)
+
+<!-- Speaker notes: Codebase examination feeds the map and surfaces gaps as tickets. Grilling and brainstorming fill gaps before planning. Planning writes the plan (HLD, LLD, acceptance criteria, risks) and runs up to 3 review rounds before approval unlocks implementation and closing the issue. -->
 
 ---
 
