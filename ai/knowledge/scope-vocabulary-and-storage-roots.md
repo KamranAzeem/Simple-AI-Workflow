@@ -38,7 +38,8 @@ The protocol has four scopes: Workflow, User, Team, and Project. Each scope has 
 - `ai/shared/` keeps `coordination.md` and `handoffs/`. It is not a knowledge store.
 - AI preferences and state stay under `ai/` or the configured user directory; never save them in an external memory tool such as Copilot Memory.
 - `ai/knowledge/` is the project's own knowledge, not a workflow store.
-- `ai/notes/` and `ai/pending/` are intentionally freeform local areas excluded from boot scans and exempt from fixed content shapes.
+- `ai/notes/` is an intentionally freeform local area excluded from boot scans and exempt from fixed content shapes.
+- If `ai/secrets/` exists, the AI never reads, scans, indexes, lists, writes, or enters it.
 - Repair manifests, candidates, and backups live under the **User AI Backups Directory** (`<project-prefix>/` for project knowledge and `user-store/` for shared user knowledge and user settings). The old `knowledge-repair-backups/` and `settings-repair-backups/` directories are retired as write targets.
 
 ## Why

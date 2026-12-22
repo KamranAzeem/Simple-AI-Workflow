@@ -52,14 +52,14 @@
 3. **STEP-WORKFLOW-ACCESS**: Read `ai-policy-common.md` from the **Workflow AI Policies Directory** with the built-in reader.
 4. **STEP-STRUCTURAL-AUDIT (Existence-First)**: Silently verify the existence of the mandatory directories:
     - **Project Artifacts Directory**, **Project Code Review Reports Directory**, **Project Compliance Policies Directory**, **Project Daily Checkpoints Directory**, **Project Handoffs Directory**, **Project Issues Directory**, **Project AI Knowledge Directory**
-    - **Project Notes Directory**, **Project Pending Directory**, **Project Plans Directory**, **Project AI Policies Directory**, **Project AI Skills Directory**, **Project Secrets Directory**, **Project Shared Directory**, **Project AI State Files**
+    - **Project Notes Directory**, **Project Plans Directory**, **Project AI Policies Directory**, **Project AI Skills Directory**, **Project Shared Directory**, **Project AI State Files**
     - User: **User AI Settings Directory**, **User AI Knowledge Directory**, **User AI Skills Directory**, **User AI Backups Directory**
     - Workflow: **Workflow AI Policies Directory**, **Workflow AI Skills Directory**
     - Team: **Team AI Knowledge Directory**, **Team AI Skills Directory** when the **Team AI Directory** is configured and reachable.
     - Verify **Project Coordination File** exists.
     - Detect the active knowledge root before creating anything: use `ai/knowledge/` when it exists and is non-empty; otherwise use `ai/shared/project-knowledge/` read-only and warn when that exists. Use `<User AI Directory>/knowledge/` when it exists and is non-empty; otherwise use `<User AI Directory>/global-knowledge/` read-only and warn when that exists. Use `<Team AI Directory>/knowledge/` when it exists and is non-empty; otherwise use `team-knowledge/` or `lessons/` read-only and warn when either exists. When both are populated, use the new store and warn that the old store remains. Never create a new store beside a populated old store. <!-- LEGACY-GLOBAL -->
     - Then ensure the mandatory directories exist. Run one idempotent `mkdir -p` over this fixed path list, and report any directory that had to be created:
-    - `ai/artifacts/`, `ai/code-review-reports/`, `ai/daily-checkpoints/`, `ai/issues/`, `ai/issues/open/`, `ai/issues/in-progress/`, `ai/issues/closed/`, `ai/notes/`, `ai/pending/`, `ai/plans/`, `ai/policies/`, `ai/policies/compliance/`, `ai/secrets/`, `ai/shared/`, `ai/shared/handoffs/`, `ai/skills/`, `ai/state/`
+    - `ai/artifacts/`, `ai/code-review-reports/`, `ai/daily-checkpoints/`, `ai/issues/`, `ai/issues/open/`, `ai/issues/in-progress/`, `ai/issues/closed/`, `ai/notes/`, `ai/plans/`, `ai/policies/`, `ai/policies/compliance/`, `ai/shared/`, `ai/shared/handoffs/`, `ai/skills/`, `ai/state/`
     - Add `ai/knowledge/` to the list only when the project old path does not exist. Do not create the old path.
     - Do not branch, prompt, or stall on silent output. `mkdir -p` is safe and silent when the directory already exists.
     - Then ensure `issue-template.md` exists in the active knowledge root. If and only if it is missing, load `ai-policy-issue-management.md` and create it from its `### Ticket Fields`. Never overwrite it.
@@ -67,11 +67,10 @@
 5. **STEP-DISCOVERY**: Produce a bounded, sorted index of the boot roots, at or under 16 KB, with the built-in glob and directory listing.
     - Roots: the project root (`ai-customization.md`), the **Project AI State Files**, the **Project Coordination File**, the active **Project AI Knowledge Directory**, the **Project Handoffs Directory**, the `open/` and `in-progress/` directories under the **Project Issues Directory**, the **Project Daily Checkpoints Directory**, the **Project AI Policies Directory**, the **Project AI Skills Directory**, the **Workflow AI Skills Directory**, the **User AI Skills Directory**, every `design-docs/` directory under the project root, the **User AI Settings Directory**, the active **User AI Knowledge Directory**, the **Workflow AI Policies Directory**, the procedure store under the **Workflow AI Directory**, and the configured **Team AI Directory** when the probe reports it readable.
     - Apply the Boot Scan Exclusions to every listing and read:
-        - Exclude the **Project Secrets Directory**.
+        - Exclude `ai/secrets/` (never read, scan, index, list, write, or enter it).
         - Exclude the **Project Artifacts Directory**.
         - Exclude the **Project Code Review Reports Directory**.
         - Exclude the **Project Notes Directory**.
-        - Exclude the **Project Pending Directory**.
         - Exclude the **Project Plans Directory**.
         - Exclude `ai/issues/closed/`.
         - Exclude every `.git/` directory.
@@ -86,7 +85,7 @@
     - **User Knowledge** (from the active **User AI Knowledge Directory**) and **Project Knowledge** (from the active **Project AI Knowledge Directory**, including any subdirectories) are both subject to **Token Rationing**. Index both in this one step with the built-in glob and directory listing, and record paths, filenames, and apparent technical domains as a reference index. Record each file's age from metadata only: the commit date for tracked files when `git` is available, or the modified time otherwise, and report `age-source=commit|mtime`. **DO NOT** load the full text of any User Knowledge or Project Knowledge file at boot time; load a file in full on demand when an active task requires it. The filename is the lookup key, so a vague or bundled name is invisible to the index. Bound the combined index output at 16 KB; when over, print the per-root counts and query the remainder on demand.
     - Report the old-layout warning once when a fallback root is active.
     - **Project Issues** (from **Project Issues Directory**): Index `open/` and `in-progress/` by filename + line count only. Files under `closed/` are not indexed at boot.
-    - **Design Docs** (every `design-docs/` directory under the project root): Index by filename and a short domain, read-only and never loaded in full. Scan at most 5 levels deep, prune `.git`, `node_modules`, `vendor`, and `target`, and skip archives. Scanning `design-docs` by name is permitted.
+    - **Design Docs** (every `design-docs/` directory under the project root): Index by filename and a short domain, read-only and never loaded in full. Scan at most 5 levels deep, prune `.git`, `node_modules`, `vendor`, `target`, and `ai/secrets`, and skip archives. Scanning `design-docs` by name is permitted.
     - **STEP-SKILLS-INDEX**: Build an ephemeral name, description, path, and scope index from the project, team, user, and workflow skill roots; read no body and write no file.
         - One level: a `SKILL.md` package; `name` and a one-line `description` of at most 200 characters; lowercase-kebab directory matches `name`; skip and report a hidden entry, symlink, invalid package, or empty root.
         - Apply the precedence project, then team, then user, then workflow; report every override and a cross-type name collision; keep the combined index within 16 KB.
@@ -122,3 +121,4 @@
     - **ITEM STALE-KNOWLEDGE**: `[PASSED]` with the flagged count, or `none`; print `age-source=commit|mtime`.
     - **ITEM WORKFLOW-VERSION**: `[PASSED]` with the version-check outcome line.
     - **ITEM PROTOCOL-INDEX**: `[PASSED]` with the module counts by type and scope, the trigger count, the conflict count, the error count, and `index-source=builtin`.
+    - If `ai/secrets/` exists (checked without entering or listing it), add one line reporting that `ai/secrets/` was found and will be completely ignored because the AI is prohibited from looking into it. If `ai/secrets/` does not exist, say nothing about it.

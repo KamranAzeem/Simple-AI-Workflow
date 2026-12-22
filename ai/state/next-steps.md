@@ -24,7 +24,6 @@
 - Evaluate replacing `Start-Job` in `Test-BoundedPath` inside `support-files/sync-agents-md.ps1` (raised during v7.12.5; out of path-probe scope).
 - Decide whether to close or narrow `validator-checks-for-banned-modals-and-tables.md` (largely superseded by `test-common-prose-shape.sh`). `ai/issues/open/validator-checks-for-banned-modals-and-tables.md`
 - Review checkpoint-artifact checker on 2027-01-10: count Diary catches vs waivers; keep, expand, or retire with user approval (no expansion if zero catches).
-- Plan `remove-ai-pending-and-ai-secrets-directories.md`. `ai/issues/open/remove-ai-pending-and-ai-secrets-directories.md`
 - Revisit or implement `multitool-vs-two-tools-slide.md` once user supplies personal tool photos (grilling decisions recorded). `ai/issues/open/multitool-vs-two-tools-slide.md`
 - Review and consider retiring `docs/simple-ai-workflow-compared-to-all-ai-assistants-out-there.md` (user noted it may be stale).
 - Plan `knowledge-file-header-says-what-to-write-and-what-not-to-write.md`. `ai/issues/open/knowledge-file-header-says-what-to-write-and-what-not-to-write.md`

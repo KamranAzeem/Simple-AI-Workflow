@@ -144,11 +144,9 @@ CONFIG_KEYS=(
     "Project Issues Directory"
     "Project AI Knowledge Directory"
     "Project Notes Directory"
-    "Project Pending Directory"
     "Project Plans Directory"
     "Project AI Policies Directory"
     "Project AI Skills Directory"
-    "Project Secrets Directory"
     "Project Shared Directory"
     "Project AI State Files"
 )

@@ -62,6 +62,32 @@ else
     fail=1
 fi
 
+# Verify validate-protocol.sh accepts AGENTS.md without pending/secrets anchors
+# and still rejects a fixture missing a remaining key.
+VAL_PROJ="$WORK/val-proj"
+mkdir -p "$VAL_PROJ/ai/shared" "$VAL_PROJ/ai/state"
+cp -r "$ROOT/ai/policies" "$VAL_PROJ/ai/policies"
+cp -r "$ROOT/ai/procedures" "$VAL_PROJ/ai/procedures"
+cp "$ROOT/AGENTS.md" "$VAL_PROJ/AGENTS.md"
+cp "$ROOT/ai/shared/coordination.md" "$VAL_PROJ/ai/shared/coordination.md"
+cp "$ROOT/ai-customization.md" "$VAL_PROJ/ai-customization.md"
+val_ok="$(cd "$VAL_PROJ" && bash "$ROOT/support-files/validate-protocol.sh" 2>&1)"
+if ! printf '%s\n' "$val_ok" | grep -q 'Configuration mapping verified.'; then
+    printf 'FAIL validator did not pass CONFIG_KEYS without pending/secrets anchors\n'
+    fail=1
+else
+    printf 'PASS %s\n' "validator accepts AGENTS.md without pending/secrets anchors"
+fi
+grep -v 'Project Notes Directory' "$ROOT/AGENTS.md" > "$VAL_PROJ/AGENTS.md"
+val_bad="$(cd "$VAL_PROJ" && bash "$ROOT/support-files/validate-protocol.sh" 2>&1)"
+val_bad_rc=$?
+if [ "$val_bad_rc" -ne 0 ] && printf '%s\n' "$val_bad" | grep -q 'Missing configuration key: Project Notes Directory'; then
+    printf 'PASS %s\n' "validator rejects AGENTS.md missing a remaining key"
+else
+    printf 'FAIL validator failed to reject missing Project Notes Directory\n'
+    fail=1
+fi
+
 if [ "$fail" -ne 0 ]; then
     echo "FAILED: boot contract fixture."
     exit 1

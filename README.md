@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.33.0 (2026-12-22).** Repair manifests, candidates, and backups now live under the user backups directory instead of project `ai/artifacts/`. Read the announcement: [docs/announcements/v7.33.0.md](docs/announcements/v7.33.0.md). |
+| **v7.34.0 (2026-12-22).** `ai/pending/` and `ai/secrets/` are removed from the mandatory layout, with strict ignore-only handling if `ai/secrets/` exists. Read the announcement: [docs/announcements/v7.34.0.md](docs/announcements/v7.34.0.md). |
 
 # Simple AI Workflow
 

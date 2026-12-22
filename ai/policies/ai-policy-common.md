@@ -154,7 +154,8 @@ This file contains the universal operating rules for all AI assistants in this r
 - Follow their language, framework, and ecosystem conventions (for example `Button.tsx`, `user.rb`, `models.py`, `index.js`, `[id].tsx`, `UserService.java`).
 - Never use the verbose knowledge-file style for source code.
 - Exempt protocol and tooling fixed names (for example `AGENTS.md`, `progress.md`, `next-steps.md`, `context.md`, dated checkpoints and reports, and `README.md`).
-- Exempt `ai/notes/` and `ai/pending/` from fixed content shapes for freeform notes and parked items.
+- Exempt `ai/notes/` from fixed content shapes for freeform notes.
+- When `ai/secrets/` exists, leave it untouched and report it ignored in the load-context proof, except when executing `PROCEDURE CREATE-BACKUP`.
 - **Acknowledge-before-execute**: restate constraints in 3-5 bullets before side-effecting actions.
 - **Execution Modes**: use `strict` (the default) or `fast-state` (only for AI tracking files).
 - **API Rate-Limit Awareness**: batch independent tool calls into one turn whenever possible.

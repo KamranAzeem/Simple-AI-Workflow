@@ -52,10 +52,8 @@ This is the single startup entry point for all AI assistants in this repository.
 **Project Issues Directory**: `ai/issues/`
 **Project AI Knowledge Directory**: `ai/knowledge/`
 **Project Notes Directory**: `ai/notes/`
-**Project Pending Directory**: `ai/pending/`
 **Project Plans Directory**: `ai/plans/`
 **Project AI Policies Directory**: `ai/policies/`
-**Project Secrets Directory**: `ai/secrets/`
 **Project Shared Directory**: `ai/shared/`
 **Project AI State Files**: `ai/state/`
 

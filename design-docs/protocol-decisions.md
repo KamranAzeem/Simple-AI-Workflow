@@ -113,6 +113,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-16: The handoff policy is a trigger plug-in that owns a fixed-shape coordination board
 - 2026-12-22: Planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies
 - 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
+- 2026-12-22: Remove ai/pending and ai/secrets from mandatory layout with strict ignore-only handling for ai/secrets
 <!-- ADR-INDEX:END -->
 
 ## 2026-10-06: User Knowledge returns to just-in-time indexing
@@ -571,3 +572,11 @@ The AI rebuilds `docs/slides/simple-ai-workflow-slides.html` only when asked to 
 ## 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
 
 Knowledge-repair and user-settings repair write manifests, backups, and `candidates/` under `<User AI Backups Directory>/<project-prefix>/` or `user-store/` (never `ai/artifacts/`); `AGENTS.md` line 103 permits repair/backup access; legacy backup dirs are retired as write targets and sync scripts notify only. Full original in archive.
+
+## 2026-12-22: Remove ai/pending and ai/secrets from mandatory layout with strict ignore-only handling for ai/secrets
+
+Decision: `Project Pending Directory` and `Project Secrets Directory` are removed from `AGENTS.md`, `support-files/validate-protocol.sh`, and `load-context.md` mandatory lists. `ai-policy-common.md` prohibits any read, scan, index, list, write, or other operation inside `ai/secrets/` when it exists; `load-context.md` keeps `ai/secrets/` pruned from every boot traversal (including `design-docs/`), says nothing when absent, and reports it ignored when present. `create-backup.md` stays unchanged and backs up `ai/` as is with no exclusions. `.gitignore`, `.markdownlint-cli2.jsonc`, and `backup-ai.{sh,ps1}` `--exclude-secrets` stay unchanged as safety nets.
+
+Context: New projects should not create unused `ai/pending/` or `ai/secrets/` folders at boot, while existing user-created `ai/secrets/` folders require strict AI isolation.
+
+Consequences: Existing projects run `sync-agents-md` to update `AGENTS.md` (155 lines). Slide diagram `project-brain.d2` stays deferred to the open slide-deck update ticket.
