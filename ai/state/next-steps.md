@@ -14,6 +14,5 @@
 ## Pending
 
 - Parked by the user (ignore for now): decide whether the prose anchors in `support-files/validate-protocol.sh` (for example "six or fewer hyphen-separated segments") stay; they are validator checks, outside the test cleanup.
-- Rebuild the HTML slide deck when you next ask for it; after the full-read change it still says "full files", and after v7.31.1 it still has the old board line (an accepted lag).
-- Plan the slide update when the owner asks for slide edits. `ai/issues/open/update-the-slide-deck-with-the-features-delivered-from-v7-12-to-v7-31-1.md`
+- Rebuild the HTML slide deck when you next ask for it (Markdown and `project-brain.svg` are now updated through v7.36.0+).
 - Consider lightweight C4 diagram levels (`Context`, `Container`, `Component`) inside `hld` and `lld` if architecture diagram consistency becomes a pain point.

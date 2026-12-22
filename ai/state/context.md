@@ -17,7 +17,7 @@
 - **Milestone**: v7.36.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); standalone trigger-loaded documentation policy with Diátaxis classification, Well-Architected workload docs, and short guides (`AGENTS.md` unchanged; downstream projects only pull).
 - **Validation**: validator 8/8; suite 18/18; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 4 open local, 0 in-progress, 228 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
+- **Issues**: 2 open local, 0 in-progress, 230 closed; GitHub #20 is open, and #14, #15, #16, #17, #18, and #19 are closed.
 - **Release**: v7.36.0 is the latest; downstream projects only pull (`AGENTS.md` did not change).
 
 ## Active Working Context

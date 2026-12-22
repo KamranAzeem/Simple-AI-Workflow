@@ -455,7 +455,7 @@ When the branch opens, the plan, the ticket, the state files, and any other chan
 
 For `direct`, the AI squash-merges the branch to the trunk, deletes the branch, and pushes. For `pr`, it pushes the branch, opens the pull request or gives you the URL, waits for the team to merge, then pulls the trunk. The release tag follows the merge.
 
-A local ticket closes in the branch commit. An external ticket closes when the merge lands. Reopen a local ticket on a new branch and move it to `open/`; reopen an external ticket in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local and upstream issues read-only before planning (see [Section 26](#26-pr-and-open-issue-triage)).
+A local ticket closed with an implementation merge closes in the branch commit. A local ticket closed with no implementation change, or reopened, moves directly without opening a branch (left uncommitted when `ai/` is tracked unless you approve committing directly on trunk). An external ticket closes when the merge lands and reopens in its tracker. List open and in-progress tickets with `"list issues"`, or run `"triage issues"` (`"triage open issues"`) to rank open local and upstream issues read-only before planning (see [Section 26](#26-pr-and-open-issue-triage)).
 
 ### Ticket, issue, or support request
 

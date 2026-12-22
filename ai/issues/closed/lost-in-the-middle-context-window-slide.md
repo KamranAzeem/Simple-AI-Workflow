@@ -24,3 +24,7 @@ Related: `docs/simple-ai-workflow-slides.md`, `docs/slides/diagrams/src/compacti
 ---
 2026-12-22
 Owner dropped the desert analogy and dedicated new slide/diagram. Keep it to one or two bullets on the existing compaction slide stating that around 50% context fill the AI has too much to process and cross-reference, reducing sharpness.
+
+---
+2026-12-22
+Completed alongside `update-the-slide-deck-with-the-features-delivered-from-v7-12-to-v7-31-1.md` (docs-only, Markdown only; HTML deck not rebuilt per owner choice). Added two crisp bullets under `compaction.svg` on the existing compaction slide. Checks passed: `markdownlint-cli2`, `test-docs-links.sh`, `test-docs-audit.sh`.

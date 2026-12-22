@@ -43,3 +43,7 @@ Notes:
 ---
 2026-12-16
 Filed with the documentation update, from the owner's request to keep the slide deck out of that change and track it separately. Not planned.
+
+---
+2026-12-22
+Completed (docs-only, no release tag, Markdown only; HTML deck not rebuilt per owner choice). Updated `docs/simple-ai-workflow-slides.md` through `v7.36.0` and post-`v7.36.0` ticket-move rule, updated `docs/slides/diagrams/src/project-brain.d2` (dropped `pending/`, marked `secrets/` ignored) and rebuilt `project-brain.svg`, folded in `lost-in-the-middle-context-window-slide.md` bullets on the compaction slide, and fixed stale reopen wording in `docs/workflow-guide.md`. Checks passed: `build-slide-diagrams.sh`, `markdownlint-cli2`, `test-docs-links.sh`, `test-docs-audit.sh`.
