@@ -62,7 +62,7 @@
     - Knowledge files flagged by the staleness heuristic (older than 90 days whose domain matches an active expertise): list them, do not edit them.
     - The per-root skills count and each new package name against the list read at STEP-FRESH-READ-BEFORE-WRITE before it was replaced; report only.
     - A skill package with a missing `SKILL.md`, a missing `name` or `description`, a description over 200 characters, or a directory-name mismatch; report only.
-    - Deletion stays with the repair; the checkpoint only reports.
+    - Deletion stays with the repair; the checkpoint only reports. For deep on-demand cleanup of non-excluded working files under `ai/` (`artifacts/`, `plans/`, `notes/`, `code-review-reports/`, and more), use `PROCEDURE HOUSEKEEPING` (`run housekeeping`, `run full cleanup`, `clean up ai directory`).
 8. **STEP-CHECKPOINT-REPORT**: Print one grouped summary of the checkpoint, one line per step, using `updated`, `nothing to add`, or `failed`.
     - Print a `Current position` block: the milestone or status and `Last active` naming the newest progress entry. The block carries no `Next up` and no remaining queue.
     - Print a distinct `Next steps` section immediately after it. List every open item from `ai/state/next-steps.md` in order, with no cap. Name the ticket path or slug for every ticket-backed item, relative to the project root, for example `ai/issues/open/checkpoint-next-steps-reporting.md`.

@@ -486,16 +486,18 @@ The first release covers external ticket creation, plan-entry comments, close or
 
 Every `"load context"` checks the three state files read-only for the canonical header, chronological order, duplicates, the shared budget, and the daily-checkpoint mirror. If something is wrong, say `"repair state files"`. The repair reorders entries, batch-moves completed `progress.md` entries older than 14 days into the daily checkpoint diary without per-item stubs, condenses live `context.md` items when over the shared budget or 300-character line limit, restores a missing or mismatched canonical header, and never drops an unfinished next-step. There is no separate archive file; the daily checkpoints are the archive.
 
-> **Note:** The repair triggers `"repair state files"` and `"repair knowledge files"` can use a lot of tokens, and they can run for a long time. This applies most to a stronger model and to a large knowledge store. Some users have reported that one knowledge repair used up a large share of their subscription quota.
+> **Note:** The repair triggers `"repair state files"` and `"repair knowledge files"`, as well as `"run housekeeping"` / `"run full cleanup"` / `"clean up ai directory"`, can use a lot of tokens, and they can run for a long time. This applies most to a stronger model and to a large store or `ai/` tree. Some users have reported that one knowledge repair used up a large share of their subscription quota.
 >
-> Before you run a repair:
+> Before you run a repair or housekeeping:
 >
 > 1. **Run it outside your focus time.** Do it at the end of the day or in a quiet period, so it does not take your working time or your quota.
-> 2. **Switch to a lower-cost model.** Repair is a cleanup job and does not need your strongest model. Switch back when it finishes.
+> 2. **Switch to a lower-cost model.** Repair and housekeeping are cleanup jobs and do not need your strongest model. Switch back when they finish.
 
 All AI state lives under the project root `ai/`, whether or not it is a git repository. In a multi-repo project, the project root repo owns the state, and a checkpoint never goes into a secondary repo.
 
 Knowledge files have their own repair. Say `"repair knowledge files"` to pre-scan the store and repair five files per run: below 50 files it fixes the files the pre-scan flags, and at 50 or more files (or with `deep`, or until a started full pass ends) it reads every file in full, five per run, over several runs. Add `user` for user knowledge, `both` for a project run followed by a user run, or `<file-or-topic>` for a single target. It keeps files at a 10 KB soft target, reviews anything over 15 KB, splits only by task topic, merges files under 3 KB, and asks no questions. See section 23.
+
+For everything else under `ai/` (`ai/artifacts/`, `ai/plans/`, `ai/notes/`, `ai/code-review-reports/`, `ai/shared/handoffs/`, `ai/issues/`), say `"run housekeeping"`, `"run full cleanup"`, or `"clean up ai directory"`. It skips `ai/state/`, `ai/knowledge/`, `ai/secrets/`, `ai/policies/`, `ai/procedures/`, and `ai/skills/`, protects `ai/daily-checkpoints/` (inspect and report only) and `ai/shared/coordination.md`, checks usefulness (`outdated`, `consumed`, `implemented`, `superseded`, `wrong`, `garbage`) alongside optional `**Housekeeping Age Days**` in `ai-customization.md` (default `30`), offers `"backup ai"` first, and deletes nothing without your explicit approval. Run it during off-focus maintenance time on a lower-cost model.
 
 ### Keeping Context Healthy
 
@@ -674,6 +676,7 @@ These are the phrases you type in your AI chat to drive the workflow.
 | Contribute a lesson to the team knowledge store | `"update team knowledge"` |
 | Load a skill for one task | `"use skill <name>"` |
 | Clean up knowledge files | `"repair knowledge files"` |
+| Clean up stale or unused working files under `ai/` | `"run housekeeping"`, `"run full cleanup"`, `"clean up ai directory"` |
 | After the conversation was compacted | `"run post-compaction recovery procedure"` |
 | Research or investigate a topic | `"perform evidence based investigation on <topic or task> as mandated by the protocol"` |
 | Pressure-test a decision or plan | `"grill me"` |

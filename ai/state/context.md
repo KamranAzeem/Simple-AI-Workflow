@@ -14,11 +14,11 @@
 
 ## Current Status
 
-- **Milestone**: v7.34.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); `ai/pending/` and `ai/secrets/` are removed from the mandatory layout with strict ignore-only handling for `ai/secrets/` (`AGENTS.md` is 155 lines, so downstream projects run `sync-agents-md`).
-- **Validation**: validator 8/8; suite 34/34; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
+- **Milestone**: v7.35.0 is shipped (tag, GitHub Release, announcement, README banner, ADR); standalone on-demand housekeeping policy and procedure analyze `ai/` by usefulness and age (`AGENTS.md` unchanged, so downstream projects only pull).
+- **Validation**: validator 8/8; suite 35/35; the Bash checker 65/65 is the only checkpoint checker; `verify-powershell-scripts.ps1` ALL CHECKS PASSED on `win11`; docs checks are link-only (`tests/test-docs-links.sh`).
 - **Stores**: project 16 files (9 standalone under 3 KB), user 35 (30 standalone under 3 KB), team when configured; `ai/shared/` keeps coordination and handoffs.
-- **Issues**: 7 open local, 0 in-progress, 222 closed; GitHub #16, #18, and #20 are open, and #14, #15, #17, and #19 are closed.
-- **Release**: v7.34.0 is the latest; downstream projects pull and run `sync-agents-md` (`AGENTS.md` removed two anchors, now 155 lines).
+- **Issues**: 7 open local, 0 in-progress, 222 closed; GitHub #16 and #20 are open, and #14, #15, #17, #18, and #19 are closed.
+- **Release**: v7.35.0 is the latest; downstream projects only pull (`AGENTS.md` did not change).
 
 ## Active Working Context
 
@@ -28,7 +28,7 @@
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **TDD verification pilot**: `WRITE-CHECKPOINT` spec and the Bash checker (the only checker); `2027-01-10` review.
 - **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.
-- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`111` active ADRs, `46,384` bytes), `protocol-decisions-archive.md` (`220` entries), and `specs/` (`write-checkpoint-artifacts.md`).
+- **Design docs**: 0 in `ai/knowledge/`; `design-docs/` holds `protocol-decisions.md` (`112` active ADRs, `48,049` bytes), `protocol-decisions-archive.md` (`220` entries), and `specs/` (`write-checkpoint-artifacts.md`).
 - **Artifacts**: `ai/artifacts/` holds `Simple-AI-Workflow.pptx`, `knowledge-repair-2026-12-04/`, triage reports, `2026-12-10_21-00_six-hour-run-and-smb-analysis.md`, and the 2026-12-15 friend token-use report.
 - **Friend token investigation**: his heavy day ran on the pre-v7.22.0 version (27 reviews, no round cap, Minor findings blocked); the fixes since 11 Dec, including the v7.31.0 full-read limit, cover part of it; open decisions are in `next-steps.md`; his repos are cloned in ignored `tmp/`.
 - **Always-on**: the 2026-08-31 ADRs chose the two-layer division; the index has no fixed cap; the routing caveat is resolved.

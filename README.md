@@ -1,6 +1,6 @@
 | Announcement |
 | --- |
-| **v7.34.0 (2026-12-22).** `ai/pending/` and `ai/secrets/` are removed from the mandatory layout, with strict ignore-only handling if `ai/secrets/` exists. Read the announcement: [docs/announcements/v7.34.0.md](docs/announcements/v7.34.0.md). |
+| **v7.35.0 (2026-12-22).** Added standalone on-demand housekeeping (`run housekeeping`, `run full cleanup`) to analyze and clean working files under `ai/` by usefulness and age. Read the announcement: [docs/announcements/v7.35.0.md](docs/announcements/v7.35.0.md). |
 
 # Simple AI Workflow
 
@@ -126,8 +126,8 @@ This page explains the workflow in plain language; the protocol files (`AGENTS.m
 
 ### Maintenance
 
-- Keep your stores healthy over months of work: repair state or knowledge files (a knowledge repair handles five files per run; run repairs outside focus time on a lower-cost model), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
-- Commands: `"repair state files"`, `"repair knowledge files"`, `"backup ai"`, `"restore ai"`, `"run post-compaction recovery procedure"`.
+- Keep your stores healthy over months of work: repair state or knowledge files (a knowledge repair handles five files per run; run repairs and housekeeping outside focus time on a lower-cost model), run on-demand housekeeping over working files under `ai/` (`artifacts/`, `plans/`, `notes/`, review reports, and more — skipping state, knowledge, secrets, policies, procedures, and skills, and never deleting without approval), back up `ai/` with `"backup ai"`, recover deleted files with `"restore ai"`, or reload rules manually after compaction.
+- Commands: `"repair state files"`, `"repair knowledge files"`, `"run housekeeping"`, `"run full cleanup"`, `"clean up ai directory"`, `"backup ai"`, `"restore ai"`, `"run post-compaction recovery procedure"`.
 
 Compaction replaces a long session with a summary, and the rules can drop out of the window. Recovery loads them back from disk.
 

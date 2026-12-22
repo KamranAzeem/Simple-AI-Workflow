@@ -114,6 +114,7 @@ Curated active record of the protocol's design decisions, oldest first (soft tar
 - 2026-12-22: Planning requests route through the issue contract, external keys work directly, and recovery lists unloaded trigger policies
 - 2026-12-22: Repair procedures write manifests, candidates, and backups only under User AI Backups Directory
 - 2026-12-22: Remove ai/pending and ai/secrets from mandatory layout with strict ignore-only handling for ai/secrets
+- 2026-12-22: Standalone on-demand housekeeping policy and procedure analyze ai/ by usefulness and age
 <!-- ADR-INDEX:END -->
 
 ## 2026-10-06: User Knowledge returns to just-in-time indexing
@@ -580,3 +581,11 @@ Decision: `Project Pending Directory` and `Project Secrets Directory` are remove
 Context: New projects should not create unused `ai/pending/` or `ai/secrets/` folders at boot, while existing user-created `ai/secrets/` folders require strict AI isolation.
 
 Consequences: Existing projects run `sync-agents-md` to update `AGENTS.md` (155 lines). Slide diagram `project-brain.d2` stays deferred to the open slide-deck update ticket.
+
+## 2026-12-22: Standalone on-demand housekeeping policy and procedure analyze ai/ by usefulness and age
+
+Decision: Add `ai/policies/ai-policy-housekeeping.md` (`Mode: trigger`, `housekeeping standards`) and `ai/procedures/housekeeping.md` (`run housekeeping`, `run full cleanup`, `clean up ai directory`). They skip `ai/state/`, `ai/knowledge/`, `ai/secrets/` (never read, list, or enter), `ai/policies/`, `ai/procedures/`, and `ai/skills/`, protect `ai/daily-checkpoints/` (inspect and report only, preserving the append-only archive) and `ai/shared/coordination.md`, and analyze all other files under `ai/` using optional `**Housekeeping Age Days**` (default `30`) as an inspection signal alongside six cited usefulness categories (`outdated`, `consumed`, `implemented`, `superseded`, `wrong`, `garbage`). They report first, offer `backup ai`, require explicit per-group or per-path approval before deletion, log deletions in the daily checkpoint, and warn users to run during off-focus maintenance time on a lower-cost model. `STEP-HOUSEKEEPING-AND-STALE-SCAN` in `write-checkpoint.md` points to `PROCEDURE HOUSEKEEPING`.
+
+Context: Boot scans exclude working directories under `ai/` (`artifacts/`, `plans/`, `notes/`, `code-review-reports/`), so stale, consumed, superseded, wrong, or scratch files accumulate without an owner.
+
+Consequences: Adds zero boot cost, leaves `AGENTS.md` and `validate-protocol.sh` unchanged (downstream projects only pull), and keeps checkpoints cheap. Housekeeping runs consume substantial tokens and time on large `ai/` trees.
