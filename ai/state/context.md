@@ -23,7 +23,7 @@
 ## Active Working Context
 
 - **Objective**: pick the next ticket from `next-steps.md`; v7.31.1 and the docs update for v7.12 to v7.31.1 are finished.
-- **Slide deck**: 96 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate, 31 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`; HTML rebuild pending owner request.
+- **Slide deck**: 97 slides at 2.4rem body (`38.4` px), no speaker notes, strict `audit-slides.sh` gate (0 issues), 31 D2 diagrams, `.two-image-slide` layout; details in `ai/knowledge/slide-deck-visual-system.md`.
 - **Windows verification**: `win11` is for end-user PowerShell scripts only; protocol and development work runs on Linux only (`ai-customization.md`); details in User Knowledge (`windows-win11-vm-powershell-testing.md`); the user asked for efficient use, the latest pulled, and the `Z:` drive.
 - **Boot cost**: boot no longer reads the diary (v7.23.0) and the knowledge policy is 12 KB (v7.24.0); the progress window is the next lever; details in `ai/knowledge/boot-baseline-token-cost-levers.md`.
 - **Live user store**: active store `~/.ai/knowledge/` (35 files); no old-layout fallback present; confirm the migration item is done.

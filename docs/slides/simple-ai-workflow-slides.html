@@ -120,6 +120,14 @@ This session is about the design of the workflow, why to use it, and how to use 
 
 ---
 
+## Quality is directly proportional to discipline
+
+![Quality rises directly with discipline](slides/diagrams/quality-discipline.svg)
+
+<!-- Speaker notes: The core idea behind the whole workflow in one sentence. The quality loop and "No vibe coding" later in the deck are how you practice this discipline every day. -->
+
+---
+
 ![I am Winston Wolf. I solve problems.](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3J5ZzJ3MTJ2bzV4aWJiM3lnb2o4djgycG02eG13YWQ1NDhkZmpycCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3otPoCmoVM8gvKbAEo/giphy.gif)
 
 ![Do as I say, when I say it.](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGNvdmxxN25qMTlzbGxlcWdtbWZkcTFseTMzODBpangzNHJjYTcwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUA7bebzsiDP5Jmati/giphy.gif)
@@ -424,6 +432,14 @@ my-webapp/
 
 ---
 
+## What happens inside the loop
+
+![Inside the issue, plan, and implement loop](slides/diagrams/inside-the-loop.svg)
+
+<!-- Speaker notes: Codebase examination feeds the map and surfaces gaps as tickets. Grilling and brainstorming fill gaps before planning. Planning writes the plan (HLD, LLD, acceptance criteria, risks) and runs up to 3 review rounds before approval unlocks implementation and closing the issue. -->
+
+---
+
 ## Ticket, issue, or support request
 
 The tracker uses three records, and they are not the same.
@@ -610,6 +626,13 @@ The boot reads the thin `AGENTS.md`, the customization, the common policy, and t
 ![Context window at the start, before compaction, after compaction, and after recovery](slides/diagrams/compaction.svg)
 
 <!-- Speaker notes: The window is the same size in all four boxes. Only what fills it changes. At the start the rules are loaded and there is room. Before compaction the work has filled almost everything. Compaction replaces the history with a summary. The task survives, but the rules, policies, and loaded knowledge can drop out, so the assistant keeps working with a thinner context. The recovery is manual, because no harness hook currently fires it. You run the phrase, the procedure reloads the rules from disk, and the first reply starts with the reload line. -->
+
+---
+
+## Around 50% full, context sharpness drops
+
+- The assistant has too much to process and cross-reference, so sharpness drops.
+- Compact early and run post-compaction recovery to reload rules and list unloaded trigger policies.
 
 ---
 
@@ -876,6 +899,7 @@ Design, recovery, and repair.
 - **User knowledge**: cross-project lessons with identifying names removed.
 - **Knowledge-publish**: writes one lesson to the team store on a branch and opens a PR.
 - **Design-docs policy**: notes → vision → PRD → HLD → LLD → ADRs → delivery ledger.
+- **Documentation policy (`ai-policy-documentation.md`)**: 7 triggers; Diátaxis classification (`tutorial`, `how-to`, `reference`, `explanation`), Well-Architected workload docs, and 6-part short guides.
 - **update-design-docs**: writes or updates a document, shows a diff, challenges the design, and updates the ledger.
 - **migrate-design-docs**: moves old design docs from knowledge into `design-docs/`.
 
@@ -885,8 +909,8 @@ Design, recovery, and repair.
 
 ## Appendix: Memory, 3 of 3
 
-- **post-compaction-recovery**: reloads the rules when you run it after a summary; no harness hook currently fires it.
-- **repair-knowledge-files**: audits and repairs the stores with a conservation manifest.
+- **post-compaction-recovery**: reloads rules manually after a summary and lists unloaded `Mode: trigger` policies without auto-loading; no harness hook currently fires it.
+- **repair-knowledge-files**: repairs 5 files per run with a conservation manifest under `<User AI Backups Directory>`.
 - **repair-state-files**: reorders, trims, restores headers, and never drops an unfinished next step.
 - **Knowledge standards**: one lesson in one place; a project, user, or team store; no pointers.
 
@@ -901,7 +925,9 @@ Design, tests, and review.
 - **Design-docs policy**: forces the design chain before code; small work gets context and acceptance criteria.
 - **Acceptance criteria**: every plan says how done is proven, before the code is written.
 - **TDD and testing standards**: test first, deterministic tests, failure modes, and the project's framework.
-- **Code-review policy**: strict reviewer, full file set, severity, "Not Checked", and a verdict.
+- **Code-review policy**: strict reviewer, blocks only on Critical and Major findings, 3-round cap, explicit waivers, "Not Checked", and a verdict.
+- **Proportional plan review**: automatic for protocol, `L`/`XL`, or architectural changes; docs-only changes skip plans and reviews.
+- **Grilling and thinking modes**: read live files first, interactive mode guard, side-by-side contradiction re-asking, plain-words questions, and no remote edge cases.
 
 <!-- Speaker notes: The design chain and the acceptance criteria come before you write code. TDD makes the behavior executable. Peer review is a role, not a comment. -->
 
@@ -911,7 +937,7 @@ Design, tests, and review.
 
 - **Triage policy (`ai-policy-triage.md`), `triage-prs`, and `triage-issues`**: ranks open PRs and issues read-only by security and dependencies into `ai/artifacts/`.
 - **Refactoring and upgrading (`ai-policy-refactoring-and-upgrading.md`)**: standalone `refactor`/`upgrade` triggers enforcing goal selection, test baselines, and upgrade-before-refactor order.
-- **run-peer-review**: scans the diff and the full files, checks live state when possible, and writes a numbered report.
+- **run-peer-review**: scans the diff and the files it touches, checks live state when possible, and writes a numbered report.
 - **Coding-baseline policy**: the base layer for safe, consistent code; domain policies add the specifics.
 - **Review rounds**: at most 3; later rounds re-check only earlier findings and changed text, then the AI stops and says where it is stuck.
 
@@ -946,9 +972,9 @@ Examination, investigation, and compliance.
 
 Tickets, plans, and merge.
 
-- **Issue-management policy**: local and external tickets, plan review, and close semantics.
-- **manage-issues**: file, list, close, reopen, and plan.
-- **implement-plan**: branch, commits, push, and the merge mode.
+- **Issue-management policy**: local and external tickets (`PROJECT-123` keys in plan headers), duplicate checks, one-way `Blocked by`, `URL:` sync, and ticket shadows.
+- **manage-issues**: file, list, close, reopen, and plan (broader plan triggers; create, reopen, and non-implemented local closes need no branch).
+- **implement-plan**: branch, commits, push, and merge mode (no baseline commit; dirty `ai/` rides onto the branch).
 - **Merge policy**: direct, PR, or auto; the implementation request approves the plan's close sequence.
 - **Branch gating**: explicit approval before state-changing Git operations on main.
 - **Git safety**: conventional commits, no placeholder commits, squash merge, and the PR path.
@@ -973,7 +999,7 @@ Scrub, handoffs, and multiple assistants.
 
 ## Appendix: Delivery, 3 of 3
 
-- **Coordination board**: announce, claim, complete, and clear.
+- **Coordination board**: live handoff claims only, claimed and marked done by the receiver.
 - **Multiple assistants**: turn by turn, with the state as the handoff.
 - **Parallel handoffs**: only when the handoff is solid and completely independent.
 - **Team merge mode**: a pull request and one reviewer; the AI never merges.
@@ -985,13 +1011,12 @@ Scrub, handoffs, and multiple assistants.
 
 ## Appendix: Maintenance, 1 of 3
 
-State, knowledge, and settings.
-
-- **repair-state-files**: reorders, trims, restores headers, and never drops an unfinished next step.
-- **repair-knowledge-files**: audits, backs up, writes a candidate, reviews, and restores on failure.
-- **repair-user-settings**: heals the user settings files.
-- **State-file health**: the shared budget, the line cap, and the daily archive.
-- **Knowledge standards**: 10 KB soft target, 15 KB cleanup, and the 50-file review threshold.
+- **repair-state-files**: reorders, trims, restores headers, keeps unfinished next steps.
+- **repair-knowledge-files**: 5 files/run under `<User AI Backups Directory>`, with candidate review and restore.
+- **repair-user-settings**: heals settings under `<User AI Backups Directory>/user-store/`.
+- **housekeeping**: on-demand cleanup by usefulness and 30-day signal; run off-focus on a lower-cost model.
+- **State-file health**: shared budget, line cap, and daily archive.
+- **Knowledge standards**: 10 KB soft target, 15 KB cleanup, 50-file review threshold.
 
 <!-- Speaker notes: The maintenance layer is the sharpening. The repairs are safe and conservative. The checkpoint reports. The repair deletes only after the archive has the detail. -->
 
@@ -1003,7 +1028,7 @@ Backup, recovery, token, and meta.
 
 - **Atomic writes**: progress, next steps, and context, in that order.
 - **Checkpoint report**: one line per upkeep step, plus the stale-item flags.
-- **create-backup**: `"backup ai"` writes a timestamped archive to `~/.ai/backups/`.
+- **create-backup**: `"backup ai"` backs up `ai/` as is (no exclusions) to `~/.ai/backups/`; `ai/secrets/` is ignore-only when present.
 - **restore-ai**: `"restore ai"` inspects archive age and entries, warns if stale, and restores missing files by default after confirmation.
 - **post-compaction-recovery**: the manual reload you run after a summary; no harness hook currently fires it.
 
@@ -1013,9 +1038,9 @@ Backup, recovery, token, and meta.
 
 ## Appendix: Maintenance, 3 of 3
 
-- **validate-protocol**: the 8-step validator for the protocol tree.
+- **validate-protocol**: the 8-step validator for the protocol tree; end-user helpers ship Bash 3.2 and PowerShell 7 siblings.
 - **Lint**: markdownlint and shellcheck on the changed files.
-- **Token discipline**: index at boot, load on demand, compact, and use scoped reads.
+- **Token discipline**: index at boot (release reported, diary skipped), load on demand, 15 KB full-read limit for non-protocol files, compact, and use scoped reads.
 - **Meta policy**: protocol developer mode, validation, and release discipline.
 - **Sync**: the clone is the rulebook; the project is the copy.
 
@@ -1025,13 +1050,11 @@ Backup, recovery, token, and meta.
 
 ## Appendix: Team
 
-Optional shared memory.
-
 - **team knowledge policy**: the team store, team lessons, precedence, and the trust boundary.
 - **knowledge-publish**: writes a lesson on a branch and opens a PR; the AI never merges.
 - **Team skills**: a shared `skills/` root with the same package shape and one-reviewer merge.
 - **Handoff policy**: parallel work with a solid, independent handoff.
-- **Coordination board**: announce, claim, complete, and clear.
+- **Coordination board**: live handoff claims only, claimed and marked done by the receiver.
 - **Trust boundary**: repository access and one reviewer; the protocol does not verify review at boot.
 - **Precedence**: project, then team, then user, then workflow.
 

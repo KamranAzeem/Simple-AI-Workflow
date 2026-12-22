@@ -535,10 +535,14 @@ The boot reads the thin `AGENTS.md`, the customization, the common policy, and t
 
 ![Context window at the start, before compaction, after compaction, and after recovery](slides/diagrams/compaction.svg)
 
-- Around 50% full, the assistant has too much to process and cross-reference, so sharpness drops.
-- Compact early and run post-compaction recovery to reload rules and list unloaded trigger policies.
-
 <!-- Speaker notes: The window is the same size in all four boxes. Only what fills it changes. At the start the rules are loaded and there is room. Before compaction the work has filled almost everything. Compaction replaces the history with a summary. The task survives, but the rules, policies, and loaded knowledge can drop out, so the assistant keeps working with a thinner context. The recovery is manual, because no harness hook currently fires it. You run the phrase, the procedure reloads the rules from disk, and the first reply starts with the reload line. -->
+
+---
+
+## Around 50% full, context sharpness drops
+
+- The assistant has too much to process and cross-reference, so sharpness drops.
+- Compact early and run post-compaction recovery to reload rules and list unloaded trigger policies.
 
 ---
 
@@ -917,14 +921,12 @@ Scrub, handoffs, and multiple assistants.
 
 ## Appendix: Maintenance, 1 of 3
 
-State, knowledge, and settings.
-
-- **repair-state-files**: reorders, trims, restores headers, and never drops an unfinished next step.
-- **repair-knowledge-files**: repairs 5 files per run under `<User AI Backups Directory>`, writes candidates, reviews, and restores on failure.
-- **repair-user-settings**: heals user settings files under `<User AI Backups Directory>/user-store/`.
-- **housekeeping (`ai-policy-housekeeping.md`)**: on-demand cleanup (`run housekeeping`, `run full cleanup`) using usefulness and 30-day age signal; run off-focus on a lower-cost model.
-- **State-file health**: the shared budget, the line cap, and the daily archive.
-- **Knowledge standards**: 10 KB soft target, 15 KB cleanup, and the 50-file review threshold.
+- **repair-state-files**: reorders, trims, restores headers, keeps unfinished next steps.
+- **repair-knowledge-files**: 5 files/run under `<User AI Backups Directory>`, with candidate review and restore.
+- **repair-user-settings**: heals settings under `<User AI Backups Directory>/user-store/`.
+- **housekeeping**: on-demand cleanup by usefulness and 30-day signal; run off-focus on a lower-cost model.
+- **State-file health**: shared budget, line cap, and daily archive.
+- **Knowledge standards**: 10 KB soft target, 15 KB cleanup, 50-file review threshold.
 
 <!-- Speaker notes: The maintenance layer is the sharpening. The repairs are safe and conservative. The checkpoint reports. The repair deletes only after the archive has the detail. -->
 
@@ -957,8 +959,6 @@ Backup, recovery, token, and meta.
 ---
 
 ## Appendix: Team
-
-Optional shared memory.
 
 - **team knowledge policy**: the team store, team lessons, precedence, and the trust boundary.
 - **knowledge-publish**: writes a lesson on a branch and opens a PR; the AI never merges.
